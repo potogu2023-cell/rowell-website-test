@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { trpc } from "@/lib/trpc";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight, FolderTree, ListFilter } from "lucide-react";
 import { translateCategory } from "@/lib/categoryTranslations";
 
 interface Category {
@@ -26,117 +26,129 @@ interface CategoryNavProps {
   selectedCategoryId?: number | null;
 }
 
+const sortCategories = (categories: Category[]) =>
+  [...categories].sort(
+    (left, right) =>
+      (left.displayOrder ?? Number.MAX_SAFE_INTEGER) -
+        (right.displayOrder ?? Number.MAX_SAFE_INTEGER) ||
+      left.name.localeCompare(right.name)
+  );
+
 export default function CategoryNav({ onCategorySelect, selectedCategoryId }: CategoryNavProps) {
   const [, setLocation] = useLocation();
   const { i18n } = useTranslation();
-  const [expandedCategories, setExpandedCategories] = useState<Set<number>>(new Set([1])); // 默认展开"色谱柱"
-  
+  const [expandedCategories, setExpandedCategories] = useState<Set<number>>(new Set());
   const { data: allCategories, isLoading } = trpc.category.getWithProductCount.useQuery();
-  
-  const hasActiveProducts = (category: Category) => Number(category.productCount || 0) > 0;
 
-  // Do not expose empty browse endpoints. Parent totals are supplied by the
-  // server as the active product count across descendants.
-  const topCategories = allCategories?.filter(
-    (cat: Category) => cat.parentId === null && cat.isVisible === 1 && hasActiveProducts(cat)
+  const activeCategories = useMemo(
+    () =>
+      (allCategories || []).filter(
+        (category: Category) => category.isVisible === 1 && Number(category.productCount || 0) > 0
+      ),
+    [allCategories]
   );
+
+  const topCategories = useMemo(
+    () => sortCategories(activeCategories.filter((category) => category.parentId === null)),
+    [activeCategories]
+  );
+
+  const childrenByParent = useMemo(() => {
+    const grouped = new Map<number, Category[]>();
+    activeCategories.forEach((category) => {
+      if (category.parentId === null) return;
+      const children = grouped.get(category.parentId) || [];
+      children.push(category);
+      grouped.set(category.parentId, children);
+    });
+    grouped.forEach((children, parentId) => grouped.set(parentId, sortCategories(children)));
+    return grouped;
+  }, [activeCategories]);
+
+  const getLabel = (category: Category) => {
+    if (i18n.language === "en" && category.nameEn) return category.nameEn;
+    return translateCategory(category.name, i18n.language);
+  };
+
+  const selectCategory = (category: Category | null) => {
+    if (!category) {
+      onCategorySelect?.(null, null);
+      if (!onCategorySelect) setLocation("/products");
+      return;
+    }
+
+    onCategorySelect?.(category.id, category.name);
+    if (!onCategorySelect) setLocation(`/products?category=${encodeURIComponent(category.slug)}`);
+  };
+
+  const toggleCategory = (categoryId: number) => {
+    setExpandedCategories((current) => {
+      const next = new Set(current);
+      if (next.has(categoryId)) next.delete(categoryId);
+      else next.add(categoryId);
+      return next;
+    });
+  };
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-sm p-6">
-        <div className="animate-pulse space-y-4">
-          <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-          <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-          <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm" aria-busy="true">
+        <div className="mb-4 h-5 w-40 animate-pulse rounded bg-slate-200" />
+        <div className="space-y-3">
+          {["w-full", "w-4/5", "w-11/12", "w-3/4"].map((width, index) => (
+            <div key={`${width}-${index}`} className={`h-8 animate-pulse rounded bg-slate-100 ${width}`} />
+          ))}
         </div>
       </div>
     );
   }
 
-  const toggleCategory = (categoryId: number) => {
-    const newExpanded = new Set(expandedCategories);
-    if (newExpanded.has(categoryId)) {
-      newExpanded.delete(categoryId);
-    } else {
-      newExpanded.add(categoryId);
-    }
-    setExpandedCategories(newExpanded);
-  };
+  if (topCategories.length === 0) return null;
 
-  const getChildCategories = (parentId: number): Category[] => {
-    if (!allCategories) return [];
-    return allCategories.filter(
-      (cat: Category) => cat.parentId === parentId && cat.isVisible === 1 && hasActiveProducts(cat)
-    );
-  };
-
-  const renderCategory = (category: Category, level: number = 0) => {
-    const children = getChildCategories(category.id);
+  const renderCategory = (category: Category, level = 0) => {
+    const children = childrenByParent.get(category.id) || [];
     const hasChildren = children.length > 0;
     const isExpanded = expandedCategories.has(category.id);
+    const isSelected = selectedCategoryId === category.id;
+    const label = getLabel(category);
 
     return (
-      <div key={category.id} className={`${level > 0 ? 'ml-4' : ''}`}>
+      <div key={category.id}>
         <div
-          className={`flex items-center py-2 px-3 rounded-md cursor-pointer transition-colors ${
-            selectedCategoryId === category.id
-              ? 'bg-blue-100 text-blue-900 font-medium'
-              : level === 0
-              ? 'hover:bg-blue-50 font-medium text-gray-900'
-              : level === 1
-              ? 'hover:bg-gray-50 text-gray-700'
-              : 'hover:bg-gray-50 text-gray-600 text-sm'
-          }`}
-          onClick={(e) => {
-            if (hasChildren) {
-              toggleCategory(category.id);
-            }
-            // 如果是叶子节点，更新URL并触发选择事件
-            if (!hasChildren) {
-              // 更新URL参数
-              setLocation(`/products?category=${category.slug}`);
-              // 同时触发回调（如果有）
-              if (onCategorySelect) {
-                onCategorySelect(category.id, category.name);
-              }
-            }
-            e.stopPropagation();
-          }}
+          className={`flex items-center gap-1 rounded-lg transition-colors ${
+            isSelected ? "bg-primary/10 text-primary" : "text-slate-700 hover:bg-slate-50"
+          } ${level > 0 ? "ml-4" : ""}`}
         >
-          {hasChildren && (
-            <span className="mr-2">
-              {isExpanded ? (
-                <ChevronDown className="w-4 h-4" />
-              ) : (
-                <ChevronRight className="w-4 h-4" />
-              )}
-            </span>
-          )}
-          {!hasChildren && category.icon && (
-            <img 
-              src={category.icon} 
-              alt={category.name}
-              className="w-5 h-5 mr-2 object-contain"
-            />
-          )}
-          {!hasChildren && !category.icon && <span className="w-6"></span>}
-          {hasChildren && category.icon && (
-            <img 
-              src={category.icon} 
-              alt={category.name}
-              className="w-5 h-5 object-contain"
-            />
-          )}
-          <span className="flex-1">{translateCategory(category.name, i18n.language)}</span>
-          {category.productCount !== undefined && category.productCount > 0 && (
-            <span className="ml-2 text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
+          <button
+            type="button"
+            onClick={() => selectCategory(category)}
+            aria-current={isSelected ? "page" : undefined}
+            className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
+          >
+            {category.icon ? (
+              <img src={category.icon} alt="" aria-hidden="true" className="h-5 w-5 shrink-0 object-contain" />
+            ) : (
+              <span className="h-5 w-5 shrink-0" aria-hidden="true" />
+            )}
+            <span className={`min-w-0 flex-1 truncate ${level === 0 ? "font-medium" : ""}`}>{label}</span>
+            <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs tabular-nums text-slate-500">
               {category.productCount}
             </span>
+          </button>
+          {hasChildren && (
+            <button
+              type="button"
+              onClick={() => toggleCategory(category.id)}
+              aria-label={`${isExpanded ? "Collapse" : "Expand"} ${label}`}
+              aria-expanded={isExpanded}
+              className="mr-1 rounded-md p-2 text-slate-500 hover:bg-white hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+            </button>
           )}
         </div>
-
         {hasChildren && isExpanded && (
-          <div className="mt-1">
+          <div className="mt-1 space-y-1 border-l border-slate-200 pl-1" aria-label={`${label} subcategories`}>
             {children.map((child) => renderCategory(child, level + 1))}
           </div>
         )}
@@ -145,12 +157,31 @@ export default function CategoryNav({ onCategorySelect, selectedCategoryId }: Ca
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm p-6">
-      <h3 className="text-lg font-semibold mb-4 text-gray-900">{translateCategory('产品分类', i18n.language)}</h3>
-      <div className="space-y-1">
-        {topCategories?.map((category) => renderCategory(category as Category))}
+    <nav className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm" aria-label="Product category navigation">
+      <div className="mb-3 flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+            <FolderTree className="h-4 w-4 text-primary" aria-hidden="true" />
+            <h2>Browse by product line</h2>
+          </div>
+          <p className="mt-1 text-xs leading-5 text-slate-500">Filter active catalogue records by product family.</p>
+        </div>
+        <ListFilter className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
       </div>
-    </div>
+
+      <button
+        type="button"
+        onClick={() => selectCategory(null)}
+        className={`mb-2 flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+          selectedCategoryId === null ? "bg-primary text-primary-foreground" : "text-slate-700 hover:bg-slate-50"
+        }`}
+        aria-current={selectedCategoryId === null ? "page" : undefined}
+      >
+        <ListFilter className="h-4 w-4" aria-hidden="true" />
+        <span className="flex-1">All product lines</span>
+      </button>
+
+      <div className="space-y-1">{topCategories.map((category) => renderCategory(category))}</div>
+    </nav>
   );
 }
-
