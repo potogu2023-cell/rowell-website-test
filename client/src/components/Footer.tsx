@@ -50,6 +50,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/catalogues" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  Technical Catalogues
+                </Link>
+              </li>
+              <li>
                 <Link href="/products" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                   {t('nav.catalog', 'Product Catalog')}
                 </Link>

@@ -55,6 +55,11 @@ export default function Navbar() {
               Learning Center
             </a>
           </Link>
+          <Link href="/catalogues">
+            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+              Catalogues
+            </a>
+          </Link>
           <Link href="/products">
             <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
               {t('nav.catalog', 'Product Catalog')}
