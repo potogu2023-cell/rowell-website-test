@@ -9,12 +9,13 @@ import { Badge } from "@/components/ui/badge";
 import CategoryNav from "@/components/CategoryNav";
 import { BrandNav } from "@/components/BrandNav";
 
-import { ShoppingCart, ChevronLeft, ChevronRight, Filter, Bot, MessageCircle, Lightbulb } from "lucide-react";
+import { ShoppingCart, ChevronLeft, ChevronRight, Filter, Bot, MessageCircle, Lightbulb, Download } from "lucide-react";
 import { AdvancedFilters, AdvancedFiltersState } from "@/components/AdvancedFilters";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { translateCategory } from '@/lib/categoryTranslations';
 import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
+import { SEOHead } from "@/components/SEOHead";
 
 // Keep client navigation synchronized with the server-rendered SEO collection pages.
 const CATEGORY_HUBS = Object.entries(CATEGORY_LANDING_PROFILES).map(([slug, profile]) => ({
@@ -327,13 +328,28 @@ export default function Products() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="Online Product Catalogue"
+        description="Browse ROWELL's online catalogue of verified chromatography consumables by product line, brand, part number, and recorded specifications. Submit an inquiry for current confirmation."
+        keywords="online chromatography product catalogue, HPLC consumables, GC consumables, SPE consumables, product part number search"
+        url="/products"
+      />
       {/* Header */}
       <div className="bg-gradient-to-b from-blue-50 to-white py-12">
         <div className="container">
-          <h1 className="text-4xl font-bold mb-4">{t('products.title')}</h1>
-          <p className="text-lg text-muted-foreground">
-            {t('products.subtitle')}
-          </p>
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Online Product Catalogue</p>
+              <h1 className="text-4xl font-bold mb-4">{t('products.title')}</h1>
+              <p className="text-lg text-muted-foreground">
+                {t('products.subtitle')}
+              </p>
+            </div>
+            <Link href="/catalogues" className="inline-flex shrink-0 items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:border-primary hover:text-primary">
+              <Download className="h-4 w-4" />
+              Download technical catalogues
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -655,4 +671,3 @@ export default function Products() {
     </div>
   );
 }
-
