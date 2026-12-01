@@ -71,7 +71,7 @@ export default function Catalogues() {
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {CATALOGUE_DOWNLOADS.map((catalogue) => (
-            <Card key={catalogue.id} className={catalogue.featured ? "border-emerald-300 bg-emerald-50/50" : ""}>
+            <Card id={`catalogue-${catalogue.id}`} key={catalogue.id} className={catalogue.featured ? "border-emerald-300 bg-emerald-50/50" : ""}>
               <CardHeader>
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">PDF · {catalogue.pages} pages</span>

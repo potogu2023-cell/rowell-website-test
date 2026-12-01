@@ -158,3 +158,38 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/UsyXtHfnUmqttkFy.pdf",
   },
 ];
+
+/**
+ * Resolve a product-line PDF from recorded product facts only.
+ * This deliberately returns null when the record is ambiguous rather than
+ * guessing a catalogue from a brand or part number.
+ */
+export function getCatalogueForProduct(product: {
+  productType?: string | null;
+  category?: string | null;
+  name?: string | null;
+  phaseType?: string | null;
+}) {
+  const context = [product.productType, product.category, product.name, product.phaseType]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  const match = (id: string) => CATALOGUE_DOWNLOADS.find((catalogue) => catalogue.id === id) ?? null;
+  if (/autosampler|syringe|needle/.test(context)) return match("09-syringes-needles");
+  if (/pump component|pump seal|check valve/.test(context)) return match("11-pump-components");
+  if (/solvent management|solvent reservoir|degasser/.test(context)) return match("13-solvent-management");
+  if (/sample filtration|syringe filter|membrane filter/.test(context)) return match("12-sample-filtration");
+  if (/filtration|filter product/.test(context)) return match("04-filtration");
+  if (/vial|cap|septa|septum/.test(context)) return match("05-vials-caps-septa");
+  if (/flow[- ]path|fitting|ferrule|tubing/.test(context)) return match("10-flow-path");
+  if (/96[- ]well|sample preparation/.test(context)) return match("07-96well-sample-prep");
+  if (/spe|solid phase extraction/.test(context)) return match("14-spe");
+  if (/guard column|guard cartridge/.test(context)) return match("06-guard-columns");
+  if (/gc inlet|gas path|liner/.test(context)) return match("02-gc-inlet-gas-path");
+  if (/thermal desorption|sample introduction/.test(context)) return match("03-gc-sample-introduction");
+  if (/gc capillary|capillary column/.test(context)) return match("01-gc-capillary");
+  if (/gc column/.test(context)) return match("01-gc-capillary");
+  if (/hplc|uhplc|analytical column|chromatography column/.test(context)) return match("08-analytical-columns");
+  return null;
+}

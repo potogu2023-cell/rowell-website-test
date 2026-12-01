@@ -14,6 +14,7 @@ import ProductMessageButton from "@/components/ProductMessageButton";
 import { SEOHead } from "@/components/SEOHead";
 import { USP_LANDING_PROFILES } from "@shared/uspLandingContent";
 import { getMatrixSeriesForProduct, slugifyMatrixSeries } from "@shared/speMatrixData";
+import { getCatalogueForProduct } from "@/lib/catalogueDownloads";
 
 function withParticleUnit(value: string) {
   const normalized = value.trim();
@@ -155,6 +156,7 @@ export default function ProductDetail() {
     brand: product.brand,
     partNumber: product.partNumber,
   });
+  const relatedCatalogue = getCatalogueForProduct(product);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -212,6 +214,15 @@ export default function ProductDetail() {
                 <div className="mb-6 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
                   Review the catalog information below, then use the inquiry form to confirm current product details and suitability for your application.
                 </div>
+                {relatedCatalogue && (
+                  <div className="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 p-4">
+                    <p className="text-sm font-semibold text-emerald-950">Related technical catalogue</p>
+                    <p className="mt-1 text-sm text-emerald-900">Use the product-line guide for additional selection context and recorded references.</p>
+                    <Link href={`/catalogues#catalogue-${relatedCatalogue.id}`} className="mt-3 inline-flex text-sm font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950">
+                      View {relatedCatalogue.title} →
+                    </Link>
+                  </div>
+                )}
 
                 {/* Product Description */}
                 <div className="mb-6">
