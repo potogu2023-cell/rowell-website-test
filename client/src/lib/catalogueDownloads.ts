@@ -189,7 +189,6 @@ export function getCatalogueForProduct(product: {
   if (/gc inlet|gas path|liner/.test(context)) return match("02-gc-inlet-gas-path");
   if (/thermal desorption|sample introduction/.test(context)) return match("03-gc-sample-introduction");
   if (/gc capillary|capillary column/.test(context)) return match("01-gc-capillary");
-  if (/gc column/.test(context)) return match("01-gc-capillary");
   if (/hplc|uhplc|analytical column|chromatography column/.test(context)) return match("08-analytical-columns");
   return null;
 }
