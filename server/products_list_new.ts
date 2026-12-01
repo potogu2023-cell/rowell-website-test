@@ -50,7 +50,7 @@ export const productsListInput = z.object({
 export async function productsListQuery(input: z.infer<typeof productsListInput>, db: any) {
   if (!db) return { products: [], total: 0, page: 1, pageSize: 24, totalPages: 0 };
   
-  const { products, productCategories } = await import("../drizzle/schema");
+  const { products, productCategories, categories } = await import("../drizzle/schema");
   const page = input?.page || 1;
   const pageSize = input?.pageSize || 24;
   const offset = (page - 1) * pageSize;
@@ -138,23 +138,30 @@ export async function productsListQuery(input: z.infer<typeof productsListInput>
   }
   
   const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
-  // Category counts roll descendant products into their parents. Keep the
-  // product results consistent by applying the same recursive tree when a
-  // parent category is selected, rather than checking only direct links.
-  const categoryCondition = input?.categoryId
+  // Category counts roll descendant products into their parents. Resolve the
+  // same tree in application memory so filtering does not depend on the
+  // database version's support for a recursive CTE inside an IN subquery.
+  let categoryIds: number[] | undefined;
+  if (input?.categoryId) {
+    const categoryRows = await db.select({ id: categories.id, parentId: categories.parentId }).from(categories);
+    const descendants = new Set<number>([input.categoryId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const row of categoryRows) {
+        if (row.parentId !== null && descendants.has(row.parentId) && !descendants.has(row.id)) {
+          descendants.add(row.id);
+          changed = true;
+        }
+      }
+    }
+    categoryIds = Array.from(descendants);
+  }
+  const categoryCondition = categoryIds
     ? sql`${products.id} IN (
-        WITH RECURSIVE category_tree AS (
-          SELECT id
-          FROM categories
-          WHERE id = ${input.categoryId}
-          UNION ALL
-          SELECT child.id
-          FROM categories child
-          INNER JOIN category_tree parent ON child.parent_id = parent.id
-        )
         SELECT product_id
         FROM product_categories
-        WHERE category_id IN (SELECT id FROM category_tree)
+        WHERE category_id IN (${sql.join(categoryIds.map((id) => sql`${id}`), sql`, `)})
       )`
     : undefined;
   const finalCondition = categoryCondition && whereClause
