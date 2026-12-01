@@ -3,7 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Download, ExternalLink, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
@@ -215,12 +215,31 @@ export default function ProductDetail() {
                   Review the catalog information below, then use the inquiry form to confirm current product details and suitability for your application.
                 </div>
                 {relatedCatalogue && (
-                  <div className="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 p-4">
-                    <p className="text-sm font-semibold text-emerald-950">Related technical catalogue</p>
-                    <p className="mt-1 text-sm text-emerald-900">Use the product-line guide for additional selection context and recorded references.</p>
-                    <Link href={`/catalogues#catalogue-${relatedCatalogue.id}`} className="mt-3 inline-flex text-sm font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950">
-                      View {relatedCatalogue.title} →
-                    </Link>
+                  <div className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex min-w-0 gap-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                          <FileText className="h-5 w-5" aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">Related technical catalogue</p>
+                          <h2 className="mt-1 font-semibold leading-6 text-emerald-950">{relatedCatalogue.title}</h2>
+                          <p className="mt-1 text-sm text-emerald-900">{relatedCatalogue.pages} pages · {relatedCatalogue.sizeLabel} · PDF</p>
+                        </div>
+                      </div>
+                      <span className="shrink-0 text-xs font-medium text-emerald-800">ROWELL v2.0</span>
+                    </div>
+                    <p className="mt-4 text-sm leading-6 text-emerald-900">Use this product-line guide for additional selection context and recorded technical references.</p>
+                    <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                      <a href={relatedCatalogue.url} target="_blank" rel="noopener noreferrer" download className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">
+                        <Download className="h-4 w-4" aria-hidden="true" />
+                        Download PDF
+                      </a>
+                      <Link href={`/catalogues#catalogue-${relatedCatalogue.id}`} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-emerald-300 bg-white px-4 py-2 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        View catalogue details
+                      </Link>
+                    </div>
                   </div>
                 )}
 
