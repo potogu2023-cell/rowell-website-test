@@ -57,7 +57,7 @@ export default function Navbar() {
           </Link>
           <Link href="/catalogues">
             <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              Catalogues
+              Download Catalogues
             </a>
           </Link>
           <Link href="/products">

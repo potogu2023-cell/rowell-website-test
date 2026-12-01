@@ -51,7 +51,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/catalogues" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Technical Catalogues
+                  Download Catalogues
                 </Link>
               </li>
               <li>

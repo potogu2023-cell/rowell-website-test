@@ -9,7 +9,7 @@ export default function Catalogues() {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Chromatography Product Catalogues"
+        title="Download Chromatography Catalogues"
         description="Download ROWELL's customer-facing catalogue set for HPLC, UHPLC, GC, SPE, filtration, vials, syringes, flow-path accessories, and other chromatography consumables."
         keywords="chromatography catalogue, HPLC catalogue, UHPLC catalogue, GC consumables, SPE consumables, laboratory consumables PDF"
         url="/catalogues"
@@ -22,7 +22,7 @@ export default function Catalogues() {
               <BookOpen className="h-4 w-4" />
               {CATALOGUE_RELEASE.name} · {CATALOGUE_RELEASE.published}
             </div>
-            <h1 className="text-4xl font-bold tracking-tight md:text-6xl">Chromatography Product Catalogues</h1>
+            <h1 className="text-4xl font-bold tracking-tight md:text-6xl">Download Chromatography Catalogues</h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
               Browse and download ROWELL&apos;s customer-facing technical catalogue set for professional chromatography consumables. Use the master catalogue to navigate the portfolio, then open the product-line guide for more focused selection references.
             </p>
