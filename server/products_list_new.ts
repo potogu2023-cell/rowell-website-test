@@ -138,8 +138,24 @@ export async function productsListQuery(input: z.infer<typeof productsListInput>
   }
   
   const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+  // Category counts roll descendant products into their parents. Keep the
+  // product results consistent by applying the same recursive tree when a
+  // parent category is selected, rather than checking only direct links.
   const categoryCondition = input?.categoryId
-    ? sql`${products.id} IN (SELECT product_id FROM product_categories WHERE category_id = ${input.categoryId})`
+    ? sql`${products.id} IN (
+        WITH RECURSIVE category_tree AS (
+          SELECT id
+          FROM categories
+          WHERE id = ${input.categoryId}
+          UNION ALL
+          SELECT child.id
+          FROM categories child
+          INNER JOIN category_tree parent ON child.parent_id = parent.id
+        )
+        SELECT product_id
+        FROM product_categories
+        WHERE category_id IN (SELECT id FROM category_tree)
+      )`
     : undefined;
   const finalCondition = categoryCondition && whereClause
     ? and(categoryCondition, whereClause)
@@ -214,4 +230,3 @@ export async function productsListQuery(input: z.infer<typeof productsListInput>
     totalPages,
   };
 }
-
