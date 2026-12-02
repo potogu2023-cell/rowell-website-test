@@ -41,7 +41,7 @@ After an administrator has obtained an approved JSON snapshot export, the local 
 pnpm audit:governance ./snapshot.json ./governance-audit.json
 ```
 
-The analyzer flags missing product identity, category, specifications, description, catalogue URL, technical-document URL, explicit inactive records with a slug, and normalized duplicate part numbers. It reports evidence-needed rows but never makes a redirect, 404, deletion, category, or product-data decision.
+The analyzer flags missing product identity, category, specifications, description, catalogue URL, technical-document URL, explicit inactive records with a slug, normalized duplicate part numbers, and commercial text embedded in specifications such as prices, currency, cart actions, stock, shipping, or delivery claims. It reports evidence-needed rows but never makes a redirect, 404, deletion, category, or product-data decision.
 
 ## Export boundary
 

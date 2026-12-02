@@ -43,6 +43,7 @@ type ReviewFlag =
   | "missing_catalog_url"
   | "missing_technical_docs_url"
   | "inactive_with_slug"
+  | "commercial_claim_in_specifications"
   | "duplicate_normalized_part_number";
 
 function text(value: unknown): string {
@@ -61,6 +62,11 @@ function normalizePartNumber(value: string): string {
   return value.toUpperCase().replace(/[^A-Z0-9]+/g, "");
 }
 
+function containsCommercialClaim(value: unknown): boolean {
+  const serialized = typeof value === "string" ? value : JSON.stringify(value ?? "");
+  return /(?:precio|price|eur|usd|gbp|add\s+to\s+(?:the\s+)?cart|añadir\s+al\s+carro|in\s+stock|availability|shipping|delivery|unit\s+size)/i.test(serialized);
+}
+
 function flagsForRow(row: SnapshotRow, duplicateKeys: Set<string>): ReviewFlag[] {
   const flags: ReviewFlag[] = [];
   const partNumber = text(row.partNumber);
@@ -77,6 +83,7 @@ function flagsForRow(row: SnapshotRow, duplicateKeys: Set<string>): ReviewFlag[]
   if (!text(row.catalogUrl)) flags.push("missing_catalog_url");
   if (!text(row.technicalDocsUrl)) flags.push("missing_technical_docs_url");
   if (status === "inactive" && text(row.slug)) flags.push("inactive_with_slug");
+  if (containsCommercialClaim(row.specifications)) flags.push("commercial_claim_in_specifications");
   if (partNumber && duplicateKeys.has(normalizePartNumber(partNumber))) {
     flags.push("duplicate_normalized_part_number");
   }

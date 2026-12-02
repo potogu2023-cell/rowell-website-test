@@ -30,7 +30,7 @@ describe("catalogue governance evidence audit", () => {
           status: "inactive",
           slug: "abc01",
           category: "HPLC Column",
-          specifications: { particleSize: "5 µm" },
+          specifications: { particleSize: "5 µm", price: "EUR 816.89", action: "Add to cart" },
           description: "Verified",
           manufacturerPartNumber: "ABC01",
           catalogUrl: "https://example.com/catalog",
@@ -52,6 +52,7 @@ describe("catalogue governance evidence audit", () => {
     ]));
     expect(report.rows[1].flags).toEqual(expect.arrayContaining([
       "inactive_with_slug",
+      "commercial_claim_in_specifications",
       "duplicate_normalized_part_number",
     ]));
   });
