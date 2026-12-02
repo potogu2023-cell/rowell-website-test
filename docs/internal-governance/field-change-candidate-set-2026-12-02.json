@@ -1,0 +1,862 @@
+{
+  "purpose": "candidate field changes only; no database mutation",
+  "source": "official-evidence-verification-raw-2026-12-02.json",
+  "items": [
+    {
+      "recordId": 151715,
+      "brand": "Waters",
+      "partNumber": "186003975",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": []
+    },
+    {
+      "recordId": 151716,
+      "brand": "Waters",
+      "partNumber": "186003976",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "1.8 µm",
+          "evidenceSource": "https://www.waters.com/nextgen/us/en/shop/columns/186003976-acquity-uplc-hss-t3-vanguard-pre-column-100a-18--m-21-mm-x-5-mm-.html",
+          "evidenceText": "particleSize: 1.8 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "columnLength",
+          "oldValue": null,
+          "proposedValue": "5 mm",
+          "evidenceSource": "https://www.waters.com/nextgen/us/en/shop/columns/186003976-acquity-uplc-hss-t3-vanguard-pre-column-100a-18--m-21-mm-x-5-mm-.html",
+          "evidenceText": "length: 5 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151717,
+      "brand": "Waters",
+      "partNumber": "186003977",
+      "status": "BLOCKED_EVIDENCE_MISMATCH",
+      "changes": []
+    },
+    {
+      "recordId": 151722,
+      "brand": "Waters",
+      "partNumber": "186005302",
+      "status": "BLOCKED_EVIDENCE_MISMATCH",
+      "changes": []
+    },
+    {
+      "recordId": 151723,
+      "brand": "Waters",
+      "partNumber": "186005303",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "phMin",
+          "oldValue": null,
+          "proposedValue": "1 pH",
+          "evidenceSource": "https://www.waters.com/nextgen/us/en/shop/columns/186005303-acquity-uplc-csh-c18-vanguard-pre-column-130a-17--m-21-mm-x-5-mm.html",
+          "evidenceText": "pHRangeMin: 1 pH",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phMax",
+          "oldValue": null,
+          "proposedValue": "11 pH",
+          "evidenceSource": "https://www.waters.com/nextgen/us/en/shop/columns/186005303-acquity-uplc-csh-c18-vanguard-pre-column-130a-17--m-21-mm-x-5-mm.html",
+          "evidenceText": "pHRangeMax: 11 pH",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "1.7 µm",
+          "evidenceSource": "https://www.waters.com/nextgen/us/en/shop/columns/186005303-acquity-uplc-csh-c18-vanguard-pre-column-130a-17--m-21-mm-x-5-mm.html",
+          "evidenceText": "particleSize: 1.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "130 Å",
+          "evidenceSource": "https://www.waters.com/nextgen/us/en/shop/columns/186005303-acquity-uplc-csh-c18-vanguard-pre-column-130a-17--m-21-mm-x-5-mm.html",
+          "evidenceText": "poreSize: 130 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "columnLength",
+          "oldValue": null,
+          "proposedValue": "5 mm",
+          "evidenceSource": "https://www.waters.com/nextgen/us/en/shop/columns/186005303-acquity-uplc-csh-c18-vanguard-pre-column-130a-17--m-21-mm-x-5-mm.html",
+          "evidenceText": "length: 5 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "15 %",
+          "evidenceSource": "https://www.waters.com/nextgen/us/en/shop/columns/186005303-acquity-uplc-csh-c18-vanguard-pre-column-130a-17--m-21-mm-x-5-mm.html",
+          "evidenceText": "carbonLoad: 15 %",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151451,
+      "brand": "Restek",
+      "partNumber": "27854",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.5 to 8",
+          "evidenceSource": "https://www.restek.com/global/p/27854",
+          "evidenceText": "pH Range: 2.5 to 8",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151480,
+      "brand": "Restek",
+      "partNumber": "9160572",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "60 Å",
+          "evidenceSource": "https://www.restek.com/p/9160572",
+          "evidenceText": "Pore Size: 60 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.5 to 8",
+          "evidenceSource": "https://www.restek.com/p/9160572",
+          "evidenceText": "pH Range: 2.5 to 8",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151482,
+      "brand": "Restek",
+      "partNumber": "916556E-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "60 Å",
+          "evidenceSource": "https://www.restek.com/global/en/p/916556E-T",
+          "evidenceText": "Pore Size: 60 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.5 to 8",
+          "evidenceSource": "https://www.restek.com/global/en/p/916556E-T",
+          "evidenceText": "pH Range: 2.5 to 8",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "innerDiameter",
+          "oldValue": null,
+          "proposedValue": "3.0 mm",
+          "evidenceSource": "https://www.restek.com/global/en/p/916556E-T",
+          "evidenceText": "Inner Diameter (ID): 3.0 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "columnLength",
+          "oldValue": null,
+          "proposedValue": "150 mm",
+          "evidenceSource": "https://www.restek.com/global/en/p/916556E-T",
+          "evidenceText": "Length: 150 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "5 µm",
+          "evidenceSource": "https://www.restek.com/global/en/p/916556E-T",
+          "evidenceText": "Particle Size: 5 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151486,
+      "brand": "Restek",
+      "partNumber": "9175312-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": []
+    },
+    {
+      "recordId": 151487,
+      "brand": "Restek",
+      "partNumber": "9175332-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "3 µm",
+          "evidenceSource": "https://www.restek.com/p/9175332-T",
+          "evidenceText": "particle size: 3 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151488,
+      "brand": "Restek",
+      "partNumber": "9175565-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "5 µm",
+          "evidenceSource": "https://www.restek.com/global/en/p/9175565-T",
+          "evidenceText": "particleSize: 5 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151490,
+      "brand": "Restek",
+      "partNumber": "9178312",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "3 µm",
+          "evidenceSource": "https://www.restek.com/p/9178312",
+          "evidenceText": "Particle Size: 3 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "uspCode",
+          "oldValue": null,
+          "proposedValue": "L1",
+          "evidenceSource": "https://www.restek.com/p/9178312",
+          "evidenceText": "Stationary Phase Category: modified C18 (L1)",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "100 Å",
+          "evidenceSource": "https://www.restek.com/p/9178312",
+          "evidenceText": "Pore Size: 100 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "15%",
+          "evidenceSource": "https://www.restek.com/p/9178312",
+          "evidenceText": "Carbon Load: 15%",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.5 to 8",
+          "evidenceSource": "https://www.restek.com/p/9178312",
+          "evidenceText": "pH Range: 2.5 to 8",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151495,
+      "brand": "Restek",
+      "partNumber": "9303A12",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": []
+    },
+    {
+      "recordId": 151496,
+      "brand": "Restek",
+      "partNumber": "9303A15",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "columnLength",
+          "oldValue": null,
+          "proposedValue": "100 mm",
+          "evidenceSource": "https://www.restek.com/p/9303A15",
+          "evidenceText": "length: 100 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "2.7 µm",
+          "evidenceSource": "https://www.restek.com/p/9303A15",
+          "evidenceText": "particleSize: 2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/p/9303A15",
+          "evidenceText": "poreSize: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "4.6%",
+          "evidenceSource": "https://www.restek.com/p/9303A15",
+          "evidenceText": "carbonLoad: 4.6%",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151497,
+      "brand": "Restek",
+      "partNumber": "9303A52",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/p/9303A52",
+          "evidenceText": "poreSize: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "4.6%",
+          "evidenceSource": "https://www.restek.com/p/9303A52",
+          "evidenceText": "carbonLoad: 4.6%",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151498,
+      "brand": "Restek",
+      "partNumber": "9303A5E",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "columnLength",
+          "oldValue": null,
+          "proposedValue": "50 mm",
+          "evidenceSource": "https://www.restek.com/p/9303A5E",
+          "evidenceText": "length: 50 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "2.7 µm",
+          "evidenceSource": "https://www.restek.com/p/9303A5E",
+          "evidenceText": "particleSize: 2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/p/9303A5E",
+          "evidenceText": "poreSize: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "4.6%",
+          "evidenceSource": "https://www.restek.com/p/9303A5E",
+          "evidenceText": "carbonLoad: 4.6%",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151499,
+      "brand": "Restek",
+      "partNumber": "9303A62",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/global/en/p/9303A62",
+          "evidenceText": "Pore Size: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "4.6%",
+          "evidenceSource": "https://www.restek.com/global/en/p/9303A62",
+          "evidenceText": "Carbon Load: 4.6%",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.0–8.0",
+          "evidenceSource": "https://www.restek.com/global/en/p/9303A62",
+          "evidenceText": "pH Range: 2.0–8.0",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151500,
+      "brand": "Restek",
+      "partNumber": "9303A65",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "2.7 µm",
+          "evidenceSource": "https://www.restek.com/global/en/p/9303A65",
+          "evidenceText": "particleSize=2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/global/en/p/9303A65",
+          "evidenceText": "poreSize=90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "4.6%",
+          "evidenceSource": "https://www.restek.com/global/en/p/9303A65",
+          "evidenceText": "carbonLoad=4.6%",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151504,
+      "brand": "Restek",
+      "partNumber": "9304A1E-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "2.7 µm",
+          "evidenceSource": "https://www.restek.com/global/p/9304A1E-T",
+          "evidenceText": "particleSize: 2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151505,
+      "brand": "Restek",
+      "partNumber": "9304A62-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": []
+    },
+    {
+      "recordId": 151507,
+      "brand": "Restek",
+      "partNumber": "9309252-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "innerDiameter",
+          "oldValue": null,
+          "proposedValue": "2.1 mm",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309252-T",
+          "evidenceText": "Inner Diameter (ID): 2.1 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "columnLength",
+          "oldValue": null,
+          "proposedValue": "50 mm",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309252-T",
+          "evidenceText": "Length: 50 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "1.8 µm",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309252-T",
+          "evidenceText": "Particle Size: 1.8 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "uspCode",
+          "oldValue": null,
+          "proposedValue": "L11",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309252-T",
+          "evidenceText": "Stationary Phase Category: Phenyl (L11)",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309252-T",
+          "evidenceText": "Pore Size: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "7% for 1.8 µm or 2.7 µm; 5% for 5 µm",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309252-T",
+          "evidenceText": "Carbon Load: 7% for 1.8 µm or 2.7 µm; 5% for 5 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.0 to 8.0",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309252-T",
+          "evidenceText": "pH Range: 2.0 to 8.0",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151508,
+      "brand": "Restek",
+      "partNumber": "930925E-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": []
+    },
+    {
+      "recordId": 151509,
+      "brand": "Restek",
+      "partNumber": "9309512-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "5 µm",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309512-T",
+          "evidenceText": "particle_size: 5 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309512-T",
+          "evidenceText": "pore_size: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "5% (5 µm)",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309512-T",
+          "evidenceText": "carbon_load: 5% (5 µm)",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.0 to 8.0",
+          "evidenceSource": "https://www.restek.com/global/en/p/9309512-T",
+          "evidenceText": "ph_range: 2.0 to 8.0",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151511,
+      "brand": "Restek",
+      "partNumber": "9309A12",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "2.7 µm",
+          "evidenceSource": "https://www.restek.com/p/9309A12",
+          "evidenceText": "particle size: 2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "uspCode",
+          "oldValue": null,
+          "proposedValue": "L11",
+          "evidenceSource": "https://www.restek.com/p/9309A12",
+          "evidenceText": "stationary phase category: Phenyl (L11)",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/p/9309A12",
+          "evidenceText": "pore size: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "7% for 2.7 µm particles",
+          "evidenceSource": "https://www.restek.com/p/9309A12",
+          "evidenceText": "carbon load: 7% for 2.7 µm particles",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.0 to 8.0",
+          "evidenceSource": "https://www.restek.com/p/9309A12",
+          "evidenceText": "recommended pH range: 2.0 to 8.0",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151512,
+      "brand": "Restek",
+      "partNumber": "9309A12-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": []
+    },
+    {
+      "recordId": 151513,
+      "brand": "Restek",
+      "partNumber": "9309A15-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": []
+    },
+    {
+      "recordId": 151514,
+      "brand": "Restek",
+      "partNumber": "9309A52",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "2.7 µm",
+          "evidenceSource": "https://www.restek.com/p/9309A52",
+          "evidenceText": "particleSize: 2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/p/9309A52",
+          "evidenceText": "poreSize: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "7% for 2.7 µm particles",
+          "evidenceSource": "https://www.restek.com/p/9309A52",
+          "evidenceText": "carbonLoad: 7% for 2.7 µm particles",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151515,
+      "brand": "Restek",
+      "partNumber": "9309A5E",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "columnLength",
+          "oldValue": null,
+          "proposedValue": "50 mm",
+          "evidenceSource": "https://www.restek.com/p/9309A5E",
+          "evidenceText": "length: 50 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "2.7 µm",
+          "evidenceSource": "https://www.restek.com/p/9309A5E",
+          "evidenceText": "particleSize: 2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151516,
+      "brand": "Restek",
+      "partNumber": "9309A6E-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": [
+        {
+          "field": "uspCode",
+          "oldValue": null,
+          "proposedValue": "L11",
+          "evidenceSource": "https://www.restek.com/global/p/9309A6E-T",
+          "evidenceText": "stationary phase category: Phenyl (L11)",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "particleSize",
+          "oldValue": null,
+          "proposedValue": "2.7 µm",
+          "evidenceSource": "https://www.restek.com/global/p/9309A6E-T",
+          "evidenceText": "particle size: 2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "innerDiameter",
+          "oldValue": null,
+          "proposedValue": "3.0 mm",
+          "evidenceSource": "https://www.restek.com/global/p/9309A6E-T",
+          "evidenceText": "inner diameter: 3.0 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "columnLength",
+          "oldValue": null,
+          "proposedValue": "150 mm",
+          "evidenceSource": "https://www.restek.com/global/p/9309A6E-T",
+          "evidenceText": "length: 150 mm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "poreSize",
+          "oldValue": null,
+          "proposedValue": "90 Å",
+          "evidenceSource": "https://www.restek.com/global/p/9309A6E-T",
+          "evidenceText": "pore size: 90 Å",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "carbonLoad",
+          "oldValue": null,
+          "proposedValue": "7% for 2.7 µm",
+          "evidenceSource": "https://www.restek.com/global/p/9309A6E-T",
+          "evidenceText": "carbon load: 7% for 2.7 µm",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        },
+        {
+          "field": "phRange",
+          "oldValue": null,
+          "proposedValue": "2.0 to 8.0",
+          "evidenceSource": "https://www.restek.com/global/p/9309A6E-T",
+          "evidenceText": "pH range: 2.0 to 8.0",
+          "approvalState": "PENDING_MANUAL_APPROVAL",
+          "rollbackValue": null
+        }
+      ]
+    },
+    {
+      "recordId": 151520,
+      "brand": "Restek",
+      "partNumber": "9310A12-T",
+      "status": "READY_FOR_FIELD_REVIEW",
+      "changes": []
+    }
+  ],
+  "summary": {
+    "records": 30,
+    "readyForFieldReview": 28,
+    "blocked": 2,
+    "candidateFieldChanges": 68,
+    "inMemoryApplyRollback": "PASS"
+  },
+  "safety": {
+    "writesDatabase": false,
+    "changesRoutes": false,
+    "changesSeo": false,
+    "publishesCommercialClaims": false,
+    "productsAndStandardsRemainSeparate": true
+  }
+}

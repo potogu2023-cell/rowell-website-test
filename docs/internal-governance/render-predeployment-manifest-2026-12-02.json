@@ -1,0 +1,48 @@
+{
+  "purpose": "Render pre-deployment manifest; no deployment and no database writes",
+  "project": "rowell-review-20261024/repo",
+  "changedFiles": [
+    ".env.example",
+    "package.json",
+    "scripts/audit-governance-snapshot.ts",
+    "docs/authenticated-governance-snapshot-2026-12-02.json",
+    "docs/catalogue-governance-implementation-status-2026-12-02.md",
+    "docs/internal-governance/",
+    "scripts/build-governance-batch.ts",
+    "scripts/staging-write-preflight.ts",
+    "server/catalogue-governance-batch.test.ts",
+    "server/staging-write-preflight.test.ts"
+  ],
+  "distPresentInStatus": false,
+  "credentialLikeFindings": [],
+  "localQualityGates": {
+    "pnpmTest": "PASS",
+    "pnpmCheck": "PASS",
+    "pnpmBuild": "PASS",
+    "gitDiffCheck": "PASS",
+    "distRestored": true
+  },
+  "database": {
+    "stagingConnected": false,
+    "productionConnected": false,
+    "writeAttempted": false,
+    "transactionRollbackExecuted": false
+  },
+  "deployment": {
+    "renderDeployed": false,
+    "readyForRenderOnlyAfterStagingTransaction": false,
+    "stagingDecision": "NO_STAGING_DATABASE",
+    "codeOnlyRenderMayBeReviewedSeparately": true
+  },
+  "blockedRecords": [
+    151717,
+    151722
+  ],
+  "candidateChanges": {
+    "normalizedReadyForStagingReview": 63,
+    "conditionalOrUnsupportedBlocked": 5
+  },
+  "requiredNextInputs": [
+    "separate review of any code-only Render deployment"
+  ]
+}

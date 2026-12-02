@@ -1,0 +1,294 @@
+{
+  "purpose": "offline staging preflight only",
+  "sourceSnapshot": "docs/authenticated-governance-snapshot-2026-12-02.json",
+  "sourcePreview": "docs/internal-governance/normalized-staging-preview-2026-12-02.json",
+  "summary": {
+    "recordsChecked": 30,
+    "identityFailures": 0,
+    "eligibleChanges": 63,
+    "issues": 0,
+    "databaseConnected": false,
+    "writeAttempted": false,
+    "readyForStagingConnection": true
+  },
+  "results": [
+    {
+      "recordId": 151715,
+      "partNumber": "186003975",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151716,
+      "partNumber": "186003976",
+      "identity": "PASS",
+      "eligibleChanges": 2,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151717,
+      "partNumber": "186003977",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151722,
+      "partNumber": "186005302",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151723,
+      "partNumber": "186005303",
+      "identity": "PASS",
+      "eligibleChanges": 6,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151451,
+      "partNumber": "27854",
+      "identity": "PASS",
+      "eligibleChanges": 1,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151480,
+      "partNumber": "9160572",
+      "identity": "PASS",
+      "eligibleChanges": 2,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151482,
+      "partNumber": "916556E-T",
+      "identity": "PASS",
+      "eligibleChanges": 5,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151486,
+      "partNumber": "9175312-T",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151487,
+      "partNumber": "9175332-T",
+      "identity": "PASS",
+      "eligibleChanges": 1,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151488,
+      "partNumber": "9175565-T",
+      "identity": "PASS",
+      "eligibleChanges": 1,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151490,
+      "partNumber": "9178312",
+      "identity": "PASS",
+      "eligibleChanges": 5,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151495,
+      "partNumber": "9303A12",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151496,
+      "partNumber": "9303A15",
+      "identity": "PASS",
+      "eligibleChanges": 4,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151497,
+      "partNumber": "9303A52",
+      "identity": "PASS",
+      "eligibleChanges": 2,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151498,
+      "partNumber": "9303A5E",
+      "identity": "PASS",
+      "eligibleChanges": 4,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151499,
+      "partNumber": "9303A62",
+      "identity": "PASS",
+      "eligibleChanges": 3,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151500,
+      "partNumber": "9303A65",
+      "identity": "PASS",
+      "eligibleChanges": 3,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151504,
+      "partNumber": "9304A1E-T",
+      "identity": "PASS",
+      "eligibleChanges": 1,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151505,
+      "partNumber": "9304A62-T",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151507,
+      "partNumber": "9309252-T",
+      "identity": "PASS",
+      "eligibleChanges": 6,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151508,
+      "partNumber": "930925E-T",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151509,
+      "partNumber": "9309512-T",
+      "identity": "PASS",
+      "eligibleChanges": 3,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151511,
+      "partNumber": "9309A12",
+      "identity": "PASS",
+      "eligibleChanges": 4,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151512,
+      "partNumber": "9309A12-T",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151513,
+      "partNumber": "9309A15-T",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151514,
+      "partNumber": "9309A52",
+      "identity": "PASS",
+      "eligibleChanges": 2,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151515,
+      "partNumber": "9309A5E",
+      "identity": "PASS",
+      "eligibleChanges": 2,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151516,
+      "partNumber": "9309A6E-T",
+      "identity": "PASS",
+      "eligibleChanges": 6,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    },
+    {
+      "recordId": 151520,
+      "partNumber": "9310A12-T",
+      "identity": "PASS",
+      "eligibleChanges": 0,
+      "checks": [
+        "recordId+partNumber exact match"
+      ]
+    }
+  ],
+  "issues": [],
+  "gates": {
+    "exactIdentityMatch": true,
+    "allowlistOnly": true,
+    "oldValuesUnchanged": true,
+    "requiresExplicitStagingConnection": true,
+    "productionWriteBlocked": true
+  }
+}

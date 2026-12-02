@@ -16,6 +16,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "audit:governance": "tsx scripts/audit-governance-snapshot.ts",
+    "build:governance-batch": "tsx scripts/build-governance-batch.ts",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
     "seed:resources": "node scripts/seed-resources.mjs"
   },

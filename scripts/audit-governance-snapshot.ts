@@ -52,7 +52,8 @@ function text(value: unknown): string {
 
 function hasSpecifications(value: unknown): boolean {
   if (value === null || value === undefined) return false;
-  if (typeof value === "string") return value.trim().length > 0 && value.trim() !== "{}";
+  if (typeof value === "string")
+    return value.trim().length > 0 && value.trim() !== "{}";
   if (Array.isArray(value)) return value.length > 0;
   if (typeof value === "object") return Object.keys(value as object).length > 0;
   return Boolean(value);
@@ -63,37 +64,51 @@ function normalizePartNumber(value: string): string {
 }
 
 function containsCommercialClaim(value: unknown): boolean {
-  const serialized = typeof value === "string" ? value : JSON.stringify(value ?? "");
-  return /(?:precio|price|eur|usd|gbp|add\s+to\s+(?:the\s+)?cart|añadir\s+al\s+carro|in\s+stock|availability|shipping|delivery|unit\s+size)/i.test(serialized);
+  const serialized =
+    typeof value === "string" ? value : JSON.stringify(value ?? "");
+  return /(?:precio|price|eur|usd|gbp|add\s+to\s+(?:the\s+)?cart|añadir\s+al\s+carro|in\s+stock|availability|shipping|delivery|unit\s+size)/i.test(
+    serialized
+  );
 }
 
-function flagsForRow(row: SnapshotRow, duplicateKeys: Set<string>): ReviewFlag[] {
+function flagsForRow(
+  row: SnapshotRow,
+  duplicateKeys: Set<string>
+): ReviewFlag[] {
   const flags: ReviewFlag[] = [];
   const partNumber = text(row.partNumber);
   const status = text(row.status).toLowerCase();
   const category = text(row.category).toLowerCase();
 
   if (!partNumber) flags.push("missing_part_number");
-  if (!text(row.manufacturerPartNumber)) flags.push("missing_manufacturer_part_number");
+  if (!text(row.manufacturerPartNumber))
+    flags.push("missing_manufacturer_part_number");
   if (!text(row.slug)) flags.push("missing_slug");
   if (!text(row.category)) flags.push("missing_category");
   if (category === "other") flags.push("category_other");
-  if (!hasSpecifications(row.specifications)) flags.push("missing_specifications");
+  if (!hasSpecifications(row.specifications))
+    flags.push("missing_specifications");
   if (!text(row.description)) flags.push("missing_description");
   if (!text(row.catalogUrl)) flags.push("missing_catalog_url");
   if (!text(row.technicalDocsUrl)) flags.push("missing_technical_docs_url");
   if (status === "inactive" && text(row.slug)) flags.push("inactive_with_slug");
-  if (containsCommercialClaim(row.specifications)) flags.push("commercial_claim_in_specifications");
+  if (containsCommercialClaim(row.specifications))
+    flags.push("commercial_claim_in_specifications");
   if (partNumber && duplicateKeys.has(normalizePartNumber(partNumber))) {
     flags.push("duplicate_normalized_part_number");
   }
   return flags;
 }
 
-function parseInput(raw: unknown): { metadata: Omit<SnapshotInput, "rows">; rows: SnapshotRow[] } {
-  if (!raw || typeof raw !== "object") throw new Error("Input must be a JSON object");
+function parseInput(raw: unknown): {
+  metadata: Omit<SnapshotInput, "rows">;
+  rows: SnapshotRow[];
+} {
+  if (!raw || typeof raw !== "object")
+    throw new Error("Input must be a JSON object");
   const input = raw as SnapshotInput;
-  if (!Array.isArray(input.rows)) throw new Error("Input must contain a rows array");
+  if (!Array.isArray(input.rows))
+    throw new Error("Input must contain a rows array");
   return {
     metadata: {
       capturedAt: input.capturedAt,
@@ -115,10 +130,12 @@ export function auditSnapshot(input: SnapshotInput) {
     normalizedGroups.set(key, [...(normalizedGroups.get(key) ?? []), row.id]);
   }
   const duplicateKeys = new Set(
-    [...normalizedGroups.entries()].filter(([, ids]) => ids.length > 1).map(([key]) => key),
+    [...normalizedGroups.entries()]
+      .filter(([, ids]) => ids.length > 1)
+      .map(([key]) => key)
   );
 
-  const auditedRows = rows.map((row) => {
+  const auditedRows = rows.map(row => {
     const flags = flagsForRow(row, duplicateKeys);
     return {
       id: row.id,
@@ -127,16 +144,16 @@ export function auditSnapshot(input: SnapshotInput) {
       status: row.status ?? null,
       slug: row.slug ?? null,
       category: row.category ?? null,
-      reviewState: flags.length === 0 ? "READY_FOR_EVIDENCE_REVIEW" : "EVIDENCE_NEEDED",
+      reviewState:
+        flags.length === 0 ? "READY_FOR_EVIDENCE_REVIEW" : "EVIDENCE_NEEDED",
       flags,
     };
   });
 
   const flagCounts = Object.fromEntries(
-    ([...new Set(auditedRows.flatMap((row) => row.flags))] as ReviewFlag[]).map((flag) => [
-      flag,
-      auditedRows.filter((row) => row.flags.includes(flag)).length,
-    ]),
+    ([...new Set(auditedRows.flatMap(row => row.flags))] as ReviewFlag[]).map(
+      flag => [flag, auditedRows.filter(row => row.flags.includes(flag)).length]
+    )
   );
 
   return {
@@ -152,12 +169,16 @@ export function auditSnapshot(input: SnapshotInput) {
       rowsAudited: rows.length,
     },
     summary: {
-      readyForEvidenceReview: auditedRows.filter((row) => row.reviewState === "READY_FOR_EVIDENCE_REVIEW").length,
-      evidenceNeeded: auditedRows.filter((row) => row.reviewState === "EVIDENCE_NEEDED").length,
+      readyForEvidenceReview: auditedRows.filter(
+        row => row.reviewState === "READY_FOR_EVIDENCE_REVIEW"
+      ).length,
+      evidenceNeeded: auditedRows.filter(
+        row => row.reviewState === "EVIDENCE_NEEDED"
+      ).length,
       duplicateNormalizedPartNumberGroups: duplicateKeys.size,
       flagCounts,
     },
-    duplicateNormalizedPartNumbers: [...duplicateKeys].map((key) => ({
+    duplicateNormalizedPartNumbers: [...duplicateKeys].map(key => ({
       normalizedPartNumber: key,
       recordIds: normalizedGroups.get(key),
     })),
@@ -175,7 +196,9 @@ export function auditSnapshot(input: SnapshotInput) {
 async function main() {
   const [, , inputPath, outputPath] = process.argv;
   if (!inputPath) {
-    throw new Error("Usage: pnpm exec tsx scripts/audit-governance-snapshot.ts <snapshot.json> [report.json]");
+    throw new Error(
+      "Usage: pnpm exec tsx scripts/audit-governance-snapshot.ts <snapshot.json> [report.json]"
+    );
   }
   const raw = JSON.parse(await readFile(inputPath, "utf8"));
   const parsed = parseInput(raw);
@@ -187,11 +210,13 @@ async function main() {
   } else {
     process.stdout.write(serialized);
   }
-  console.error(`Audited ${report.snapshot.rowsAudited} rows from ${basename(inputPath)}; no database or route mutation performed.`);
+  console.error(
+    `Audited ${report.snapshot.rowsAudited} rows from ${basename(inputPath)}; no database or route mutation performed.`
+  );
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch((error) => {
+  main().catch(error => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;
   });

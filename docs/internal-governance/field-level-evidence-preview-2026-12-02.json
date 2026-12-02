@@ -1,0 +1,1127 @@
+{
+  "purpose": "field-level evidence preview; no production mutation",
+  "count": 30,
+  "items": [
+    {
+      "recordId": 151715,
+      "brand": "Waters",
+      "partNumber": "186003975",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "MATCHED",
+      "confirmedFields": [
+        "partNumber/SKU: 186003975",
+        "productName: ACQUITY UPLC BEH C18 VanGuard Pre-column, 130Å, 1.7 µm, 2.1 mm X 5 mm, 3/pk",
+        "chemistry: C18",
+        "particle-size text: 1.7 µm",
+        "dimension text: 2.1 mm X 5 mm",
+        "packaging text: 3/pk"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Shop ACQUITY UPLC BEH C18 VanGuard Pre-Columns 186003975 | Waters",
+          "url": "https://www.waters.com/nextgen/us/en/shop/columns/186003975-acquity-uplc-beh-c18-vanguard-pre-column-130a-17--m-21-mm-x-5-mm.html"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151716,
+      "brand": "Waters",
+      "partNumber": "186003976",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "partNumber: 186003976 (identified in the official Waters product-page URL)",
+        "productName: ACQUITY UPLC HSS T3 VanGuard Pre-column, 100Å, 1.8 µm, 2.1 mm X 5 mm, 3/pk",
+        "chemistry: C18",
+        "separationMode: Reversed Phase",
+        "particleSubstrate: Silica",
+        "temperatureLimits: 45 C",
+        "maximumPressure: 18000 psi (1240 Bar)",
+        "endcapped: Yes",
+        "bondingTechnology: T3",
+        "silanolActivity: Medium",
+        "particleShape: Spherical",
+        "particleSize: 1.8 µm",
+        "endfittingType: Direct-Connect",
+        "format: VanGuard Pre-column",
+        "surfaceArea: 230",
+        "system: UPLC, UHPLC",
+        "particleTechnology: HSS",
+        "innerDiameter: 2.1 mm",
+        "length: 5 mm",
+        "brand: ACQUITY UPLC",
+        "productType: Guards",
+        "unitsPerPackage: 3 pk"
+      ],
+      "unconfirmedFields": [
+        "manufacturerPartNumber label/value is not separately displayed on the page",
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "ACQUITY UPLC HSS T3 VanGuard Pre-column, 100Å, 1.8 µm, 2.1 mm X 5 mm, 3/pk",
+          "url": "https://www.waters.com/nextgen/us/en/shop/columns/186003976-acquity-uplc-hss-t3-vanguard-pre-column-100a-18--m-21-mm-x-5-mm-.html"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151717,
+      "brand": "Waters",
+      "partNumber": "186003977",
+      "evidenceStatus": "NOT_VERIFIED",
+      "officialProductMatch": "NO",
+      "confirmedFields": [
+        "part number/SKU: 186003977",
+        "official product name: ACQUITY UPLC BEH Shield RP18 VanGuard Pre-column",
+        "pore designation explicitly stated by Waters: 130Å",
+        "particle size explicitly stated by Waters: 1.7 µm",
+        "dimension explicitly stated by Waters: 2.1 mm X 5 mm",
+        "pack size explicitly stated by Waters: 3/pk"
+      ],
+      "unconfirmedFields": [
+        "candidate product name: ACQUITY UPLC HSS T3 VanGuard Pre-column",
+        "HSS T3 chemistry",
+        "candidate dimension: 3.0 X 5 mm",
+        "candidate product specification string: 100Å, 1.8 µm, 3.0 X 5 mm, 3/pk",
+        "carbon_load",
+        "ph_range",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "Waters official support article",
+          "title": "What is the part number of the guard for ACQUITY UPLC BEH Shield RP18, 1.7µm, 2.1mm and 3.0mm ID columns? - WKB108402",
+          "url": "https://support.waters.com/KB_Chem/Columns/WKB108402_What_is_the_part_number_for_the_guard_to_ACQUITY_UPLC_BEH_Shield_RP18_17um_21mm_and_30mm_ID_Columns"
+        },
+        {
+          "sourceType": "Waters official brochure PDF",
+          "title": "UPLC Columns Capabilities Brochure",
+          "url": "https://www.waters.com/content/dam/waters/en/library/brochures/2018/waters-brochure-UPLCColumnsCapabilities-720006173.pdf"
+        }
+      ],
+      "writeRecommendation": "BLOCKED_EVIDENCE_MISMATCH",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151722,
+      "brand": "Waters",
+      "partNumber": "186005302",
+      "evidenceStatus": "PARTIAL",
+      "officialProductMatch": "NO",
+      "confirmedFields": [
+        "Waters 官方页面明确列出 SKU/料号 186005302",
+        "Waters 官方页面明确列出与该 SKU 对应的产品为 ACQUITY UPLC CSH C18 Column（不是 VanGuard Pre-column）",
+        "Waters 官方页面明确列出该 SKU 的规格为 130 Å、1.7 µm、3 mm × 150 mm、1/pk",
+        "Waters 官方目录明确列出 ACQUITY UPLC CSH VanGuard Pre-Columns 的 C18、2.1 mm × 5 mm、1.7 µm 对应料号为 186005303，而非 186005302"
+      ],
+      "unconfirmedFields": [
+        "目标产品名称 ACQUITY UPLC CSH C18 VanGuard Pre-column 与官方 186005302 页面不匹配",
+        "目标产品的 VanGuard Pre-column 产品类型",
+        "目标产品尺寸 2.1 mm × 5 mm",
+        "目标产品对应的 130 Å",
+        "目标产品包装数量 1/pk"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "ACQUITY UPLC CSH C18 Column, 130Å, 1.7 µm, 3 mm X 150 mm, 1/pk | Waters SKU 186005302",
+          "url": "https://www.waters.com/nextgen/us/en/shop/columns/186005302-acquity-uplc-csh-c18-column-130a-17--m-3-mm-x-150-mm-1-pk.html"
+        },
+        {
+          "sourceType": "official brochure",
+          "title": "UPLC Columns Capabilities Brochure | Waters",
+          "url": "https://www.waters.com/content/dam/waters/en/library/brochures/2018/waters-brochure-UPLCColumnsCapabilities-720006173.pdf"
+        },
+        {
+          "sourceType": "official catalog",
+          "title": "Chromatography Columns and Supplies Catalog | Waters",
+          "url": "https://www.waters.com/content/dam/waters/en/library/catalogs/2019/720007439en_Chromatography_Columns_Supplies_Catalog.pdf"
+        }
+      ],
+      "writeRecommendation": "BLOCKED_EVIDENCE_MISMATCH",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151723,
+      "brand": "Waters",
+      "partNumber": "186005303",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT_MATCH",
+      "confirmedFields": [
+        "productName: ACQUITY UPLC CSH C18 VanGuard Pre-column, 130Å, 1.7 µm, 2.1 mm X 5 mm, 3/pk",
+        "chemistry: C18",
+        "separationMode: Reversed Phase",
+        "particleSubstrate: Hybrid",
+        "pHRangeMin: 1 pH",
+        "pHRangeMax: 11 pH",
+        "maximumPressure: 18000 psi (1240 Bar) [product specification]; product description also states 18,000 psi (1241 bar)",
+        "endcapped: Yes",
+        "silanolActivity: Low",
+        "particleShape: Spherical",
+        "particleSize: 1.7 µm",
+        "endfittingType: Direct-Connect",
+        "poreSize: 130 Å",
+        "format: VanGuard Pre-column",
+        "surfaceArea: 185",
+        "system: UPLC, UHPLC",
+        "particleTechnology: CSH",
+        "uspClassification: L1",
+        "innerDiameter: 2.1 mm",
+        "length: 5 mm",
+        "carbonLoad: 15 %",
+        "UNSPSC: 41115709",
+        "brand: ACQUITY UPLC",
+        "productType: Guards",
+        "unitsPerPackage: 3 pk"
+      ],
+      "unconfirmedFields": [
+        "manufacturerPartNumber: 186005303 is supplied in the input record but is not separately labeled as manufacturerPartNumber in the readable product-page text"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "ACQUITY UPLC CSH C18 VanGuard Pre-column, 130Å, 1.7 µm, 2.1 mm X 5 mm, 3/pk | Waters",
+          "url": "https://www.waters.com/nextgen/us/en/shop/columns/186005303-acquity-uplc-csh-c18-vanguard-pre-column-130a-17--m-21-mm-x-5-mm.html"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151451,
+      "brand": "Restek",
+      "partNumber": "27854",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "Exact match: Restek official product page identifies Catalog No. 27854 as \"PFAS Delay Column, 5 µm, 50 x 2.1 mm HPLC Column\".",
+      "confirmedFields": [
+        "Catalog No.: 27854",
+        "Product Name: PFAS Delay Column, 5 µm, 50 x 2.1 mm HPLC Column",
+        "Particle: 5 µm, spherical, fully porous",
+        "pH Range: 2.5 to 8",
+        "Maximum Temperature: 80 °C",
+        "Maximum Pressure: 1034 bar/15,000 psi"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "PFAS Delay Column, 5 µm, 50 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/global/p/27854"
+        },
+        {
+          "sourceType": "official technical article",
+          "title": "Eliminate the Impact of Instrument-Related PFAS Interferences by Using a Delay Column",
+          "url": "https://discover.restek.com/articles/evar3001/eliminate-the-impact-of-instrument-related-pfas-interferences-by-using-a-delay-column"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151480,
+      "brand": "Restek",
+      "partNumber": "9160572",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "Catalog No.: 9160572",
+        "Product Name: Allure Silica, 5 µm, 60 A, 250 x 2.1 mm HPLC Column",
+        "Particle: 5 µm, spherical",
+        "Pore Size: 60 Å",
+        "Carbon Load: n/a",
+        "End-cap: n/a",
+        "Surface Area: 450 m²/g",
+        "pH Range: 2.5 to 8",
+        "Maximum Temperature: 80 °C",
+        "Feature/description: Highly retentive phase for normal phase separations; very high surface area; Type B silica packing"
+      ],
+      "unconfirmedFields": [
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Allure Silica, 5 µm, 60 A, 250 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/p/9160572"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151482,
+      "brand": "Restek",
+      "partNumber": "916556E-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "Catalog No.: 916556E-T",
+        "Product Name: Allure Inert Organic Acids, 5 µm, 150 x 3.0 mm HPLC Column",
+        "Particle: 5 µm, spherical",
+        "Pore Size: 60 Å",
+        "Carbon Load: proprietary",
+        "End-Cap: no",
+        "Surface Area: 450 m²/g",
+        "pH Range: 2.5 to 8",
+        "Maximum Temperature: 80 °C",
+        "Stationary Phase: Specialty",
+        "Inner Diameter (ID): 3.0 mm",
+        "Length: 150 mm",
+        "Particle Type: Fully Porous Particle (FPP)",
+        "Particle Size: 5 µm",
+        "Units: ea."
+      ],
+      "unconfirmedFields": [
+        "usp_code",
+        "manufacturerPartNumber as a separately labeled field"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Allure Inert Organic Acids, 5 µm, 150 x 3.0 mm HPLC Column",
+          "url": "https://www.restek.com/global/en/p/916556E-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151486,
+      "brand": "Restek",
+      "partNumber": "9175312-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "MATCH",
+      "confirmedFields": [
+        "Catalog No.: 9175312-T",
+        "Product Name: Ultra IBD Inert, 3 µm, 100 x 2.1 mm HPLC Column",
+        "Particle: 3 µm",
+        "Column dimensions: 100 x 2.1 mm"
+      ],
+      "unconfirmedFields": [
+        "Input product name is 'Ultra Inert IBD'; the official page names it 'Ultra IBD Inert' (same terms in different order)",
+        "manufacturerPartNumber is not separately labeled on the official page; only Catalog No. 9175312-T is explicitly shown"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Ultra IBD Inert, 3 µm, 100 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/global/en/p/9175312-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151487,
+      "brand": "Restek",
+      "partNumber": "9175332-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "MATCH",
+      "confirmedFields": [
+        "catalog number: 9175332-T",
+        "official product name: Ultra IBD Inert, 3 µm, 30 x 2.1 mm HPLC Column",
+        "product family/name equivalence: Ultra Inert IBD corresponds to the official page naming Ultra IBD Inert",
+        "particle size: 3 µm",
+        "dimensions: 30 x 2.1 mm",
+        "product type: HPLC Column"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code",
+        "stationary_phase: not explicitly stated on the opened product page"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Ultra IBD Inert, 3 µm, 30 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/p/9175332-T"
+        },
+        {
+          "sourceType": "official product category page",
+          "title": "IBD Analytical LC Columns",
+          "url": "https://www.restek.com/global/en/c/1466"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151488,
+      "brand": "Restek",
+      "partNumber": "9175565-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "MATCHED: Restek官方产品页明确列出Catalog No. 9175565-T，产品标题为Ultra IBD Inert, 5 µm, 150 x 4.6 mm HPLC Column；与记录料号精确匹配。记录名称Ultra Inert IBD与官方标题词序不同，但指向同一料号产品。",
+      "confirmedFields": [
+        "catalogNo: 9175565-T",
+        "productName: Ultra IBD Inert, 5 µm, 150 x 4.6 mm HPLC Column",
+        "particleSize: 5 µm",
+        "columnLength: 150 mm",
+        "innerDiameter: 4.6 mm",
+        "productType: HPLC Column"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code",
+        "stationary_phase",
+        "manufacturerPartNumber独立字段"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Ultra IBD Inert, 5 µm, 150 x 4.6 mm HPLC Column",
+          "url": "https://www.restek.com/global/en/p/9175565-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151490,
+      "brand": "Restek",
+      "partNumber": "9178312",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "MATCHED",
+      "confirmedFields": [
+        "Catalog No.: 9178312",
+        "Product Name: Ultra Aqueous C18, 3 µm, 100 x 2.1 mm HPLC Column",
+        "Product family/name: Ultra Aqueous C18",
+        "Dimensions: 100 mm x 2.1 mm ID",
+        "Particle Size: 3 µm",
+        "Stationary Phase Category: modified C18 (L1)",
+        "Ligand Type: proprietary polar modified and functionally bonded C18",
+        "Pore Size: 100 Å",
+        "Carbon Load: 15%",
+        "End-Cap: no",
+        "Surface Area: 300 m²/g",
+        "pH Range: 2.5 to 8",
+        "Maximum Temperature: 80 °C"
+      ],
+      "unconfirmedFields": [
+        "manufacturerPartNumber as a separately labeled field"
+      ],
+      "sources": [
+        {
+          "sourceType": "official Restek product page",
+          "title": "Ultra Aqueous C18, 3 µm, 100 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/p/9178312"
+        },
+        {
+          "sourceType": "official Restek category page",
+          "title": "Ultra Aqueous C18 LC Columns",
+          "url": "https://www.restek.com/global/en/c/1801"
+        },
+        {
+          "sourceType": "official Restek technical application document",
+          "title": "LC Multiresidue Pesticide Standard #5 on Ultra Aqueous C18 by LC-MS/MS",
+          "url": "https://ez.restek.com/images/cgram/lc_ff0521.pdf"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151495,
+      "brand": "Restek",
+      "partNumber": "9303A12",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "MATCHED",
+      "confirmedFields": [
+        "partNumber",
+        "productName",
+        "stationaryPhase",
+        "innerDiameter",
+        "length",
+        "maxPressure",
+        "particleType",
+        "particleSize",
+        "surfaceArea",
+        "maxTemperature",
+        "units",
+        "ligandType",
+        "endCap",
+        "poreSize",
+        "carbonLoad",
+        "pHRange"
+      ],
+      "unconfirmedFields": [
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor C8, 2.7 µm, 100 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/p/9303A12"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151496,
+      "brand": "Restek",
+      "partNumber": "9303A15",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "catalogNo: 9303A15",
+        "productName: Raptor C8, 2.7 µm, 100 x 4.6 mm HPLC Column",
+        "stationaryPhase: C8",
+        "innerDiameter: 4.6 mm",
+        "length: 100 mm",
+        "particleType: Superficially Porous Particle (SPP)",
+        "particleSize: 2.7 µm",
+        "surfaceArea: 130 m²/g",
+        "maxPressure: 600 bar/8700 psi",
+        "maxTemperature: 80 °C",
+        "ligandType: C8",
+        "particle: 2.7 µm superficially porous particle (SPP or core-shell particle) silica",
+        "poreSize: 90 Å",
+        "carbonLoad: 4.6%",
+        "endCap: yes",
+        "pHRange: 2.0–8.0",
+        "chemicalPhaseDescription: C8, octylsilane (L7)"
+      ],
+      "unconfirmedFields": [
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor C8, 2.7 µm, 100 x 4.6 mm HPLC Column",
+          "url": "https://www.restek.com/p/9303A15"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151497,
+      "brand": "Restek",
+      "partNumber": "9303A52",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "Exact match: Restek official product page identifies Catalog No. 9303A52 as Raptor C8, 2.7 µm, 50 x 2.1 mm HPLC Column.",
+      "confirmedFields": [
+        "partNumber: 9303A52",
+        "productName: Raptor C8, 2.7 µm, 50 x 2.1 mm HPLC Column",
+        "stationaryPhase: C8, octylsilane (L7)",
+        "ligandType: C8",
+        "particle: 2.7 µm superficially porous particle (SPP or core-shell particle) silica",
+        "poreSize: 90 Å",
+        "carbonLoad: 4.6%",
+        "endCap: yes",
+        "surfaceArea: 130 m²/g",
+        "pHRange: 2.0–8.0",
+        "maximumTemperature: 80 °C",
+        "maximumPressure: 600 bar/8700 psi"
+      ],
+      "unconfirmedFields": [
+        "manufacturerPartNumber: official sources label 9303A52 as Catalog No., not explicitly Manufacturer Part Number",
+        "usp_code: not explicitly given on the reviewed official sources"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor C8, 2.7 µm, 50 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/p/9303A52"
+        },
+        {
+          "sourceType": "official category page",
+          "title": "Raptor C8 HPLC Columns",
+          "url": "https://www.restek.com/c/1790"
+        },
+        {
+          "sourceType": "official technical PDF",
+          "title": "Rugged, Reliable Raptor Columns with the Speed of C8",
+          "url": "https://discover.restek.com/wp-content/uploads/GNSS4423.pdf"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151498,
+      "brand": "Restek",
+      "partNumber": "9303A5E",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "catalogNo: 9303A5E",
+        "productName: Raptor C8, 2.7 µm, 50 x 3.0 mm HPLC Column",
+        "stationaryPhase: C8",
+        "innerDiameter: 3.0 mm",
+        "length: 50 mm",
+        "particleSize: 2.7 µm",
+        "particleType: Superficially Porous Particle (SPP)",
+        "maxPressure: 600 bar/8700 psi",
+        "surfaceArea: 130 m²/g",
+        "maxTemperature: 80 °C",
+        "ligandType: C8",
+        "particle: 2.7 µm superficially porous particle (SPP or core-shell particle) silica",
+        "poreSize: 90 Å",
+        "carbonLoad: 4.6%",
+        "endCap: yes",
+        "recommendedPhRange: 2.0–8.0"
+      ],
+      "unconfirmedFields": [
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor C8, 2.7 µm, 50 x 3.0 mm HPLC Column",
+          "url": "https://www.restek.com/p/9303A5E"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151499,
+      "brand": "Restek",
+      "partNumber": "9303A62",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "官方 Catalog No.: 9303A62",
+        "官方 Product Name: Raptor C8, 2.7 µm, 150 x 2.1 mm HPLC Column",
+        "Ligand Type: C8",
+        "Particle: 2.7 µm superficially porous particle (SPP or core-shell particle) silica",
+        "Pore Size: 90 Å",
+        "Carbon Load: 4.6%",
+        "End-Cap: yes",
+        "Surface Area: 130 m²/g",
+        "pH Range: 2.0–8.0",
+        "Maximum Temperature: 80 °C",
+        "Maximum Pressure: 600 bar/8700 psi"
+      ],
+      "unconfirmedFields": [
+        "USP code（官方页面未明确给出）"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor C8, 2.7 µm, 150 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/global/en/p/9303A62"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151500,
+      "brand": "Restek",
+      "partNumber": "9303A65",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "catalogNo=9303A65",
+        "productName=Raptor C8, 2.7 µm, 150 x 4.6 mm HPLC Column",
+        "dimensions=150 x 4.6 mm",
+        "particleSize=2.7 µm",
+        "ligandType=C8",
+        "particle=2.7 µm superficially porous particle (SPP or core-shell particle) silica",
+        "poreSize=90 Å",
+        "carbonLoad=4.6%",
+        "endCap=yes",
+        "surfaceArea=130 m²/g",
+        "pHRange=2.0–8.0",
+        "maximumTemperature=80 °C",
+        "maximumPressure=600 bar/8700 psi"
+      ],
+      "unconfirmedFields": [
+        "manufacturerPartNumber is not separately labeled on the official page; only Catalog No. 9303A65 is explicitly shown"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor C8, 2.7 µm, 150 x 4.6 mm HPLC Column",
+          "url": "https://www.restek.com/global/en/p/9303A65"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151504,
+      "brand": "Restek",
+      "partNumber": "9304A1E-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "catalogNumber: 9304A1E-T",
+        "productName: Raptor Inert C18",
+        "officialProductTitle: Raptor Inert C18, 2.7 µm, 100 x 3.0 mm HPLC Column",
+        "particleSize: 2.7 µm",
+        "columnDimensions: 100 x 3.0 mm",
+        "productType: HPLC Column"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Inert C18, 2.7 µm, 100 x 3.0 mm HPLC Column",
+          "url": "https://www.restek.com/global/p/9304A1E-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151505,
+      "brand": "Restek",
+      "partNumber": "9304A62-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT_MATCH",
+      "confirmedFields": [
+        "产品名称：Raptor Inert C18, 2.7 µm, 150 x 2.1 mm HPLC Column",
+        "官方目录号/料号：9304A62-T",
+        "内径（ID）：2.1 mm",
+        "长度：150 mm",
+        "粒径（Particle Size）：2.7 µm",
+        "单位（Units）：ea.",
+        "产品线：Raptor Inert C18 HPLC Columns",
+        "固定相/颗粒描述：2.7 µm SPP core-shell silica",
+        "产品用途描述：Ideal for the analysis of metal-sensitive compounds",
+        "技术特征：Inert LC column technology reduces nonspecific binding of chelating analytes, enabling sensitive analysis and smooth integration of peaks",
+        "技术特征：Increased response and analyte recovery, allowing lower detection limits",
+        "技术特征：Improved peak shape without additional passivation or mobile phase additives"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Inert C18, 2.7 µm, 150 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/global/p/9304A62-T"
+        },
+        {
+          "sourceType": "official technical document",
+          "title": "Accurately Analyze Metal-Sensitive Compounds with Restek’s New Inert LC Columns and Guards",
+          "url": "https://discover.restek.com/wp-content/uploads/GNSS4155.pdf"
+        },
+        {
+          "sourceType": "official technical document",
+          "title": "How to Maximize Performance with Restek’s Inert LC Columns and Guards",
+          "url": "https://discover.restek.com/wp-content/uploads/GNSS3999.pdf"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151507,
+      "brand": "Restek",
+      "partNumber": "9309252-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "Catalog No.: 9309252-T",
+        "Product Name: Raptor Inert Biphenyl, 1.8 µm, 50 x 2.1 mm HPLC Column",
+        "Stationary Phase: Biphenyl",
+        "Inner Diameter (ID): 2.1 mm",
+        "Length: 50 mm",
+        "Max Pressure: 1034 bar/15,000 psi",
+        "Maximum lifetime recommended pressure for 1.8 µm particles: 830 bar/12,000 psi",
+        "Particle Type: Superficially Porous Particle (SPP)",
+        "Particle Size: 1.8 µm",
+        "Surface Area: 125 m²/g",
+        "Max Temp: 80 °C",
+        "Units: ea.",
+        "Stationary Phase Category: Phenyl (L11)",
+        "Ligand Type: Biphenyl",
+        "Pore Size: 90 Å",
+        "Carbon Load: 7% for 1.8 µm or 2.7 µm; 5% for 5 µm",
+        "End-Cap: yes",
+        "pH Range: 2.0 to 8.0"
+      ],
+      "unconfirmedFields": [
+        "USP code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Inert Biphenyl, 1.8 µm, 50 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/global/en/p/9309252-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151508,
+      "brand": "Restek",
+      "partNumber": "930925E-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "MATCHED",
+      "confirmedFields": [
+        "官方页面标题：Raptor Inert Biphenyl, 1.8 µm, 50 x 3.0 mm HPLC Column",
+        "Catalog No.: 930925E-T",
+        "Product Name：Raptor Inert Biphenyl, 1.8 µm, 50 x 3.0 mm HPLC Column",
+        "粒径：1.8 µm（页面产品标题及产品名明确给出）",
+        "尺寸：50 x 3.0 mm（页面产品标题及产品名明确给出）",
+        "Stationary Phase Category：Phenyl (L11)",
+        "Ligand Type：Biphenyl",
+        "Particle：1.8 µm; 2.7 µm; or 5 µm superficially porous particle (SPP or core-shell particle) silica",
+        "End-Cap：yes",
+        "Surface Area：125 m²/g (1.8 µm); 130 m²/g (2.7 µm); or 100 m²/g (5 µm)",
+        "Maximum Temperature：80 °C",
+        "Maximum Pressure：1034 bar/15,000 psi (1.8 µm); 600 bar/8700 psi (2.7 µm); or 400 bar/5800 psi (5 µm)；页面另注明 1.8 µm 为最大寿命建议压力 830 bar/12,000 psi"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "brand official product page",
+          "title": "Raptor Inert Biphenyl, 1.8 µm, 50 x 3.0 mm HPLC Column",
+          "url": "https://www.restek.com/global/en/p/930925E-T"
+        },
+        {
+          "sourceType": "brand official regional product page",
+          "title": "Raptor Inert Biphenyl, 1.8 µm, 50 x 3.0 mm HPLC Column",
+          "url": "https://pl.restek.com/p/930925E-T/"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151509,
+      "brand": "Restek",
+      "partNumber": "9309512-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "partNumber/catalogNo: 9309512-T",
+        "productName: Raptor Inert Biphenyl, 5 µm, 100 x 2.1 mm HPLC Column",
+        "particle_size: 5 µm",
+        "column_dimensions: 100 x 2.1 mm",
+        "stationary_phase_category: Phenyl (L11)",
+        "ligand_type: Biphenyl",
+        "particle: 1.8 µm, 2.7 µm, or 5 µm superficially porous particle silica",
+        "pore_size: 90 Å",
+        "carbon_load: 5% (5 µm)",
+        "end_cap: yes",
+        "surface_area: 100 m²/g (5 µm)",
+        "ph_range: 2.0 to 8.0",
+        "maximum_temperature: 80 °C",
+        "maximum_pressure: 400 bar/5800 psi (5 µm)"
+      ],
+      "unconfirmedFields": [
+        "usp_code",
+        "manufacturerPartNumber as a separately labeled field"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Inert Biphenyl, 5 µm, 100 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/global/en/p/9309512-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151511,
+      "brand": "Restek",
+      "partNumber": "9309A12",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "Exact match: Restek official product page identifies Catalog No. 9309A12 as Raptor Biphenyl, 2.7 µm, 100 x 2.1 mm HPLC Column.",
+      "confirmedFields": [
+        "catalog number: 9309A12",
+        "product name: Raptor Biphenyl, 2.7 µm, 100 x 2.1 mm HPLC Column",
+        "particle size: 2.7 µm",
+        "column length: 100 mm",
+        "internal diameter: 2.1 mm",
+        "stationary phase category: Phenyl (L11)",
+        "ligand type: Biphenyl",
+        "particle type: superficially porous particle (SPP/core-shell) silica",
+        "pore size: 90 Å",
+        "carbon load: 7% for 2.7 µm particles",
+        "end-cap: yes",
+        "surface area: 130 m²/g for 2.7 µm particles",
+        "recommended pH range: 2.0 to 8.0",
+        "maximum temperature: 80 °C",
+        "maximum pressure: 600 bar/8700 psi for 2.7 µm particles"
+      ],
+      "unconfirmedFields": [
+        "USP code: not stated on the official product page"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Biphenyl, 2.7 µm, 100 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/p/9309A12"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151512,
+      "brand": "Restek",
+      "partNumber": "9309A12-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "catalogNo: 9309A12-T",
+        "productName: Raptor Inert Biphenyl, 2.7 µm, 100 x 2.1 mm HPLC Column",
+        "particle: 2.7 µm superficially porous particle (SPP or core-shell) silica",
+        "dimensions: 100 x 2.1 mm",
+        "stationaryPhaseCategory: Phenyl (L11)",
+        "ligandType: Biphenyl",
+        "endCap: yes",
+        "surfaceArea: 130 m²/g for 2.7 µm",
+        "maximumTemperature: 80 °C",
+        "maximumPressure: 600 bar/8700 psi for 2.7 µm"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Inert Biphenyl, 2.7 µm, 100 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/p/9309A12-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151513,
+      "brand": "Restek",
+      "partNumber": "9309A15-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT_MATCH",
+      "confirmedFields": [
+        "catalogNo=9309A15-T",
+        "productName=Raptor Inert Biphenyl, 2.7 µm, 100 x 4.6 mm HPLC Column",
+        "stationaryPhaseCategory=Phenyl (L11)",
+        "ligandType=Biphenyl",
+        "particle=2.7 µm superficially porous particle (SPP or core-shell particle) silica",
+        "endCap=yes",
+        "surfaceArea=130 m²/g (2.7 µm)",
+        "maximumTemperature=80 °C",
+        "maximumPressure=600 bar/8700 psi (2.7 µm)"
+      ],
+      "unconfirmedFields": [
+        "pore_size",
+        "carbon_load",
+        "ph_range",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Inert Biphenyl, 2.7 µm, 100 x 4.6 mm HPLC Column",
+          "url": "https://www.restek.com/p/9309A15-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151514,
+      "brand": "Restek",
+      "partNumber": "9309A52",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "catalogNo: 9309A52",
+        "productName: Raptor Biphenyl, 2.7 µm, 50 x 2.1 mm HPLC Column",
+        "particleSize: 2.7 µm",
+        "dimensions: 50 x 2.1 mm",
+        "columnType: HPLC Column",
+        "stationaryPhaseCategory: Phenyl (L11)",
+        "ligandType: Biphenyl",
+        "particleDescription: superficially porous particle (SPP or core-shell) silica",
+        "poreSize: 90 Å",
+        "carbonLoad: 7% for 2.7 µm particles",
+        "endCap: yes",
+        "surfaceArea: 130 m²/g for 2.7 µm particles",
+        "pHRange: 2.0 to 8.0",
+        "maximumTemperature: 80 °C",
+        "maximumPressure: 600 bar/8700 psi for 2.7 µm particles"
+      ],
+      "unconfirmedFields": [
+        "uspCode"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Biphenyl, 2.7 µm, 50 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/p/9309A52"
+        },
+        {
+          "sourceType": "official category page",
+          "title": "Raptor Biphenyl LC Columns",
+          "url": "https://www.restek.com/c/1788"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151515,
+      "brand": "Restek",
+      "partNumber": "9309A5E",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "productName: Raptor Biphenyl, 2.7 µm, 50 x 3.0 mm HPLC Column",
+        "catalogNumber: 9309A5E",
+        "stationaryPhase: Biphenyl",
+        "stationaryPhaseCategory: Phenyl (L11)",
+        "ligandType: Biphenyl",
+        "innerDiameter: 3.0 mm",
+        "length: 50 mm",
+        "particleType: Superficially Porous Particle (SPP)",
+        "particleSize: 2.7 µm",
+        "surfaceArea: 130 m²/g",
+        "maxPressure: 600 bar/8700 psi",
+        "maxTemperature: 80 °C",
+        "endCap: yes"
+      ],
+      "unconfirmedFields": [
+        "manufacturerPartNumber (official page labels the identifier as Catalog No.; no separate Manufacturer Part Number field was found)",
+        "pore_size (not recorded per instruction)",
+        "carbon_load (not recorded per instruction)",
+        "ph_range (not recorded per instruction)",
+        "usp_code (not found on the read official pages)"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Biphenyl, 2.7 µm, 50 x 3.0 mm HPLC Column",
+          "url": "https://www.restek.com/p/9309A5E"
+        },
+        {
+          "sourceType": "official technical article",
+          "title": "Raptor Biphenyl: Fast, Rugged Raptor Columns with Time-Tested Selectivity",
+          "url": "https://discover.restek.com/articles/gnbr1891/raptor-biphenyl-lc-columns-brochure"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151516,
+      "brand": "Restek",
+      "partNumber": "9309A6E-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "EXACT",
+      "confirmedFields": [
+        "partNumber/catalog number: 9309A6E-T",
+        "product name: Raptor Inert Biphenyl, 2.7 µm, 150 x 3.0 mm HPLC Column",
+        "stationary phase: Biphenyl",
+        "stationary phase category: Phenyl (L11)",
+        "ligand type: Biphenyl",
+        "particle type: Superficially Porous Particle (SPP)",
+        "particle size: 2.7 µm",
+        "inner diameter: 3.0 mm",
+        "length: 150 mm",
+        "surface area: 130 m²/g",
+        "maximum pressure: 600 bar/8700 psi",
+        "maximum temperature: 80 °C",
+        "pore size: 90 Å",
+        "carbon load: 7% for 2.7 µm",
+        "pH range: 2.0 to 8.0",
+        "end-cap: yes",
+        "units: ea."
+      ],
+      "unconfirmedFields": [
+        "manufacturerPartNumber as a separate field",
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Inert Biphenyl, 2.7 µm, 150 x 3.0 mm HPLC Column - Restek",
+          "url": "https://www.restek.com/global/p/9309A6E-T"
+        },
+        {
+          "sourceType": "official localized product page",
+          "title": "Raptor Inert Bifenilo, 2,7 µm, columna HPLC 150 x 3,0 mm - Restek",
+          "url": "https://es.restek.com/p/9309A6E-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    },
+    {
+      "recordId": 151520,
+      "brand": "Restek",
+      "partNumber": "9310A12-T",
+      "evidenceStatus": "VERIFIED",
+      "officialProductMatch": "MATCH",
+      "confirmedFields": [
+        "catalogNo: 9310A12-T",
+        "productName: Raptor Inert HILIC-Si, 2.7 µm, 100 x 2.1 mm HPLC Column",
+        "stationaryPhaseCategory: bare silica (L3)",
+        "ligandType: none",
+        "particle: 2.7 µm superficially porous particle (SPP or core-shell particle) silica",
+        "surfaceArea: 130 m²/g",
+        "maximumTemperature: 80 °C",
+        "maximumPressure: 600 bar/8700 psi (2.7 µm)",
+        "dimensions: 100 x 2.1 mm",
+        "inert LC column technology for analysis of metal-sensitive compounds"
+      ],
+      "unconfirmedFields": [
+        "usp_code"
+      ],
+      "sources": [
+        {
+          "sourceType": "official product page",
+          "title": "Raptor Inert HILIC-Si, 2.7 µm, 100 x 2.1 mm HPLC Column",
+          "url": "https://www.restek.com/global/p/9310A12-T"
+        }
+      ],
+      "writeRecommendation": "HOLD_FOR_MANUAL_APPROVAL",
+      "proposedDatabaseChanges": []
+    }
+  ],
+  "safety": {
+    "writesDatabase": false,
+    "automaticApproval": false,
+    "automaticPublication": false
+  }
+}
