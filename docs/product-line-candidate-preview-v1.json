@@ -1,0 +1,599 @@
+{
+  "capturedAt": "2026-12-02T01:46:28.636764+00:00",
+  "activeRecords": 2644,
+  "otherRecords": 2353,
+  "candidateCounts": {
+    "Multiple signals": 623,
+    "Unclassified": 275,
+    "HPLC / analytical columns": 889,
+    "SPE / sample preparation": 380,
+    "GC columns": 50,
+    "Filters / filtration": 110,
+    "96-well sample preparation": 2,
+    "Syringes / needles": 24
+  },
+  "evidenceStates": {
+    "evidence needed": 898,
+    "keyword candidate": 1455
+  },
+  "examples": {
+    "Multiple signals": [
+      {
+        "id": 90001,
+        "brand": "Shimadzu",
+        "partNumber": "227-36342-01",
+        "name": "SH-I-5MS GC Capillary Column, 10 m × 0.10 mm, 0.10 µm Film",
+        "category": "Other",
+        "productType": "GC Column",
+        "slug": "227-36342-01"
+      },
+      {
+        "id": 90002,
+        "brand": "Shimadzu",
+        "partNumber": "227-36015-01",
+        "name": "SH-I-5MS GC Capillary Column, 20 m × 0.18 mm, 0.18 µm Film",
+        "category": "Other",
+        "productType": "GC Column",
+        "slug": "227-36015-01"
+      },
+      {
+        "id": 90003,
+        "brand": "Shimadzu",
+        "partNumber": "227-36016-01",
+        "name": "SH-I-5MS GC Capillary Column, 20 m × 0.18 mm, 0.30 µm Film",
+        "category": "Other",
+        "productType": "GC Column",
+        "slug": "227-36016-01"
+      },
+      {
+        "id": 90004,
+        "brand": "Shimadzu",
+        "partNumber": "227-36017-01",
+        "name": "SH-I-5MS GC Capillary Column, 20 m × 0.18 mm, 0.36 µm Film",
+        "category": "Other",
+        "productType": "GC Column",
+        "slug": "227-36017-01"
+      },
+      {
+        "id": 90005,
+        "brand": "Shimadzu",
+        "partNumber": "227-36018-03",
+        "name": "SH-I-5MS GC Capillary Column, 12 m × 0.20 mm, 0.33 µm Film",
+        "category": "Other",
+        "productType": "GC Column",
+        "slug": "227-36018-03"
+      },
+      {
+        "id": 90006,
+        "brand": "Shimadzu",
+        "partNumber": "227-36018-01",
+        "name": "SH-I-5MS GC Capillary Column, 25 m × 0.20 mm, 0.33 µm Film",
+        "category": "Other",
+        "productType": "GC Column",
+        "slug": "227-36018-01"
+      },
+      {
+        "id": 90007,
+        "brand": "Shimadzu",
+        "partNumber": "227-36018-02",
+        "name": "SH-I-5MS GC Capillary Column, 50 m × 0.20 mm, 0.33 µm Film",
+        "category": "Other",
+        "productType": "GC Column",
+        "slug": "227-36018-02"
+      },
+      {
+        "id": 90008,
+        "brand": "Shimadzu",
+        "partNumber": "221-75940-15",
+        "name": "SH-I-5MS GC Capillary Column, 15 m × 0.25 mm, 0.25 µm Film",
+        "category": "Other",
+        "productType": "GC Column",
+        "slug": "221-75940-15"
+      }
+    ],
+    "Unclassified": [
+      {
+        "id": 90087,
+        "brand": "Shimadzu",
+        "partNumber": "227-31001-01",
+        "name": "Shim-pack Bio IEX Q, 5 µm, 4.6 × 30 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-31001-01"
+      },
+      {
+        "id": 90088,
+        "brand": "Shimadzu",
+        "partNumber": "227-31001-02",
+        "name": "Shim-pack Bio IEX Q, 5 µm, 4.6 × 50 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-31001-02"
+      },
+      {
+        "id": 90089,
+        "brand": "Shimadzu",
+        "partNumber": "227-31001-03",
+        "name": "Shim-pack Bio IEX Q, 5 µm, 4.6 × 100 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-31001-03"
+      },
+      {
+        "id": 90098,
+        "brand": "Shimadzu",
+        "partNumber": "227-32015-01",
+        "name": "Shim-pack Velox Biphenyl, 2.7 µm, 2.1 × 30 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-32015-01"
+      },
+      {
+        "id": 90099,
+        "brand": "Daicel",
+        "partNumber": "80522",
+        "name": "CHIRALPAK IA-3, 4.6 × 50 mm, 3 µm",
+        "category": "Other",
+        "productType": "Analytical Column",
+        "slug": "80522"
+      },
+      {
+        "id": 90100,
+        "brand": "Daicel",
+        "partNumber": "80523",
+        "name": "CHIRALPAK IA-3, 4.6 × 100 mm, 3 µm",
+        "category": "Other",
+        "productType": "Analytical Column",
+        "slug": "80523"
+      },
+      {
+        "id": 90101,
+        "brand": "Daicel",
+        "partNumber": "80524",
+        "name": "CHIRALPAK IA-3, 4.6 × 150 mm, 3 µm",
+        "category": "Other",
+        "productType": "Analytical Column",
+        "slug": "80524"
+      },
+      {
+        "id": 90102,
+        "brand": "Daicel",
+        "partNumber": "80525",
+        "name": "CHIRALPAK IA-3, 4.6 × 250 mm, 3 µm",
+        "category": "Other",
+        "productType": "Analytical Column",
+        "slug": "80525"
+      }
+    ],
+    "HPLC / analytical columns": [
+      {
+        "id": 90090,
+        "brand": "Shimadzu",
+        "partNumber": "227-31012-01",
+        "name": "Shim-pack Scepter C18-120, 1.9 µm, 2.1 × 20 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-31012-01"
+      },
+      {
+        "id": 90091,
+        "brand": "Shimadzu",
+        "partNumber": "227-31012-02",
+        "name": "Shim-pack Scepter C18-120, 1.9 µm, 2.1 × 30 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-31012-02"
+      },
+      {
+        "id": 90092,
+        "brand": "Shimadzu",
+        "partNumber": "227-31020-01",
+        "name": "Shim-pack Scepter C18-120, 5 µm, 4.6 × 33 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-31020-01"
+      },
+      {
+        "id": 90093,
+        "brand": "Shimadzu",
+        "partNumber": "227-31020-02",
+        "name": "Shim-pack Scepter C18-120, 5 µm, 4.6 × 50 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-31020-02"
+      },
+      {
+        "id": 90094,
+        "brand": "Shimadzu",
+        "partNumber": "227-32001-01",
+        "name": "Shim-pack Velox SP-C18, 1.8 µm, 2.1 × 30 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-32001-01"
+      },
+      {
+        "id": 90095,
+        "brand": "Shimadzu",
+        "partNumber": "227-32001-02",
+        "name": "Shim-pack Velox SP-C18, 1.8 µm, 2.1 × 50 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-32001-02"
+      },
+      {
+        "id": 90096,
+        "brand": "Shimadzu",
+        "partNumber": "227-32001-03",
+        "name": "Shim-pack Velox SP-C18, 1.8 µm, 2.1 × 100 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-32001-03"
+      },
+      {
+        "id": 90097,
+        "brand": "Shimadzu",
+        "partNumber": "227-32010-01",
+        "name": "Shim-pack Velox C18, 2.7 µm, 3.0 × 30 mm",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "227-32010-01"
+      }
+    ],
+    "SPE / sample preparation": [
+      {
+        "id": 90178,
+        "brand": "Avantor",
+        "partNumber": "7086-03",
+        "name": "Avantor BAKERBOND SiOH SPE Cartridge, 500mg/3mL",
+        "category": "Other",
+        "productType": "SPE Cartridge",
+        "slug": "7086-03"
+      },
+      {
+        "id": 90179,
+        "brand": "Avantor",
+        "partNumber": "7213-03",
+        "name": "Avantor BAKERBOND Florisil SPE Cartridge, 500mg/3mL",
+        "category": "Other",
+        "productType": "SPE Cartridge",
+        "slug": "7213-03"
+      },
+      {
+        "id": 90180,
+        "brand": "Avantor",
+        "partNumber": "7098-03",
+        "name": "BAKERBOND Amino (NH2) SPE, 500mg/3mL",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "7098-03"
+      },
+      {
+        "id": 90182,
+        "brand": "Avantor",
+        "partNumber": "QuEChERS-01",
+        "name": "BAKERBOND QuEChERS Extraction Kit",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "quechers-01"
+      },
+      {
+        "id": 90183,
+        "brand": "Avantor",
+        "partNumber": "7572-06",
+        "name": "BAKERBOND Carbon SPE, 500mg/6mL",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "7572-06"
+      },
+      {
+        "id": 150010,
+        "brand": "Thermo Fisher",
+        "partNumber": "083241",
+        "name": "Thermo Fisher Scientific|Chromatography Supply Guard Columns, SPE Cartridges and Plates 083241",
+        "category": "Other",
+        "productType": "SPE Cartridge",
+        "slug": "thermofisher-083241"
+      },
+      {
+        "id": 150055,
+        "brand": "Thermo Fisher",
+        "partNumber": "22105-012101",
+        "name": "Thermo Fisher Scientific|Chromatography Supply Guard Columns, SPE Cartridges and Plates 22105-012101",
+        "category": "Other",
+        "productType": "SPE Cartridge",
+        "slug": "thermofisher-22105012101"
+      },
+      {
+        "id": 150056,
+        "brand": "Thermo Fisher",
+        "partNumber": "22105-013001",
+        "name": "Thermo Fisher Scientific|Chromatography Supply Guard Columns, SPE Cartridges and Plates 22105-013001",
+        "category": "Other",
+        "productType": "SPE Cartridge",
+        "slug": "thermofisher-22105013001"
+      }
+    ],
+    "GC columns": [
+      {
+        "id": 120104,
+        "brand": "Thermo Fisher",
+        "partNumber": "26098-1300",
+        "name": "TraceGOLD TG-5MS, 0.25 um, 0.25 mm x 15 m",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "26098-1300"
+      },
+      {
+        "id": 120105,
+        "brand": "Thermo Fisher",
+        "partNumber": "26098-1310",
+        "name": "TraceGOLD TG-5MS, 0.25 um, 0.32 mm x 15 m",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "26098-1310"
+      },
+      {
+        "id": 120106,
+        "brand": "Thermo Fisher",
+        "partNumber": "26098-1540",
+        "name": "TraceGOLD TG-5MS, 0.25 um, 0.25 mm x 60 m",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "26098-1540"
+      },
+      {
+        "id": 120107,
+        "brand": "Thermo Fisher",
+        "partNumber": "26098-1550",
+        "name": "TraceGOLD TG-5MS, 0.25 um, 0.32 mm x 60 m",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "26098-1550"
+      },
+      {
+        "id": 120108,
+        "brand": "Thermo Fisher",
+        "partNumber": "26098-2230",
+        "name": "TraceGOLD TG-5MS, 0.5 um, 0.25 mm x 30 m",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "26098-2230"
+      },
+      {
+        "id": 120109,
+        "brand": "Thermo Fisher",
+        "partNumber": "26098-2250",
+        "name": "TraceGOLD TG-5MS, 0.5 um, 0.53 mm x 30 m",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "26098-2250"
+      },
+      {
+        "id": 120113,
+        "brand": "Thermo Fisher",
+        "partNumber": "453A2009",
+        "name": "LinerGOLD GC Liner, 4 mm x 78.5 mm, Split/Splitless Mini-Lam",
+        "category": "Other",
+        "productType": "HPLC Column",
+        "slug": "453a2009"
+      },
+      {
+        "id": 120116,
+        "brand": "Thermo Fisher",
+        "partNumber": "453A1335",
+        "name": "GC Injection Port Liner, Direct Straight, 1.2 mm ID x 78.5 mm",
+        "category": "Other",
+        "productType": "GC Inlet Liner",
+        "slug": "453a1335"
+      }
+    ],
+    "Filters / filtration": [
+      {
+        "id": 150019,
+        "brand": "Thermo Fisher",
+        "partNumber": "121-0020",
+        "name": "Thermo Fisher Scientific Filtration 121-0020",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-1210020"
+      },
+      {
+        "id": 150020,
+        "brand": "Thermo Fisher",
+        "partNumber": "121-0020PK",
+        "name": "Thermo Fisher Scientific Filtration 121-0020PK",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-1210020pk"
+      },
+      {
+        "id": 150021,
+        "brand": "Thermo Fisher",
+        "partNumber": "121-0045",
+        "name": "Thermo Fisher Scientific Filtration 121-0045",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-1210045"
+      },
+      {
+        "id": 150022,
+        "brand": "Thermo Fisher",
+        "partNumber": "121-0045PK",
+        "name": "Thermo Fisher Scientific Filtration 121-0045PK",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-1210045pk"
+      },
+      {
+        "id": 150023,
+        "brand": "Thermo Fisher",
+        "partNumber": "122-0020",
+        "name": "Thermo Fisher Scientific Filtration 122-0020",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-1220020"
+      },
+      {
+        "id": 150024,
+        "brand": "Thermo Fisher",
+        "partNumber": "122-0020PK",
+        "name": "Thermo Fisher Scientific Filtration 122-0020PK",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-1220020pk"
+      },
+      {
+        "id": 150025,
+        "brand": "Thermo Fisher",
+        "partNumber": "122-0045",
+        "name": "Thermo Fisher Scientific Filtration 122-0045",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-1220045"
+      },
+      {
+        "id": 150026,
+        "brand": "Thermo Fisher",
+        "partNumber": "122-0045PK",
+        "name": "Thermo Fisher Scientific Filtration 122-0045PK",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-1220045pk"
+      }
+    ],
+    "96-well sample preparation": [
+      {
+        "id": 150232,
+        "brand": "Thermo Fisher",
+        "partNumber": "60303-207",
+        "name": "Retain PEP 96 Well Plates",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-60303207"
+      },
+      {
+        "id": 150235,
+        "brand": "Thermo Fisher",
+        "partNumber": "60306-208",
+        "name": "Retain PEP 96 Well Plates",
+        "category": "Other",
+        "productType": "",
+        "slug": "thermofisher-60306208"
+      }
+    ],
+    "Syringes / needles": [
+      {
+        "id": 150868,
+        "brand": "Phenomenex",
+        "partNumber": "AF0-1102-12",
+        "name": "Phenex-PTFE 25mm Syringe Filters 0.45u,, Non-Sterile, Luer/Slip, 100/Pk",
+        "category": "Other",
+        "productType": "Syringe Filter",
+        "slug": "phenomenex-af0110212"
+      },
+      {
+        "id": 150869,
+        "brand": "Phenomenex",
+        "partNumber": "AF0-1107-12",
+        "name": "Phenex-NY 25mm Syringe Filters 0.45u,, Non-Sterile, Luer/Slip, 100/Pk",
+        "category": "Other",
+        "productType": "Syringe Filter",
+        "slug": "phenomenex-af0110712"
+      },
+      {
+        "id": 150870,
+        "brand": "Phenomenex",
+        "partNumber": "AF0-1207-12",
+        "name": "Phenex-NY 25mm Syringe Filters 0.2u,, Non-Sterile, Luer/Slip, 100/Pk",
+        "category": "Other",
+        "productType": "Syringe Filter",
+        "slug": "phenomenex-af0120712"
+      },
+      {
+        "id": 150871,
+        "brand": "Phenomenex",
+        "partNumber": "AF0-1A47-12",
+        "name": "Phenex-GF/NY Syringe Filters, 25 mm dia., 0.2 µm, Non-Sterile, Luer/Slip, 100/Pk",
+        "category": "Other",
+        "productType": "Syringe Filter",
+        "slug": "phenomenex-af01a4712"
+      },
+      {
+        "id": 150872,
+        "brand": "Phenomenex",
+        "partNumber": "AF0-1A47-52",
+        "name": "Phenex-GF/NY Syringe Filters, 25 mm dia., 0.2 µm, Non-Sterile, Luer/Slip, 500/Pk",
+        "category": "Other",
+        "productType": "Syringe Filter",
+        "slug": "phenomenex-af01a4752"
+      },
+      {
+        "id": 150873,
+        "brand": "Phenomenex",
+        "partNumber": "AF0-2102-12",
+        "name": "Phenex-PTFE 15mm Syringe Filters 0.45u,, Non-Sterile, Luer/Slip, 100/Pk",
+        "category": "Other",
+        "productType": "Syringe Filter",
+        "slug": "phenomenex-af0210212"
+      },
+      {
+        "id": 150874,
+        "brand": "Phenomenex",
+        "partNumber": "AF0-2102-52",
+        "name": "Phenex-PTFE Syringe Filters, 15 mm dia., 0.45 µm, Non-Sterile, Luer/Slip, 500/Pk",
+        "category": "Other",
+        "productType": "Syringe Filter",
+        "slug": "phenomenex-af0210252"
+      },
+      {
+        "id": 150875,
+        "brand": "Phenomenex",
+        "partNumber": "AF0-2103-12",
+        "name": "Phenex-RC 15mm Syringe Filters 0.45u,, Non-Sterile, Luer/Slip, 100/Pk",
+        "category": "Other",
+        "productType": "Syringe Filter",
+        "slug": "phenomenex-af0210312"
+      }
+    ]
+  },
+  "duplicateGroups": [
+    {
+      "normalizedPartNumber": "420546010w",
+      "records": [
+        {
+          "id": 150769,
+          "partNumber": "420-546010W",
+          "brand": "Phenomenex",
+          "slug": "phenomenex-420546010w",
+          "status": "active"
+        },
+        {
+          "id": 151229,
+          "partNumber": "420-546010W",
+          "brand": "Develosil",
+          "slug": "develosil-420546010w",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "normalizedPartNumber": "ace1220103gd",
+      "records": [
+        {
+          "id": 151017,
+          "partNumber": "ACE-122-0103GD",
+          "brand": "ACE",
+          "slug": "ace-ace1220103gd",
+          "status": "active"
+        },
+        {
+          "id": 151143,
+          "partNumber": "ACE-122-0103GD",
+          "brand": "Avantor",
+          "slug": "avantor-ace1220103gd",
+          "status": "active"
+        }
+      ]
+    }
+  ]
+}
