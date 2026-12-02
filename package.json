@@ -15,6 +15,7 @@
     "check": "tsc --noEmit",
     "format": "prettier --write .",
     "test": "vitest run",
+    "audit:governance": "tsx scripts/audit-governance-snapshot.ts",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
     "seed:resources": "node scripts/seed-resources.mjs"
   },

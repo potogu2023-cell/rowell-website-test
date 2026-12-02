@@ -33,6 +33,16 @@ The table intentionally shows only the minimum fields needed for catalogue gover
 
 The server response also contains bounded review metadata for authenticated internal use, including `productId`, `name`, `categoryId`, `description`, `specifications`, `imageUrl`, `technicalDocsUrl`, `metaTitle`, `metaDescription`, and timestamps. It is not a public endpoint and must not be copied into public pages without evidence review.
 
+## Local evidence-audit utility
+
+After an administrator has obtained an approved JSON snapshot export, the local analyzer can produce a review queue without connecting to production:
+
+```bash
+pnpm audit:governance ./snapshot.json ./governance-audit.json
+```
+
+The analyzer flags missing product identity, category, specifications, description, catalogue URL, technical-document URL, explicit inactive records with a slug, and normalized duplicate part numbers. It reports evidence-needed rows but never makes a redirect, 404, deletion, category, or product-data decision.
+
 ## Export boundary
 
 The current milestone provides authenticated paginated reading; it does **not** add a public export endpoint and does **not** write an export file to production storage. For an audit export, an administrator should capture the reviewed pages through an approved internal workflow, preserving the selected filter, page number, retrieval date, and source commit. Any export must remain access-controlled and must not be published as a public sitemap, feed, or download.
