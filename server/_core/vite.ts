@@ -651,6 +651,12 @@ const STATIC_PAGE_SEO: Record<string, { title: string; description: string; head
     heading: "Chromatography Columns and Laboratory Consumables",
     type: "WebPage",
   },
+  "/catalogues": {
+    title: "Download Chromatography Catalogues | ROWELL",
+    description: "Download ROWELL's customer-facing technical catalogues for HPLC, UHPLC, GC, SPE, filtration, vials, syringes, and flow-path consumables.",
+    heading: "Download Chromatography Catalogues",
+    type: "WebPage",
+  },
   "/resources": {
     title: "Chromatography Technical Guides & Application Notes | ROWELL",
     description: "Browse practical chromatography technical guides, application notes, column selection advice, and troubleshooting resources from ROWELL.",
