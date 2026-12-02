@@ -1,0 +1,129 @@
+{
+  "capturedAt": "2026-12-02T01:33Z",
+  "mode": "read-only",
+  "results": [
+    {
+      "path": "/products/76088",
+      "status": 200,
+      "finalUrl": "https://www.rowellhplc.com/products/restek-76088",
+      "contentType": "text/html",
+      "hasProductTitle": true,
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": false,
+        "not found": false,
+        "noindex": false,
+        "canonical": true
+      }
+    },
+    {
+      "path": "/products/5190-5265",
+      "status": 200,
+      "finalUrl": "https://www.rowellhplc.com/products/agilent-51905265",
+      "contentType": "text/html",
+      "hasProductTitle": true,
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": false,
+        "not found": false,
+        "noindex": false,
+        "canonical": true
+      }
+    },
+    {
+      "path": "/products/shimadzu-3800085205",
+      "status": 200,
+      "finalUrl": "https://www.rowellhplc.com/products/shimadzu-3800085205?audit=20261202",
+      "contentType": "text/html",
+      "hasProductTitle": true,
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": false,
+        "not found": false,
+        "noindex": false,
+        "canonical": true
+      }
+    },
+    {
+      "path": "/products/00d-4723-e0",
+      "status": 200,
+      "finalUrl": "https://www.rowellhplc.com/products/00d-4723-e0?audit=20261202",
+      "contentType": "text/html",
+      "hasProductTitle": true,
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": false,
+        "not found": false,
+        "noindex": false,
+        "canonical": true
+      }
+    },
+    {
+      "path": "/products/186003117",
+      "status": 200,
+      "finalUrl": "https://www.rowellhplc.com/products/186003117?audit=20261202",
+      "contentType": "text/html",
+      "hasProductTitle": true,
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": false,
+        "not found": false,
+        "noindex": false,
+        "canonical": true
+      }
+    },
+    {
+      "path": "/resources/nonexistent-legacy-audit-20261202",
+      "status": 404,
+      "finalUrl": "https://www.rowellhplc.com/resources/nonexistent-legacy-audit-20261202?audit=20261202",
+      "contentType": "text/html",
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": true,
+        "not found": true,
+        "noindex": true,
+        "canonical": false
+      }
+    },
+    {
+      "path": "/resources/hplc-column-selection-guide",
+      "status": 200,
+      "finalUrl": "https://www.rowellhplc.com/resources/hplc-column-selection-guide?audit=20261202",
+      "contentType": "text/html",
+      "hasProductTitle": true,
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": false,
+        "not found": false,
+        "noindex": false,
+        "canonical": true
+      }
+    },
+    {
+      "path": "/learning/nonexistent-legacy-audit-20261202",
+      "status": 404,
+      "finalUrl": "https://www.rowellhplc.com/learning/nonexistent-legacy-audit-20261202?audit=20261202",
+      "contentType": "text/html",
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": true,
+        "not found": true,
+        "noindex": true,
+        "canonical": false
+      }
+    },
+    {
+      "path": "/products/matrix/not-a-real-series",
+      "status": 404,
+      "finalUrl": "https://www.rowellhplc.com/products/matrix/not-a-real-series?audit=20261202",
+      "contentType": "text/html",
+      "bodyMarkers": {
+        "Product not found": false,
+        "Page not found": true,
+        "not found": true,
+        "noindex": true,
+        "canonical": false
+      }
+    }
+  ]
+}

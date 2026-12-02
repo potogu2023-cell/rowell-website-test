@@ -1,0 +1,59 @@
+{
+  "capturedAt": "2026-12-02T01:30Z",
+  "activeApiProducts": 2644,
+  "columnsSitemapUrls": 2644,
+  "matrixSitemapUrls": 15,
+  "resourceSitemapUrls": 125,
+  "activeProductsMissingFromColumnsSitemap": [],
+  "unknownProductUrlsInColumnsSitemap": [],
+  "samples": [
+    {
+      "url": "https://www.rowellhplc.com/products/waters-186010014",
+      "status": 200,
+      "final_url": "https://www.rowellhplc.com/products/waters-186010014",
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.rowellhplc.com/products/waters-186010014?legacy-check=1",
+      "status": 200,
+      "final_url": "https://www.rowellhplc.com/products/waters-186010014?legacy-check=1",
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.rowellhplc.com/products/matrix/supelcleantm-florisil-na2so4",
+      "status": 200,
+      "final_url": "https://www.rowellhplc.com/products/matrix/supelcleantm-florisil-na2so4",
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.rowellhplc.com/products/matrix/hypersep-retain-pep",
+      "status": 200,
+      "final_url": "https://www.rowellhplc.com/products/matrix/hypersep-retain-pep",
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.rowellhplc.com/products/matrix/hypersep-c18",
+      "status": 200,
+      "final_url": "https://www.rowellhplc.com/products/matrix/hypersep-c18",
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.rowellhplc.com/resources/hplc-method-development-guide",
+      "status": 200,
+      "final_url": "https://www.rowellhplc.com/resources/hplc-method-development-guide",
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.rowellhplc.com/resources/troubleshooting-hplc-peak-issues",
+      "status": 200,
+      "final_url": "https://www.rowellhplc.com/resources/troubleshooting-hplc-peak-issues",
+      "content_type": "text/html"
+    },
+    {
+      "url": "https://www.rowellhplc.com/resources/hplc-column-selection-guide",
+      "status": 200,
+      "final_url": "https://www.rowellhplc.com/resources/hplc-column-selection-guide",
+      "content_type": "text/html"
+    }
+  ]
+}
