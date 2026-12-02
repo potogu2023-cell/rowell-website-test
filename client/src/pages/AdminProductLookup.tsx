@@ -102,6 +102,10 @@ export default function AdminProductLookup() {
           Read-only review of product status, slug, category, evidence links, and metadata. This is for retention,
           redirect, 404, and evidence-review planning only; it never changes a product or URL.
         </p>
+        <p className="mt-2 text-sm text-slate-500">
+          Status filters match the stored value exactly. “New” means status <code>new</code>, not automatically a recent-creation date;
+          “Inactive” includes only records explicitly marked <code>inactive</code>.
+        </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <label className="text-sm font-semibold" htmlFor="snapshot-status">Status</label>
           <select

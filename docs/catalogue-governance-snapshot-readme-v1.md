@@ -16,6 +16,8 @@ The public website and the `standards_products` model are not changed by this to
 
 If the browser does not have an administrator session, the expected result is HTTP 403. This is an access-control result, not a product-data result. Do not attempt to bypass it or infer inactive/history data from the public website.
 
+The status filter matches the stored `products.status` value exactly. `New` means the literal database status `new`; it does not automatically mean recently created. `Inactive` returns only records explicitly stored with status `inactive`; records with any other non-active value are not silently reclassified.
+
 ## Fields shown for review
 
 The table intentionally shows only the minimum fields needed for catalogue governance:
