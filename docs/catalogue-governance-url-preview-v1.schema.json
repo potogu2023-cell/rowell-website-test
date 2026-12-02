@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.rowellhplc.com/internal-schemas/catalogue-governance-url-preview-v1.schema.json",
+  "title": "ROWELL Catalogue Governance URL Preview v1",
+  "description": "Read-only planning shape for reviewing inactive products and historical URLs. It authorizes no database or routing mutation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recordId",
+    "source",
+    "status",
+    "brand",
+    "partNumber",
+    "currentSlug",
+    "historicalPaths",
+    "urlDecision",
+    "httpExpectation",
+    "evidence",
+    "reviewState"
+  ],
+  "properties": {
+    "recordId": { "type": "integer", "minimum": 1 },
+    "source": { "const": "products" },
+    "status": { "enum": ["active", "inactive", "new"] },
+    "brand": { "type": "string", "minLength": 1 },
+    "partNumber": { "type": "string", "minLength": 1 },
+    "manufacturerPartNumber": { "type": ["string", "null"] },
+    "currentSlug": { "type": ["string", "null"] },
+    "historicalPaths": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^/" },
+      "uniqueItems": true
+    },
+    "canonicalPath": { "type": ["string", "null"], "pattern": "^/" },
+    "urlDecision": {
+      "enum": [
+        "KEEP_ACTIVE",
+        "KEEP_INACTIVE_REVIEW",
+        "REDIRECT_REVIEW",
+        "404_REVIEW",
+        "DUPLICATE_REVIEW",
+        "REVIEW"
+      ]
+    },
+    "httpExpectation": {
+      "enum": [
+        "200_REVIEW",
+        "404_OR_EVIDENCE_BASED_REDIRECT",
+        "REDIRECT_ONLY_AFTER_EVIDENCE",
+        "NO_PUBLIC_DECISION"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalogUrl", "technicalDocsUrl", "verifiedAt", "sourceNotes"],
+      "properties": {
+        "catalogUrl": { "type": ["string", "null"], "format": "uri" },
+        "technicalDocsUrl": { "type": ["string", "null"], "format": "uri" },
+        "verifiedAt": { "type": ["string", "null"], "format": "date-time" },
+        "sourceNotes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "redirectTarget": { "type": ["string", "null"], "pattern": "^/" },
+    "redirectReason": { "type": ["string", "null"] },
+    "reviewState": {
+      "enum": [
+        "PENDING_MANUAL_EVIDENCE",
+        "EVIDENCE_CONFIRMED",
+        "READY_FOR_SEPARATE_CHANGE_REVIEW"
+      ]
+    }
+  }
+}
