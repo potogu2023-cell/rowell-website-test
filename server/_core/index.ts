@@ -20,6 +20,7 @@ import {
 import { learningCenterRouter as learningCenterRestRouter } from "../learning-center-rest-api";
 import { testLiteratureRouter } from "../test-literature-api";
 import { importArticles } from "../article-importer";
+import { importWeeklyResources } from "../weekly-resources-importer";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -220,6 +221,14 @@ app.use("/api/learning-center", learningCenterRestRouter);
     }
   } else {
     console.log('[Server] Startup article import skipped; use a controlled import workflow when needed.');
+  }
+
+  // Weekly SEO articles are committed as Markdown. Importing them here is
+  // idempotent: existing slugs are never overwritten, so restarts are safe.
+  try {
+    await importWeeklyResources();
+  } catch (error) {
+    console.error('[WeeklyResources] Failed to import weekly resources:', error);
   }
 }
 
