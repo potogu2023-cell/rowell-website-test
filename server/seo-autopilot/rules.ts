@@ -26,7 +26,29 @@ export function plainText(value: string | null | undefined): string {
   // destination does not belong in a meta description.
   let text = value.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
   for (const pattern of MARKDOWN_NOISE) text = text.replace(pattern, " ");
-  return text.replace(/\s+/g, " ").trim();
+  return text
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,;:!?])/g, "$1")
+    .replace(/\.{2,}/g, ".")
+    .trim();
+}
+
+/** Words that must not end a meta description: a cut inside a phrase reads as broken copy. */
+const DANGLING_TAIL_WORDS = new Set([
+  "a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "by", "for",
+  "with", "from", "as", "that", "this", "these", "those", "is", "are", "was", "were",
+  "be", "been", "using", "via", "than", "into", "over", "under", "across", "among",
+  "within", "through", "between", "during", "against", "including", "such", "per",
+]);
+
+function dropDanglingTail(text: string): string {
+  let value = text.replace(/[\s,;:\-]+$/, "");
+  for (let guard = 0; guard < 4; guard += 1) {
+    const match = value.match(/([A-Za-z]+)$/);
+    if (!match || !DANGLING_TAIL_WORDS.has(match[1].toLowerCase())) break;
+    value = value.slice(0, value.length - match[1].length).replace(/[\s,;:\-]+$/, "");
+  }
+  return value;
 }
 
 /** Strips the leading H1 or repeated title so a description never opens by restating the headline. */
@@ -44,7 +66,8 @@ function cutAtBoundary(text: string, maxLength: number): string {
   const sentenceEnd = Math.max(window.lastIndexOf(". "), window.lastIndexOf("? "), window.lastIndexOf("! "));
   if (sentenceEnd >= 70) return window.slice(0, sentenceEnd + 1).trim();
   const wordEnd = window.lastIndexOf(" ");
-  return (wordEnd >= 70 ? window.slice(0, wordEnd) : window).replace(/[,;:\s]+$/, "").trim();
+  const cut = wordEnd >= 70 ? window.slice(0, wordEnd) : window;
+  return dropDanglingTail(cut).trim();
 }
 
 /**
