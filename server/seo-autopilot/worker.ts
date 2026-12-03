@@ -6,10 +6,21 @@ import { SEO_AUTOPILOT_CONFIG } from "./config";
 let workerTimer: NodeJS.Timeout | undefined;
 let workerRunning = false;
 
+/**
+ * Normalises a persisted timestamp.
+ *
+ * The driver hands DATETIME columns back as Date objects while raw SQL text
+ * arrives as "YYYY-MM-DD HH:MM:SS". Both are UTC here, so a missing zone is
+ * appended rather than left to the server's local timezone.
+ */
 function toDate(value: unknown): Date | null {
   if (!value) return null;
-  const text = String(value).replace(" ", "T");
-  const parsed = new Date(text.endsWith("Z") ? text : `${text}Z`);
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+  const raw = String(value).trim();
+  if (!raw) return null;
+  const normalized = raw.includes("T") ? raw : raw.replace(" ", "T");
+  const zoned = /(?:Z|[+-]\d{2}:?\d{2})$/.test(normalized) ? normalized : `${normalized}Z`;
+  const parsed = new Date(zoned);
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
