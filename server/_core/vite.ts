@@ -15,6 +15,7 @@ import { canonicalUrlForPath, normalizeCanonicalPath, ROWELL_CANONICAL_ORIGIN } 
 import { buildStandardMeta } from "../../shared/seoInquiry";
 import { getSpeMatrixSeries } from "../../shared/speMatrixData";
 import { renderMarkdownToHtml } from "./markdown-ssr";
+import { prepareArticleMarkdown } from "../../shared/articleContent";
 
 const SITE_URL = ROWELL_CANONICAL_ORIGIN;
 
@@ -237,7 +238,7 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
     // receive the same heading hierarchy, lists and tables that a browser sees.
     // The legacy implementation collapsed the whole article into one <p>, which
     // stripped every H2 and made long guides look like thin content.
-    const contentHtml = renderMarkdownToHtml(article.content || "", {
+    const contentHtml = renderMarkdownToHtml(prepareArticleMarkdown(article.content, title), {
       stripLeadingTitle: title,
     });
     // Preserve one verified, same-site product-catalog link in the server-side
@@ -357,7 +358,7 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 255);
-    const contentHtml = renderMarkdownToHtml(article.content, {
+    const contentHtml = renderMarkdownToHtml(prepareArticleMarkdown(article.content, title), {
       stripLeadingTitle: title,
     });
     const publishedAt = article.publishedDate
