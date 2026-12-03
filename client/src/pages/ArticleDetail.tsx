@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Calendar, Eye, User, ArrowLeft, Share2 } from "lucide-react";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { prepareArticleMarkdown } from "@/lib/articleContent";
 
 export default function ArticleDetail() {
   const params = useParams();
@@ -156,7 +157,7 @@ export default function ArticleDetail() {
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
-              h1: ({ node, ...props }) => <h1 className="text-3xl font-bold mt-8 mb-4" {...props} />,
+              h1: ({ node, ...props }) => <h2 className="text-2xl font-bold mt-6 mb-3" {...props} />,
               h2: ({ node, ...props }) => <h2 className="text-2xl font-bold mt-6 mb-3" {...props} />,
               h3: ({ node, ...props }) => <h3 className="text-xl font-bold mt-4 mb-2" {...props} />,
               p: ({ node, ...props }) => <p className="mb-4 leading-relaxed" {...props} />,
@@ -185,7 +186,7 @@ export default function ArticleDetail() {
               ),
             }}
           >
-            {article.content}
+            {prepareArticleMarkdown(article.content, article.title)}
           </ReactMarkdown>
         </div>
 

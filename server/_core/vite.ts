@@ -14,6 +14,7 @@ import { USP_LANDING_PROFILES, USP_LANDING_CODES } from "../../shared/uspLanding
 import { canonicalUrlForPath, normalizeCanonicalPath, ROWELL_CANONICAL_ORIGIN } from "../../shared/canonical";
 import { buildStandardMeta } from "../../shared/seoInquiry";
 import { getSpeMatrixSeries } from "../../shared/speMatrixData";
+import { renderMarkdownToHtml } from "./markdown-ssr";
 
 const SITE_URL = ROWELL_CANONICAL_ORIGIN;
 
@@ -232,17 +233,13 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
     const title = article.title || SITE_TITLE;
     const description = article.excerpt || "";
     const image = SITE_LOGO;
-    // Render a concise, truthful text fallback so non-JavaScript crawlers receive
-    // meaningful article content rather than an empty SPA root.
-    const articleText = (article.content || description)
-      .replace(/```[\s\S]*?```/g, " ")
-      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-      .replace(/<[^>]*>/g, " ")
-      .replace(/[#>*_`]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 1800);
+    // Render the authored Markdown into real HTML so non-JavaScript crawlers
+    // receive the same heading hierarchy, lists and tables that a browser sees.
+    // The legacy implementation collapsed the whole article into one <p>, which
+    // stripped every H2 and made long guides look like thin content.
+    const contentHtml = renderMarkdownToHtml(article.content || "", {
+      stripLeadingTitle: title,
+    });
     // Preserve one verified, same-site product-catalog link in the server-side
     // fallback. The strict pattern prevents arbitrary URLs or HTML injection.
     const internalLinkMatch = (article.content || "").match(
@@ -322,7 +319,7 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
     );
     template = template.replace(
       /<div id="root"><\/div>/,
-      `<div id="root"><article><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${articleText ? `<p>${escapeHtml(articleText)}</p>` : ""}${internalCatalogLink ? `<p><a href="${internalCatalogLink.href}">${escapeHtml(internalCatalogLink.label)}</a></p>` : ""}</article></div>`
+      `<div id="root"><article><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${contentHtml}${internalCatalogLink ? `<p><a href="${internalCatalogLink.href}">${escapeHtml(internalCatalogLink.label)}</a></p>` : ""}</article></div>`
     );
 
     console.log(`[SEO] Injected article meta tags and content fallback for: ${article.title}`);
@@ -360,15 +357,9 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 255);
-    const articleText = article.content
-      .replace(/```[\s\S]*?```/g, " ")
-      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-      .replace(/<[^>]*>/g, " ")
-      .replace(/[#>*_`]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 1800);
+    const contentHtml = renderMarkdownToHtml(article.content, {
+      stripLeadingTitle: title,
+    });
     const publishedAt = article.publishedDate
       ? new Date(article.publishedDate).toISOString()
       : new Date().toISOString();
@@ -417,7 +408,7 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
     template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
     template = template.replace(
       /<div id="root"><\/div>/,
-      `<div id="root"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/learning">Learning Center</a> / ${escapeHtml(title)}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${articleText ? `<p>${escapeHtml(articleText)}</p>` : ""}</article></div>`
+      `<div id="root"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/learning">Learning Center</a> / ${escapeHtml(title)}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${contentHtml}</article></div>`
     );
     console.log(`[SEO] Injected Learning Center article SSR metadata for: ${article.slug}`);
     return template;

@@ -9,6 +9,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { getResourceCatalogLinks } from "@/lib/resourceCatalogLinks";
+import { prepareArticleMarkdown } from "@/lib/articleContent";
 // import { Helmet } from "react-helmet-async";
 
 function normalizeTagLabels(value: unknown): string[] {
@@ -194,7 +195,7 @@ export default function ResourceDetail() {
                     },
                   }}
                 >
-                  {article.content}
+                  {prepareArticleMarkdown(article.content, article.title)}
                 </ReactMarkdown>
               </div>
 

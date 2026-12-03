@@ -167,15 +167,22 @@ export default function ProductDetail() {
         url={`/products/${product.slug || product.productId}`}
       />
       <div className="container mx-auto px-4 py-8">
-        {/* Back Button */}
-        <Button
-          variant="ghost"
-          onClick={() => setLocation("/products")}
-          className="mb-6"
-        >
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          {t('productDetail.back_to_products')}
-        </Button>
+        {/* Breadcrumb — mirrors the BreadcrumbList the server emits for this URL */}
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+            <li>
+              <Link href="/" className="hover:text-primary hover:underline">Home</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/products" className="hover:text-primary hover:underline">{t('nav.products', 'Products')}</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="max-w-[22rem] truncate text-foreground">
+              {product.name || product.partNumber}
+            </li>
+          </ol>
+        </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Product Info */}
@@ -245,7 +252,7 @@ export default function ProductDetail() {
 
                 {/* Product Description */}
                 <div className="mb-6">
-                  <h3 className="text-lg font-semibold mb-2">{t('productDetail.product_description')}</h3>
+                  <h2 className="text-lg font-semibold mb-2">{t('productDetail.product_description')}</h2>
                   <p className="text-muted-foreground leading-relaxed">
                     {product.description || t('productDetail.no_description')}
                   </p>
@@ -253,7 +260,7 @@ export default function ProductDetail() {
 
                 {/* Technical Specifications */}
                 <div>
-                  <h3 className="text-lg font-semibold mb-4">{t('productDetail.technical_specs')}</h3>
+                  <h2 className="text-lg font-semibold mb-4">{t('productDetail.technical_specs')}</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {hasCatalogValue(product.manufacturerPartNumber) && (
                       <div className="flex justify-between gap-4 p-3 bg-gray-50 rounded">
@@ -374,10 +381,6 @@ export default function ProductDetail() {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">{t('productDetail.brand')}:</span>
                       <span className="font-medium">{product.brand}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">{t('productDetail.status')}:</span>
-                      <Badge variant="outline">{product.status}</Badge>
                     </div>
                   </div>
                 </div>
