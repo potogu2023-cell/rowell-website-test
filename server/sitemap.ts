@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { getDb, getPool } from "./db";
-import { products, resources } from "../drizzle/schema";
+import { products, resources, articles } from "../drizzle/schema";
 import { and, eq, isNotNull } from "drizzle-orm";
 import { SPE_MATRIX_SERIES, slugifyMatrixSeries } from "../shared/speMatrixData";
 
@@ -36,6 +36,7 @@ export const STATIC_PAGES: SitemapPage[] = [
   { path: "/categories/hplc-fittings-tubing", priority: 0.8, changefreq: "weekly" },
   { path: "/about", priority: 0.8, changefreq: "weekly" },
   { path: "/resources", priority: 0.8, changefreq: "weekly" },
+  { path: "/learning", priority: 0.8, changefreq: "weekly" },
   { path: "/catalogues", priority: 0.8, changefreq: "monthly" },
   { path: "/guides/c18-spe-cartridge-selection", priority: 0.8, changefreq: "monthly" },
   { path: "/usp-standards", priority: 0.8, changefreq: "weekly" },
@@ -155,6 +156,12 @@ export async function generateColumnsSitemap(_req: Request, res: Response): Prom
   }
 }
 
+/**
+ * Slugs already owned by other `/learning/*` routes. An article slug that
+ * collides with one of these would shadow the route, so it is left out.
+ */
+const RESERVED_LEARNING_SLUGS = new Set(["literature", "authors"]);
+
 export async function generateResourcesSitemap(_req: Request, res: Response): Promise<void> {
   try {
     const db = await getDb();
@@ -170,8 +177,22 @@ export async function generateResourcesSitemap(_req: Request, res: Response): Pr
         `${BASE_URL}/resources/${encodeURIComponent(row.slug)}`,
         isoDate(row.updatedAt ?? row.publishedAt, generatedAt),
       ));
-    sendXml(res, renderUrlset(entries));
-    console.log(`[Sitemap] resources volume generated entries=${entries.length}`);
+
+    // Learning Center articles serve at /learning/:slug but were absent from
+    // every sitemap, so several hundred published guides were discoverable only
+    // through paginated lists and internal links.
+    const articleRows = await db
+      .select({ slug: articles.slug, publishedAt: articles.publishedDate, updatedAt: articles.updatedAt })
+      .from(articles);
+    const articleEntries = articleRows
+      .filter((row) => !!row.slug && !RESERVED_LEARNING_SLUGS.has(row.slug))
+      .map((row) => urlEntry(
+        `${BASE_URL}/learning/${encodeURIComponent(row.slug)}`,
+        isoDate(row.updatedAt ?? row.publishedAt, generatedAt),
+      ));
+
+    sendXml(res, renderUrlset([...entries, ...articleEntries]));
+    console.log(`[Sitemap] resources volume generated resources=${entries.length} learning=${articleEntries.length}`);
   } catch (error) {
     console.error("[Sitemap] resources volume failed:", error);
     res.status(500).send("Error generating resources sitemap");
