@@ -138,8 +138,22 @@ export async function importWeeklyResources(): Promise<ImportSummary> {
   return summary;
 }
 
+// Bundler-safe CLI detection.
+//
+// In the production build esbuild inlines this module into dist/index.js, so
+// `import.meta.url` resolves to the server entry point and therefore equals
+// process.argv[1] while the web server is running. Comparing the two alone made
+// the branch below fire on every boot and terminate the process with exit code
+// 0 right after the startup import, which failed every deploy with
+// "Application exited early". Requiring the invoked file to actually be this
+// importer keeps `tsx server/weekly-resources-importer.ts` working while never
+// running inside the bundled server.
 const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : "";
-if (invokedPath === __filename) {
+const invokedName = path.basename(invokedPath);
+const isDirectInvocation =
+  invokedPath === __filename && invokedName.includes("weekly-resources-importer");
+
+if (isDirectInvocation) {
   importWeeklyResources()
     .then(() => process.exit(0))
     .catch((error) => {
