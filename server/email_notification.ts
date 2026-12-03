@@ -317,3 +317,89 @@ export async function sendSeoTechnicalHealthAlert(data: {
     return { success: false, error: "Email delivery failed" };
   }
 }
+
+
+/**
+ * Weekly catalogue-health digest for the SEO autopilot.
+ *
+ * Carries counts and finding codes only. No page copy, no customer data and no
+ * search-console metrics are included, so the message is safe on a shared inbox.
+ */
+export async function sendSeoAutopilotDigest(data: {
+  runId: number;
+  findings: number;
+  high: number;
+  fixed: number;
+  inventory?: Record<string, any>;
+  topCodes: Array<{ code: string; severity: string; total: number }>;
+}): Promise<{ success: boolean; error?: string }> {
+  const mailer = createAdminTransporter();
+  if (!mailer) {
+    console.error("[Email] SEO autopilot digest is not configured");
+    return { success: false, error: "Email service is not configured" };
+  }
+
+  const inventory = data.inventory?.inventory ?? {};
+  const rows = data.topCodes
+    .map(
+      (entry) =>
+        `<tr><td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.code)}</td>` +
+        `<td style="padding:6px 10px;border-bottom:1px solid #e5e7eb">${escapeHtml(entry.severity)}</td>` +
+        `<td style="padding:6px 10px;border-bottom:1px solid #e5e7eb;text-align:right">${entry.total}</td></tr>`,
+    )
+    .join("");
+
+  const subject = `[ROWELL Website] SEO autopilot run ${data.runId}: ${data.high} high-priority findings`;
+  const text = [
+    `SEO autopilot completed run ${data.runId}.`,
+    `Indexable inventory: ${inventory.products ?? "?"} products, ${inventory.categories ?? "?"} categories, ${inventory.articles ?? "?"} articles.`,
+    `Findings: ${data.findings} total, ${data.high} high priority. Deterministic fixes applied: ${data.fixed}.`,
+    data.topCodes.length > 0
+      ? `Open finding codes: ${data.topCodes.map((entry) => `${entry.code} (${entry.total})`).join(", ")}.`
+      : "No open findings were recorded for this run.",
+    "Review the findings in the administrator console before changing product facts, URLs, or published copy.",
+  ].join("\n");
+
+  try {
+    const recipients = expectedOperationsRecipients();
+    const info = await mailer.transporter.sendMail({
+      from: adminSenderAddress(mailer.config),
+      to: PRIMARY_INQUIRY_RECIPIENT,
+      cc:
+        BACKUP_INQUIRY_RECIPIENT && BACKUP_INQUIRY_RECIPIENT !== PRIMARY_INQUIRY_RECIPIENT
+          ? BACKUP_INQUIRY_RECIPIENT
+          : undefined,
+      subject,
+      text,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#0f172a">
+          <h2 style="margin-bottom:4px">SEO autopilot report</h2>
+          <p style="color:#6b7280;margin-top:0">Run ${data.runId}</p>
+          <p><strong>Inventory:</strong> ${Number(inventory.products ?? 0)} products,
+             ${Number(inventory.categories ?? 0)} categories, ${Number(inventory.articles ?? 0)} articles.</p>
+          <p><strong>Findings:</strong> ${data.findings} total, ${data.high} high priority.
+             <strong>Fixes applied:</strong> ${data.fixed}.</p>
+          ${rows ? `<table style="border-collapse:collapse;width:100%;font-size:13px">
+            <thead><tr>
+              <th style="text-align:left;padding:6px 10px;border-bottom:1px solid #d1d5db">Code</th>
+              <th style="text-align:left;padding:6px 10px;border-bottom:1px solid #d1d5db">Severity</th>
+              <th style="text-align:right;padding:6px 10px;border-bottom:1px solid #d1d5db">Open</th>
+            </tr></thead><tbody>${rows}</tbody></table>` : "<p>No open findings for this run.</p>"}
+          <p style="color:#6b7280;font-size:12px;margin-top:24px">
+            This report contains catalogue metadata counts only. It excludes customer data, credentials,
+            page copy and search-performance metrics.
+          </p>
+        </div>`,
+    });
+
+    if (!acceptedAllRecipients(info, recipients)) {
+      console.error("[Email] SEO autopilot digest was not accepted for every configured operations recipient");
+      return { success: false, error: "Email delivery was rejected for one or more operations recipients" };
+    }
+    console.log("[Email] SEO autopilot digest accepted by SMTP for all configured operations recipients");
+    return { success: true };
+  } catch {
+    console.error("[Email] Failed to send SEO autopilot digest");
+    return { success: false, error: "Email delivery failed" };
+  }
+}

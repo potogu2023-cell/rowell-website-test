@@ -210,6 +210,16 @@ app.use("/api/learning-center", learningCenterRestRouter);
     console.error('[SeoMonitoring] Worker could not start');
   }
 
+  // Catalogue-health autopilot: audits the indexable surface on a persisted cadence
+  // and applies only deterministic, reversible metadata repairs. Disable with
+  // SEO_AUTOPILOT_ENABLED=false; disable writes alone with SEO_AUTOPILOT_APPLY_FIXES=false.
+  try {
+    const { startSeoAutopilotWorker } = await import('../seo-autopilot/worker');
+    startSeoAutopilotWorker();
+  } catch {
+    console.error('[SeoAutopilot] Worker could not start');
+  }
+
   // Importing content during every production restart can silently overwrite
   // reviewed articles. Keep this exceptional maintenance operation opt-in only.
   if (process.env.RUN_STARTUP_ARTICLE_IMPORT === 'true') {

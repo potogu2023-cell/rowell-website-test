@@ -117,6 +117,47 @@ async function ensureSeoDraftPipelineTables(db: any) {
   `);
 }
 
+async function ensureSeoAutopilotTables(db: any) {
+  // The autopilot stores catalogue-health findings only. It never stores page
+  // copy, customer records, credentials, or search-performance metrics.
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS seo_autopilot_runs (
+      id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      status ENUM('running','completed','failed') NOT NULL DEFAULT 'running',
+      url_count INT NOT NULL DEFAULT 0,
+      indexable_count INT NOT NULL DEFAULT 0,
+      finding_count INT NOT NULL DEFAULT 0,
+      high_count INT NOT NULL DEFAULT 0,
+      fixed_count INT NOT NULL DEFAULT 0,
+      report_sent TINYINT NOT NULL DEFAULT 0,
+      blocked_reason_code VARCHAR(64) NULL,
+      summary_json JSON NULL,
+      started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      completed_at TIMESTAMP NULL,
+      KEY idx_seo_autopilot_runs_started_at (started_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `);
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS seo_autopilot_findings (
+      id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      run_id INT NOT NULL,
+      scope ENUM('product','category','article','site') NOT NULL,
+      target_key VARCHAR(191) NOT NULL,
+      url VARCHAR(500) NULL,
+      code VARCHAR(64) NOT NULL,
+      severity ENUM('high','medium','low') NOT NULL,
+      detail VARCHAR(500) NULL,
+      status ENUM('open','fixed','ignored') NOT NULL DEFAULT 'open',
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      KEY idx_seo_autopilot_findings_run_id (run_id),
+      KEY idx_seo_autopilot_findings_code_status (code, status),
+      KEY idx_seo_autopilot_findings_severity (severity, status),
+      CONSTRAINT fk_seo_autopilot_findings_run FOREIGN KEY (run_id)
+        REFERENCES seo_autopilot_runs(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `);
+}
+
 async function ensureInquiryNotificationEventTable(db: any) {
   // No message body, contact information, SMTP response, or token is stored here.
   await db.execute(`
@@ -166,7 +207,8 @@ export async function migrateDatabase() {
       await ensureInquiryNotificationEventTable(db);
       await ensureSeoMonitoringTables(db);
       await ensureSeoDraftPipelineTables(db);
-      console.log('[Migration] ✓ Ensured administrator access, notification, monitoring, and SEO draft tables');
+      await ensureSeoAutopilotTables(db);
+      console.log('[Migration] ✓ Ensured administrator access, notification, monitoring, SEO draft, and autopilot tables');
       return;
     }
 
@@ -218,6 +260,7 @@ export async function migrateDatabase() {
     await ensureInquiryNotificationEventTable(db);
     await ensureSeoMonitoringTables(db);
     await ensureSeoDraftPipelineTables(db);
+    await ensureSeoAutopilotTables(db);
     console.log('[Migration] ✓ Ensured administrator access, notification, monitoring, and SEO draft tables');
     console.log('[Migration] ✅ Database migration completed successfully!');
   } catch {
