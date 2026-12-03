@@ -127,6 +127,57 @@ function enforceSingleCanonical(template: string, fallbackPath: string): string 
 }
 
 /**
+ * Languages ROWELL publishes. English keeps the clean path; every other
+ * language is addressed with `?lng=<code>` so that a single URL always renders
+ * exactly one language and can be indexed on its own.
+ */
+const SEO_LANGUAGES = ["en", "zh", "ru", "ja", "es", "pt", "ar", "ko"] as const;
+const RTL_LANGUAGES = new Set(["ar"]);
+
+function alternateUrl(path: string, code: string): string {
+  return code === "en"
+    ? `${SITE_URL}${path}`
+    : `${SITE_URL}${path}?lng=${code}`;
+}
+
+/**
+ * Publishes the language variants of the current document: one self-referential
+ * canonical per language, a full hreflang cluster and an x-default pointing at
+ * English. Without this, the same address returned different languages to
+ * different visitors and no language version could rank on its own.
+ */
+function applyLanguageAlternates(template: string, requestPath: string, search: string): string {
+  const path = normalizeCanonicalPath(requestPath);
+  const requested = new URLSearchParams(search || "").get("lng")?.trim().toLowerCase() ?? "";
+  const language = (SEO_LANGUAGES as readonly string[]).includes(requested) ? requested : "en";
+  const canonical = alternateUrl(path, language);
+
+  const alternates = SEO_LANGUAGES
+    .map((code) => `<link rel="alternate" hreflang="${code}" href="${alternateUrl(path, code)}" />`)
+    .join("\n");
+
+  let result = template.replace(
+    /<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/gi,
+    `<link rel="canonical" href="${canonical}" />`,
+  );
+
+  // Rebuild rather than append so repeated renders can never stack clusters.
+  result = result.replace(/\s*<link\b(?=[^>]*\bhreflang\s*=)[^>]*>\s*/gi, "\n");
+  result = result.replace(
+    /(<link rel="canonical"[^>]*>)/i,
+    `$1\n${alternates}\n<link rel="alternate" hreflang="x-default" href="${alternateUrl(path, "en")}" />`,
+  );
+
+  result = result.replace(/<html\b([^>]*)>/i, (_match, attributes: string) => {
+    const cleaned = attributes.replace(/\s(?:lang|dir)\s*=\s*["'][^"']*["']/gi, "");
+    const direction = RTL_LANGUAGES.has(language) ? ' dir="rtl"' : "";
+    return `<html${cleaned} lang="${language}"${direction}>`;
+  });
+
+  return result;
+}
+
+/**
  * Inject SEO meta tags into HTML template for article pages
  */
 async function injectArticleSeoMetaTags(template: string, req: any, overridePath?: string): Promise<string> {
@@ -1314,7 +1365,25 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
     }
   }
 
-  return enforceSingleCanonical(rendered, effectivePath);
+  let finalHtml = enforceSingleCanonical(rendered, effectivePath);
+
+  // Every indexable document declares its language cluster and its own
+  // language-specific canonical, so translations never compete as duplicates.
+  const search = typeof req?.originalUrl === "string"
+    ? (req.originalUrl.split("?")[1] ?? "")
+    : "";
+  finalHtml = applyLanguageAlternates(finalHtml, effectivePath, search);
+
+  // Reference-standard detail pages are one-line database records. They stay
+  // reachable for visitors and imports but no longer consume crawl budget.
+  if (effectivePath.startsWith("/standards/product/")) {
+    finalHtml = finalHtml.replace(
+      /(<head[^>]*>)/i,
+      `$1\n<meta name="robots" content="noindex, follow" />`,
+    );
+  }
+
+  return finalHtml;
 }
 
 export async function setupVite(app: Express, server: Server) {

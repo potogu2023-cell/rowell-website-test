@@ -1,0 +1,78 @@
+/* Mobile layout guards.
+ *
+ * The desktop layout is untouched. Below the desktop breakpoint these rules stop
+ * long product names, wide specification tables and oversized hero typography
+ * from pushing the page wider than the viewport, which previously forced a
+ * horizontal scroll on phones and clipped content on the right edge.
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 1023px) {
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: 1.875rem !important;
+    line-height: 1.22 !important;
+  }
+
+  h2 {
+    font-size: 1.45rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .text-5xl,
+  .text-4xl {
+    font-size: 1.875rem !important;
+    line-height: 1.22 !important;
+  }
+
+  .text-3xl {
+    font-size: 1.45rem !important;
+    line-height: 1.3 !important;
+  }
+
+  p,
+  li,
+  td,
+  th {
+    overflow-wrap: anywhere;
+  }
+
+  /* Wide specification tables scroll inside their own box instead of stretching
+     the whole document. */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

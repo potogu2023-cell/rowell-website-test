@@ -55,7 +55,10 @@ i18n
     debug: false,
     interpolation: { escapeValue: false },
     detection: {
-      order: ['querystring', 'localStorage', 'navigator', 'htmlTag'],
+      // The URL is the single source of truth for crawlers: one address must
+      // never render two different languages. Browser locale is therefore not
+      // consulted. ?lng= wins, then an explicit earlier choice on this device.
+      order: ['querystring', 'localStorage', 'htmlTag'],
       caches: ['localStorage'],
       lookupQuerystring: 'lng',
     },

@@ -1,77 +1,96 @@
+import { useState } from "react";
 import { Link } from "wouter";
+import { Menu, X } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useTranslation } from 'react-i18next';
 
+type NavItem = {
+  href: string;
+  labelKey: string | null;
+  fallback: string;
+};
+
+const navItems: NavItem[] = [
+  { href: "/", labelKey: "nav.home", fallback: "Home" },
+  { href: "/about", labelKey: "nav.about", fallback: "About Us" },
+  { href: "/products", labelKey: "nav.products", fallback: "Products" },
+  { href: "/standards", labelKey: "standards.nav_label", fallback: "Reference Standards" },
+  { href: "/usp-standards", labelKey: "nav.usp_standards", fallback: "USP Standards" },
+  { href: "/learning", labelKey: null, fallback: "Learning Center" },
+  { href: "/catalogues", labelKey: null, fallback: "Catalogues" },
+  { href: "/contact", labelKey: "nav.contact", fallback: "Contact" },
+];
+
 export default function Navbar() {
   const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+
+  const label = (item: NavItem) =>
+    item.labelKey ? t(item.labelKey, { defaultValue: item.fallback }) : item.fallback;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="container flex h-16 items-center justify-between">
-        {/* Logo */}
+      <nav className="container flex h-16 items-center justify-between gap-3">
         <Link href="/">
-          <a className="flex items-center space-x-3">
-            <img 
-              src="/rowell-logo.png" 
-              alt="ROWELL" 
-              className="h-10 w-auto"
-            />
-            <span className="text-sm text-muted-foreground hidden sm:inline">
+          <a
+            className="flex shrink-0 items-center gap-3"
+            onClick={() => setOpen(false)}
+            aria-label="ROWELL home"
+          >
+            <img src="/rowell-logo.png" alt="ROWELL" className="h-10 w-auto" />
+            <span className="hidden text-sm text-muted-foreground sm:inline">
               HPLC Solutions
             </span>
           </a>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-4">
+        {/* Desktop navigation: only expands where every item fits on one line. */}
+        <div className="hidden items-center gap-1 lg:flex">
+          <div className="flex items-center gap-3 xl:gap-4">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href}>
+                <a className="whitespace-nowrap text-[13px] font-medium text-muted-foreground transition-colors hover:text-primary">
+                  {label(item)}
+                </a>
+              </Link>
+            ))}
+          </div>
+          <div className="ml-2 shrink-0">
+            <LanguageSwitcher />
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <LanguageSwitcher />
-          <Link href="/">
-            <a className="text-sm font-medium text-foreground hover:text-primary transition-colors">
-              {t('nav.home')}
-            </a>
-          </Link>
-          <Link href="/about">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              {t('nav.about')}
-            </a>
-          </Link>
-          <Link href="/products">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              {t('nav.products')}
-            </a>
-          </Link>
-          <Link href="/standards">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              {t('standards.nav_label')}
-            </a>
-          </Link>
-          <Link href="/usp-standards">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              {t('nav.usp_standards')}
-            </a>
-          </Link>
-          <Link href="/learning">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              Learning Center
-            </a>
-          </Link>
-          <Link href="/catalogues">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              Download Catalogues
-            </a>
-          </Link>
-          <Link href="/products">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              {t('nav.catalog', 'Product Catalog')}
-            </a>
-          </Link>
-          <Link href="/contact">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-              {t('nav.contact')}
-            </a>
-          </Link>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border text-foreground"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </nav>
+
+      {open && (
+        <div id="mobile-navigation" className="border-t bg-background lg:hidden">
+          <div className="container flex flex-col py-2">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href}>
+                <a
+                  className="block rounded-md px-2 py-3 text-base font-medium text-foreground hover:bg-muted"
+                  onClick={() => setOpen(false)}
+                >
+                  {label(item)}
+                </a>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

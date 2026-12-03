@@ -7,6 +7,7 @@ import superjson from "superjson";
 import App from "./App";
 import { getLoginUrl } from "./const";
 import "./index.css";
+import "./seo-mobile-fixes.css";
 import i18n from "./i18n/config"; // Initialize i18n
 
 // Ensure i18n is initialized before rendering

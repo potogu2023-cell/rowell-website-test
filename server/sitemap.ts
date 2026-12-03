@@ -52,10 +52,6 @@ const VOLUMES = [
   { path: "/sitemaps/columns.xml", kind: "columns" as const },
   { path: "/sitemaps/matrix.xml", kind: "matrix" as const },
   { path: "/sitemaps/resources.xml", kind: "resources" as const },
-  { path: "/sitemaps/standards-1.xml", kind: "standards" as const, volume: 1 },
-  { path: "/sitemaps/standards-2.xml", kind: "standards" as const, volume: 2 },
-  { path: "/sitemaps/standards-3.xml", kind: "standards" as const, volume: 3 },
-  { path: "/sitemaps/standards-4.xml", kind: "standards" as const, volume: 4 },
 ];
 
 function xmlEscape(value: string): string {
@@ -192,26 +188,16 @@ export function generateMatrixSitemap(_req: Request, res: Response): void {
   console.log(`[Sitemap] matrix volume generated entries=${entries.length}`);
 }
 
-export async function generateStandardsSitemap(req: Request, res: Response): Promise<void> {
-  try {
-    const volume = Number(req.params.volume);
-    if (!Number.isInteger(volume) || volume < 1 || volume > 4) return void res.status(404).send("Not found");
-    const pool = await getPool();
-    if (!pool) return void res.status(500).send("Database not available");
-    const generatedAt = new Date();
-    const total = await getActiveStandardCount(pool);
-    const offset = (volume - 1) * STANDARD_VOLUME_SIZE;
-    const rows = await getStandardVolume(pool, offset);
-    const entries = rows.map((row) => urlEntry(
-      `${BASE_URL}/standards/product/${encodeURIComponent(row.slug)}`,
-      generatedAt.toISOString(),
-    ));
-    sendXml(res, renderUrlset(entries));
-    console.log(`[Sitemap] standards volume generated volume=${volume} offset=${offset} entries=${entries.length} activeTotal=${total}`);
-  } catch (error) {
-    console.error("[Sitemap] standards volume failed:", error);
-    res.status(500).send("Error generating standards sitemap");
-  }
+/**
+ * Retired volume.
+ *
+ * The reference-standard detail pages are thin, near-duplicate database rows.
+ * Keeping ~20,000 of them in the index diluted crawl budget for the pages that
+ * can rank. The route stays registered and answers 410 Gone so search engines
+ * drop the retired URLs quickly instead of retrying a 404 indefinitely.
+ */
+export async function generateStandardsSitemap(_req: Request, res: Response): Promise<void> {
+  res.status(410).type("text/plain").send("Gone: the reference-standard sitemap volume was retired.");
 }
 
 // Backwards-compatible alias: existing crawlers using /sitemap.xml receive the index.
