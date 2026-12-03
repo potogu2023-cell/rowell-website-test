@@ -24,11 +24,14 @@ body {
     padding-right: 1rem;
   }
 
+  /* Prevent media from forcing the document wider than the viewport. Note:
+     this stylesheet is unlayered, so it outranks every Tailwind utility
+     regardless of specificity. Never set `height` here — doing so overrides
+     utilities such as `h-10` and blew the header logo up to 240px. */
   img,
   video,
   iframe {
     max-width: 100%;
-    height: auto;
   }
 }
 
