@@ -28,10 +28,17 @@ export default function RelatedProducts({ productId, limit = 6 }: RelatedProduct
   const viewDetailsLabel = t('inquiry.view_details', { defaultValue: 'View Details' });
   const browseAllLabel = t('home.browse_all', { defaultValue: 'Browse All Products' });
 
-  const { data: relatedProducts, isLoading } = trpc.products.getRelated.useQuery({
-    productId,
-    limit,
-  });
+  // The parent renders this before the product record has resolved, so productId
+  // can still be empty on the first paint. Without this guard the query fires
+  // with a null id, the server rejects it with 400, and the console fills with a
+  // failed request on every product page view.
+  const { data: relatedProducts, isLoading } = trpc.products.getRelated.useQuery(
+    {
+      productId,
+      limit,
+    },
+    { enabled: Boolean(productId) },
+  );
 
   if (isLoading) {
     return (
