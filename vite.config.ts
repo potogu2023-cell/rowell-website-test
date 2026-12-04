@@ -6,6 +6,26 @@ import { defineConfig } from "vite";
 
 const plugins = [react(), tailwindcss()];
 
+/**
+ * Keep the always-needed third-party code in its own long-lived chunks.
+ *
+ * Every route is already lazy, but the shared dependencies that the shell needs
+ * on every page landed in the entry chunk, so each content deploy produced a new
+ * 584 KB entry and repeat visitors re-downloaded React for a one-line article
+ * change. Only the families the shell always pulls in are grouped here: grouping
+ * anything broader (all of @radix-ui, all icons) would defeat the per-route
+ * splitting and make the first load larger, not smaller.
+ */
+function manualChunks(id: string): string | undefined {
+  if (!id.includes("node_modules")) return undefined;
+  const p = id.replace(/\\/g, "/");
+  if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(p)) return "react";
+  if (/node_modules\/(i18next|react-i18next|i18next-browser-languagedetector)\//.test(p)) return "i18n";
+  if (/node_modules\/(@tanstack|@trpc|superjson)\//.test(p)) return "data";
+  return undefined;
+}
+
+
 export default defineConfig({
   plugins,
   resolve: {
@@ -27,6 +47,7 @@ export default defineConfig({
         entryFileNames: `assets/[name]-[hash].js`,
         chunkFileNames: `assets/[name]-[hash].js`,
         assetFileNames: `assets/[name]-[hash].[ext]`,
+        manualChunks,
       },
     },
   },
