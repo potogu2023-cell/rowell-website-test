@@ -116,19 +116,22 @@ export const cart = mysqlTable("cart", {
 	updatedAt: timestamp({ mode: 'string' }).defaultNow().onUpdateNow().notNull(),
 });
 
+// The live table uses snake_case column names. They must be declared
+// explicitly: drizzle's implicit naming would emit `parentId`, `isVisible`
+// and friends, and every category query would fail with ER_BAD_FIELD_ERROR.
 export const categories = mysqlTable("categories", {
 	id: int().autoincrement().notNull(),
-	name: varchar({ length: 100 }).notNull(),
-	nameEn: varchar({ length: 100 }),
-	slug: varchar({ length: 100 }).notNull(),
-	parentId: int(),
+	name: varchar({ length: 255 }).notNull(),
+	nameEn: varchar('name_en', { length: 255 }),
+	slug: varchar({ length: 255 }).notNull(),
+	parentId: int('parent_id'),
 	level: int().default(1).notNull(),
-	displayOrder: int().default(0),
-	isVisible: int().default(1).notNull(),
+	displayOrder: int('display_order').default(0),
+	isVisible: int('is_visible').default(1).notNull(),
 	description: text(),
-	icon: varchar({ length: 255 }),
-	createdAt: timestamp({ mode: 'string' }).default('CURRENT_TIMESTAMP').notNull(),
-	updatedAt: timestamp({ mode: 'string' }).defaultNow().onUpdateNow().notNull(),
+	icon: varchar({ length: 500 }),
+	createdAt: timestamp('created_at', { mode: 'string' }).default('CURRENT_TIMESTAMP').notNull(),
+	updatedAt: timestamp('updated_at', { mode: 'string' }).defaultNow().onUpdateNow().notNull(),
 },
 (table) => [
 	index("categories_slug_unique").on(table.slug),
