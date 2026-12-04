@@ -54,6 +54,15 @@ i18n
     fallbackLng: 'en',
     debug: false,
     interpolation: { escapeValue: false },
+    react: {
+      // react-i18next subscribes to "languageChanged" only. Locale files arrive
+      // later than the first render, through addResourceBundle below, which
+      // emits "added" on the resource store and nothing else, so anything
+      // already mounted kept the English fallback: a ?lng=zh visitor got a
+      // Chinese headline above an English navbar. Listening to the store makes
+      // those components re-render once the bundle lands.
+      bindI18nStore: 'added',
+    },
     detection: {
       // The URL is the single source of truth for crawlers: one address must
       // never render two different languages. Browser locale is therefore not
