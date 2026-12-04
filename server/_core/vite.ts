@@ -17,6 +17,7 @@ import { getSpeMatrixSeries } from "../../shared/speMatrixData";
 import { renderMarkdownToHtml } from "./markdown-ssr";
 import { prepareArticleMarkdown } from "../../shared/articleContent";
 import { getArticleInternalLinks, getCategoryInternalLinks } from "../internal-links";
+import { cachedLookup } from "./ssr-cache";
 
 const SITE_URL = ROWELL_CANONICAL_ORIGIN;
 
@@ -511,31 +512,30 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
   }
 
   try {
-    const db = await getDb();
-    if (!db) {
-      throw new SsrDependencyUnavailableError();
-    }
+    // The route-status check has already confirmed this URL maps to an active
+    // record, so this lookup only fetches the row used for meta tags. Caching it
+    // removes the last round trip from a warm product page render, and the slug
+    // and part-number match are resolved in a single query rather than two.
+    const result = await cachedLookup(
+      `product-row:${slug}`,
+      async () => {
+        const db = await getDb();
+        if (!db) {
+          throw new SsrDependencyUnavailableError();
+        }
 
-    // Primary query: by slug field
-    let result = await db
-      .select()
-      .from(products)
-      .where(and(eq(products.slug, slug), eq(products.status, 'active')))
-      .limit(1);
+        const rows = await db
+          .select()
+          .from(products)
+          .where(and(or(eq(products.slug, slug), eq(products.partNumber, slug)), eq(products.status, 'active')))
+          .limit(2);
 
-    // P1 FIX: Fallback query by partNumber if slug lookup fails
-    // This handles cases where Google indexed old URLs like /products/92325
-    // but the database slug is daicel-92325
-    if (result.length === 0) {
-      result = await db
-        .select()
-        .from(products)
-        .where(and(eq(products.partNumber, slug), eq(products.status, 'active')))
-        .limit(1);
-      if (result.length > 0) {
-        console.log(`[SEO] Slug '${slug}' not found, matched by partNumber fallback`);
-      }
-    }
+        // Prefer an exact slug match; the part-number form is the legacy URL.
+        const exact = rows.find((row) => row.slug === slug) ?? rows[0];
+        return exact ? [exact] : [];
+      },
+      { cacheable: (rows) => rows.length > 0 },
+    );
 
     if (result.length === 0) {
       // The route-status query should already have returned a 404/410 before
@@ -1043,6 +1043,17 @@ function isIndexablePublicSpaRoute(requestPath: string): boolean {
 }
 
 async function getDynamicRouteStatus(requestPath: string): Promise<DynamicRouteStatus> {
+  // The answer for a given path only changes when the catalogue changes, so it
+  // is cached for one TTL window. "unavailable" is never cached: a database
+  // outage must not be remembered as a 404.
+  return cachedLookup(
+    `route:${requestPath}`,
+    () => resolveDynamicRouteStatus(requestPath),
+    { cacheable: (status) => status !== "unavailable" },
+  );
+}
+
+async function resolveDynamicRouteStatus(requestPath: string): Promise<DynamicRouteStatus> {
   const matrixSeriesSlug = extractMatrixSeriesSlug(requestPath);
   if (matrixSeriesSlug) return getSpeMatrixSeries(matrixSeriesSlug) ? "active" : "missing";
   const productSlug = extractProductSlugFromPath(requestPath);
@@ -1059,21 +1070,18 @@ async function getDynamicRouteStatus(requestPath: string): Promise<DynamicRouteS
     if (!db) return "unavailable";
 
     if (productSlug) {
-      let records = await db.select({ id: products.id, status: products.status })
+      // Slug and part number are checked in one round trip: the previous
+      // sequential fallback doubled the cost of every miss for no benefit.
+      const records = await db.select({ id: products.id, slug: products.slug, status: products.status })
         .from(products)
-        .where(eq(products.slug, productSlug))
-        .limit(1);
-      if (records.length === 0) {
-        records = await db.select({ id: products.id, status: products.status })
-          .from(products)
-          .where(eq(products.partNumber, productSlug))
-          .limit(1);
-      }
+        .where(or(eq(products.slug, productSlug), eq(products.partNumber, productSlug)))
+        .limit(2);
       if (records.length === 0) return "missing";
+      const exact = records.find((row) => row.slug === productSlug) ?? records[0];
       // Product detail URLs are only public for active catalog records. Treat
       // paused or removed records as not found rather than returning a 200 SPA
       // shell or a crawlable soft-404 substitute.
-      return records[0].status === "active" ? "active" : "missing";
+      return exact.status === "active" ? "active" : "missing";
     }
 
     if (standardsProductSlug) {
@@ -1170,14 +1178,24 @@ async function redirectLegacyProductUrl(req: any, res: any, next: () => void): P
   if (!match) return next();
 
   try {
-    const db = await getDb();
-    if (!db) return next();
     const legacyKey = decodeURIComponent(match[1]);
-    const productRecord = await db.select({ slug: products.slug, status: products.status })
-      .from(products)
-      .where(or(eq(products.partNumber, legacyKey), eq(products.productId, legacyKey)))
-      .limit(1);
-    const product = productRecord[0];
+    // Legacy part-number URLs are redirected to the slug form, so most requests
+    // for a slug URL miss here. Caching the miss keeps that check off the
+    // database for repeat traffic instead of costing a round trip every time.
+    const product = await cachedLookup<{ slug: string | null; status: string | null } | false | undefined>(
+      `legacy-product:${legacyKey}`,
+      async () => {
+        const db = await getDb();
+        // undefined is not cached, so a transient outage is retried next request.
+        if (!db) return undefined;
+        const productRecord = await db.select({ slug: products.slug, status: products.status })
+          .from(products)
+          .where(or(eq(products.partNumber, legacyKey), eq(products.productId, legacyKey)))
+          .limit(1);
+        return productRecord[0] ?? false;
+      },
+      { cacheable: (value) => value !== undefined },
+    );
     if (!product || product.status !== "active" || !product.slug || product.slug === legacyKey) {
       return next();
     }
