@@ -37,7 +37,14 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             aria-label="ROWELL home"
           >
-            <img src="/rowell-logo.png" alt="ROWELL" className="h-10 w-auto" />
+            <img
+              src="/images/rowell-logo-160.webp"
+              alt="ROWELL"
+              width={160}
+              height={160}
+              className="h-10 w-10"
+              fetchPriority="high"
+            />
             <span className="hidden text-sm text-muted-foreground sm:inline">
               HPLC Solutions
             </span>

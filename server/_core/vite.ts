@@ -231,7 +231,7 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
     const fullUrl = `${SITE_URL}${canonicalPath}`;
 
     const SITE_TITLE = "ROWELL";
-    const SITE_LOGO = "https://www.rowellhplc.com/logo.png";
+    const SITE_LOGO = `${SITE_URL}/images/rowell-logo-1024.webp`;
     const title = article.title || SITE_TITLE;
     const description = article.excerpt || "";
     const image = SITE_LOGO;
@@ -1329,7 +1329,7 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string): str
       "@type": "Organization",
       "name": "ROWELL",
       "url": SITE_URL,
-      "logo": { "@type": "ImageObject", "url": `${SITE_URL}/logo.png` }
+      "logo": { "@type": "ImageObject", "url": `${SITE_URL}/images/rowell-logo-1024.webp` }
     }
   };
   const metaTags = `
@@ -1655,7 +1655,22 @@ export function serveStatic(app: Express) {
 
   // Do not let express.static serve index.html for `/` before the SSR/SEO
   // middleware below has a chance to inject route-specific metadata.
-  app.use(express.static(distPath, { index: false }));
+  // Everything Vite emits under /assets/ carries a content hash in its name, so
+  // it can be cached for a year. Unhashed images get a week. `index.html` keeps
+  // the default revalidation, because it points at the new hashes after a deploy.
+  app.use(
+    express.static(distPath, {
+      index: false,
+      setHeaders(res, filePath) {
+        const normalized = filePath.replace(/\\/g, "/");
+        if (normalized.includes("/assets/")) {
+          res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        } else if (normalized.includes("/images/")) {
+          res.setHeader("Cache-Control", "public, max-age=604800");
+        }
+      },
+    }),
+  );
 
   // ── PRODUCTION SSR: Serve index.html with dynamic meta tag injection ──
   // This is the KEY fix for Soft 404 problem in Google Search Console.
