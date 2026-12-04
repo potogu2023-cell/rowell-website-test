@@ -11,7 +11,8 @@ export interface CatalogueDownload {
 
 /**
  * Customer-facing ROWELL Catalogue Master v2.0 files.
- * PDF bytes are kept on CDN storage rather than in the application repository.
+ * PDF bytes are served from the site itself (/downloads) so the download
+ * attribute works and no third-party CDN has to stay reachable.
  */
 export const CATALOGUE_RELEASE = {
   name: "ROWELL Catalogue Master v2.0",
@@ -27,9 +28,9 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Portfolio overview across HPLC/UHPLC, GC, and SPE consumables.",
     fileName: "ROWELL_00_Master_Product_Catalogue_v2.0.pdf",
     pages: 6,
-    sizeLabel: "108 KB",
+    sizeLabel: "100 KB",
     featured: true,
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/IggjJslTinthCVJI.pdf",
+    url: "/downloads/ROWELL_00_Master_Product_Catalogue_v2.0.pdf",
   },
   {
     id: "01-gc-capillary",
@@ -37,8 +38,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Technical guide for GC capillary columns, retention gaps, and interface selection.",
     fileName: "ROWELL_01_GC_Capillary_Columns_Retention_Gap_v2.0.pdf",
     pages: 13,
-    sizeLabel: "11.0 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/XElYKZPpmBptlURs.pdf",
+    sizeLabel: "512 KB",
+    url: "/downloads/ROWELL_01_GC_Capillary_Columns_Retention_Gap_v2.0.pdf",
   },
   {
     id: "02-gc-inlet-gas-path",
@@ -46,8 +47,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Inlet, gas-path, and manufacturer-specific consumable references for GC workflows.",
     fileName: "ROWELL_02_GC_Inlet_Gas_Path_v2.0.pdf",
     pages: 15,
-    sizeLabel: "368 KB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/cotYGrBVdSAXmemo.pdf",
+    sizeLabel: "256 KB",
+    url: "/downloads/ROWELL_02_GC_Inlet_Gas_Path_v2.0.pdf",
   },
   {
     id: "03-gc-sample-introduction",
@@ -56,7 +57,7 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     fileName: "ROWELL_03_GC_Sample_Introduction_Thermal_Desorption_v2.0.pdf",
     pages: 14,
     sizeLabel: "1.5 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/FGBPGGiXrrydLdHF.pdf",
+    url: "/downloads/ROWELL_03_GC_Sample_Introduction_Thermal_Desorption_v2.0.pdf",
   },
   {
     id: "04-filtration",
@@ -64,8 +65,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Selected filtration products and controlled manufacturer references.",
     fileName: "ROWELL_04_Chromatography_Filtration_Products_v2.0.pdf",
     pages: 24,
-    sizeLabel: "627 KB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/EXibLYrxoDxPdbSW.pdf",
+    sizeLabel: "622 KB",
+    url: "/downloads/ROWELL_04_Chromatography_Filtration_Products_v2.0.pdf",
   },
   {
     id: "05-vials-caps-septa",
@@ -74,7 +75,7 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     fileName: "ROWELL_05_Chromatography_Vials_Caps_Septa_v2.0.pdf",
     pages: 30,
     sizeLabel: "1.5 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/xHXyzvXoeWllBety.pdf",
+    url: "/downloads/ROWELL_05_Chromatography_Vials_Caps_Septa_v2.0.pdf",
   },
   {
     id: "06-guard-columns",
@@ -82,8 +83,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Guard cartridges, holders, and connection-boundary selection references.",
     fileName: "ROWELL_06_HPLC_Guard_Columns_v2.0.pdf",
     pages: 11,
-    sizeLabel: "19.1 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/mVAcdInvbCIxdESF.pdf",
+    sizeLabel: "1.2 MB",
+    url: "/downloads/ROWELL_06_HPLC_Guard_Columns_v2.0.pdf",
   },
   {
     id: "07-96well-sample-prep",
@@ -92,7 +93,7 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     fileName: "ROWELL_07_HPLC_UHPLC_96well_Sample_Preparation_v2.0.pdf",
     pages: 14,
     sizeLabel: "760 KB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/BgZRswldMFdZhZrv.pdf",
+    url: "/downloads/ROWELL_07_HPLC_UHPLC_96well_Sample_Preparation_v2.0.pdf",
   },
   {
     id: "08-analytical-columns",
@@ -101,7 +102,7 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     fileName: "ROWELL_08_HPLC_UHPLC_Analytical_Columns_v2.0.pdf",
     pages: 12,
     sizeLabel: "502 KB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/mLKUYJzFKXeDqITa.pdf",
+    url: "/downloads/ROWELL_08_HPLC_UHPLC_Analytical_Columns_v2.0.pdf",
   },
   {
     id: "09-syringes-needles",
@@ -109,8 +110,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Syringes, needles, seats, guides, and needle-path accessories.",
     fileName: "ROWELL_09_HPLC_UHPLC_Autosampler_Syringes_Needles_v2.0.pdf",
     pages: 13,
-    sizeLabel: "13.1 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/IzIITSNNMUSHgygX.pdf",
+    sizeLabel: "2.0 MB",
+    url: "/downloads/ROWELL_09_HPLC_UHPLC_Autosampler_Syringes_Needles_v2.0.pdf",
   },
   {
     id: "10-flow-path",
@@ -118,8 +119,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Tubing, fittings, ferrules, and column-connection references.",
     fileName: "ROWELL_10_HPLC_UHPLC_Flow_Path_Accessories_v2.0.pdf",
     pages: 16,
-    sizeLabel: "11.9 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/ODUAhHCpiildlFpo.pdf",
+    sizeLabel: "1.9 MB",
+    url: "/downloads/ROWELL_10_HPLC_UHPLC_Flow_Path_Accessories_v2.0.pdf",
   },
   {
     id: "11-pump-components",
@@ -127,8 +128,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Pump seals, check valves, inlet filters, and service-level components.",
     fileName: "ROWELL_11_HPLC_UHPLC_Pump_Components_v2.0.pdf",
     pages: 15,
-    sizeLabel: "14.0 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/PfhiRvlFLTBTmTkh.pdf",
+    sizeLabel: "1.0 MB",
+    url: "/downloads/ROWELL_11_HPLC_UHPLC_Pump_Components_v2.0.pdf",
   },
   {
     id: "12-sample-filtration",
@@ -136,8 +137,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Sample-side clarification, membrane selection, and exact-reference guidance.",
     fileName: "ROWELL_12_HPLC_UHPLC_Sample_Filtration_v2.0.pdf",
     pages: 12,
-    sizeLabel: "11.5 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/qRbUZECxlCVbsAPe.pdf",
+    sizeLabel: "1.6 MB",
+    url: "/downloads/ROWELL_12_HPLC_UHPLC_Sample_Filtration_v2.0.pdf",
   },
   {
     id: "13-solvent-management",
@@ -146,7 +147,7 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     fileName: "ROWELL_13_HPLC_UHPLC_Solvent_Management_v2.0.pdf",
     pages: 16,
     sizeLabel: "1.0 MB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/esEvoqjEFoCxTyKm.pdf",
+    url: "/downloads/ROWELL_13_HPLC_UHPLC_Solvent_Management_v2.0.pdf",
   },
   {
     id: "14-spe",
@@ -154,8 +155,8 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     shortDescription: "Cartridges, tubes, 96-well plates, and sorbent-family selection references.",
     fileName: "ROWELL_14_SPE_Consumables_v2.0.pdf",
     pages: 12,
-    sizeLabel: "488 KB",
-    url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663031980410/UsyXtHfnUmqttkFy.pdf",
+    sizeLabel: "482 KB",
+    url: "/downloads/ROWELL_14_SPE_Consumables_v2.0.pdf",
   },
 ];
 

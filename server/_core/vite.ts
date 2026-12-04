@@ -1685,6 +1685,11 @@ export function serveStatic(app: Express) {
           res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
         } else if (normalized.includes("/images/")) {
           res.setHeader("Cache-Control", "public, max-age=604800");
+        } else if (normalized.includes("/downloads/")) {
+          // Catalogue PDFs. The filenames carry the release version, so a long
+          // TTL is safe and keeps repeat downloads off the origin.
+          res.setHeader("Cache-Control", "public, max-age=2592000");
+          res.setHeader("Content-Disposition", `inline; filename="${path.basename(filePath)}"`);
         }
       },
     }),
