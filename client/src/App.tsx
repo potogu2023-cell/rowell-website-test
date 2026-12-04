@@ -65,7 +65,11 @@ function Router() {
       </a>
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Suspense fallback={<div className="min-h-[40vh]" aria-busy="true" />}>
+        {/* The fallback must hold a full viewport. At 40vh the footer sat inside
+            the first screen while the lazy route chunk loaded, then was pushed
+            far below it once the page rendered, which is what produced the
+            large layout shift measured on every route. */}
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
         <Switch>
           <Route path={"/"} component={Home} />
           <Route path={"/products"} component={Products} />
