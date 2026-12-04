@@ -11,10 +11,13 @@ export default function Footer() {
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <img 
-                src="/rowell-logo.png" 
-                alt="ROWELL" 
-                className="h-12 w-auto"
+              <img
+                src="/images/rowell-logo-160.webp"
+                alt="ROWELL"
+                width={160}
+                height={160}
+                className="h-12 w-12"
+                loading="lazy"
               />
             </div>
             <p className="text-sm text-muted-foreground mb-4">
