@@ -1403,6 +1403,58 @@ function injectMatrixSeriesSeoMetaTags(template: string, requestPath: string): s
  * @param req - Express request object (must be the original req, NOT a spread copy)
  * @param overridePath - Optional path override (use req.originalUrl in app.use('*') handlers)
  */
+/**
+ * Landing pages send visitors into the catalogue through query filters such as
+ * `/products?category=19` or `/products?search=PFP`. Every one of those URLs
+ * serves the same client-rendered shell with no product markup in the HTML, so
+ * they are parameter variants of one document rather than unique pages.
+ *
+ * The tables below invert the landing-page configuration, so a filter can point
+ * its canonical at the page that actually describes the product family. Filters
+ * with no landing page fall back to the unfiltered catalogue.
+ */
+const CATALOG_FILTER_LANDING: { byCategory: Record<string, string>; bySearch: Record<string, string> } = (() => {
+  const byCategory: Record<string, string> = {};
+  const bySearch: Record<string, string> = {};
+
+  for (const [slug, profile] of Object.entries(CATEGORY_LANDING_PROFILES)) {
+    const catalogSlug = String((profile as any).catalogSlug || slug).trim().toLowerCase();
+    if (catalogSlug) byCategory[catalogSlug] = slug;
+
+    const href = String((profile as any).catalogHref || "");
+    const idMatch = href.match(/[?&]category=(\d+)/);
+    if (idMatch) byCategory[idMatch[1]] = slug;
+
+    const searchMatch = href.match(/[?&]search=([^&]+)/);
+    if (searchMatch) {
+      bySearch[decodeURIComponent(searchMatch[1]).trim().toLowerCase()] = slug;
+    }
+  }
+
+  return { byCategory, bySearch };
+})();
+
+/**
+ * Resolves the canonical target for a filtered catalogue URL.
+ * Returns an empty string when the request carries no filter at all.
+ */
+function catalogFilterCanonical(req: any): string {
+  const raw = typeof req?.originalUrl === "string" ? req.originalUrl : "";
+  const queryIndex = raw.indexOf("?");
+  if (queryIndex === -1) return "";
+
+  const params = new URLSearchParams(raw.slice(queryIndex + 1));
+  const category = (params.get("category") || "").trim().toLowerCase();
+  const searchTerm = (params.get("search") || "").trim().toLowerCase();
+  if (!category && !searchTerm) return "";
+
+  const landing = category
+    ? CATALOG_FILTER_LANDING.byCategory[category]
+    : CATALOG_FILTER_LANDING.bySearch[searchTerm];
+
+  return landing ? `/categories/${landing}` : "/products";
+}
+
 async function injectSeoMetaTags(template: string, req: any, overridePath?: string): Promise<string> {
   // Use overridePath if provided (needed in app.use('*') where req.path is always '/')
   const effectivePath = normalizeCanonicalPath(overridePath || req.path);
@@ -1453,6 +1505,23 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
       /(<head[^>]*>)/i,
       `$1\n<meta name="robots" content="noindex, follow" />`,
     );
+  }
+
+  // A filtered catalogue view is a slice of the same document, not a page of its
+  // own. Point it at the family landing page and keep it out of the index so the
+  // parameter variants cannot compete with that page.
+  if (effectivePath === "/products") {
+    const catalogCanonical = catalogFilterCanonical(req);
+    if (catalogCanonical) {
+      finalHtml = finalHtml.replace(
+        /<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/gi,
+        `<link rel="canonical" href="${SITE_URL}${catalogCanonical}" />`,
+      );
+      finalHtml = finalHtml.replace(
+        /(<head[^>]*>)/i,
+        `$1\n<meta name="robots" content="noindex, follow" />`,
+      );
+    }
   }
 
   return finalHtml;
