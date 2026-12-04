@@ -1,8 +1,8 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useTranslation } from 'react-i18next';
-import { lazy, Suspense, useEffect } from 'react';
-import { getLanguageDir } from './i18n/config';
+import { lazy, Suspense, useEffect, useReducer } from 'react';
+import i18n, { getLanguageDir } from './i18n/config';
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -127,6 +127,33 @@ function Router() {
 // - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
 
 function App() {
+  // A visitor on ?lng=zh is detected as Chinese before any React code runs, so
+  // i18n.language is already "zh" on the first paint while zh.json is still in
+  // flight. When it lands, addResourceBundle adds the strings but the language
+  // value never changes, and react-i18next compares snapshots by that value: it
+  // concludes nothing happened and keeps the tree - navbar included - on the
+  // English fallback. Re-setting the same language is a no-op too, i18next
+  // short-circuits it.
+  //
+  // So the app holds its own counter and bumps it whenever config.ts reports a
+  // locale arriving. That forces a render, and since t() reads the store at call
+  // time the new strings show up. Costs one extra pass per locale load.
+  const [, onLocaleBundleLoaded] = useReducer((n: number) => n + 1, 0);
+
+  useEffect(() => {
+    const bump = () => onLocaleBundleLoaded();
+    i18n.on('languageChanged', bump);
+    // A cached locale chunk can land before this effect is registered, in which
+    // case the notification above is already gone. Reconcile once on mount: if
+    // the bundle for the active language is present, one render is enough to
+    // pick it up.
+    const code = (i18n.language || 'en').split('-')[0].toLowerCase();
+    if (code !== 'en' && i18n.hasResourceBundle(code, 'translation')) bump();
+    return () => {
+      i18n.off('languageChanged', bump);
+    };
+  }, []);
+
   return (
     <ErrorBoundary>
       <ThemeProvider
