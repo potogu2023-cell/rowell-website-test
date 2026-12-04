@@ -8,6 +8,7 @@ import { Calendar, Eye, User, ArrowLeft, Share2 } from "lucide-react";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { prepareArticleMarkdown } from "@/lib/articleContent";
+import { ArticleCatalogLinks } from "@/components/InternalLinkBlocks";
 
 export default function ArticleDetail() {
   const params = useParams();
@@ -189,6 +190,8 @@ export default function ArticleDetail() {
             {prepareArticleMarkdown(article.content, article.title)}
           </ReactMarkdown>
         </div>
+
+        <ArticleCatalogLinks slug={article.slug} />
 
         {/* Keywords */}
         {article.keywords && (

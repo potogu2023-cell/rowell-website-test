@@ -1,6 +1,7 @@
 import { Link, useRoute } from "wouter";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { CATEGORY_LANDING_PROFILES } from "@shared/categoryLandingContent";
+import { CategoryCatalogLinks } from "@/components/InternalLinkBlocks";
 
 export default function CategoryLanding() {
   const [, params] = useRoute("/categories/:slug");
@@ -80,6 +81,14 @@ export default function CategoryLanding() {
           )}
         </aside>
       </main>
+
+      {params?.slug && (
+        <section className="border-t bg-white">
+          <div className="mx-auto max-w-6xl px-6 py-14 lg:py-16">
+            <CategoryCatalogLinks slug={params.slug} profileName={profile.name} />
+          </div>
+        </section>
+      )}
 
       <section className="border-t bg-slate-50">
         <div className="mx-auto max-w-6xl px-6 py-14 lg:py-20">

@@ -16,6 +16,7 @@ import { buildStandardMeta } from "../../shared/seoInquiry";
 import { getSpeMatrixSeries } from "../../shared/speMatrixData";
 import { renderMarkdownToHtml } from "./markdown-ssr";
 import { prepareArticleMarkdown } from "../../shared/articleContent";
+import { getArticleInternalLinks, getCategoryInternalLinks } from "../internal-links";
 
 const SITE_URL = ROWELL_CANONICAL_ORIGIN;
 
@@ -336,6 +337,77 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
  * pages are stored in `articles`, not `resources`, so they must not fall back
  * to the generic SPA shell that previously had no canonical signal.
  */
+/**
+ * Catalogue block appended to a Learning Center article.
+ *
+ * Server-rendered on purpose: these are the only links from the content library
+ * into the commercial pages, and a client-only block would not exist for a
+ * crawler that does not execute JavaScript.
+ */
+async function renderArticleRelatedSection(article: {
+  slug: string;
+  title?: string | null;
+  keywords?: string | null;
+  content?: string | null;
+  applicationArea?: string | null;
+}): Promise<string> {
+  try {
+    const links = await getArticleInternalLinks(article);
+    if (links.categories.length === 0 && links.products.length === 0) return "";
+
+    const categoryItems = links.categories
+      .map((item) => `<li><a href="${item.href}">${escapeHtml(item.anchor)}</a></li>`)
+      .join("");
+    const productItems = links.products
+      .map(
+        (item) =>
+          `<li><a href="/products/${encodeURIComponent(item.slug)}">${escapeHtml(item.label)}</a> (part ${escapeHtml(item.partNumber)})</li>`,
+      )
+      .join("");
+
+    return `<section aria-labelledby="related-catalog"><h2 id="related-catalog">Related catalog</h2>${categoryItems ? `<ul>${categoryItems}</ul>` : ""}${
+      productItems ? `<h3>Representative products</h3><ul>${productItems}</ul>` : ""
+    }<p>Stationary-phase names describe a chemistry family, not a guarantee of interchangeability. Confirm the exact part number, dimensions and documented operating limits before substituting a column in a validated method.</p></section>`;
+  } catch (error) {
+    console.error("[InternalLinks] Article section skipped:", error);
+    return "";
+  }
+}
+
+/**
+ * Product and reading lists appended to a category landing page.
+ *
+ * This is the crawler's only path from fifteen landing pages into roughly
+ * 2,600 product records, so it renders as plain links rather than a widget.
+ */
+async function renderCategoryRelatedSections(landingSlug: string, profileName: string): Promise<string> {
+  try {
+    const links = await getCategoryInternalLinks(landingSlug);
+    if (links.products.length === 0 && links.articles.length === 0) return "";
+
+    const productItems = links.products
+      .map((item) => {
+        const meta = item.meta ? ` <span>${escapeHtml(item.meta)}</span>` : "";
+        return `<li><a href="/products/${encodeURIComponent(item.slug)}">${escapeHtml(item.label)}</a>${meta} (part ${escapeHtml(item.partNumber)})</li>`;
+      })
+      .join("");
+    const articleItems = links.articles
+      .map((item) => `<li><a href="${item.href}">${escapeHtml(item.title)}</a></li>`)
+      .join("");
+    const catalogHref = links.catalogHref ? escapeHtml(links.catalogHref) : "/products";
+    const readingHeading = links.articlesAreTopical ? "Related reading" : "Latest from the Learning Center";
+
+    return `${
+      productItems
+        ? `<section aria-labelledby="category-products"><h2 id="category-products">Products in this category</h2><ul>${productItems}</ul><p><a href="${catalogHref}">Browse all ${escapeHtml(profileName)} in the catalog</a></p></section>`
+        : ""
+    }${articleItems ? `<section aria-labelledby="category-reading"><h2 id="category-reading">${readingHeading}</h2><ul>${articleItems}</ul></section>` : ""}`;
+  } catch (error) {
+    console.error("[InternalLinks] Category sections skipped:", error);
+    return "";
+  }
+}
+
 async function injectLearningArticleSeoMetaTags(template: string, requestPath: string): Promise<string> {
   const requestedSlug = extractLearningArticleSlug(requestPath);
   if (!requestedSlug) return template;
@@ -360,6 +432,13 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
       .slice(0, 255);
     const contentHtml = renderMarkdownToHtml(prepareArticleMarkdown(article.content, title), {
       stripLeadingTitle: title,
+    });
+    const relatedSectionHtml = await renderArticleRelatedSection({
+      slug: article.slug,
+      title: article.title,
+      keywords: article.keywords,
+      content: article.content,
+      applicationArea: article.applicationArea,
     });
     const publishedAt = article.publishedDate
       ? new Date(article.publishedDate).toISOString()
@@ -409,7 +488,7 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
     template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
     template = template.replace(
       /<div id="root"><\/div>/,
-      `<div id="root"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/learning">Learning Center</a> / ${escapeHtml(title)}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${contentHtml}</article></div>`
+      `<div id="root"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/learning">Learning Center</a> / ${escapeHtml(title)}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${contentHtml}${relatedSectionHtml}</article></div>`
     );
     console.log(`[SEO] Injected Learning Center article SSR metadata for: ${article.slug}`);
     return template;
@@ -786,7 +865,7 @@ function injectC18GuideSeoMetaTags(template: string): string {
   return template.replace(/<div id="root"><\/div>/i, body);
 }
 
-function injectCategoryLandingSeoMetaTags(template: string, requestPath: string): string {
+async function injectCategoryLandingSeoMetaTags(template: string, requestPath: string): Promise<string> {
   const slug = extractCategoryLandingSlug(requestPath);
   const profile = slug ? CATEGORY_LANDING_PROFILES[slug] : null;
   if (!slug || !profile) return template;
@@ -843,6 +922,7 @@ function injectCategoryLandingSeoMetaTags(template: string, requestPath: string)
     .map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a><p>${escapeHtml(item.description)}</p></li>`)
     .join("");
   const relatedSectionHtml = relatedLinksHtml ? `<section><h2>Related Method Resources</h2><ul>${relatedLinksHtml}</ul></section>` : "";
+  const catalogSectionHtml = await renderCategoryRelatedSections(slug, profile.name);
   const metaTags = `
     <title>${escapeHtml(profile.heading)} | ROWELL</title>
     <meta name="description" content="${escapeHtml(profile.summary)}" />
@@ -859,7 +939,7 @@ function injectCategoryLandingSeoMetaTags(template: string, requestPath: string)
   template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
   template = template.replace(
     /<div id="root"><\/div>/,
-    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products">Products</a> / ${escapeHtml(profile.name)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><h2>Selection Considerations</h2><p>${escapeHtml(profile.overview)}</p><ul>${selectionHtml}</ul>${selectionFrameworkSectionHtml}<p><a href="${catalogUrl}">Browse ${escapeHtml(profile.name)}</a></p>${relatedSectionHtml}<h2>Frequently Asked Questions</h2>${faqHtml}</main></div>`
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products">Products</a> / ${escapeHtml(profile.name)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><h2>Selection Considerations</h2><p>${escapeHtml(profile.overview)}</p><ul>${selectionHtml}</ul>${selectionFrameworkSectionHtml}<p><a href="${catalogUrl}">Browse ${escapeHtml(profile.name)}</a></p>${relatedSectionHtml}${catalogSectionHtml}<h2>Frequently Asked Questions</h2>${faqHtml}</main></div>`
   );
   return template;
 }
@@ -1333,7 +1413,7 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
   } else {
     const categorySlug = extractCategoryLandingSlug(effectivePath);
     if (categorySlug && CATEGORY_LANDING_SLUGS.includes(categorySlug)) {
-      rendered = injectCategoryLandingSeoMetaTags(template, effectivePath);
+      rendered = await injectCategoryLandingSeoMetaTags(template, effectivePath);
     } else if (effectivePath === "/resources") {
       rendered = await injectResourcesIndexSeoMetaTags(template);
     } else if (effectivePath === "/guides/c18-spe-cartridge-selection") {

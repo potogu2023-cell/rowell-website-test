@@ -38,6 +38,7 @@ import { manualImportRouter } from "./manual-import-api";
 import { standardsRouter } from "./standards-api";
 import { seoDraftPublishRouter } from "./seo-draft-publish-router";
 import { seoAutopilotRouter } from "./seo-autopilot/router";
+import { internalLinksRouter } from "./internal-links-router";
 import { adminProductLookupRouter } from "./admin-product-lookup-router";
 // Removed unused imports: uploadProductImagesBatchRouter, fixCapsSeptaRouter
 
@@ -868,6 +869,8 @@ export const appRouter = router({
   seoDrafts: seoDraftPublishRouter,
   // Scheduled catalogue-health audit and deterministic SEO repairs
   seoAutopilot: seoAutopilotRouter,
+  // Article <-> category <-> product link graph used by server-rendered pages
+  internalLinks: internalLinksRouter,
   // Read-only exact product identity lookup for the authenticated administrator
   adminProductLookup: adminProductLookupRouter,
   // Removed unused routers: uploadProductImagesBatch, fixCapsSepta

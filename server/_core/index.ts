@@ -220,6 +220,15 @@ app.use("/api/learning-center", learningCenterRestRouter);
     console.error('[SeoAutopilot] Worker could not start');
   }
 
+  // Warm the article-to-catalogue link index in the background so the first
+  // server-rendered article does not pay for the scan.
+  try {
+    const { warmInternalLinks } = await import('../internal-links');
+    void warmInternalLinks();
+  } catch {
+    console.error('[InternalLinks] Warm-up could not start');
+  }
+
   // Importing content during every production restart can silently overwrite
   // reviewed articles. Keep this exceptional maintenance operation opt-in only.
   if (process.env.RUN_STARTUP_ARTICLE_IMPORT === 'true') {
