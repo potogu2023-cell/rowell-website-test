@@ -13,6 +13,58 @@ export interface CategoryLandingProfile {
 }
 
 export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> = {
+  "hplc-columns": {
+    name: "HPLC Columns",
+    catalogSlug: "hplc-columns",
+    eyebrow: "HPLC Column Selection Across Separation Modes",
+    heading: "HPLC Columns for Reversed-Phase, HILIC and Chiral Separations",
+    summary: "Compare ROWELL's HPLC columns by separation mode, then confirm phase chemistry, dimensions, particle size and operating limits for the exact part number.",
+    overview: "HPLC columns are easiest to compare when the separation mode is settled first, because the mode determines which retention mechanism the method relies on. Reversed-phase phases such as C18, C8 and phenyl retain hydrophobic analytes; HILIC retains polar analytes that are poorly retained in reversed-phase; chiral phases separate enantiomers; ion-exchange and size-exclusion phases address charge-based and molecular-size separations. Within a single mode, products still differ in bonding, endcapping, particle technology, hardware and documented operating limits. A chemistry name therefore marks a starting point for comparison rather than a statement that two columns are interchangeable. The groups below follow that mode-first structure, and each group page compares the products recorded for that chemistry.",
+    selectionPoints: [
+      "Settle the separation mode first: reversed-phase, HILIC, chiral, ion-exchange or size-exclusion. The mode, not the brand, decides which chemistry can retain the analyte set.",
+      "Within the mode, compare the recorded phase chemistry and bonding, including endcapping and any phenyl or polar-embedded character, against the selectivity the method needs.",
+      "Match internal diameter and column length to the workflow: sensitivity, injection volume, run time, solvent consumption and available instrument configuration.",
+      "Balance particle size against the system's documented pressure capability, and treat a particle-size change as a change to both efficiency and backpressure.",
+      "Confirm pore size, pH range, temperature and pressure limits, and mobile-phase compatibility in the documentation for the exact part number before a method transfer.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Decide the retention mechanism before the product",
+        body: "Write down the analyte set, matrix and mobile-phase conditions, then decide which retention mechanism the method depends on. A reversed-phase column retains hydrophobic compounds, HILIC retains polar compounds, and a chiral column is chosen for enantiomer separation. Comparing products across different modes produces a shortlist that cannot be transferred between methods.",
+      },
+      {
+        heading: "2. Compare chemistry within the chosen mode",
+        body: "C18, C8, phenyl, mixed-mode and other phases within reversed-phase differ in hydrophobicity, shape selectivity and interaction with aromatic or polar groups. Use the recorded phase description and any documented selectivity notes to narrow the list, and confirm the exact chemistry rather than relying on a family name alone.",
+      },
+      {
+        heading: "3. Fix the geometry from the workflow",
+        body: "Internal diameter drives sensitivity and solvent use; length drives resolving capacity and run time. Compare both against the established method, injection volume and instrument configuration, and treat any geometry change as a method change that needs its own evaluation.",
+      },
+      {
+        heading: "4. Reconcile particle size with system pressure",
+        body: "Smaller particles generally raise efficiency and backpressure together. Check the product's listed particle size against the pump and column hardware limits documented for the system, especially when moving an existing method to a different particle size.",
+      },
+      {
+        heading: "5. Verify limits and transfer criteria",
+        body: "Before adopting a column for routine or regulated work, compare pH range, temperature, pressure rating, pore size and documented solvent compatibility for the exact part number, then evaluate retention, selectivity, resolution and system-suitability criteria under the intended conditions.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/c18-columns", label: "Compare C18 reversed-phase columns", description: "Review the most widely used reversed-phase chemistry and its selection factors." },
+      { href: "/categories/c8-hplc-columns", label: "Compare C8 reversed-phase columns", description: "Evaluate a lower-hydrophobicity alkyl phase where C18 retention is stronger than the method needs." },
+      { href: "/categories/phenyl-hplc-columns", label: "Compare phenyl phases", description: "Consider aromatic and shape selectivity when a straight-chain alkyl phase does not separate the analyte set." },
+      { href: "/categories/hilic-hplc-columns", label: "Compare HILIC columns", description: "Review options for polar analytes that are poorly retained under reversed-phase conditions." },
+      { href: "/categories/chiral-hplc-columns", label: "Compare chiral columns", description: "Review enantioselective phases for optical-isomer separation work." },
+      { href: "/categories/guard-columns", label: "Review guard columns", description: "Protect the analytical column and confirm the guard format matches the hardware in use." },
+    ],
+    faq: [
+      { question: "How do I choose between reversed-phase, HILIC and chiral HPLC columns?", answer: "Start from the analytes and the retention the method needs. Reversed-phase covers many hydrophobic and moderately polar small molecules, HILIC is used for polar analytes with limited reversed-phase retention, and chiral phases are selected when enantiomers must be separated. Confirm the choice against the actual method rather than a product family name." },
+      { question: "Can I substitute one C18 column for another?", answer: "Not on the basis of the C18 label alone. Bonding, endcapping, particle technology, dimensions and documented operating limits can differ between products, so compare the exact part numbers and evaluate system suitability before a substitution." },
+      { question: "What column dimensions should I start with?", answer: "Use the established method as the reference. Internal diameter and length affect sensitivity, run time and solvent consumption, and changing either is a method change that should be evaluated with the intended analytes." },
+      { question: "Why does particle size affect backpressure?", answer: "Smaller particles pack a denser bed, which generally improves efficiency while raising resistance to flow. Check the listed particle size against the pressure capability documented for the instrument and column hardware." },
+      { question: "Where do guard columns fit in this catalogue?", answer: "Guard columns are listed as a separate group. Select the guard format that matches the analytical column hardware and the intended protection strategy, and confirm the exact part number before ordering." },
+    ],
+  },
   "c18-columns": {
     name: "C18 HPLC Columns",
     catalogSlug: "c18-columns",

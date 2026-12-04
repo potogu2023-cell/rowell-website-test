@@ -19,6 +19,7 @@ export type SitemapPage = {
 export const STATIC_PAGES: SitemapPage[] = [
   { path: "/", priority: 1.0, changefreq: "weekly" },
   { path: "/products", priority: 0.8, changefreq: "weekly" },
+  { path: "/categories/hplc-columns", priority: 0.9, changefreq: "weekly" },
   { path: "/categories/c18-columns", priority: 0.8, changefreq: "weekly" },
   { path: "/categories/guard-columns", priority: 0.8, changefreq: "weekly" },
   { path: "/categories/gc-columns", priority: 0.8, changefreq: "weekly" },
