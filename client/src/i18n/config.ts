@@ -33,6 +33,20 @@ export async function loadLanguageResources(languageCode: string): Promise<void>
   const loadPromise = loader()
     .then(({ default: translation }) => {
       i18n.addResourceBundle(code, 'translation', translation, true, true);
+      // addResourceBundle emits "added" on the resource store and nothing on
+      // the instance, while react-i18next subscribes to "languageChanged".
+      // Without a nudge, every component that mounted before the file arrived
+      // keeps rendering the English fallback for good - most visibly the
+      // navbar, which sits outside the route Suspense boundary and is part of
+      // the very first frame. Page bodies looked fine only because they mount
+      // after the fetch resolves.
+      //
+      // Re-emitting the active language is a no-op for this module's own
+      // listener below (it returns early now that the bundle exists) and for
+      // the dir/lang effect in App, which just rewrites the same values.
+      if (i18n.language.split('-')[0].toLowerCase() === code) {
+        i18n.emit('languageChanged', i18n.language);
+      }
     })
     .catch((error) => {
       // Keep the English fallback available if a locale chunk cannot be retrieved.
@@ -54,15 +68,6 @@ i18n
     fallbackLng: 'en',
     debug: false,
     interpolation: { escapeValue: false },
-    react: {
-      // react-i18next subscribes to "languageChanged" only. Locale files arrive
-      // later than the first render, through addResourceBundle below, which
-      // emits "added" on the resource store and nothing else, so anything
-      // already mounted kept the English fallback: a ?lng=zh visitor got a
-      // Chinese headline above an English navbar. Listening to the store makes
-      // those components re-render once the bundle lands.
-      bindI18nStore: 'added',
-    },
     detection: {
       // The URL is the single source of truth for crawlers: one address must
       // never render two different languages. Browser locale is therefore not
