@@ -7,18 +7,19 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Search, Calendar, Eye } from "lucide-react";
-// import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
+import { resourcesPageCopy } from "@shared/resourcesPageCopy";
+import { SEOHead } from "@/components/SEOHead";
 
 export default function Resources() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>();
-  // const { i18n } = useTranslation();
-
-  // Get current language code (e.g., 'en', 'zh', 'ru')
-  // Extract language prefix to match database format (e.g., 'en-US' -> 'en')
-  // const currentLanguage = (i18n.language || 'en').split('-')[0];
+  // The page furniture follows the site language even though the article query
+  // intentionally returns every recorded language.
+  const { i18n } = useTranslation();
+  const copy = resourcesPageCopy(i18n.language);
 
   const { data, isLoading } = trpc.resources.list.useQuery({
     page,
@@ -39,15 +40,16 @@ export default function Resources() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead path="/resources" url="/resources" />
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-primary/5 to-background py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Resource Center
+              {copy.title}
             </h1>
             <p className="text-xl text-muted-foreground mb-8">
-              Technical articles, tutorials, and guides for chromatography professionals
+              {copy.subtitle}
             </p>
 
             {/* Search Bar */}
@@ -56,13 +58,13 @@ export default function Resources() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   type="text"
-                  placeholder="Search articles..."
+                  placeholder={copy.searchPlaceholder}
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   className="pl-10"
                 />
               </div>
-              <Button type="submit">Search</Button>
+              <Button type="submit">{copy.search}</Button>
             </form>
           </div>
         </div>
@@ -74,13 +76,13 @@ export default function Resources() {
           {/* Categories Filter */}
           {categories && categories.length > 0 && (
             <div className="mb-8 flex flex-wrap gap-2">
-              <span className="text-sm font-medium text-muted-foreground">Categories:</span>
+              <span className="text-sm font-medium text-muted-foreground">{copy.categories}</span>
               <Badge
                 variant={selectedCategory === undefined ? "secondary" : "outline"}
                 className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
                 onClick={() => { setSelectedCategory(undefined); setPage(1); }}
               >
-                All
+                {copy.all}
               </Badge>
               {categories.filter((category): category is string => typeof category === "string" && category.length > 0).map((category) => (
                 <Badge
@@ -149,17 +151,17 @@ export default function Resources() {
                     onClick={() => setPage(p => Math.max(1, p - 1))}
                     disabled={page === 1}
                   >
-                    Previous
+                    {copy.previous}
                   </Button>
                   <span className="text-sm text-muted-foreground">
-                    Page {page} of {Math.ceil(data.total / data.pageSize)}
+                    {copy.pageInfo.replace("{{page}}", String(page)).replace("{{total}}", String(Math.ceil(data.total / data.pageSize)))}
                   </span>
                   <Button
                     variant="outline"
                     onClick={() => setPage(p => Math.min(Math.ceil(data.total / data.pageSize), p + 1))}
                     disabled={page === Math.ceil(data.total / data.pageSize)}
                   >
-                    Next
+                    {copy.next}
                   </Button>
                 </div>
               )}
@@ -167,7 +169,7 @@ export default function Resources() {
           ) : (
             <div className="text-center py-12">
               <p className="text-lg text-muted-foreground">
-                {search ? `No articles found for "${search}"` : "No articles available yet"}
+                {search ? copy.noResults.replace("{{query}}", search) : copy.empty}
               </p>
             </div>
           )}

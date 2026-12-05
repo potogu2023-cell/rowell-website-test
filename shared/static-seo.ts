@@ -152,30 +152,106 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
   "/catalogues": {
     type: "WebPage",
     copy: {
-      // Body copy on this route is still English-only, so the metadata stays
-      // English too: a translated title over untranslated content promises
-      // something the page does not deliver. Move it back into the translated
-      // set once the page copy itself is localized.
       en: {
         title: "Download Chromatography Catalogues | ROWELL",
         description:
           "Download ROWELL's customer-facing technical catalogues for HPLC, UHPLC, GC, SPE, filtration, vials, syringes, and flow-path consumables.",
         heading: "Download Chromatography Catalogues",
       },
+      zh: {
+        title: "下载色谱目录 | ROWELL",
+        description:
+          "下载 ROWELL 面向客户的 HPLC、UHPLC、GC、SPE、过滤、样品瓶、注射器与流路耗材技术目录。",
+        heading: "下载色谱目录",
+      },
+      ja: {
+        title: "クロマトグラフィーカタログのダウンロード｜ROWELL",
+        description:
+          "HPLC、UHPLC、GC、SPE、ろ過、バイアル、シリンジ、流路消耗品に関する ROWELL の顧客向け技術カタログをダウンロードできます。",
+        heading: "クロマトグラフィーカタログのダウンロード",
+      },
+      ko: {
+        title: "크로마토그래피 카탈로그 다운로드 | ROWELL",
+        description:
+          "HPLC, UHPLC, GC, SPE, 여과, 바이알, 주사기, 유로 소모품에 관한 ROWELL의 고객용 기술 카탈로그를 다운로드하세요.",
+        heading: "크로마토그래피 카탈로그 다운로드",
+      },
+      ru: {
+        title: "Скачать каталоги по хроматографии | ROWELL",
+        description:
+          "Скачивайте технические каталоги ROWELL для клиентов по расходным материалам HPLC, UHPLC, GC, SPE, фильтрации, виалам, шприцам и жидкостному тракту.",
+        heading: "Скачать каталоги по хроматографии",
+      },
+      es: {
+        title: "Descargar catálogos de cromatografía | ROWELL",
+        description:
+          "Descargue los catálogos técnicos de ROWELL para clientes sobre consumibles HPLC, UHPLC, GC, SPE, filtración, viales, jeringas y vía de flujo.",
+        heading: "Descargar catálogos de cromatografía",
+      },
+      pt: {
+        title: "Baixar catálogos de cromatografia | ROWELL",
+        description:
+          "Baixe os catálogos técnicos da ROWELL para clientes sobre consumíveis HPLC, UHPLC, GC, SPE, filtração, frascos, seringas e caminho de fluxo.",
+        heading: "Baixar catálogos de cromatografia",
+      },
+      ar: {
+        title: "تنزيل كتالوجات الكروماتوغرافيا | ROWELL",
+        description:
+          "حمّل كتالوجات ROWELL الفنية للعملاء حول مستهلكات HPLC وUHPLC وGC وSPE والترشيح والقوارير والمحاقن ومسار التدفق.",
+        heading: "تنزيل كتالوجات الكروماتوغرافيا",
+      },
     },
   },
   "/resources": {
     type: "WebPage",
     copy: {
-      // Body copy on this route is still English-only, so the metadata stays
-      // English too: a translated title over untranslated content promises
-      // something the page does not deliver. Move it back into the translated
-      // set once the page copy itself is localized.
       en: {
         title: "Chromatography Technical Guides & Application Notes | ROWELL",
         description:
           "Browse practical chromatography technical guides, application notes, column selection advice, and troubleshooting resources from ROWELL.",
         heading: "Chromatography Technical Resources",
+      },
+      zh: {
+        title: "色谱技术指南与应用说明 | ROWELL",
+        description:
+          "浏览 ROWELL 的色谱技术指南、应用说明、色谱柱选型建议与故障排查资料。",
+        heading: "色谱技术资源",
+      },
+      ja: {
+        title: "クロマトグラフィー技術ガイドとアプリケーションノート｜ROWELL",
+        description:
+          "ROWEL L の実践的なクロマトグラフィー技術ガイド、アプリケーションノート、カラム選定の助言、トラブルシューティング資料を閲覧できます。",
+        heading: "クロマトグラフィー技術リソース",
+      },
+      ko: {
+        title: "크로마토그래피 기술 가이드 및 응용 노트 | ROWELL",
+        description:
+          "ROWEL L의 실용적인 크로마토그래피 기술 가이드, 응용 노트, 컬럼 선택 조언, 문제 해결 자료를 살펴보세요.",
+        heading: "크로마토그래피 기술 리소스",
+      },
+      ru: {
+        title: "Технические руководства и примечания по применению | ROWELL",
+        description:
+          "Просматривайте практические технические руководства по хроматографии, примечания по применению, рекомендации по выбору колонок и материалы по устранению неполадок от ROWELL.",
+        heading: "Технические ресурсы по хроматографии",
+      },
+      es: {
+        title: "Guías técnicas y notas de aplicación de cromatografía | ROWELL",
+        description:
+          "Consulte guías técnicas prácticas de cromatografía, notas de aplicación, consejos de selección de columnas y recursos de solución de problemas de ROWELL.",
+        heading: "Recursos técnicos de cromatografía",
+      },
+      pt: {
+        title: "Guias técnicos e notas de aplicação de cromatografia | ROWELL",
+        description:
+          "Consulte guias técnicos práticos de cromatografia, notas de aplicação, orientações de seleção de colunas e recursos de solução de problemas da ROWELL.",
+        heading: "Recursos técnicos de cromatografia",
+      },
+      ar: {
+        title: "أدلة فنية وملاحظات تطبيق للكروماتوغرافيا | ROWELL",
+        description:
+          "تصفح أدلة كروماتوغرافيا فنية عملية وملاحظات تطبيق ونصائح لاختيار الأعمدة وموارد لاستكشاف الأخطاء من ROWELL.",
+        heading: "موارد الكروماتوغرافيا الفنية",
       },
     },
   },
@@ -462,15 +538,53 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
   "/usp-standards": {
     type: "WebPage",
     copy: {
-      // Body copy on this route is still English-only, so the metadata stays
-      // English too: a translated title over untranslated content promises
-      // something the page does not deliver. Move it back into the translated
-      // set once the page copy itself is localized.
       en: {
         title: "USP Column Classification (L-Codes) | ROWELL",
         description:
           "Browse chromatography catalog products by recorded USP stationary-phase classification (L-codes) and compare exact product specifications for method evaluation.",
         heading: "USP Column Classification (L-Codes)",
+      },
+      zh: {
+        title: "USP 色谱柱分类（L 代码）| ROWELL",
+        description:
+          "按已记录的 USP 固定相分类（L 代码）浏览色谱目录产品，并比较具体规格以评估方法。",
+        heading: "USP 色谱柱分类（L 代码）",
+      },
+      ja: {
+        title: "USP カラム分類（L コード）｜ROWELL",
+        description:
+          "記録された USP 固定相分類（L コード）でクロマトグラフィー製品を閲覧し、手法評価のために正確な仕様を比較できます。",
+        heading: "USP カラム分類（L コード）",
+      },
+      ko: {
+        title: "USP 컬럼 분류(L 코드) | ROWELL",
+        description:
+          "기록된 USP 정지상 분류(L 코드)로 크로마토그래피 제품을 살펴보고 방법 평가를 위해 정확한 사양을 비교하세요.",
+        heading: "USP 컬럼 분류(L 코드)",
+      },
+      ru: {
+        title: "Классификация колонок USP (коды L) | ROWELL",
+        description:
+          "Просматривайте продукты для хроматографии по записанной классификации неподвижной фазы USP (коды L) и сравнивайте точные характеристики для оценки методики.",
+        heading: "Классификация колонок USP (коды L)",
+      },
+      es: {
+        title: "Clasificación de columnas USP (códigos L) | ROWELL",
+        description:
+          "Consulte productos de cromatografía por la clasificación de fase estacionaria USP registrada (códigos L) y compare especificaciones exactas para evaluar el método.",
+        heading: "Clasificación de columnas USP (códigos L)",
+      },
+      pt: {
+        title: "Classificação de colunas USP (códigos L) | ROWELL",
+        description:
+          "Consulte produtos de cromatografia pela classificação de fase estacionária USP registrada (códigos L) e compare especificações exatas para avaliação do método.",
+        heading: "Classificação de colunas USP (códigos L)",
+      },
+      ar: {
+        title: "تصنيف أعمدة USP (رموز L) | ROWELL",
+        description:
+          "تصفح منتجات الكروماتوغرافيا حسب تصنيف الطور الثابت USP المسجّل (رموز L) وقارن المواصفات الدقيقة لتقييم الطريقة.",
+        heading: "تصنيف أعمدة USP (رموز L)",
       },
     },
   },

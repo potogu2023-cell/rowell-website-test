@@ -14,6 +14,7 @@ import { AdvancedFilters, AdvancedFiltersState } from "@/components/AdvancedFilt
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { translateCategory } from '@/lib/categoryTranslations';
+import { markdownPreview } from '@/lib/markdownText';
 import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
 import { SEOHead } from "@/components/SEOHead";
 
@@ -603,10 +604,10 @@ export default function Products() {
                       )}
                     </div>
 
-                    {/* Detailed Description */}
+                    {/* Detailed Description - markdown in the catalogue row, previewed as text */}
                     {product.detailedDescription && (
                       <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
-                        {product.detailedDescription}
+                        {markdownPreview(product.detailedDescription)}
                       </p>
                     )}
 

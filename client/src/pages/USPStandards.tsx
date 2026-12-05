@@ -4,21 +4,27 @@ import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { ArrowRight, AlertTriangle, Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { USP_LANDING_CODES } from "@shared/uspLandingContent";
+import { uspPageCopy } from "@shared/uspPageCopy";
+import { SEOHead } from "@/components/SEOHead";
 
 export default function USPStandards() {
   // The catalog only reads existing, audited USP fields; it never infers a classification from a product name.
   const { data: uspStandards, isLoading, error } = trpc.usp.listWithProductCount.useQuery();
+  const { i18n } = useTranslation();
+  const copy = uspPageCopy(i18n.language);
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead path="/usp-standards" url="/usp-standards" />
       {/* Hero Section */}
       <div className="bg-gradient-to-b from-blue-50 to-white py-12">
         <div className="container">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Chromatography method discovery</p>
-          <h1 className="mt-3 text-4xl font-bold">USP Column Classification (L-Codes)</h1>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">{copy.eyebrow}</p>
+          <h1 className="mt-3 text-4xl font-bold">{copy.title}</h1>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-            Browse catalog products by recorded USP stationary-phase classification and compare exact product specifications before method evaluation.
+            {copy.subtitle}
           </p>
         </div>
       </div>
@@ -27,11 +33,11 @@ export default function USPStandards() {
       <div className="container py-12">
         <div className="mb-8">
           <p className="max-w-4xl text-muted-foreground">
-            Use L-codes as a stationary-phase classification and catalog-discovery aid. Each product must still be reviewed by exact part number, product format, dimensions, operating limits, and method requirements.
+            {copy.intro}
           </p>
           <div className="mt-5 flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-slate-700">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
-            <p>USP L-codes do not mean USP approval, endorsement, certification, or automatic suitability as a method replacement. Confirm the complete method and system-suitability requirements before use.</p>
+            <p>{copy.notice}</p>
           </div>
         </div>
 
@@ -39,14 +45,14 @@ export default function USPStandards() {
         {isLoading && (
           <div className="flex justify-center items-center py-12">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            <span className="ml-2 text-muted-foreground">Loading USP Standards...</span>
+            <span className="ml-2 text-muted-foreground">{copy.loading}</span>
           </div>
         )}
 
         {/* Error State */}
         {error && (
           <div className="text-center py-12">
-            <p className="text-destructive">Failed to load USP Standards. Please try again later.</p>
+            <p className="text-destructive">{copy.error}</p>
           </div>
         )}
 
@@ -68,7 +74,7 @@ export default function USPStandards() {
                     </div>
                     {usp.isPopular === 1 && (
                       <Badge variant="secondary" className="ml-2">
-                        Popular
+                        {copy.popular}
                       </Badge>
                     )}
                   </div>
@@ -83,14 +89,14 @@ export default function USPStandards() {
                   {/* Chemical Formula (if available) */}
                   {usp.chemicalName && (
                     <p className="text-xs text-muted-foreground mb-3">
-                      <span className="font-semibold">Formula:</span> {usp.chemicalName}
+                      <span className="font-semibold">{copy.formula}</span> {usp.chemicalName}
                     </p>
                   )}
                   
                   {/* Applications (if available) */}
                   {usp.commonApplications && (
                     <p className="text-xs text-muted-foreground mb-4">
-                      <span className="font-semibold">Applications:</span> {usp.commonApplications}
+                      <span className="font-semibold">{copy.applications}</span> {usp.commonApplications}
                     </p>
                   )}
                   
@@ -99,19 +105,17 @@ export default function USPStandards() {
                     <div className="flex items-center justify-between">
                       <div className="text-sm text-muted-foreground">
                         {usp.productCount > 0 ? (
-                          <span>
-                            <span className="font-semibold text-primary">{usp.productCount}</span> products available
-                          </span>
+                          <span>{copy.productsAvailable.replace("{{count}}", String(usp.productCount))}</span>
                         ) : (
-                          <span className="text-muted-foreground/60">No products yet</span>
+                          <span className="text-muted-foreground/60">{copy.noProducts}</span>
                         )}
                       </div>
                       
                       {usp.productCount > 0 && (
                         <Link href={USP_LANDING_CODES.includes(usp.code.toLowerCase()) ? `/usp/${usp.code.toLowerCase()}` : `/products?usp=${usp.code}`}>
                           <Button variant="ghost" size="sm" className="group">
-                            {USP_LANDING_CODES.includes(usp.code.toLowerCase()) ? "View Guide" : "View Products"}
-                            <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            {USP_LANDING_CODES.includes(usp.code.toLowerCase()) ? copy.viewGuide : copy.viewProducts}
+                            <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
                           </Button>
                         </Link>
                       )}
@@ -126,7 +130,7 @@ export default function USPStandards() {
         {/* Empty State */}
         {uspStandards && uspStandards.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">No USP Standards available at the moment.</p>
+            <p className="text-muted-foreground">{copy.empty}</p>
           </div>
         )}
       </div>

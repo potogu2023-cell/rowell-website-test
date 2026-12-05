@@ -11,6 +11,7 @@ import CustomerMessageForm from "@/components/CustomerMessageForm";
 import RelatedProducts from "@/components/RelatedProducts";
 import ProductInquiryButton from "@/components/ProductInquiryButton";
 import ProductMessageButton from "@/components/ProductMessageButton";
+import { MarkdownContent } from "@/components/MarkdownContent";
 import { SEOHead } from "@/components/SEOHead";
 import { USP_LANDING_PROFILES } from "@shared/uspLandingContent";
 import { getMatrixSeriesForProduct, slugifyMatrixSeries } from "@shared/speMatrixData";
@@ -257,6 +258,15 @@ export default function ProductDetail() {
                     {product.description || t('productDetail.no_description')}
                   </p>
                 </div>
+
+                {/* Detailed Description - the catalogue stores markdown, so it is
+                    rendered as formatted blocks instead of printing the syntax. */}
+                {product.detailedDescription && (
+                  <div className="mb-6">
+                    <h2 className="text-lg font-semibold mb-2">{t('productDetail.detailed_overview')}</h2>
+                    <MarkdownContent value={product.detailedDescription} />
+                  </div>
+                )}
 
                 {/* Technical Specifications */}
                 <div>
