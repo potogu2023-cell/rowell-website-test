@@ -225,6 +225,30 @@
     "hplc-fittings-tubing": {
       "name": "Conexões e tubos para HPLC",
       "eyebrow": "Seleção de conexões fluidas para HPLC"
+    },
+    "silica-columns": {
+      "name": "Colunas HPLC de sílica (USP L3)",
+      "eyebrow": "Seleção de sílica em fase normal (USP L3)"
+    },
+    "pfp-columns": {
+      "name": "Colunas HPLC PFP (USP L43)",
+      "eyebrow": "Seleção de fase pentafluorofenil (USP L43)"
+    },
+    "cyano-columns": {
+      "name": "Colunas HPLC ciano (CN) (USP L10)",
+      "eyebrow": "Seleção de fase nitrila (USP L10)"
+    },
+    "amino-columns": {
+      "name": "Colunas HPLC amino (NH2) (USP L8)",
+      "eyebrow": "Seleção de fase aminopropila (USP L8)"
+    },
+    "c4-columns": {
+      "name": "Colunas HPLC C4 (butila) (USP L26)",
+      "eyebrow": "Seleção de fase butila (USP L26)"
+    },
+    "filters": {
+      "name": "Filtros de seringa e filtros de membrana",
+      "eyebrow": "Seleção de filtração de amostras"
     }
   },
   "auth": {

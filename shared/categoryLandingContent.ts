@@ -506,6 +506,251 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       { question: "How should I compare current Poroshell listings?", answer: "Compare the exact phase, dimensions, particle size, and manufacturer documentation with the existing method and instrument limits." }
     ],
   },
+  "silica-columns": {
+    name: "Silica HPLC Columns (USP L3)",
+    catalogSlug: "silica-columns",
+    eyebrow: "Normal-Phase Silica Selection (USP L3)",
+    heading: "Silica HPLC Columns for Normal-Phase and Non-Aqueous Separations",
+    summary: "Compare listed bare-silica HPLC columns by pore size, particle size, dimensions and documented operating limits, then confirm the exact part number before transferring a normal-phase method.",
+    overview: "Bare silica, classified as USP L3, is the classical normal-phase stationary phase. Retention depends on adsorption of polar functional groups onto silanol sites, so elution strength rises with mobile-phase polarity and the solvent order is roughly the reverse of reversed-phase. Trace water is a strong modifier: it deactivates silanols and shifts retention, which is why normal-phase methods specify solvent quality and equilibration volume rather than only a solvent ratio. Bare silica is used for lipid classes, tocopherols and vitamins, cis/trans and positional isomers, and other separations where reversed-phase selectivity is insufficient; it can also be operated under non-aqueous conditions. Within the catalogue, silica products differ in pore size, particle size, surface area, surface treatment, hardware and documented limits, so a chemistry name is a starting point for comparison rather than a statement that two columns are interchangeable. Compare the listed attributes with the analytes, the detection mode and the solvent delivery system before selecting a part number.",
+    selectionPoints: [
+      "Confirm that the method depends on normal-phase adsorption rather than reversed-phase or HILIC retention, because solvent order, sample diluent and equilibration all differ between these modes.",
+      "Control mobile-phase water content explicitly: small amounts of water change silica activity and can shift retention between runs or between solvent lots.",
+      "Compare listed pore size with analyte size, particle size with the system pressure capability, and internal diameter and length with sensitivity, injection volume and run time.",
+      "Check documented pH range, solvent compatibility, temperature and pressure limits for the exact part number; bare silica is less tolerant of high pH than a bonded phase.",
+      "Treat a change of silica lot, brand or surface treatment as a method variable that needs its own retention and selectivity evaluation.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. State the separation problem in normal-phase terms",
+        body: "Describe the analyte polarity classes, matrix, detection mode and the selectivity problem the method needs to solve. A bare-silica method is chosen because adsorption selectivity is required, so write down what reversed-phase or HILIC retention failed to resolve before comparing columns.",
+      },
+      {
+        heading: "2. Fix the solvent system and the water content",
+        body: "Choose the non-polar base solvent and the polarity modifier, then define the water content and the equilibration volume the method will use. Premixed isocratic and gradient normal-phase methods place different demands on solvent quality, and trace water uptake from the atmosphere can move retention if the reservoir is not controlled.",
+      },
+      {
+        heading: "3. Compare silica activity and support attributes",
+        body: "Surface area, pore size, particle size and any documented surface treatment all influence activity and loading. Silica from different product lines is not automatically interchangeable, so compare the listed attributes and any manufacturer guidance on activity or deactivation rather than the chemistry name alone.",
+      },
+      {
+        heading: "4. Match geometry and particle size to the instrument",
+        body: "Internal diameter and length set sensitivity, injection volume, solvent consumption and run time, while smaller particles raise efficiency and backpressure together. Compare the listed geometry with the pump, detector and pressure limits documented for the system before a method transfer.",
+      },
+      {
+        heading: "5. Verify equilibration and transfer criteria",
+        body: "Before routine use, confirm that retention time and peak shape are stable over repeated injections, that blanks are clean and that the equilibration volume in the method is sufficient. Evaluate the method's suitability criteria under the intended conditions using the exact part number and its documentation.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/c18-columns", label: "Compare a reversed-phase alternative", description: "Review C18 chemistry when the method can tolerate aqueous mobile phases and hydrophobic retention." },
+      { href: "/categories/hilic-hplc-columns", label: "Compare HILIC for polar analytes", description: "Consider a bonded polar phase when the analytes need high-organic mobile phases rather than adsorption on bare silica." },
+      { href: "/categories/guard-columns", label: "Review guard column options", description: "Protect the analytical silica column and confirm that the guard format matches the hardware in use." },
+      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Review sample preparation and filtration guidance", description: "Use the recorded sample-preparation resource when planning the workflow before a normal-phase injection." },
+    ],
+    faq: [
+      { question: "What is a USP L3 column?", answer: "USP L3 designates porous silica, the unbonded support used for normal-phase adsorption chromatography. Retention depends on the silica surface and the mobile-phase polarity rather than on a bonded alkyl chain." },
+      { question: "Can a bare-silica column be used with aqueous mobile phases?", answer: "Bare silica is normally operated with non-polar mobile phases and a limited polar modifier. Where a water-rich mobile phase is required, evaluate a bonded phase or a HILIC option instead, and confirm the manufacturer's documented solvent compatibility for the exact part number." },
+      { question: "Why does retention drift on a silica column?", answer: "Silica activity changes as water and polar modifiers are adsorbed or lost, so retention can drift until the column reaches a steady state. Control solvent water content, allow the stated equilibration volume, and confirm retention stability before reporting results." },
+      { question: "Do I need to re-evaluate a method when changing silica brands?", answer: "Yes. Surface area, pore structure, particle size and surface treatment can differ between products, and those differences can change retention and selectivity. Treat a change of product as a method variable and verify performance under the intended conditions." },
+    ],
+  },
+  "pfp-columns": {
+    name: "PFP HPLC Columns (USP L43)",
+    catalogSlug: "pfp-columns",
+    eyebrow: "Pentafluorophenyl Phase Selection (USP L43)",
+    heading: "PFP HPLC Columns for Alternate Selectivity in Reversed-Phase Methods",
+    summary: "Compare listed pentafluorophenyl (PFP, USP L43) columns by particle size, pore size, dimensions and documented limits when a C18 method needs a different selectivity.",
+    overview: "Pentafluorophenyl, classified as USP L43, combines a hydrophobic aromatic ring with strongly electron-withdrawing fluorine substitution. The result is a reversed-phase phase that also engages in pi-pi, dipole and shape interactions, so it can separate mixtures that co-elute on C18 or C8: halogenated compounds, positional isomers, aromatic acids and bases, and some polar analytes. Retention of purely hydrophobic compounds is usually lower than on C18, and the phase can be used in high-organic as well as buffered aqueous mobile phases within the documented pH range of the support. PFP is a selectivity tool rather than a drop-in replacement, because switching chemistry changes elution order as well as retention, and a method transfer therefore needs its own evaluation. Current catalogue listings are dominated by the YMC-Triart PFP series in 120 A, 1.9 micrometre narrow-bore formats, with additional PFP records from other brands; confirm the exact part number and dimensions before comparing products.",
+    selectionPoints: [
+      "Establish what selectivity problem the current C18 or C8 method has, so the alternate phase is chosen for a defined separation gap rather than as a general replacement.",
+      "Compare listed particle size, pore size, internal diameter and length with the existing method, instrument pressure limits and available gradient time.",
+      "Check whether the documented pH and solvent range covers the buffered or high-organic mobile phase the method needs.",
+      "Treat any change of phase chemistry as a method-development step and re-evaluate retention, selectivity, resolution and system suitability under the intended conditions.",
+      "Use the exact part number when reviewing manufacturer documentation, because column-to-column and brand-to-brand selectivity differ even within the same USP class.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Define the selectivity gap in the current method",
+        body: "Record the analytes that co-elute or the resolution that fails, together with the mobile phase, detection mode and sample matrix. A PFP evaluation is justified by a specific separation problem, so state the problem before comparing products and keep the current method as the reference.",
+      },
+      {
+        heading: "2. Decide the mobile-phase starting point",
+        body: "PFP phases are used in both high-organic and buffered aqueous conditions. Choose a starting composition that reflects the analyte ionization state and detection requirements, then confirm the documented pH and solvent limits for the exact product instead of assuming that a method used on C18 transfers unchanged.",
+      },
+      {
+        heading: "3. Compare phase, particle and pore attributes together",
+        body: "Alternate selectivity comes from the bonded chemistry, but particle size and pore size determine efficiency, pressure and access to the surface. Compare the listed attributes as a set, and keep the particle and geometry close to the existing method where pressure or injection volume constrains the transfer.",
+      },
+      {
+        heading: "4. Evaluate the change on the actual method",
+        body: "Run the intended analytes and matrix on the candidate column and compare retention, selectivity, resolution and peak shape with the reference method. Do not assume that a documented USP class establishes equivalence, because the selectivity that solves one separation may reverse another.",
+      },
+      {
+        heading: "5. Confirm limits and suitability before routine use",
+        body: "Before adopting a PFP column, verify the documented pressure, temperature and pH limits, the equilibration requirement and the method suitability criteria under the planned conditions. Record the comparison so that a later column change can be traced to an evaluated result.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/kinetex-pfp-columns", label: "Compare the Phenomenex Kinetex F5 / PFP series", description: "Review the brand-specific PFP listing when a Kinetex F5 evaluation is the intended starting point." },
+      { href: "/categories/phenyl-hplc-columns", label: "Compare phenyl phases", description: "Consider a phenyl phase when aromatic shape selectivity is needed with different hydrophobicity." },
+      { href: "/categories/c18-columns", label: "Return to the C18 reference method", description: "Use the C18 page to compare the reference selectivity before evaluating an alternate phase." },
+      { href: "/categories/guard-columns", label: "Review guard column options", description: "Protect the analytical PFP column and confirm the guard format matches the hardware." },
+    ],
+    faq: [
+      { question: "What is a USP L43 column?", answer: "USP L43 designates a pentafluorophenyl stationary phase. It is used in reversed-phase LC and provides aromatic, dipole and shape interactions in addition to hydrophobic retention." },
+      { question: "How is a PFP column different from a phenyl column?", answer: "Both phases contain an aromatic ring, but the fluorine substitution of PFP changes electron density and produces different selectivity. Compare both chemistries on the actual analyte set rather than assuming one substitutes for the other." },
+      { question: "Can a PFP column replace a C18 column without method work?", answer: "No. A change of stationary-phase chemistry can change elution order, not only retention. Any replacement should be evaluated with the actual method conditions and the method's suitability criteria." },
+      { question: "Which analytes are typically evaluated on PFP phases?", answer: "Halogenated compounds, positional isomers, aromatic acids and bases, and polar analytes are common candidates when a C18 method does not resolve the mixture. Suitability must be confirmed experimentally for the specific sample." },
+    ],
+  },
+  "cyano-columns": {
+    name: "Cyano (CN) HPLC Columns (USP L10)",
+    catalogSlug: "cyano-columns",
+    eyebrow: "Nitrile Phase Selection (USP L10)",
+    heading: "Cyano HPLC Columns for Weak Reversed-Phase and Normal-Phase Separations",
+    summary: "Compare listed cyano (nitrile, USP L10) columns and CN sorbents by format, dimensions, particle size and documented operating limits before selecting a part number.",
+    overview: "Cyanopropyl, classified as USP L10, is a short-chain phase with low hydrophobicity. In reversed-phase it retains analytes weakly, which can be useful when a C18 or C8 over-retains hydrophobic compounds or when a fast, low-organic separation is wanted. In normal-phase it behaves as a moderately polar phase, less adsorptive than bare silica, and it can show different selectivity for polar and basic compounds. Because the phase is bonded rather than bare, its solvent range is broader than that of an unbonded silica support, although the pH limits of the support still apply. Cyano chemistry is also widely used as an SPE sorbent for cleanup of polar and moderately polar extracts, so catalogue records in this family can include analytical columns and CN cartridges. Confirm the product format, dimensions and listed phase before comparing retention, because a column and a cartridge with the same chemistry are not interchangeable units of comparison.",
+    selectionPoints: [
+      "Decide first whether the method needs a weak reversed-phase separation or a normal-phase separation; the same phase serves both, but the solvent systems and equilibration rules differ.",
+      "Compare listed dimensions and particle size with the existing method, since cyano separations are often run as short, fast gradients where dead volume and pressure matter.",
+      "Confirm the product format before comparing records: an analytical column, a guard and an SPE cartridge are specified by different attributes.",
+      "Check the documented pH, solvent and temperature limits for the exact part number rather than assuming that nitrile phases share a common operating range.",
+      "Treat a change from C18 to CN, or between CN products, as a selectivity change that needs method evaluation.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Choose the separation mode the method actually needs",
+        body: "State whether the separation depends on weak hydrophobic retention, on normal-phase adsorption or on a mixed mechanism. The mobile-phase polarity, sample diluent and equilibration requirement follow from that decision, and the same column can behave quite differently between the modes.",
+      },
+      {
+        heading: "2. Compare retention against the existing reference method",
+        body: "Nitrile phases generally retain less than a C18 of comparable geometry. Check whether the resulting retention is sufficient for the analyte set and whether the sample diluent still matches the mobile-phase composition, because weak retention makes injection-solvent effects more visible.",
+      },
+      {
+        heading: "3. Separate column records from sorbent records",
+        body: "A cyano column is compared by phase, dimensions, particle size and pore size, while a CN SPE cartridge is compared by sorbent mass, reservoir volume and format. Mixing the two kinds of record produces a comparison that cannot be transferred to either workflow.",
+      },
+      {
+        heading: "4. Match geometry and particle size to the workflow",
+        body: "Internal diameter, length and particle size set sensitivity, run time and backpressure. Short narrow-bore columns are common for fast cyano methods, but the choice must still respect the instrument's documented pressure capability and the injection volume the method uses.",
+      },
+      {
+        heading: "5. Verify limits and suitability before routine use",
+        body: "Confirm the documented pH, temperature and solvent range for the exact product, then evaluate retention, selectivity and system suitability under the planned conditions. A cyano method that is stable on one product line is not evidence that a different nitrile phase will behave the same way.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/c18-columns", label: "Compare against a C18 reference", description: "Review C18 retention when a cyano method does not retain the analyte set strongly enough." },
+      { href: "/categories/silica-columns", label: "Compare a normal-phase silica option", description: "Consider bare silica when stronger adsorption selectivity is required than a nitrile phase provides." },
+      { href: "/categories/spe-cartridges", label: "Review CN sorbent cleanup formats", description: "Compare CN cartridges when the cyano chemistry is intended for sample cleanup rather than separation." },
+      { href: "/categories/guard-columns", label: "Review guard column options", description: "Protect the analytical cyano column and confirm the guard format matches the hardware." },
+    ],
+    faq: [
+      { question: "What is a USP L10 column?", answer: "USP L10 designates a nitrile or cyanopropyl stationary phase. It is a low-hydrophobicity bonded phase used in reversed-phase and normal-phase separations." },
+      { question: "Is a cyano column reversed-phase or normal-phase?", answer: "Both modes are used. In reversed-phase the phase retains weakly, and in normal-phase it acts as a moderately polar bonded phase. The mode determines the solvent system and should be stated before comparing products." },
+      { question: "Why do cyano listings include cartridges?", answer: "Nitrile sorbents are also used in solid-phase extraction for cleanup of polar and moderately polar extracts. A cartridge is specified by sorbent mass and format, so confirm which product type a record refers to before comparing." },
+      { question: "Can a cyano column substitute for a C18 column?", answer: "Not without evaluation. Retention and selectivity differ between the two chemistries, so a substitution should be tested with the actual analytes, mobile phase and method suitability criteria." },
+    ],
+  },
+  "amino-columns": {
+    name: "Amino (NH2) HPLC Columns (USP L8)",
+    catalogSlug: "amino-columns",
+    eyebrow: "Aminopropyl Phase Selection (USP L8)",
+    heading: "Amino HPLC Columns for Carbohydrate and Weak Anion-Exchange Separations",
+    summary: "Compare listed amino (NH2, USP L8) columns and NH2 sorbents by format, dimensions and documented limits, and review the equilibration an amino phase requires.",
+    overview: "Aminopropyl silica, classified as USP L8, carries a weak anion-exchange function and a polar normal-phase function in one chemistry. With high-organic, low-water mobile phases it separates carbohydrates, sugar alcohols and other polar analytes in normal-phase or HILIC-like mode; at controlled acidic pH the protonated amine can act as a weak anion exchanger for charged species. The phase is sensitive to equilibration: retention and baseline stability depend on the water content and on the amine surface reaching a steady state, so methods typically specify an equilibration volume and a defined water content. Reducing sugars can react with aminopropyl groups, which is one reason carbohydrate methods are checked for drift and peak shape. Amine phases are also used as NH2 SPE sorbents for cleanup of polar compounds, so catalogue records under this family can include analytical columns and cartridges. Confirm format, dimensions and the exact phase before comparing products.",
+    selectionPoints: [
+      "Confirm whether the method needs carbohydrate separation in high-organic mode or weak anion exchange at a controlled pH, because the two modes use different mobile phases and equilibration rules.",
+      "Allow for the longer equilibration an amino phase usually needs, and define the equilibration volume in the method rather than assuming a fixed number of column volumes.",
+      "Compare listed dimensions and particle size with the intended run time and pressure, since carbohydrate methods often run at elevated temperature and low flow.",
+      "Check the product format and the sorbent mass or bed dimensions before comparing records, because NH2 cartridges and NH2 columns are specified differently.",
+      "Review documented pH, temperature and solvent limits for the exact part number, together with any manufacturer note on reducing sugars or Schiff-base formation.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Define the analyte class and the retention mechanism",
+        body: "Record whether the analytes are mono- or disaccharides, sugar alcohols, amines or other polar compounds, and decide which mechanism the method relies on. Carbohydrate separations in high-organic mobile phases and weak anion-exchange separations at controlled pH are different methods built on the same chemistry.",
+      },
+      {
+        heading: "2. Fix the mobile phase and the water content",
+        body: "Set the organic-to-water ratio, any buffer or salt and the column temperature the method will use, then state the equilibration volume explicitly. Amino phases equilibrate slowly, and a method that does not allow for this can show drifting retention and unstable baseline.",
+      },
+      {
+        heading: "3. Compare support attributes and dimensions",
+        body: "Pore size, particle size, surface area and bonded-phase loading influence retention and efficiency, while internal diameter and length set sensitivity and run time. Compare the listed attributes as a set and keep the geometry close to the reference method where the instrument constrains pressure or injection volume.",
+      },
+      {
+        heading: "4. Keep column and cartridge comparisons separate",
+        body: "An NH2 analytical column is compared by phase, dimensions and particle size, whereas an NH2 SPE cartridge is compared by sorbent mass, reservoir volume and format. A record from one category cannot be used to judge the other, even when the chemistry name is the same.",
+      },
+      {
+        heading: "5. Verify stability and suitability under the method",
+        body: "Before routine use, confirm retention-time stability, peak shape, baseline behaviour, blanks and carryover under the planned conditions. For carbohydrate work, check the reducing-sugar behaviour of the sample and the suitability criteria the laboratory has defined.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/hilic-hplc-columns", label: "Compare a HILIC alternative for polar analytes", description: "Review bonded HILIC phases when a carbohydrate or polar separation needs a more stable high-organic method." },
+      { href: "/categories/silica-columns", label: "Compare bare silica for normal-phase work", description: "Consider unbonded silica when stronger adsorption selectivity is required." },
+      { href: "/categories/spe-cartridges", label: "Review NH2 cleanup formats", description: "Compare NH2 cartridges when the amine chemistry is intended for sample cleanup rather than separation." },
+      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Review sample preparation and filtration guidance", description: "Use the recorded resource when planning sample handling before a carbohydrate injection." },
+    ],
+    faq: [
+      { question: "What is a USP L8 column?", answer: "USP L8 designates an aminopropyl stationary phase. It provides weak anion-exchange and polar normal-phase retention depending on the mobile phase and pH." },
+      { question: "Why do amino columns need long equilibration?", answer: "Retention depends on the water content and on the amine surface reaching a steady state, so the column can take longer than an alkyl phase to stabilise. Define the equilibration volume and confirm retention stability before reporting results." },
+      { question: "Are amino columns used only for carbohydrates?", answer: "No. Carbohydrate separation in high-organic mobile phases is a common use, but the protonated amine can also act as a weak anion exchanger for charged analytes at controlled pH. The intended mechanism should be stated before comparing products." },
+      { question: "Why do amino listings include SPE cartridges?", answer: "Aminopropyl sorbents are also used for cleanup of polar compounds. Cartridges are specified by sorbent mass and format, so confirm whether a record describes a column or a cartridge before comparing it." },
+    ],
+  },
+  "c4-columns": {
+    name: "C4 (Butyl) HPLC Columns (USP L26)",
+    catalogSlug: "c4-columns",
+    eyebrow: "Butyl Phase Selection (USP L26)",
+    heading: "C4 HPLC Columns for Proteins, Peptides and Hydrophobic Biopolymers",
+    summary: "Compare listed C4 (butyl, USP L26) columns by pore size, particle size, dimensions and documented limits for protein and peptide reversed-phase work.",
+    overview: "Butyl, classified as USP L26, is the shortest of the common alkyl reversed-phase chains. Its lower hydrophobicity means proteins and peptides generally elute at a lower organic concentration than on C8 or C18, which can improve recovery of strongly hydrophobic proteins and reduce the organic burden on the method. C4 work on biopolymers normally pairs the chemistry with a wide-pore support, because the pore must be large enough for the analyte to reach the bonded surface; particle size, column temperature and the ion-pairing reagent then shape peak shape and recovery. For macromolecules, pore size and lot-to-lot reproducibility matter as much as carbon load, so the comparison is not the same as for a small-molecule reversed-phase method. Only a small number of C4 records are currently listed in the catalogue, which makes confirming the exact part number, pore size and dimensions against the application especially important before planning a transfer.",
+    selectionPoints: [
+      "Confirm that the analytes are large or hydrophobic enough to justify a shorter alkyl chain; for small molecules a C4 phase usually provides little retention.",
+      "Match listed pore size to the analyte size and confirm that the support is intended for macromolecular work rather than small-molecule separations.",
+      "Compare particle size, internal diameter and length with the system pressure limit and with the gradient time the method can spend.",
+      "Review documented pH, temperature and solvent limits, and the ion-pairing conditions the method uses, for the exact part number.",
+      "Treat a C4-to-C18 or C4-to-C8 change as a selectivity and recovery change that needs method evaluation, not a like-for-like substitution.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Characterise the biopolymer and its hydrophobicity",
+        body: "Record the protein or peptide size, aggregation tendency, hydrophobicity and the detection mode the method relies on. A C4 phase is selected because the analyte is strongly retained or poorly recovered on a longer alkyl chain, so state that problem before comparing products.",
+      },
+      {
+        heading: "2. Match pore size to the molecule",
+        body: "The pore must allow the analyte to access the bonded surface; a support intended for small molecules can exclude or sterically restrict a protein. Compare the listed pore size with the analyte dimensions and confirm the intended use with the manufacturer documentation for the exact part number.",
+      },
+      {
+        heading: "3. Set the gradient, temperature and ion-pairing conditions",
+        body: "Protein and peptide separations are sensitive to gradient slope, column temperature and the ion-pairing reagent. Fix these conditions before comparing columns so that differences in retention and recovery are attributable to the column rather than to the method.",
+      },
+      {
+        heading: "4. Match geometry and particle size to the instrument",
+        body: "Internal diameter and length set loading, sensitivity and run time, while particle size drives efficiency and backpressure. Compare the listed geometry with the pump and pressure limits documented for the system, especially when moving between narrow-bore and analytical formats.",
+      },
+      {
+        heading: "5. Verify recovery and suitability before routine use",
+        body: "Before adopting a C4 column, evaluate recovery, peak shape, carryover and repeatability with representative samples under the intended conditions. Confirm the limits in the manufacturer documentation and record the comparison so a later column change has a reference point.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/c18-columns", label: "Compare the C18 reference method", description: "Review C18 selectivity when the analyte is not strongly hydrophobic or when retention needs to be increased." },
+      { href: "/categories/pfp-columns", label: "Consider an alternate-selectivity phase", description: "Review PFP chemistry when the separation problem is selectivity rather than hydrophobic retention." },
+      { href: "/categories/guard-columns", label: "Review guard column options", description: "Protect the analytical C4 column and confirm that the guard format matches the hardware in use." },
+      { href: "/contact", label: "Request a quote with method context", description: "Provide the analyte, pore size requirement and intended gradient so a listed part number can be reviewed accurately." },
+    ],
+    faq: [
+      { question: "What is a USP L26 column?", answer: "USP L26 designates a butyl stationary phase, the shortest of the common alkyl reversed-phase chains. Its lower hydrophobicity usually gives weaker retention than C8 or C18." },
+      { question: "Why use a C4 column instead of a C18 for proteins?", answer: "A shorter alkyl chain is less hydrophobic, so strongly hydrophobic proteins and peptides often elute at a lower organic concentration, which can improve recovery. Suitability must still be confirmed experimentally for the specific analyte and method." },
+      { question: "Does pore size matter for a C4 column?", answer: "Yes. The pore must be large enough for the analyte to reach the bonded surface, which is why macromolecular work normally uses a wide-pore support. Confirm the listed pore size and intended use for the exact part number." },
+      { question: "Is a C4 column suitable for small molecules?", answer: "Usually it retains small molecules only weakly. For small-molecule methods a C8 or C18 phase is more commonly compared, unless low hydrophobicity is deliberately wanted." },
+    ],
+  },
   "spe-cartridges": {
     name: "SPE Cartridges",
     catalogSlug: "spe-cartridges",
@@ -550,6 +795,55 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       { question: "What should be checked after selecting an SPE cartridge?", answer: "Confirm recovery, precision, matrix effects, and blank performance under the planned conditioning, loading, wash, and elution steps before routine use." },
       { question: "How should SPE cartridge bed mass be compared?", answer: "Compare the listed sorbent mass and cartridge format with expected sample load, loading volume, analyte concentration and matrix burden. Capacity and handling should be confirmed for the exact part number." },
       { question: "Can an SPE workflow be selected from sorbent name alone?", answer: "No. The analyte, matrix, intended retention mechanism and the conditioning, loading, wash and elution steps all affect performance. Verify recovery and cleanup using representative samples." },
+    ],
+  },
+  "filters": {
+    name: "Syringe Filters & Membrane Filters",
+    catalogSlug: "filters",
+    eyebrow: "Sample Filtration Selection",
+    heading: "Syringe Filters and Membrane Filters for Chromatography Sample Preparation",
+    summary: "Compare listed syringe filters by membrane material, pore size, diameter, housing format and sterility, then confirm the exact part number against the sample and mobile phase.",
+    overview: "Filtration is the last step before injection in most liquid chromatography workflows, and it protects the column, the frit and the instrument from particulate matter that would otherwise be pushed into the flow path. Selection is driven by three properties that interact: membrane material determines chemical compatibility and how much analyte adsorbs to the filter, pore size determines which particles are retained and how much backpressure the filter adds, and diameter determines hold-up volume and the sample volume the filter can handle. Aqueous samples, organic solvents, strongly adsorbing analytes and small sample volumes each push the choice in a different direction, and a filter that is chemically compatible can still lose a low-concentration analyte to the membrane. The catalogue listings for this family are syringe filters in common membrane types and diameters, so compare the recorded membrane, pore size and format rather than assuming that filters of the same diameter are equivalent.",
+    selectionPoints: [
+      "Match the membrane material to the sample solvent and to the analytes: chemical compatibility alone does not guarantee that a low-concentration analyte will not adsorb to the membrane.",
+      "Choose pore size from the particle burden and the column: 0.45 micrometre is the conventional HPLC starting point, while 0.22 micrometre is used where sub-micron particles or a stricter particle limit must be excluded.",
+      "Compare listed diameter and hold-up volume with the sample volume available, since a large filter can retain a significant fraction of a small sample.",
+      "Confirm the housing format and connection: luer-slip and luer-lock housings suit different syringes and working pressures, and sterile and non-sterile formats serve different workflows.",
+      "Check the manufacturer documentation for the exact part number, including maximum operating pressure and any stated protein-binding or extractables information.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Define what the filtration step has to remove",
+        body: "Record the sample matrix, expected particulate load and the particle size the column and instrument can tolerate. A filtration step is specified by what it must retain, so the membrane and pore size follow from the sample rather than from a habitual choice.",
+      },
+      {
+        heading: "2. Match the membrane to the solvent and the analyte",
+        body: "Aqueous, acidic, basic and purely organic samples place different demands on membrane chemistry, and some membranes adsorb certain analytes strongly. Compare the documented compatibility of the exact product with the sample solvent, and check recovery when analyte concentrations are low.",
+      },
+      {
+        heading: "3. Set pore size against the particle limit",
+        body: "A smaller pore retains more particles but adds backpressure and can load more quickly. Compare the listed pore size with the particle limit the method or instrument documents, and confirm that the filter can pass the required volume without clogging.",
+      },
+      {
+        heading: "4. Size the filter to the sample volume",
+        body: "Diameter and hold-up volume determine how much sample is lost in the filter and how much volume can be processed. Small-volume workflows benefit from a smaller diameter, while larger volumes and particle-laden samples need a format that will not block before the sample has passed.",
+      },
+      {
+        heading: "5. Confirm handling and documentation before routine use",
+        body: "Check the housing connection, sterility designation, maximum operating pressure and package format, then confirm recovery and blank performance with representative samples. Filtration is part of the method, so any change of membrane or pore size should be evaluated rather than assumed to be equivalent.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Review the sample preparation and filtration guidance", description: "Use the recorded resource to place the filter choice inside the wider sample-preparation workflow." },
+      { href: "/categories/spe-cartridges", label: "Compare SPE cleanup options", description: "Review solid-phase extraction when filtration alone does not remove the matrix interference." },
+      { href: "/categories/vials", label: "Review vial and sample handling", description: "Compare the filtrate container and handling consumables with the filtration format in use." },
+      { href: "/categories/chromatography-syringes", label: "Compare syringes for filter loading", description: "Confirm that the syringe volume and connection match the filter housing being used." },
+    ],
+    faq: [
+      { question: "Should I use a 0.22 or a 0.45 micrometre syringe filter?", answer: "0.45 micrometre is the conventional starting point for HPLC sample preparation, while 0.22 micrometre is chosen where sub-micron particles must be excluded or a stricter particle limit applies. Confirm the requirement with the column and instrument documentation, and check that the smaller pore still passes the required volume." },
+      { question: "Which membrane should be used for aqueous and for organic samples?", answer: "Membrane choice depends on solvent compatibility and on analyte adsorption as well as on the sample type. Compare the documented compatibility of the exact product with the sample solvent, and evaluate recovery for the analytes of interest rather than relying on a general rule." },
+      { question: "Can filtration remove analyte from the sample?", answer: "Adsorption to the membrane or housing can reduce analyte concentration, and the effect is most visible at low concentrations or with strongly adsorbing compounds. Check recovery with representative samples before adopting a filter for a quantitative method." },
+      { question: "Can syringe filters be used to filter mobile phases?", answer: "Some formats are used for solvent filtration, but the membrane must be compatible with the solvent and the filter must be rated for the volume and pressure involved. Confirm the intended use and operating limits in the manufacturer documentation for the exact part number." },
     ],
   },
   "vials": {

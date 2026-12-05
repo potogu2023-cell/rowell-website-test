@@ -225,6 +225,30 @@
     "hplc-fittings-tubing": {
       "name": "液相色谱接头与管路",
       "eyebrow": "液相色谱流路连接选型"
+    },
+    "silica-columns": {
+      "name": "硅胶 HPLC 柱（USP L3）",
+      "eyebrow": "正相硅胶柱选型（USP L3）"
+    },
+    "pfp-columns": {
+      "name": "PFP HPLC 柱（USP L43）",
+      "eyebrow": "五氟苯基柱选型（USP L43）"
+    },
+    "cyano-columns": {
+      "name": "氰基（CN）HPLC 柱（USP L10）",
+      "eyebrow": "腈基柱选型（USP L10）"
+    },
+    "amino-columns": {
+      "name": "氨基（NH2）HPLC 柱（USP L8）",
+      "eyebrow": "氨丙基柱选型（USP L8）"
+    },
+    "c4-columns": {
+      "name": "C4（丁基）HPLC 柱（USP L26）",
+      "eyebrow": "丁基柱选型（USP L26）"
+    },
+    "filters": {
+      "name": "针式滤器与滤膜",
+      "eyebrow": "样品过滤选型"
     }
   },
   "auth": {

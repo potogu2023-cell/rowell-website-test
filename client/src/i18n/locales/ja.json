@@ -225,6 +225,30 @@
     "hplc-fittings-tubing": {
       "name": "HPLC継手とチューブ",
       "eyebrow": "HPLC流路接続の選定"
+    },
+    "silica-columns": {
+      "name": "シリカHPLCカラム（USP L3）",
+      "eyebrow": "順相シリカカラムの選定（USP L3）"
+    },
+    "pfp-columns": {
+      "name": "PFP HPLCカラム（USP L43）",
+      "eyebrow": "ペンタフルオロフェニル相の選定（USP L43）"
+    },
+    "cyano-columns": {
+      "name": "シアノ（CN）HPLCカラム（USP L10）",
+      "eyebrow": "ニトリル相の選定（USP L10）"
+    },
+    "amino-columns": {
+      "name": "アミノ（NH2）HPLCカラム（USP L8）",
+      "eyebrow": "アミノプロピル相の選定（USP L8）"
+    },
+    "c4-columns": {
+      "name": "C4（ブチル）HPLCカラム（USP L26）",
+      "eyebrow": "ブチル相の選定（USP L26）"
+    },
+    "filters": {
+      "name": "シリンジフィルターとメンブレンフィルター",
+      "eyebrow": "試料ろ過の選定"
     }
   },
   "auth": {

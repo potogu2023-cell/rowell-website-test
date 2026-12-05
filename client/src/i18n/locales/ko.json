@@ -228,6 +228,30 @@
     "hplc-fittings-tubing": {
       "name": "HPLC 피팅 및 튜빙",
       "eyebrow": "HPLC 유로 연결 선정"
+    },
+    "silica-columns": {
+      "name": "실리카 HPLC 컬럼(USP L3)",
+      "eyebrow": "순상 실리카 컬럼 선정(USP L3)"
+    },
+    "pfp-columns": {
+      "name": "PFP HPLC 컬럼(USP L43)",
+      "eyebrow": "펜타플루오로페닐 상 선정(USP L43)"
+    },
+    "cyano-columns": {
+      "name": "시아노(CN) HPLC 컬럼(USP L10)",
+      "eyebrow": "니트릴 상 선정(USP L10)"
+    },
+    "amino-columns": {
+      "name": "아미노(NH2) HPLC 컬럼(USP L8)",
+      "eyebrow": "아미노프로필 상 선정(USP L8)"
+    },
+    "c4-columns": {
+      "name": "C4(부틸) HPLC 컬럼(USP L26)",
+      "eyebrow": "부틸 상 선정(USP L26)"
+    },
+    "filters": {
+      "name": "시린지 필터 및 멤브레인 필터",
+      "eyebrow": "시료 여과 선정"
     }
   },
   "productInquiry": {

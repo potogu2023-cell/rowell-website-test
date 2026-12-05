@@ -225,6 +225,30 @@
     "hplc-fittings-tubing": {
       "name": "وصلات وأنابيب HPLC",
       "eyebrow": "اختيار وصلات السوائل في HPLC"
+    },
+    "silica-columns": {
+      "name": "أعمدة سيليكا HPLC (USP L3)",
+      "eyebrow": "اختيار سيليكا الطور الطبيعي (USP L3)"
+    },
+    "pfp-columns": {
+      "name": "أعمدة PFP HPLC (USP L43)",
+      "eyebrow": "اختيار طور خماسي فلورو الفينيل (USP L43)"
+    },
+    "cyano-columns": {
+      "name": "أعمدة سيانو (CN) HPLC (USP L10)",
+      "eyebrow": "اختيار طور النتريل (USP L10)"
+    },
+    "amino-columns": {
+      "name": "أعمدة أمينو (NH2) HPLC (USP L8)",
+      "eyebrow": "اختيار طور أمينو بروبيل (USP L8)"
+    },
+    "c4-columns": {
+      "name": "أعمدة C4 (بيوتيل) HPLC (USP L26)",
+      "eyebrow": "اختيار طور البيوتيل (USP L26)"
+    },
+    "filters": {
+      "name": "مرشحات الحقن وأغشية الترشيح",
+      "eyebrow": "اختيار ترشيح العينات"
     }
   },
   "auth": {
