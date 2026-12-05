@@ -15,7 +15,13 @@
     "inquiry_history": "Inquiry History",
     "admin_panel": "Admin Panel",
     "logout": "Logout",
-    "standards_catalog": "Standards Catalog"
+    "standards_catalog": "Standards Catalog",
+    "learning": "Learning Center",
+    "catalogues": "Catalogues",
+    "tagline": "HPLC Solutions",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "home_link": "ROWELL home"
   },
   "home": {
     "ai_powered_badge": "Chromatography Consumables Catalog",
@@ -94,7 +100,10 @@
     "usp_l1_desc": "Most common reversed-phase packing",
     "usp_l7_desc": "Intermediate hydrophobicity",
     "usp_l11_desc": "Aromatic selectivity",
-    "usp_l60_desc": "Polar compound separation"
+    "usp_l60_desc": "Polar compound separation",
+    "marquee_1": "Catalogued HPLC, GC, and SPE consumables",
+    "marquee_2": "Search by part number, brand, and recorded specifications",
+    "marquee_3": "Confirm current product details in each inquiry"
   },
   "products": {
     "title": "Chromatography Consumables",
@@ -216,7 +225,9 @@
     "location": "Location",
     "legal_disclaimer_title": "Important Legal Disclaimer",
     "legal_disclaimer_cn": "本网站及上海洛维美电子商务有限公司（ROWELL）并非任何品牌的授权经销商或官方代理商。产品页面仅用于信息展示与询价。所有品牌名称、产品名称和商标均为其各自所有者的财产。我们与原始制造商之间不存在任何隶属、认可或赞助关系。具体产品状态、规格与适配性请在询价时逐项确认。",
-    "legal_disclaimer_en": "This website and Shanghai Luweimei E-commerce Co., Ltd. (ROWELL) are NOT authorized distributors or official agents of any brands mentioned herein. Product pages are provided for information and inquiry purposes. All brand names, product names, and trademarks are the property of their respective owners. We are not affiliated with, endorsed by, or sponsored by any original manufacturers. Please confirm the current product status, specifications, and suitability for your intended use with each inquiry."
+    "legal_disclaimer_en": "This website and Shanghai Luweimei E-commerce Co., Ltd. (ROWELL) are NOT authorized distributors or official agents of any brands mentioned herein. Product pages are provided for information and inquiry purposes. All brand names, product names, and trademarks are the property of their respective owners. We are not affiliated with, endorsed by, or sponsored by any original manufacturers. Please confirm the current product status, specifications, and suitability for your intended use with each inquiry.",
+    "download_catalogues": "Download Catalogues",
+    "location_value": "Shanghai, China"
   },
   "common": {
     "cancel": "Cancel"
@@ -1082,7 +1093,46 @@
           "description": "Maximum levels for certain contaminants in foodstuffs"
         }
       ]
-    }
+    },
+    "hub_badge": "Industry Solutions",
+    "hub_title": "HPLC Applications by Industry",
+    "hub_intro": "Explore application information, recorded product specifications, and related catalog entries for common analytical workflows.",
+    "trust_1": "Application-based inquiry support",
+    "trust_2": "Multi-brand product listings",
+    "trust_3": "Product information by part number",
+    "hub_select": "Select Your Industry",
+    "hub_cta_title": "Can't find your application?",
+    "hub_cta_text": "Describe your analytical workflow and we will review the catalog and inquiry path with you.",
+    "hub_cta_contact": "Contact Us",
+    "hub_cta_browse": "Browse All Products",
+    "industry_solution": "Industry Solution",
+    "view_solutions": "View {{industry}} Solutions",
+    "not_found": "Application Not Found",
+    "back_to_applications": "Back to Applications",
+    "all_applications": "All Applications",
+    "browse_columns": "Browse {{industry}} Columns",
+    "request_information": "Request Product Information",
+    "meta_description": "{{industry}} chromatography information from ROWELL. Review application notes, recorded specifications, and related catalog entries, then submit an inquiry to confirm current product details.",
+    "section_analysis": "Key Analysis Applications",
+    "section_columns": "Recommended HPLC Columns",
+    "section_cases": "Application Case Studies",
+    "section_challenges": "Common Challenges and Solutions",
+    "section_standards": "Relevant Regulatory Standards",
+    "col_type": "Column Type",
+    "col_usp": "USP Code",
+    "col_particle": "Particle Size",
+    "col_dimensions": "Dimensions",
+    "col_applications": "Applications",
+    "view_all_columns": "View All {{industry}} Columns in the Catalog",
+    "label_sample": "Sample",
+    "label_column": "Column",
+    "label_conditions": "Conditions",
+    "label_challenge": "Challenge",
+    "label_solution": "Solution",
+    "cta_title": "Need product information for a {{industry}} workflow?",
+    "cta_text": "Review the related catalog entries and include your application context in an inquiry to confirm current product details.",
+    "cta_inquiry": "Submit an Inquiry",
+    "cta_browse": "Browse {{industry}} Products"
   },
   "contact": {
     "name_label": "Name *",

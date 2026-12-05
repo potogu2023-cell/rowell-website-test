@@ -54,7 +54,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/catalogues" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Download Catalogues
+                  {t('footer.download_catalogues', 'Download Catalogues')}
                 </Link>
               </li>
               <li>
@@ -84,7 +84,7 @@ export default function Footer() {
                 {t('footer.phone')}: +86 021 57852663
               </li>
               <li className="text-sm text-muted-foreground">
-                {t('footer.location')}: Shanghai, China
+                {t('footer.location')}: {t('footer.location_value', 'Shanghai, China')}
               </li>
             </ul>
           </div>

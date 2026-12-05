@@ -15,7 +15,13 @@
     "inquiry_history": "询盘历史",
     "admin_panel": "管理面板",
     "logout": "退出登录",
-    "standards_catalog": "标准品目录"
+    "standards_catalog": "标准品目录",
+    "learning": "学习中心",
+    "catalogues": "产品目录",
+    "tagline": "液相色谱方案",
+    "open_menu": "打开菜单",
+    "close_menu": "关闭菜单",
+    "home_link": "ROWELL 首页"
   },
   "home": {
     "ai_powered_badge": "色谱耗材目录",
@@ -94,7 +100,10 @@
     "usp_l1_desc": "最常用的反相填料",
     "usp_l7_desc": "中等疏水性",
     "usp_l11_desc": "芳香选择性",
-    "usp_l60_desc": "极性化合物分离"
+    "usp_l60_desc": "极性化合物分离",
+    "marquee_1": "已编目的液相色谱、气相色谱与固相萃取耗材",
+    "marquee_2": "按货号、品牌与已记录规格检索",
+    "marquee_3": "每次询价均逐项确认当前产品信息"
   },
   "products": {
     "title": "色谱耗材",
@@ -208,7 +217,7 @@
   },
   "footer": {
     "company_description": "ROWELL 提供色谱耗材目录与产品询价路径。",
-    "copyright": "上海鲁微美电商有限公司 保留所有权利",
+    "copyright": "上海洛维美电子商务有限公司 保留所有权利",
     "quick_links": "快速链接",
     "contact_us": "联系我们",
     "email": "电子邮箱",
@@ -216,7 +225,9 @@
     "location": "地点",
     "legal_disclaimer_title": "重要法律免责声明",
     "legal_disclaimer_cn": "本网站及上海洛维美电子商务有限公司（ROWELL）并非任何品牌的授权经销商或官方代理商。产品页面仅用于信息展示与询价。所有品牌名称、产品名称和商标均为其各自所有者的财产。我们与原始制造商之间不存在任何隶属、认可或赞助关系。具体产品状态、规格与适配性请在询价时逐项确认。",
-    "legal_disclaimer_en": "本网站及上海鲁维美电子商务有限公司（ROWELL）并非本文所提及品牌的授权经销商或官方代理。产品页面仅用于信息展示与询价。所有品牌名称、产品名称及商标均为各自所有者的财产。我们与任何原始制造商无关，也未得到其认可或赞助。请在每项询价中确认当前产品状态、规格及其对预期用途的适配性。"
+    "legal_disclaimer_en": "本网站及上海洛维美电子商务有限公司（ROWELL）并非本文所提及品牌的授权经销商或官方代理。产品页面仅用于信息展示与询价。所有品牌名称、产品名称及商标均为各自所有者的财产。我们与任何原始制造商无关，也未获其认可或赞助。具体产品状态、规格与适用性请在每次询价时逐项确认。",
+    "download_catalogues": "下载产品目录",
+    "location_value": "中国上海"
   },
   "common": {
     "cancel": "取消"
@@ -1082,7 +1093,46 @@
           "description": "食品中某些污染物的最大限量"
         }
       ]
-    }
+    },
+    "hub_badge": "行业方案",
+    "hub_title": "按行业划分的液相色谱应用",
+    "hub_intro": "浏览常见分析流程的应用信息、已记录的产品规格与相关目录条目。",
+    "trust_1": "基于应用场景的询价支持",
+    "trust_2": "多品牌产品条目",
+    "trust_3": "按货号查询产品信息",
+    "hub_select": "选择您的行业",
+    "hub_cta_title": "没有找到您的应用场景？",
+    "hub_cta_text": "描述您的分析流程，我们将与您一起核对目录与询价路径。",
+    "hub_cta_contact": "联系我们",
+    "hub_cta_browse": "浏览全部产品",
+    "industry_solution": "行业方案",
+    "view_solutions": "查看{{industry}}方案",
+    "not_found": "未找到该应用",
+    "back_to_applications": "返回应用列表",
+    "all_applications": "全部应用",
+    "browse_columns": "浏览{{industry}}色谱柱",
+    "request_information": "索取产品信息",
+    "meta_description": "ROWELL 提供的{{industry}}色谱信息。查看应用说明、已记录规格与相关目录条目，再通过询价确认当前产品信息。",
+    "section_analysis": "主要分析应用",
+    "section_columns": "推荐色谱柱",
+    "section_cases": "应用案例",
+    "section_challenges": "常见问题与对策",
+    "section_standards": "相关法规标准",
+    "col_type": "柱类型",
+    "col_usp": "USP 编号",
+    "col_particle": "粒径",
+    "col_dimensions": "尺寸",
+    "col_applications": "应用",
+    "view_all_columns": "查看目录中全部{{industry}}色谱柱",
+    "label_sample": "样品",
+    "label_column": "色谱柱",
+    "label_conditions": "条件",
+    "label_challenge": "挑战",
+    "label_solution": "对策",
+    "cta_title": "需要{{industry}}流程的产品信息？",
+    "cta_text": "查看相关目录条目，并在询价中说明您的应用背景，以便确认当前产品信息。",
+    "cta_inquiry": "提交询价",
+    "cta_browse": "浏览{{industry}}产品"
   },
   "contact": {
     "name_label": "姓名 *",

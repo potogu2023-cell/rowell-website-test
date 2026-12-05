@@ -74,10 +74,10 @@ export default function IndustryApplication() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4">Industry Not Found</h2>
+          <h2 className="text-2xl font-bold mb-4">{t('applications.not_found')}</h2>
           <Button onClick={() => setLocation("/applications")}>
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Applications
+            {t('applications.back_to_applications')}
           </Button>
         </div>
       </div>
@@ -92,8 +92,8 @@ export default function IndustryApplication() {
   const challenges = industryData.challenges || [];
   const standards = industryData.standards || [];
 
-  const metaTitle = `${title} HPLC Solutions | ROWELL`;
-  const metaDescription = `${title} chromatography information from ROWELL. Review application notes, recorded product specifications, and related catalog entries, then submit an inquiry to confirm current product details.`;
+  const metaTitle = `${title} | ROWELL`;
+  const metaDescription = t('applications.meta_description', { industry: title });
 
   return (
     <div className="min-h-screen bg-background">
@@ -112,12 +112,12 @@ export default function IndustryApplication() {
             className="mb-6 -ml-2"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            All Applications
+            {t('applications.all_applications')}
           </Button>
           <div className="flex items-center gap-4 mb-4">
             <span className="text-5xl">{config.icon}</span>
             <div>
-              <Badge className={`${config.badgeColor} mb-2`}>Industry Solution</Badge>
+              <Badge className={`${config.badgeColor} mb-2`}>{t('applications.industry_solution')}</Badge>
               <h1 className="text-4xl font-bold">{title}</h1>
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function IndustryApplication() {
               onClick={() => setLocation(`/products?search=${config.searchQuery}`)}
               size="lg"
             >
-              Browse {title} Columns
+              {t('applications.browse_columns', { industry: title })}
               <ChevronRight className="w-4 h-4 ml-2" />
             </Button>
             <Button
@@ -137,7 +137,7 @@ export default function IndustryApplication() {
               size="lg"
               onClick={() => setLocation("/contact")}
             >
-              Request Expert Consultation
+              {t('applications.request_information')}
             </Button>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function IndustryApplication() {
           <section>
             <div className="flex items-center gap-3 mb-8">
               <FlaskConical className={`w-6 h-6 ${config.accentColor}`} />
-              <h2 className="text-2xl font-bold">Key Analysis Applications</h2>
+              <h2 className="text-2xl font-bold">{t('applications.section_analysis')}</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {analysisItems.map((item: any, idx: number) => (
@@ -176,17 +176,17 @@ export default function IndustryApplication() {
           <section>
             <div className="flex items-center gap-3 mb-8">
               <BookOpen className={`w-6 h-6 ${config.accentColor}`} />
-              <h2 className="text-2xl font-bold">Recommended HPLC Columns</h2>
+              <h2 className="text-2xl font-bold">{t('applications.section_columns')}</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
                   <tr className={`${config.bgLight} border-b ${config.borderColor}`}>
-                    <th className="text-left p-4 font-semibold">Column Type</th>
-                    <th className="text-left p-4 font-semibold">USP Code</th>
-                    <th className="text-left p-4 font-semibold">Particle Size</th>
-                    <th className="text-left p-4 font-semibold">Dimensions</th>
-                    <th className="text-left p-4 font-semibold">Applications</th>
+                    <th className="text-left p-4 font-semibold">{t('applications.col_type')}</th>
+                    <th className="text-left p-4 font-semibold">{t('applications.col_usp')}</th>
+                    <th className="text-left p-4 font-semibold">{t('applications.col_particle')}</th>
+                    <th className="text-left p-4 font-semibold">{t('applications.col_dimensions')}</th>
+                    <th className="text-left p-4 font-semibold">{t('applications.col_applications')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -209,7 +209,7 @@ export default function IndustryApplication() {
                 variant="outline"
                 onClick={() => setLocation(`/products?search=${config.searchQuery}`)}
               >
-                View All {title} Columns in Our Catalog
+                {t('applications.view_all_columns', { industry: title })}
                 <ChevronRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
@@ -219,7 +219,7 @@ export default function IndustryApplication() {
         {/* Application Cases */}
         {cases.length > 0 && (
           <section>
-            <h2 className="text-2xl font-bold mb-8">Application Case Studies</h2>
+            <h2 className="text-2xl font-bold mb-8">{t('applications.section_cases')}</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {cases.map((c: any, idx: number) => (
                 <Card key={idx} className={`border ${config.borderColor}`}>
@@ -230,16 +230,16 @@ export default function IndustryApplication() {
                   <CardContent className="pt-4">
                     <div className="space-y-3">
                       <div>
-                        <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Sample</span>
+                        <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('applications.label_sample')}</span>
                         <p className="text-sm mt-1">{c.sample}</p>
                       </div>
                       <div>
-                        <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Column</span>
+                        <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('applications.label_column')}</span>
                         <p className="text-sm mt-1 font-medium">{c.column}</p>
                       </div>
                       {c.parameters && (
                         <div>
-                          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Conditions</span>
+                          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{t('applications.label_conditions')}</span>
                           <div className="mt-1 grid grid-cols-2 gap-1">
                             {Object.entries(c.parameters).map(([key, val]: [string, any]) => (
                               <div key={key} className="text-xs">
@@ -261,16 +261,16 @@ export default function IndustryApplication() {
         {/* Challenges & Solutions */}
         {challenges.length > 0 && (
           <section>
-            <h2 className="text-2xl font-bold mb-8">Common Challenges & Solutions</h2>
+            <h2 className="text-2xl font-bold mb-8">{t('applications.section_challenges')}</h2>
             <div className="space-y-4">
               {challenges.map((item: any, idx: number) => (
                 <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-lg border border-gray-200 bg-white">
                   <div>
-                    <span className="text-xs font-semibold text-red-600 uppercase tracking-wide">Challenge</span>
+                    <span className="text-xs font-semibold text-red-600 uppercase tracking-wide">{t('applications.label_challenge')}</span>
                     <p className="text-sm mt-1 font-medium">{item.challenge}</p>
                   </div>
                   <div>
-                    <span className="text-xs font-semibold text-green-600 uppercase tracking-wide">Solution</span>
+                    <span className="text-xs font-semibold text-green-600 uppercase tracking-wide">{t('applications.label_solution')}</span>
                     <p className="text-sm mt-1 text-muted-foreground">{item.solution}</p>
                   </div>
                 </div>
@@ -282,7 +282,7 @@ export default function IndustryApplication() {
         {/* Regulatory Standards */}
         {standards.length > 0 && (
           <section>
-            <h2 className="text-2xl font-bold mb-8">Relevant Regulatory Standards</h2>
+            <h2 className="text-2xl font-bold mb-8">{t('applications.section_standards')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {standards.map((std: any, idx: number) => (
                 <div key={idx} className="flex gap-4 p-4 rounded-lg border border-gray-200">
@@ -296,16 +296,16 @@ export default function IndustryApplication() {
 
         {/* CTA Section */}
         <section className={`rounded-2xl ${config.bgLight} border ${config.borderColor} p-10 text-center`}>
-          <h2 className="text-2xl font-bold mb-3">Need Product Information for a {title} Workflow?</h2>
+          <h2 className="text-2xl font-bold mb-3">{t('applications.cta_title', { industry: title })}</h2>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-            Review the related catalog entries and provide your application context in an inquiry to confirm current product details and suitability.
+            {t('applications.cta_text')}
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Button size="lg" onClick={() => setLocation("/contact")}>
-              Submit an Inquiry
+              {t('applications.cta_inquiry')}
             </Button>
             <Button size="lg" variant="outline" onClick={() => setLocation(`/products?search=${config.searchQuery}`)}>
-              Browse {title} Products
+              {t('applications.cta_browse', { industry: title })}
             </Button>
           </div>
         </section>

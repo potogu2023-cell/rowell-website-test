@@ -221,12 +221,12 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
             <div className="flex items-center gap-2">
               <Globe className="w-4 h-4 text-blue-400" />
-              <span className="font-medium">Catalogued HPLC, GC, and SPE consumables</span>
+              <span className="font-medium">{t('home.marquee_1')}</span>
             </div>
             <div className="hidden md:block w-px h-4 bg-slate-600" />
-            <span>Search by part number, brand, and recorded specifications</span>
+            <span>{t('home.marquee_2')}</span>
             <div className="hidden md:block w-px h-4 bg-slate-600" />
-            <span>Confirm current product details in each inquiry</span>
+            <span>{t('home.marquee_3')}</span>
           </div>
         </div>
       </div>
