@@ -403,8 +403,13 @@ async function renderArticleRelatedSection(article: {
  * This is the crawler's only path from fifteen landing pages into roughly
  * 2,600 product records, so it renders as plain links rather than a widget.
  */
-async function renderCategoryRelatedSections(landingSlug: string, profileName: string): Promise<string> {
+async function renderCategoryRelatedSections(
+  landingSlug: string,
+  profileName: string,
+  language: string,
+): Promise<string> {
   try {
+    const chrome = categoryPageChrome(language);
     const links = await getCategoryInternalLinks(landingSlug);
     if (links.products.length === 0 && links.articles.length === 0) return "";
 
@@ -418,11 +423,11 @@ async function renderCategoryRelatedSections(landingSlug: string, profileName: s
       .map((item) => `<li><a href="${item.href}">${escapeHtml(item.title)}</a></li>`)
       .join("");
     const catalogHref = links.catalogHref ? escapeHtml(links.catalogHref) : "/products";
-    const readingHeading = links.articlesAreTopical ? "Related reading" : "Latest from the Learning Center";
+    const readingHeading = links.articlesAreTopical ? chrome.relatedReading : chrome.latestFromLearning;
 
     return `${
       productItems
-        ? `<section aria-labelledby="category-products"><h2 id="category-products">Products in this category</h2><ul>${productItems}</ul><p><a href="${catalogHref}">Browse all ${escapeHtml(profileName)} in the catalog</a></p></section>`
+        ? `<section aria-labelledby="category-products"><h2 id="category-products">${escapeHtml(chrome.productsInCategory)}</h2><ul>${productItems}</ul><p><a href="${catalogHref}">${fillCategoryChrome(chrome.browseAllInCatalog, escapeHtml(profileName))}</a></p></section>`
         : ""
     }${articleItems ? `<section aria-labelledby="category-reading"><h2 id="category-reading">${readingHeading}</h2><ul>${articleItems}</ul></section>` : ""}`;
   } catch (error) {
@@ -897,7 +902,7 @@ async function injectCategoryLandingSeoMetaTags(
   const relatedSectionHtml = relatedLinksHtml
     ? `<section><h2>${escapeHtml(chrome.relatedResources)}</h2><ul>${relatedLinksHtml}</ul></section>`
     : "";
-  const catalogSectionHtml = await renderCategoryRelatedSections(slug, profile.name);
+  const catalogSectionHtml = await renderCategoryRelatedSections(slug, profile.name, profile.language);
   const metaTags = `
     <title>${escapeHtml(pageTitle)}</title>
     <meta name="description" content="${escapeHtml(profile.summary)}" />

@@ -103,6 +103,10 @@ export interface CategoryPageChrome {
   notFoundTitle: string;
   notFoundBody: string;
   browseProducts: string;
+  productsInCategory: string;
+  browseAllInCatalog: string;
+  relatedReading: string;
+  latestFromLearning: string;
 }
 
 export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, CategoryPageChrome>> = {
@@ -121,6 +125,10 @@ export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, Categ
     products: "Products",
     notFoundTitle: "Category Not Found",
     notFoundBody: "Browse ROWELL's current chromatography product catalog.",
+    productsInCategory: "Products in this category",
+    browseAllInCatalog: "Browse all {{name}} in the catalog",
+    relatedReading: "Related reading",
+    latestFromLearning: "Latest from the Learning Center",
     browseProducts: "Browse products",
   },
   zh: {
@@ -138,6 +146,10 @@ export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, Categ
     products: "产品",
     notFoundTitle: "分类不存在",
     notFoundBody: "请浏览 ROWELL 当前的色谱产品目录。",
+    productsInCategory: "该分类下的产品",
+    browseAllInCatalog: "在目录中浏览全部{{name}}",
+    relatedReading: "相关阅读",
+    latestFromLearning: "学习中心最新内容",
     browseProducts: "浏览产品",
   },
   ja: {
@@ -157,6 +169,10 @@ export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, Categ
     products: "製品",
     notFoundTitle: "カテゴリが見つかりません",
     notFoundBody: "ROWELL の現在のクロマトグラフィー製品カタログをご覧ください。",
+    productsInCategory: "このカテゴリの製品",
+    browseAllInCatalog: "{{name}}をカタログで見る",
+    relatedReading: "関連記事",
+    latestFromLearning: "ラーニングセンターの最新記事",
     browseProducts: "製品を見る",
   },
   ko: {
@@ -176,6 +192,10 @@ export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, Categ
     products: "제품",
     notFoundTitle: "카테고리를 찾을 수 없습니다",
     notFoundBody: "ROWELL의 현재 크로마토그래피 제품 카탈로그를 살펴보세요.",
+    productsInCategory: "이 카테고리의 제품",
+    browseAllInCatalog: "카탈로그에서 {{name}} 모두 보기",
+    relatedReading: "관련 자료",
+    latestFromLearning: "러닝 센터 최신 자료",
     browseProducts: "제품 보기",
   },
   ru: {
@@ -195,6 +215,10 @@ export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, Categ
     products: "Продукты",
     notFoundTitle: "Категория не найдена",
     notFoundBody: "Просмотрите текущий каталог продукции ROWELL для хроматографии.",
+    productsInCategory: "Продукты в этой категории",
+    browseAllInCatalog: "Просмотреть все {{name}} в каталоге",
+    relatedReading: "Материалы по теме",
+    latestFromLearning: "Новое в учебном центре",
     browseProducts: "Просмотреть продукты",
   },
   es: {
@@ -214,6 +238,10 @@ export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, Categ
     products: "Productos",
     notFoundTitle: "Categoría no encontrada",
     notFoundBody: "Consulte el catálogo actual de productos de cromatografía de ROWELL.",
+    productsInCategory: "Productos en esta categoría",
+    browseAllInCatalog: "Ver todos los {{name}} en el catálogo",
+    relatedReading: "Lecturas relacionadas",
+    latestFromLearning: "Novedades del centro de aprendizaje",
     browseProducts: "Ver productos",
   },
   pt: {
@@ -233,6 +261,10 @@ export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, Categ
     products: "Produtos",
     notFoundTitle: "Categoria não encontrada",
     notFoundBody: "Consulte o catálogo atual de produtos de cromatografia da ROWELL.",
+    productsInCategory: "Produtos nesta categoria",
+    browseAllInCatalog: "Ver todos os {{name}} no catálogo",
+    relatedReading: "Leituras relacionadas",
+    latestFromLearning: "Novidades do centro de aprendizagem",
     browseProducts: "Ver produtos",
   },
   ar: {
@@ -252,6 +284,10 @@ export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, Categ
     products: "المنتجات",
     notFoundTitle: "لم يتم العثور على الفئة",
     notFoundBody: "تصفح كتالوج منتجات ROWELL الحالي للكروماتوغرافيا.",
+    productsInCategory: "منتجات في هذه الفئة",
+    browseAllInCatalog: "تصفح جميع {{name}} في الكتالوج",
+    relatedReading: "قراءات ذات صلة",
+    latestFromLearning: "أحدث محتوى من مركز التعلم",
     browseProducts: "تصفح المنتجات",
   },
 };
