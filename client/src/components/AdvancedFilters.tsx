@@ -176,26 +176,26 @@ export function AdvancedFilters({
             </label>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.min_value") || "Min"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.min_value") || "Min"}</label>
                 <select
                   value={particleSizeMin}
                   onChange={(e) => setParticleSizeMin(e.target.value)}
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                 >
-                  <option value="">{t("products.no_limit") || "No Limit"}</option>
+                  <option value="">{t("standards.no_limit") || "No Limit"}</option>
                   {COMMON_PARTICLE_SIZES.map(size => (
                     <option key={size} value={size}>{size} µm</option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.max_value") || "Max"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.max_value") || "Max"}</label>
                 <select
                   value={particleSizeMax}
                   onChange={(e) => setParticleSizeMax(e.target.value)}
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                 >
-                  <option value="">{t("products.no_limit") || "No Limit"}</option>
+                  <option value="">{t("standards.no_limit") || "No Limit"}</option>
                   {COMMON_PARTICLE_SIZES.map(size => (
                     <option key={size} value={size}>{size} µm</option>
                   ))}
@@ -211,26 +211,26 @@ export function AdvancedFilters({
             </label>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.min_value") || "Min"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.min_value") || "Min"}</label>
                 <select
                   value={poreSizeMin}
                   onChange={(e) => setPoreSizeMin(e.target.value)}
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                 >
-                  <option value="">{t("products.no_limit") || "No Limit"}</option>
+                  <option value="">{t("standards.no_limit") || "No Limit"}</option>
                   {COMMON_PORE_SIZES.map(size => (
                     <option key={size} value={size}>{size} Å</option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.max_value") || "Max"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.max_value") || "Max"}</label>
                 <select
                   value={poreSizeMax}
                   onChange={(e) => setPoreSizeMax(e.target.value)}
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                 >
-                  <option value="">{t("products.no_limit") || "No Limit"}</option>
+                  <option value="">{t("standards.no_limit") || "No Limit"}</option>
                   {COMMON_PORE_SIZES.map(size => (
                     <option key={size} value={size}>{size} Å</option>
                   ))}
@@ -242,30 +242,30 @@ export function AdvancedFilters({
           {/* Column Length */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              {t("products.column_length") || "Column Length"} - mm
+              {t("productDetail.column_length") || "Column Length"} - mm
             </label>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.min_value") || "Min"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.min_value") || "Min"}</label>
                 <select
                   value={columnLengthMin}
                   onChange={(e) => setColumnLengthMin(e.target.value)}
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                 >
-                  <option value="">{t("products.no_limit") || "No Limit"}</option>
+                  <option value="">{t("standards.no_limit") || "No Limit"}</option>
                   {COMMON_COLUMN_LENGTHS.map(length => (
                     <option key={length} value={length}>{length} mm</option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.max_value") || "Max"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.max_value") || "Max"}</label>
                 <select
                   value={columnLengthMax}
                   onChange={(e) => setColumnLengthMax(e.target.value)}
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                 >
-                  <option value="">{t("products.no_limit") || "No Limit"}</option>
+                  <option value="">{t("standards.no_limit") || "No Limit"}</option>
                   {COMMON_COLUMN_LENGTHS.map(length => (
                     <option key={length} value={length}>{length} mm</option>
                   ))}
@@ -277,30 +277,30 @@ export function AdvancedFilters({
           {/* Inner Diameter */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              {t("products.inner_diameter") || "Inner Diameter"} - mm
+              {t("productDetail.inner_diameter") || "Inner Diameter"} - mm
             </label>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.min_value") || "Min"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.min_value") || "Min"}</label>
                 <select
                   value={innerDiameterMin}
                   onChange={(e) => setInnerDiameterMin(e.target.value)}
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                 >
-                  <option value="">{t("products.no_limit") || "No Limit"}</option>
+                  <option value="">{t("standards.no_limit") || "No Limit"}</option>
                   {COMMON_INNER_DIAMETERS.map(diameter => (
                     <option key={diameter} value={diameter}>{diameter} mm</option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.max_value") || "Max"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.max_value") || "Max"}</label>
                 <select
                   value={innerDiameterMax}
                   onChange={(e) => setInnerDiameterMax(e.target.value)}
                   className="w-full border border-gray-300 rounded-md px-3 py-2"
                 >
-                  <option value="">{t("products.no_limit") || "No Limit"}</option>
+                  <option value="">{t("standards.no_limit") || "No Limit"}</option>
                   {COMMON_INNER_DIAMETERS.map(diameter => (
                     <option key={diameter} value={diameter}>{diameter} mm</option>
                   ))}
@@ -312,11 +312,11 @@ export function AdvancedFilters({
           {/* pH Range */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              {t("products.ph_range") || "pH Range"}
+              {t("productDetail.ph_range") || "pH Range"}
             </label>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.min_ph") || "Min pH"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.min_ph") || "Min pH"}</label>
                 <input
                   type="number"
                   min="0"
@@ -329,7 +329,7 @@ export function AdvancedFilters({
                 />
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-1">{t("products.max_ph") || "Max pH"}</label>
+                <label className="block text-xs text-gray-500 mb-1">{t("standards.max_ph") || "Max pH"}</label>
                 <input
                   type="number"
                   min="0"

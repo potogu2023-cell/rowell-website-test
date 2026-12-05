@@ -111,7 +111,7 @@
     "search_placeholder": "제품 ID, 부품 번호 또는 브랜드로 검색...",
     "loading": "로딩 중...",
     "no_products": "제품을 찾을 수 없습니다",
-    "showing_results": "{{count}}개 결과 표시",
+    "showing_results": "표시 중",
     "advanced_filters": "고급 필터",
     "clear_filters": "필터 지우기",
     "brand": "브랜드",
@@ -130,7 +130,17 @@
     "pore_size": "기공 크기",
     "dimensions": "치수",
     "ph_range": "pH 범위",
-    "temperature_max": "최대 온도"
+    "temperature_max": "최대 온도",
+    "particle_size_min": "입자 크기 ≥",
+    "particle_size_max": "입자 크기 ≤",
+    "pore_size_min": "기공 크기 ≥",
+    "pore_size_max": "기공 크기 ≤",
+    "phase_types": "고정상 유형",
+    "ph_min": "pH ≥",
+    "ph_max": "pH ≤",
+    "of": "/",
+    "products_count": "제품",
+    "product_added": "문의 장바구니에 제품을 추가했습니다!"
   },
   "productInquiry": {
     "request_quote": "견적 요청",
@@ -196,7 +206,17 @@
     "status_completed": "완료",
     "status_cancelled": "취소됨",
     "created_at": "생성됨",
-    "view_details": "세부 정보 보기"
+    "view_details": "세부 정보 보기",
+    "cart_subtitle": "선택한 제품을 확인하고 문의를 제출하세요",
+    "cart_empty_message": "제품을 둘러보고 문의 장바구니에 항목을 추가하세요",
+    "budget_placeholder": "예: $1,000 - $5,000",
+    "application_notes": "응용 노트",
+    "application_notes_optional": "응용 노트(선택 사항)",
+    "application_notes_placeholder": "응용 분야를 설명해 주세요...",
+    "delivery_address_optional": "배송 주소(선택 사항)",
+    "delivery_address_placeholder": "배송 주소를 입력하세요...",
+    "additional_notes_optional": "추가 메모(선택 사항)",
+    "additional_notes_placeholder": "기타 정보를 입력하세요..."
   },
   "admin": {
     "dashboard": "관리자 대시보드",
@@ -255,12 +275,45 @@
     "status": "상태",
     "need_help": "도움이 필요하신가요?",
     "need_help_message": "제품 추천 및 기술 지원을 위해 기술 지원팀에 문의하세요.",
-    "contact_us": "문의하기"
+    "contact_us": "문의하기",
+    "scroll_to_inquiry": "문의 양식으로 이동"
   },
   "usp": {
     "title": "USP 표준 참조",
     "subtitle": "분석 요구사항에 대한 전문적인 USP 표준 매칭",
-    "intro": "미국 약전(USP)은 분석 방법의 일관성을 보장하기 위해 표준화된 컬럼 분류를 제공합니다. 당사 제품은 USP 표준에 따라 분류됩니다."
+    "intro": "미국 약전(USP)은 분석 방법의 일관성을 보장하기 위해 표준화된 컬럼 분류를 제공합니다. 당사 제품은 USP 표준에 따라 분류됩니다.",
+    "standards": {
+      "L1": {
+        "name": "옥타데실실란 (C18)",
+        "description": "가장 널리 쓰이는 역상 고정상",
+        "details": "역상 분리에 가장 널리 사용되는 HPLC 고정상입니다."
+      },
+      "L7": {
+        "name": "옥틸실란 (C8)",
+        "description": "중간 정도의 소수성",
+        "details": "C18보다 짧은 알킬 사슬로 다른 선택성을 제공합니다."
+      },
+      "L11": {
+        "name": "페닐실란",
+        "description": "방향족 선택성",
+        "details": "방향족 화합물에 π-π 상호작용을 제공합니다."
+      },
+      "L60": {
+        "name": "HILIC",
+        "description": "극성 화합물 분리",
+        "details": "극성 분석물을 위한 친수성 상호작용 크로마토그래피입니다."
+      },
+      "L10": {
+        "name": "니트릴",
+        "description": "극성 상호작용",
+        "details": "독특한 선택성을 위한 시아노 결합 고정상입니다."
+      },
+      "L3": {
+        "name": "다공성 실리카",
+        "description": "정상상",
+        "details": "정상상 분리를 위한 미개질 실리카입니다."
+      }
+    }
   },
   "applications": {
     "resources": "Resources",
@@ -269,11 +322,263 @@
     "intro": "당사의 chromatography 컬럼은 제약, 환경, 식품 및 연구 분야의 광범위한 응용 분야를 지원합니다. 10년 이상의 경험을 바탕으로 특정 분석 요구사항에 적합한 컬럼을 선택할 수 있도록 기술 지원을 제공합니다.",
     "pharmaceutical": {
       "title": "제약 분석",
-      "description": "약물 순도 테스트, 불순물 프로파일링 및 안정성 연구"
+      "description": "약물 순도 테스트, 불순물 프로파일링 및 안정성 연구",
+      "analysisItems": [
+        {
+          "name": "API 함량 분석",
+          "description": "의약품 제형 중 활성 성분(API)의 정확한 정량"
+        },
+        {
+          "name": "불순물 프로파일링",
+          "description": "공정 유래 불순물과 분해 불순물의 검출 및 정량"
+        },
+        {
+          "name": "안정성 시험",
+          "description": "다양한 보관 조건에서 의약품 분해 모니터링"
+        },
+        {
+          "name": "용출 시험",
+          "description": "고형 제형에서의 약물 방출 속도 측정"
+        },
+        {
+          "name": "세척 검증",
+          "description": "생산 배치 간 설비 세척 유효성 확인"
+        },
+        {
+          "name": "키랄 분리",
+          "description": "키랄 의약품의 거울상 이성질체 분리 및 정량"
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18 (옥타데실실란)",
+          "usp": "L1",
+          "particleSize": "1.8-5 µm",
+          "dimensions": "150 x 4.6 mm, 100 x 2.1 mm",
+          "applications": "일반 의약품 분석, API 함량 분석, 불순물 시험"
+        },
+        {
+          "type": "C8 (옥틸실란)",
+          "usp": "L7",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "소수성 화합물, 펩타이드, 단백질"
+        },
+        {
+          "type": "페닐",
+          "usp": "L11",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "방향족 화합물, 대체 선택성"
+        },
+        {
+          "type": "키랄",
+          "usp": "다양함",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 250 x 4.6 mm",
+          "applications": "거울상 이성질체 분리, 키랄 순도 시험"
+        }
+      ],
+      "cases": [
+        {
+          "title": "아스피린 순도 분석",
+          "sample": "아스피린 정제",
+          "goal": "아스피린 함량을 정량하고 살리실산 불순물 검출",
+          "column": "C18, 5 µm, 250 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "아세토니트릴:물:아세트산 (30:69:1)",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 280 nm",
+            "injectionVolume": "20 µL"
+          }
+        },
+        {
+          "title": "항생제 잔류물 시험",
+          "sample": "의약품 원료",
+          "goal": "제조 공정에서 유래한 미량 항생제 잔류물 검출",
+          "column": "C18, 3 µm, 150 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "구배: 물(0.1% TFA) → 아세토니트릴",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 254 nm / MS",
+            "injectionVolume": "10 µL"
+          }
+        },
+        {
+          "title": "이부프로펜 거울상 이성질체 분리",
+          "sample": "이부프로펜 제형",
+          "goal": "S-(+) 및 R-(-) 거울상 이성질체의 분리와 정량",
+          "column": "키랄 컬럼 (Daicel CHIRALPAK), 5 µm, 250 x 4.6 mm",
+          "parameters": {
+            "mobilePhase": "헥산:이소프로판올:아세트산 (95:5:0.1)",
+            "flowRate": "0.8 mL/분",
+            "detection": "UV 220 nm",
+            "injectionVolume": "20 µL"
+          }
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "저농도 불순물 검출",
+          "solution": "고감도 검출기(UV-DAD, MS)를 사용하고 주입량을 최적화하며 2 µm 이하 입자로 분해능을 높입니다."
+        },
+        {
+          "challenge": "복잡한 매트릭스 간섭",
+          "solution": "시료 정제(SPE)를 적용하고 구배 용리를 사용하며 다양한 고정상으로 선택성을 최적화합니다."
+        },
+        {
+          "challenge": "키랄 분리의 어려움",
+          "solution": "여러 키랄 컬럼을 스크리닝하고 이동상 조성을 최적화하며 온도와 유속을 조정합니다."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "USP <621>",
+          "description": "크로마토그래피 – 일반 요구사항"
+        },
+        {
+          "standard": "ICH Q2(R1)",
+          "description": "분석법 검증"
+        },
+        {
+          "standard": "ICH Q3A/B",
+          "description": "신규 원료의약품 및 완제품의 불순물"
+        },
+        {
+          "standard": "FDA 21 CFR Part 211",
+          "description": "현행 우수 의약품 제조 및 품질관리 기준(cGMP)"
+        }
+      ]
     },
     "environmental": {
       "title": "환경 테스트",
-      "description": "수질 분석, 농약 잔류물 검출"
+      "description": "수질 분석, 농약 잔류물 검출",
+      "analysisItems": [
+        {
+          "name": "농약 잔류물 분석",
+          "description": "수질과 토양에서 유기인계, 유기염소계 및 카바메이트계 농약 검출"
+        },
+        {
+          "name": "PAH 분석",
+          "description": "환경 시료 중 다환방향족탄화수소 정량"
+        },
+        {
+          "name": "의약품 잔류물",
+          "description": "폐수와 지표수에서 의약품 화합물 검출"
+        },
+        {
+          "name": "페놀 화합물",
+          "description": "산업 폐수 중 페놀 및 클로로페놀 분석"
+        },
+        {
+          "name": "PFAS 분석",
+          "description": "수질과 토양 중 과불화화합물(PFAS) 측정"
+        },
+        {
+          "name": "중금속 착물",
+          "description": "이온쌍 크로마토그래피를 이용한 금속-유기 착물 분석"
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18 (옥타데실실란)",
+          "usp": "L1",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 250 x 4.6 mm",
+          "applications": "일반 환경 분석, 농약, PAH"
+        },
+        {
+          "type": "C8 (옥틸실란)",
+          "usp": "L7",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "중간 극성 화합물, 제초제"
+        },
+        {
+          "type": "페닐",
+          "usp": "L11",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "PAH, 방향족 오염물질, 페놀 화합물"
+        },
+        {
+          "type": "HILIC (친수성 상호작용)",
+          "usp": "L68",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "극성 농약, PFAS, 의약품 잔류물"
+        }
+      ],
+      "cases": [
+        {
+          "title": "식수 중 농약 잔류물",
+          "sample": "식수 시료",
+          "goal": "ppb 수준의 여러 농약 잔류물 검출 및 정량",
+          "column": "C18, 3 µm, 150 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "구배: 물(0.1% 포름산) → 메탄올",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 254 nm / MS",
+            "injectionVolume": "50 µL"
+          }
+        },
+        {
+          "title": "토양 중 PAH 분석",
+          "sample": "토양 추출액",
+          "goal": "오염 토양에서 EPA 우선관리 16종 PAH 정량",
+          "column": "페닐, 5 µm, 250 x 4.6 mm (USP L11)",
+          "parameters": {
+            "mobilePhase": "구배: 물 → 아세토니트릴",
+            "flowRate": "1.0 mL/분",
+            "detection": "형광 검출 (Ex 254 nm, Em 400 nm)",
+            "injectionVolume": "20 µL"
+          }
+        },
+        {
+          "title": "폐수 중 PFAS",
+          "sample": "폐수 시료",
+          "goal": "산업 폐수 중 PFOA 및 PFOS 농도 측정",
+          "column": "C18, 2.6 µm, 100 x 2.1 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "구배: 물(2 mM 아세트산암모늄) → 메탄올",
+            "flowRate": "0.4 mL/분",
+            "detection": "MS/MS (ESI 음이온 모드)",
+            "injectionVolume": "10 µL"
+          }
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "매트릭스 복잡성과 간섭",
+          "solution": "고체상 추출(SPE)로 시료를 정제하고 구배 용리를 적용하며 MS 검출로 선택성을 확보합니다."
+        },
+        {
+          "challenge": "미량 검출",
+          "solution": "주입량을 늘리고 대용량 주입 기법을 사용하며 MS/MS로 감도를 높입니다."
+        },
+        {
+          "challenge": "다성분 잔류물 분석",
+          "solution": "구배 조건을 최적화하고 범용 컬럼(C18)을 사용하며 full-scan 및 MRM 모드 MS를 활용합니다."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "EPA Method 8321",
+          "description": "UV 검출 HPLC를 이용한 농약 분석"
+        },
+        {
+          "standard": "EPA Method 537.1",
+          "description": "LC-MS/MS를 이용한 식수 중 PFAS 분석"
+        },
+        {
+          "standard": "ISO 11369",
+          "description": "수질 – PAH 측정"
+        },
+        {
+          "standard": "GB 5749",
+          "description": "식수 수질 기준(중국)"
+        }
+      ]
     },
     "food": {
       "title": "식품 및 음료",
@@ -281,15 +586,393 @@
     },
     "biochemistry": {
       "title": "생화학",
-      "description": "단백질 분석, 펩타이드 매핑, 아미노산 분석"
+      "description": "단백질 분석, 펩타이드 매핑, 아미노산 분석",
+      "analysisItems": [
+        {
+          "name": "단백질 분석",
+          "description": "크기, 전하 또는 소수성에 따른 단백질 분리 및 특성 분석"
+        },
+        {
+          "name": "펩타이드 매핑",
+          "description": "단백질 동정과 특성 분석을 위한 단백질 분해물 분석"
+        },
+        {
+          "name": "뉴클레오티드 분석",
+          "description": "뉴클레오티드, 뉴클레오사이드 및 올리고뉴클레오티드의 분리와 정량"
+        },
+        {
+          "name": "효소 활성 측정",
+          "description": "효소 반응 모니터링 및 동역학 파라미터 측정"
+        },
+        {
+          "name": "대사체 프로파일링",
+          "description": "대사체학 연구를 위한 세포 대사체 분석"
+        },
+        {
+          "name": "글리칸 분석",
+          "description": "당단백질과 올리고당의 특성 분석"
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18 (옥타데실실란)",
+          "usp": "L1",
+          "particleSize": "1.8-5 µm",
+          "dimensions": "150 x 4.6 mm, 100 x 2.1 mm",
+          "applications": "펩타이드 분리, 저분자 대사체"
+        },
+        {
+          "type": "C4 (부틸실란)",
+          "usp": "L26",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "대형 단백질, 소수성 단백질"
+        },
+        {
+          "type": "크기 배제 (SEC)",
+          "usp": "L33/L38",
+          "particleSize": "5-10 µm",
+          "dimensions": "300 x 7.8 mm",
+          "applications": "단백질 분자량 측정, 응집체 분석"
+        },
+        {
+          "type": "이온 교환 (IEX)",
+          "usp": "전용",
+          "particleSize": "5-10 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "단백질 정제, 전하 변이체 분석"
+        }
+      ],
+      "cases": [
+        {
+          "title": "단클론 항체 순도",
+          "sample": "mAb 시료",
+          "goal": "순도 평가 및 응집체, 절편, 전하 변이체 검출",
+          "column": "SEC, 5 µm, 300 x 7.8 mm (USP L33)",
+          "parameters": {
+            "mobilePhase": "100 mM 인산나트륨, 150 mM NaCl, pH 7.0",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 280 nm",
+            "injectionVolume": "50 µL"
+          }
+        },
+        {
+          "title": "인슐린 펩타이드 매핑",
+          "sample": "인슐린 트립신 분해물",
+          "goal": "품질 관리를 위한 펩타이드 절편 동정 및 정량",
+          "column": "C18, 2.6 µm, 100 x 2.1 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "구배: 물(0.1% TFA) → 아세토니트릴(0.1% TFA)",
+            "flowRate": "0.3 mL/분",
+            "detection": "UV 214 nm / MS",
+            "injectionVolume": "5 µL"
+          }
+        },
+        {
+          "title": "뉴클레오티드 풀 분석",
+          "sample": "세포 추출액",
+          "goal": "세포 대사 중 ATP, ADP, AMP 및 기타 뉴클레오티드 정량",
+          "column": "C18, 5 µm, 250 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "100 mM 인산칼륨 pH 6.0:메탄올 (95:5)",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 254 nm",
+            "injectionVolume": "20 µL"
+          }
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "단백질 흡착과 손실",
+          "solution": "비특이적 결합이 적은 생체친화성 컬럼을 사용하고 이동상 pH와 염 농도를 최적화합니다."
+        },
+        {
+          "challenge": "생물학적 활성 유지",
+          "solution": "온화한 분리 조건을 사용하고 가능하면 유기 용매를 피하며 온도를 조절하고 분석 시간을 최소화합니다."
+        },
+        {
+          "challenge": "복잡한 시료 매트릭스",
+          "solution": "탈염, 단백질 침전, 한외여과 등 시료 전처리를 적용하고 구배 용리와 MS 검출을 활용합니다."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "USP <1225>",
+          "description": "약전 분석법 검증"
+        },
+        {
+          "standard": "ICH Q6B",
+          "description": "생명공학 제품의 규격"
+        },
+        {
+          "standard": "FDA Guidance",
+          "description": "생물학적 제제의 분석법"
+        },
+        {
+          "standard": "ISO 20391",
+          "description": "생명공학 – 세포 배양 – 대사체학"
+        }
+      ]
     },
     "clinical": {
       "title": "임상 연구",
-      "description": "바이오마커 발견, 대사체학, 약물 대사 연구"
+      "description": "바이오마커 발견, 대사체학, 약물 대사 연구",
+      "analysisItems": [
+        {
+          "name": "치료적 약물 모니터링",
+          "description": "용량 최적화를 위한 환자 시료 중 약물 농도 정량"
+        },
+        {
+          "name": "바이오마커 분석",
+          "description": "진단과 예후를 위한 질병 바이오마커 검출 및 정량"
+        },
+        {
+          "name": "호르몬 분석",
+          "description": "스테로이드 호르몬, 갑상선 호르몬 및 기타 내분비 지표 측정"
+        },
+        {
+          "name": "대사체학 프로파일링",
+          "description": "질병 표현형 분석을 위한 대사체 종합 분석"
+        },
+        {
+          "name": "독물학 스크리닝",
+          "description": "남용 약물, 독극물 및 유해 물질 검출"
+        },
+        {
+          "name": "비타민 D 검사",
+          "description": "영양 평가를 위한 25-하이드록시비타민 D 정량"
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18 (옥타데실실란)",
+          "usp": "L1",
+          "particleSize": "1.8-5 µm",
+          "dimensions": "100 x 2.1 mm, 150 x 4.6 mm",
+          "applications": "일반 임상 분석, 약물 모니터링, 대사체학"
+        },
+        {
+          "type": "C8 (옥틸실란)",
+          "usp": "L7",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "스테로이드 호르몬, 지용성 약물"
+        },
+        {
+          "type": "페닐",
+          "usp": "L11",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "방향족 약물, 카테콜아민"
+        },
+        {
+          "type": "HILIC (친수성 상호작용)",
+          "usp": "L68",
+          "particleSize": "3-5 µm",
+          "dimensions": "100 x 2.1 mm",
+          "applications": "극성 대사체, 뉴클레오티드, 아미노산"
+        }
+      ],
+      "cases": [
+        {
+          "title": "면역억제제 모니터링",
+          "sample": "전혈",
+          "goal": "이식 환자 관리를 위한 타크로리무스 농도 정량",
+          "column": "C18, 3 µm, 100 x 2.1 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "메탄올:물:포름산 (85:15:0.1)",
+            "flowRate": "0.3 mL/분",
+            "detection": "MS/MS (ESI 양이온 모드)",
+            "injectionVolume": "10 µL"
+          }
+        },
+        {
+          "title": "비타민 D 정량",
+          "sample": "혈청",
+          "goal": "결핍 선별을 위한 25(OH)D2 및 25(OH)D3 측정",
+          "column": "C18, 2.6 µm, 100 x 2.1 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "메탄올:물 (90:10)",
+            "flowRate": "0.4 mL/분",
+            "detection": "MS/MS (APCI 양이온 모드)",
+            "injectionVolume": "20 µL"
+          }
+        },
+        {
+          "title": "카테콜아민 분석",
+          "sample": "혈장",
+          "goal": "에피네프린, 노르에피네프린 및 도파민 수준 측정",
+          "column": "C18, 5 µm, 150 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "구연산 완충액 pH 3.0:메탄올 (95:5)",
+            "flowRate": "1.0 mL/분",
+            "detection": "전기화학 검출 (ECD)",
+            "injectionVolume": "20 µL"
+          }
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "생물학적 시료의 매트릭스 효과",
+          "solution": "단백질 침전 또는 SPE로 시료를 정제하고 내부표준물질을 사용하며 MS/MS로 선택성을 확보합니다."
+        },
+        {
+          "challenge": "낮은 분석물 농도",
+          "solution": "고감도 검출(MS/MS, 형광)을 사용하고 추출 회수율을 최적화하며 시료량을 늘립니다."
+        },
+        {
+          "challenge": "규제 요구사항 준수",
+          "solution": "FDA/EMA 생물분석법 검증 지침을 따르고 품질 관리 절차를 운영하며 문서를 유지합니다."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "FDA Bioanalytical Method Validation",
+          "description": "업계 지침"
+        },
+        {
+          "standard": "EMA Bioanalytical Method Validation",
+          "description": "생물분석법 검증 지침"
+        },
+        {
+          "standard": "CLSI C62-A",
+          "description": "액체 크로마토그래피-질량분석법"
+        },
+        {
+          "standard": "CAP/CLIA",
+          "description": "임상 검사실 인증 기준"
+        }
+      ]
     },
     "chemical": {
       "title": "화학 산업",
-      "description": "폴리머 분석, 석유화학 테스트, 품질 보증"
+      "description": "폴리머 분석, 석유화학 테스트, 품질 보증",
+      "analysisItems": [
+        {
+          "name": "고분자 첨가제",
+          "description": "고분자 중 산화방지제, 광안정제 및 가소제 분석"
+        },
+        {
+          "name": "석유화학 분석",
+          "description": "방향족 탄화수소와 석유 유분의 특성 분석"
+        },
+        {
+          "name": "계면활성제 분석",
+          "description": "계면활성제 조성 및 순도 측정"
+        },
+        {
+          "name": "고분자 분자량",
+          "description": "크기 배제 크로마토그래피에 의한 분자량 분포 측정"
+        },
+        {
+          "name": "염료 및 안료 분석",
+          "description": "화학 제품 중 착색제의 동정 및 정량"
+        },
+        {
+          "name": "촉매 잔류물",
+          "description": "금속 촉매와 유기 촉매 잔류물 검출"
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18 (옥타데실실란)",
+          "usp": "L1",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 250 x 4.6 mm",
+          "applications": "첨가제, 안정제, 일반 화학 분석"
+        },
+        {
+          "type": "C8 (옥틸실란)",
+          "usp": "L7",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "석유화학 제품, 소수성 화합물"
+        },
+        {
+          "type": "페닐",
+          "usp": "L11",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "방향족 화합물, PAH, 염료"
+        },
+        {
+          "type": "크기 배제 (SEC/GPC)",
+          "usp": "L33/L38",
+          "particleSize": "5-10 µm",
+          "dimensions": "300 x 7.8 mm",
+          "applications": "고분자 분자량 분포"
+        }
+      ],
+      "cases": [
+        {
+          "title": "플라스틱 중 산화방지제",
+          "sample": "고분자 추출액",
+          "goal": "폴리에틸렌 중 Irganox 1010 및 기타 산화방지제 정량",
+          "column": "C18, 5 µm, 250 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "아세토니트릴:물 (90:10)",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 280 nm",
+            "injectionVolume": "20 µL"
+          }
+        },
+        {
+          "title": "휘발유 중 방향족 탄화수소",
+          "sample": "휘발유 시료",
+          "goal": "벤젠, 톨루엔 및 자일렌(BTX) 함량 측정",
+          "column": "페닐, 5 µm, 250 x 4.6 mm (USP L11)",
+          "parameters": {
+            "mobilePhase": "아세토니트릴:물 (70:30)",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 254 nm",
+            "injectionVolume": "10 µL"
+          }
+        },
+        {
+          "title": "고분자 분자량 분포",
+          "sample": "폴리스티렌 용액",
+          "goal": "Mn, Mw 및 다분산도 지수 측정",
+          "column": "SEC/GPC, 5 µm, 300 x 7.8 mm (USP L33)",
+          "parameters": {
+            "mobilePhase": "테트라하이드로퓨란 (THF)",
+            "flowRate": "1.0 mL/분",
+            "detection": "굴절률 검출 (RI)",
+            "injectionVolume": "100 µL"
+          }
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "시료 용해성 문제",
+          "solution": "추출과 용해에 적합한 용매를 사용하고 필요 시 승온하며 시료 전처리를 최적화합니다."
+        },
+        {
+          "challenge": "복잡한 고분자 매트릭스",
+          "solution": "선택적 추출법을 사용하고 구배 용리를 적용하며 적절한 검출기(RI, UV, ELSD)를 활용합니다."
+        },
+        {
+          "challenge": "고분자량 화합물",
+          "solution": "크기 배제 크로마토그래피(SEC/GPC)를 사용하고 분자량 범위에 따라 컬럼을 선택합니다."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "ASTM D6591",
+          "description": "석유 제품의 방향족 함량 측정"
+        },
+        {
+          "standard": "ISO 16014",
+          "description": "플라스틱 – 평균 분자량 측정"
+        },
+        {
+          "standard": "GB/T 7764",
+          "description": "적외선 분광법에 의한 고무 동정"
+        },
+        {
+          "standard": "ASTM D5296",
+          "description": "SEC에 의한 분자량 평균 및 분포"
+        }
+      ]
     },
     "hub_badge": "산업별 솔루션",
     "hub_title": "산업별 HPLC 적용 분야",
@@ -329,12 +1012,144 @@
     "cta_title": "{{industry}} 워크플로에 필요한 제품 정보가 있으신가요?",
     "cta_text": "관련 카탈로그 항목을 확인하시고 문의에 적용 배경을 함께 알려주시면 최신 제품 정보를 확인해 드립니다.",
     "cta_inquiry": "문의 보내기",
-    "cta_browse": "{{industry}} 제품 보기"
+    "cta_browse": "{{industry}} 제품 보기",
+    "food_beverage": {
+      "title": "식품 및 음료",
+      "description": "HPLC를 이용한 식품 및 음료 분석은 공급망 전반에서 제품의 안전성, 품질 및 진위 여부를 확인합니다. HPLC는 다양한 식품 매트릭스에서 영양소, 첨가물, 오염물질 및 위조 성분을 정확하게 정량합니다. 품질 관리, 규제 준수 및 식품 안전 모니터링에 핵심적인 역할을 합니다. 현대 식품 분석은 미량 오염물질을 검출하고 제품의 진위를 확인하면서 엄격한 식품 안전 규정을 충족하기 위해 높은 감도와 선택성을 요구합니다.",
+      "analysisItems": [
+        {
+          "name": "비타민 분석",
+          "description": "식품 중 수용성 및 지용성 비타민 정량"
+        },
+        {
+          "name": "보존료 시험",
+          "description": "벤조산, 소르브산 등 식품 보존료의 검출 및 정량"
+        },
+        {
+          "name": "진균독소 분석",
+          "description": "곡물과 견과류 중 아플라톡신, 오크라톡신 A 및 기타 진균독소 검출"
+        },
+        {
+          "name": "감미료 분석",
+          "description": "음료와 식품 중 인공 및 천연 감미료 정량"
+        },
+        {
+          "name": "아미노산 프로파일링",
+          "description": "품질과 진위 확인을 위한 유리 및 단백질 결합 아미노산 분석"
+        },
+        {
+          "name": "산화방지제 분석",
+          "description": "식품 중 천연 및 합성 산화방지제 측정"
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18 (옥타데실실란)",
+          "usp": "L1",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 250 x 4.6 mm",
+          "applications": "일반 식품 분석, 비타민, 보존료, 산화방지제"
+        },
+        {
+          "type": "C8 (옥틸실란)",
+          "usp": "L7",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "지용성 비타민, 지질 분석"
+        },
+        {
+          "type": "아미노산 분석 컬럼",
+          "usp": "전용",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "아미노산 조성, 단백질 가수분해물"
+        },
+        {
+          "type": "HILIC (친수성 상호작용)",
+          "usp": "L68",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "탄수화물, 당류, 극성 감미료"
+        }
+      ],
+      "cases": [
+        {
+          "title": "과일 주스 중 비타민 C",
+          "sample": "과일 주스 시료",
+          "goal": "영양 표시를 위한 비타민 C(아스코르브산) 함량 정량",
+          "column": "C18, 5 µm, 250 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "인산 완충액 pH 2.5:메탄올 (95:5)",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 254 nm",
+            "injectionVolume": "20 µL"
+          }
+        },
+        {
+          "title": "땅콩 중 아플라톡신",
+          "sample": "땅콩 추출액",
+          "goal": "규제 한도에서 아플라톡신 B1, B2, G1, G2 검출",
+          "column": "C18, 5 µm, 150 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "물:메탄올:아세토니트릴 (60:20:20)",
+            "flowRate": "1.0 mL/분",
+            "detection": "형광 검출 (Ex 365 nm, Em 450 nm)",
+            "injectionVolume": "50 µL"
+          }
+        },
+        {
+          "title": "탄산음료 중 보존료",
+          "sample": "탄산음료",
+          "goal": "벤조산과 소르브산의 동시 측정",
+          "column": "C18, 5 µm, 250 x 4.6 mm (USP L1)",
+          "parameters": {
+            "mobilePhase": "아세토니트릴:물:아세트산 (25:74:1)",
+            "flowRate": "1.0 mL/분",
+            "detection": "UV 230 nm",
+            "injectionVolume": "20 µL"
+          }
+        }
+      ],
+      "challenges": [
+        {
+          "challenge": "복잡한 식품 매트릭스",
+          "solution": "적절한 시료 전처리(추출, 여과, SPE)를 사용하고 매트릭스 분리를 위한 구배 조건을 최적화합니다."
+        },
+        {
+          "challenge": "낮은 분석물 농도",
+          "solution": "시료 농축 기법을 적용하고 형광 또는 MS 검출로 감도를 높입니다."
+        },
+        {
+          "challenge": "불안정한 화합물(비타민)",
+          "solution": "시료를 빛과 산소로부터 보호하고 산화방지제를 사용하며 조제 직후 분석하고 pH를 조절합니다."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "AOAC Official Methods",
+          "description": "AOAC International의 식품 분석법"
+        },
+        {
+          "standard": "FDA BAM",
+          "description": "세균학적 분석 매뉴얼"
+        },
+        {
+          "standard": "GB 5009 Series",
+          "description": "국가 식품 안전 기준(중국)"
+        },
+        {
+          "standard": "EU Regulation 1881/2006",
+          "description": "식품 중 특정 오염물질의 최대 허용치"
+        }
+      ]
+    }
   },
   "about": {
     "our_story": "우리의 이야기",
     "our_mission": "우리의 사명",
-    "company_highlights": "회사 하이라이트"
+    "company_highlights": "회사 하이라이트",
+    "title": "회사 소개",
+    "subtitle": "ROWELL의 이야기와 사명을 확인하세요"
   },
   "contact": {
     "name_label": "성함 *",
@@ -474,6 +1289,14 @@
       "natural-products": "천연물 및 식물화학물질",
       "cosmetic": "화장품 및 자외선 차단제 표준물질",
       "other-chemical": "기타 화학 참고 표준물질"
-    }
+    },
+    "related_products_badge": "유사 사양 및 브랜드 기준",
+    "min_value": "최소",
+    "max_value": "최대",
+    "no_limit": "제한 없음",
+    "reset": "초기화",
+    "apply_filters": "필터 적용",
+    "min_ph": "최소 pH",
+    "max_ph": "최대 pH"
   }
 }

@@ -48,8 +48,7 @@ export default function ApplicationsHub() {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={`${t('applications.hub_title')} | ROWELL`}
-        description={t('applications.hub_intro')}
+        path="/applications"
         url="/applications"
       />
 

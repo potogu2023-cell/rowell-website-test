@@ -30,3 +30,18 @@ export function normalizeCanonicalPath(value: string | undefined | null): string
 export function canonicalUrlForPath(value: string | undefined | null): string {
   return `${ROWELL_CANONICAL_ORIGIN}${normalizeCanonicalPath(value)}`;
 }
+
+/**
+ * Returns the canonical URL of one language version of a page.
+ *
+ * English keeps the clean path; every other language carries its own `?lng=`
+ * so each translation has a self-referential canonical. Emitting the plain path
+ * on a `?lng=ar` document made the translation declare itself a duplicate of the
+ * English page, which is the opposite of what the hreflang cluster says.
+ */
+export function canonicalUrlForLanguage(value: string | undefined | null, language: string): string {
+  const base = canonicalUrlForPath(value);
+  const code = (language || "en").trim().toLowerCase();
+  if (!code || code === "en") return base;
+  return `${base}?lng=${encodeURIComponent(code)}`;
+}

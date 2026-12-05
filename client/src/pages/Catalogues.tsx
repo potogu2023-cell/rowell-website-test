@@ -9,8 +9,7 @@ export default function Catalogues() {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Download Chromatography Catalogues"
-        description="Download ROWELL's customer-facing catalogue set for HPLC, UHPLC, GC, SPE, filtration, vials, syringes, flow-path accessories, and other chromatography consumables."
+        path="/catalogues"
         keywords="chromatography catalogue, HPLC catalogue, UHPLC catalogue, GC consumables, SPE consumables, laboratory consumables PDF"
         url="/catalogues"
       />

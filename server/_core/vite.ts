@@ -18,6 +18,7 @@ import { renderMarkdownToHtml } from "./markdown-ssr";
 import { prepareArticleMarkdown } from "../../shared/articleContent";
 import { getArticleInternalLinks, getCategoryInternalLinks } from "../internal-links";
 import { cachedLookup } from "./ssr-cache";
+import { isStaticSeoPath, normalizeSeoLanguage, staticSeoFor, type SeoLanguage } from "../../shared/static-seo";
 
 const SITE_URL = ROWELL_CANONICAL_ORIGIN;
 
@@ -127,7 +128,10 @@ function enforceSingleCanonical(template: string, fallbackPath: string): string 
     : canonicalUrlForPath(fallbackPath);
 
   const withoutCanonical = template.replace(/\s*<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>\s*/gi, "\n");
-  return withoutCanonical.replace(/(<head[^>]*>)/i, `$1\n<link rel="canonical" href="${selectedCanonical}" />`);
+  return withoutCanonical.replace(
+    /(<head[^>]*>)/i,
+    `$1\n<link rel="canonical" href="${selectedCanonical}" data-rh="true" />`,
+  );
 }
 
 /**
@@ -162,7 +166,7 @@ function applyLanguageAlternates(template: string, requestPath: string, search: 
 
   let result = template.replace(
     /<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/gi,
-    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="canonical" href="${canonical}" data-rh="true" />`,
   );
 
   // Rebuild rather than append so repeated renders can never stack clusters.
@@ -760,74 +764,15 @@ async function injectStandardsProductSeoMetaTags(template: string, req: any, ove
   }
 }
 
-const STATIC_PAGE_SEO: Record<string, { title: string; description: string; heading: string; type: "WebSite" | "WebPage" }> = {
-  "/": {
-    title: "ROWELL | Chromatography Consumables Catalog",
-    description: "Browse HPLC columns, GC columns, and chromatography consumables and submit product inquiries for analytical laboratory applications.",
-    heading: "Chromatography Consumables for Analytical Laboratories",
-    type: "WebSite",
-  },
-  "/products": {
-    title: "HPLC & GC Columns and Chromatography Consumables | ROWELL",
-    description: "Explore ROWELL's catalog of HPLC columns, GC columns, and chromatography consumables from leading laboratory brands.",
-    heading: "Chromatography Columns and Laboratory Consumables",
-    type: "WebPage",
-  },
-  "/catalogues": {
-    title: "Download Chromatography Catalogues | ROWELL",
-    description: "Download ROWELL's customer-facing technical catalogues for HPLC, UHPLC, GC, SPE, filtration, vials, syringes, and flow-path consumables.",
-    heading: "Download Chromatography Catalogues",
-    type: "WebPage",
-  },
-  "/resources": {
-    title: "Chromatography Technical Guides & Application Notes | ROWELL",
-    description: "Browse practical chromatography technical guides, application notes, column selection advice, and troubleshooting resources from ROWELL.",
-    heading: "Chromatography Technical Resources",
-    type: "WebPage",
-  },
-  "/guides/c18-spe-cartridge-selection": {
-    title: "C18 SPE Selection: Bed Mass & Volume | ROWELL",
-    description: "A practical C18 SPE method-development guide covering bed mass, reservoir volume, loading, washing, elution, and verification boundaries.",
-    heading: "C18 SPE Cartridge Selection",
-    type: "WebPage",
-  },
-  "/learning": {
-    title: "Chromatography Learning Center | ROWELL",
-    description: "Access practical chromatography learning resources, application notes, technical guides, and laboratory troubleshooting advice.",
-    heading: "Chromatography Learning Center",
-    type: "WebPage",
-  },
-  "/applications": {
-    title: "Chromatography Applications by Industry | ROWELL",
-    description: "Explore chromatography applications for pharmaceutical, environmental, food safety, chemical, and analytical laboratory workflows.",
-    heading: "Chromatography Applications by Industry",
-    type: "WebPage",
-  },
-  "/about": {
-    title: "About ROWELL | Global Chromatography Consumables Supplier",
-    description: "Learn about ROWELL's commitment to reliable chromatography consumables, technical expertise, and global laboratory support.",
-    heading: "About ROWELL",
-    type: "WebPage",
-  },
-  "/contact": {
-    title: "Contact ROWELL | Chromatography Consumables Support",
-    description: "Contact ROWELL for product sourcing, chromatography column selection, technical support, and quotation requests.",
-    heading: "Contact ROWELL",
-    type: "WebPage",
-  },
-  "/inquiry": {
-    title: "Request a Quote from ROWELL | Chromatography Consumables",
-    description: "Submit a product or technical quotation request to ROWELL without creating an account.",
-    heading: "Request a Quote from ROWELL",
-    type: "WebPage",
-  },
-  "/usp-standards": {
-    title: "USP Column Classification (L-Codes) | ROWELL",
-    description: "Browse chromatography catalog products by recorded USP stationary-phase classification (L-codes) and compare exact product specifications for method evaluation.",
-    heading: "USP Column Classification (L-Codes)",
-    type: "WebPage",
-  },
-};
+/**
+ * Marks the tags React also renders so react-helmet-async adopts them instead of
+ * appending a second set. Without the marker, an SSR-injected description,
+ * og:* or canonical stays in the head next to the client one, and a search
+ * engine sees two canonicals that point at different URLs.
+ */
+function markHelmetOwned(tags: string): string {
+  return tags.replace(/<(meta|link)\b(?![^>]*\bdata-rh=)/gi, '<$1 data-rh="true"');
+}
 
 function injectC18GuideSeoMetaTags(template: string): string {
   const path = "/guides/c18-spe-cartridge-selection";
@@ -861,7 +806,7 @@ function injectC18GuideSeoMetaTags(template: string): string {
   const metaTags = `<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}" /><link rel="canonical" href="${fullUrl}" /><meta property="og:type" content="article" /><meta property="og:url" content="${fullUrl}" /><meta property="og:title" content="${escapeHtml(title)}" /><meta property="og:description" content="${escapeHtml(description)}" /><meta property="og:site_name" content="ROWELL" /><script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
   const body = `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources">Technical Resources</a> / C18 SPE Cartridge Selection</nav><article><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p><h2>Start with the method question</h2><p>Define the analyte, sample matrix, loading objective, and required cleanup before selecting a cartridge configuration. A catalog dimension is a starting point for method development, not evidence of a guaranteed result.</p><h2>Bed mass and reservoir volume</h2><p>Bed mass is one of the variables to evaluate when a method may be limited by sorbent capacity or matrix loading. Reservoir volume affects handling and loading workflow, while the exact relationship between dimensions and method performance must be checked with the selected product and sample.</p><h2>Recorded series references</h2><ul><li><a href="/products/matrix/hypersep-c18">HyperSep C18 recorded matrix</a></li><li><a href="/products/matrix/bond-elut-c18">Bond Elut C18 recorded matrix</a></li><li><a href="/products/matrix/bakerbond-c18">BAKERBOND C18 recorded matrix</a></li></ul><h2>Verification checklist</h2><p>Confirm conditioning, loading, washing, elution, blank control, breakthrough, recovery, repeatability, and matrix effects with the exact part number and representative samples. This guide does not replace manufacturer documentation or laboratory validation.</p><p>For a technical product inquiry, provide the exact part number, sample matrix, analyte group, and intended workflow so the catalog record can be reviewed accurately.</p></article></main></div>`;
   template = template.replace(/<title>.*?<\/title>/i, "");
-  template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
   return template.replace(/<div id="root"><\/div>/i, body);
 }
 
@@ -1009,7 +954,7 @@ function injectUSPLandingSeoMetaTags(template: string, requestPath: string): str
 type DynamicRouteStatus = "active" | "gone" | "missing" | "unavailable";
 
 function isKnownPublicSpaRoute(requestPath: string): boolean {
-  if (Object.prototype.hasOwnProperty.call(STATIC_PAGE_SEO, requestPath)) return true;
+  if (isStaticSeoPath(requestPath)) return true;
   if (requestPath.startsWith("/usp/")) {
     const code = extractUSPLandingCode(requestPath);
     return !!code && USP_LANDING_CODES.includes(code);
@@ -1251,12 +1196,13 @@ function renderSsrUnavailableTemplate(template: string): string {
   );
 }
 
-async function injectResourcesIndexSeoMetaTags(template: string): Promise<string> {
-  const page = STATIC_PAGE_SEO["/resources"];
+async function injectResourcesIndexSeoMetaTags(template: string, language: SeoLanguage): Promise<string> {
+  const page = staticSeoFor("/resources", language);
+  if (!page) return template;
   const fullUrl = `${SITE_URL}/resources`;
   try {
     const db = await getDb();
-    if (!db) return injectStaticPageSeoMetaTags(template, "/resources");
+    if (!db) return injectStaticPageSeoMetaTags(template, "/resources", language);
     const latestResources = await db.select({
       title: resources.title,
       slug: resources.slug,
@@ -1283,7 +1229,7 @@ async function injectResourcesIndexSeoMetaTags(template: string): Promise<string
         name: page.heading,
         description: page.description,
         url: fullUrl,
-        inLanguage: "en",
+        inLanguage: page.language,
       },
       {
         "@context": "https://schema.org",
@@ -1317,22 +1263,23 @@ async function injectResourcesIndexSeoMetaTags(template: string): Promise<string
       <meta property="og:title" content="${escapeHtml(page.title)}" />
       <meta property="og:description" content="${escapeHtml(page.description)}" />
       <meta property="og:site_name" content="ROWELL" />
+      <meta property="og:locale" content="${page.ogLocale}" />
       <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
     template = template.replace(/<title>.*?<\/title>/i, "");
-    template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
+    template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
     return template.replace(
       /<div id="root"><\/div>/,
       `<div id="root"><main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p><section><h2>Latest Technical Resources</h2>${articleLinks}</section></main></div>`
     );
   } catch (error) {
     console.error("[SEO] Failed to render resources index:", error);
-    return injectStaticPageSeoMetaTags(template, "/resources");
+    return injectStaticPageSeoMetaTags(template, "/resources", language);
   }
 }
 
-function injectStaticPageSeoMetaTags(template: string, requestPath: string): string {
+function injectStaticPageSeoMetaTags(template: string, requestPath: string, language: SeoLanguage): string {
   const canonicalPath = requestPath.split("?")[0].replace(/\/$/, "") || "/";
-  const page = STATIC_PAGE_SEO[canonicalPath];
+  const page = staticSeoFor(canonicalPath, language);
   if (!page) return template;
 
   const fullUrl = `${SITE_URL}${canonicalPath === "/" ? "/" : canonicalPath}`;
@@ -1342,7 +1289,7 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string): str
     "name": page.title,
     "description": page.description,
     "url": fullUrl,
-    "inLanguage": "en",
+    "inLanguage": page.language,
     "publisher": {
       "@type": "Organization",
       "name": "ROWELL",
@@ -1359,13 +1306,14 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string): str
     <meta property="og:title" content="${escapeHtml(page.title)}" />
     <meta property="og:description" content="${escapeHtml(page.description)}" />
     <meta property="og:site_name" content="ROWELL" />
+    <meta property="og:locale" content="${page.ogLocale}" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
     <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
 
   template = template.replace(/<title>.*?<\/title>/i, "");
-  template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
   const categoryHubLinks = canonicalPath === "/products"
     ? `<nav aria-label="Featured product category guides"><ul>${CATEGORY_LANDING_SLUGS.map((slug) => {
         const profile = CATEGORY_LANDING_PROFILES[slug];
@@ -1476,6 +1424,13 @@ function catalogFilterCanonical(req: any): string {
 async function injectSeoMetaTags(template: string, req: any, overridePath?: string): Promise<string> {
   // Use overridePath if provided (needed in app.use('*') where req.path is always '/')
   const effectivePath = normalizeCanonicalPath(overridePath || req.path);
+  // Resolve the language once and carry it down: `?lng=<code>` is the only
+  // language signal the site publishes, and every static-page injector needs it
+  // to emit a title, description and H1 in the language the URL advertises.
+  const search = typeof req?.originalUrl === "string"
+    ? (req.originalUrl.split("?")[1] ?? "")
+    : "";
+  const language = normalizeSeoLanguage(new URLSearchParams(search).get("lng"));
   let rendered = template;
   const uspCode = extractUSPLandingCode(effectivePath);
   if (uspCode && USP_LANDING_CODES.includes(uspCode)) {
@@ -1485,7 +1440,7 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
     if (categorySlug && CATEGORY_LANDING_SLUGS.includes(categorySlug)) {
       rendered = await injectCategoryLandingSeoMetaTags(template, effectivePath);
     } else if (effectivePath === "/resources") {
-      rendered = await injectResourcesIndexSeoMetaTags(template);
+      rendered = await injectResourcesIndexSeoMetaTags(template, language);
     } else if (effectivePath === "/guides/c18-spe-cartridge-selection") {
       rendered = injectC18GuideSeoMetaTags(template);
     // Try standard and catalog product pages before generic article/static routes.
@@ -1503,7 +1458,7 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
     } else if (effectivePath.startsWith('/learning/')) {
       rendered = await injectLearningArticleSeoMetaTags(template, effectivePath);
     } else {
-      rendered = injectStaticPageSeoMetaTags(template, effectivePath);
+      rendered = injectStaticPageSeoMetaTags(template, effectivePath, language);
     }
   }
 
@@ -1511,9 +1466,6 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
 
   // Every indexable document declares its language cluster and its own
   // language-specific canonical, so translations never compete as duplicates.
-  const search = typeof req?.originalUrl === "string"
-    ? (req.originalUrl.split("?")[1] ?? "")
-    : "";
   finalHtml = applyLanguageAlternates(finalHtml, effectivePath, search);
 
   // Reference-standard detail pages are one-line database records. They stay
@@ -1656,7 +1608,7 @@ export function serveStatic(app: Express) {
   app.use(async (req, res, next) => {
     if (req.method !== "GET") return next();
     const requestPath = req.originalUrl.split("?")[0];
-    if (!Object.prototype.hasOwnProperty.call(STATIC_PAGE_SEO, requestPath)) {
+    if (!isStaticSeoPath(requestPath)) {
       return next();
     }
 

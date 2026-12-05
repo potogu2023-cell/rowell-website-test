@@ -329,8 +329,7 @@ export default function Products() {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Online Product Catalogue"
-        description="Browse ROWELL's online catalogue of verified chromatography consumables by product line, brand, part number, and recorded specifications. Submit an inquiry for current confirmation."
+        path="/products"
         keywords="online chromatography product catalogue, HPLC consumables, GC consumables, SPE consumables, product part number search"
         url="/products"
       />

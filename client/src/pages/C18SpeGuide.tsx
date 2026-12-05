@@ -1,6 +1,9 @@
 import { Link } from "wouter";
 import { SEOHead } from "@/components/SEOHead";
 
+// The guide body itself is English-only, so its title and description stay
+// English in every language: a translated title over English text would promise
+// content the page does not have.
 const title = "C18 SPE Cartridge Selection: Bed Mass & Volume | ROWELL";
 const description = "A practical C18 SPE method-development guide covering bed mass, reservoir volume, loading, washing, elution, and verification boundaries.";
 

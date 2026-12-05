@@ -1,0 +1,530 @@
+/**
+ * Titles, descriptions and H1s for the public static routes, in every language
+ * the site publishes.
+ *
+ * This lives in shared/ because two consumers must agree on the exact string:
+ * the server injects it into the SSR document (so a crawler that does not run
+ * JavaScript still sees the right language), and SEOHead sets it again when
+ * React mounts (otherwise the English client value would overwrite the SSR one
+ * within a second). One table, one wording.
+ *
+ * `?lng=<code>` is the only language signal the site uses; English keeps the
+ * clean path. Unknown or missing codes fall back to English.
+ */
+
+export const SEO_LANGUAGES = [
+  "en",
+  "zh",
+  "ru",
+  "ja",
+  "es",
+  "pt",
+  "ar",
+  "ko",
+] as const;
+
+export type SeoLanguage = (typeof SEO_LANGUAGES)[number];
+
+export interface StaticSeoCopy {
+  title: string;
+  description: string;
+  heading: string;
+}
+
+export interface StaticPageSeo {
+  type: "WebSite" | "WebPage";
+  /**
+   * A page may be published in fewer languages than the site as a whole. The
+   * English entry is the fallback for every language it does not list.
+   */
+  copy: Partial<Record<SeoLanguage, StaticSeoCopy>>;
+}
+
+export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
+  "/": {
+    type: "WebSite",
+    copy: {
+      en: {
+        title: "ROWELL | Chromatography Consumables Catalog",
+        description:
+          "Browse HPLC columns, GC columns, and chromatography consumables and submit product inquiries for analytical laboratory applications.",
+        heading: "Chromatography Consumables for Analytical Laboratories",
+      },
+      zh: {
+        title: "ROWELL | 色谱耗材目录",
+        description:
+          "浏览 HPLC 色谱柱、GC 色谱柱与色谱耗材，并针对分析方法需求提交产品询价。",
+        heading: "面向分析实验室的色谱耗材",
+      },
+      ru: {
+        title: "ROWELL | Каталог расходных материалов для хроматографии",
+        description:
+          "Просматривайте колонки ВЭЖХ, ГХ и расходные материалы для хроматографии и отправляйте запросы по продуктам для аналитических лабораторий.",
+        heading:
+          "Расходные материалы для хроматографии для аналитических лабораторий",
+      },
+      ja: {
+        title: "ROWELL｜クロマトグラフィー消耗品カタログ",
+        description:
+          "HPLCカラム、GCカラム、クロマトグラフィー消耗品を閲覧し、分析ラボの用途に合わせて製品の見積依頼を送信できます。",
+        heading: "分析ラボ向けクロマトグラフィー消耗品",
+      },
+      es: {
+        title: "ROWELL | Catálogo de consumibles de cromatografía",
+        description:
+          "Consulte columnas HPLC, columnas GC y consumibles de cromatografía, y envíe consultas de productos para aplicaciones de laboratorio analítico.",
+        heading: "Consumibles de cromatografía para laboratorios analíticos",
+      },
+      pt: {
+        title: "ROWELL | Catálogo de consumíveis para cromatografia",
+        description:
+          "Consulte colunas HPLC, colunas GC e consumíveis para cromatografia e envie pedidos de cotação para aplicações de laboratório analítico.",
+        heading: "Consumíveis para cromatografia para laboratórios analíticos",
+      },
+      ar: {
+        title: "ROWELL | كتالوج مستهلكات الكروماتوغرافيا",
+        description:
+          "تصفح أعمدة HPLC وأعمدة GC ومستهلكات الكروماتوغرافيا وقدّم استفسارات عن المنتجات لتطبيقات المختبرات التحليلية.",
+        heading: "مستهلكات الكروماتوغرافيا للمختبرات التحليلية",
+      },
+      ko: {
+        title: "ROWELL | 크로마토그래피 소모품 카탈로그",
+        description:
+          "HPLC 컬럼, GC 컬럼 및 크로마토그래피 소모품을 살펴보고 분석 실험실 응용에 맞춰 제품 문의를 제출하세요.",
+        heading: "분석 실험실을 위한 크로마토그래피 소모품",
+      },
+    },
+  },
+  "/products": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "HPLC & GC Columns and Chromatography Consumables | ROWELL",
+        description:
+          "Explore ROWELL's catalog of HPLC columns, GC columns, and chromatography consumables from leading laboratory brands.",
+        heading: "Chromatography Columns and Laboratory Consumables",
+      },
+      zh: {
+        title: "HPLC 与 GC 色谱柱及色谱耗材 | ROWELL",
+        description:
+          "浏览 ROWELL 收录的 HPLC 色谱柱、GC 色谱柱及来自实验室主流品牌的色谱耗材。",
+        heading: "色谱柱与实验室耗材",
+      },
+      ru: {
+        title: "Колонки ВЭЖХ и ГХ, расходные материалы | ROWELL",
+        description:
+          "Изучите каталог ROWELL: колонки ВЭЖХ, колонки ГХ и расходные материалы для хроматографии ведущих лабораторных брендов.",
+        heading:
+          "Хроматографические колонки и лабораторные расходные материалы",
+      },
+      ja: {
+        title: "HPLC・GCカラムとクロマトグラフィー消耗品｜ROWELL",
+        description:
+          "ROWELLが収録するHPLCカラム、GCカラム、主要ラボブランドのクロマトグラフィー消耗品のカタログをご覧ください。",
+        heading: "クロマトグラフィーカラムとラボ消耗品",
+      },
+      es: {
+        title: "Columnas HPLC y GC y consumibles de cromatografía | ROWELL",
+        description:
+          "Explore el catálogo de ROWELL: columnas HPLC, columnas GC y consumibles de cromatografía de marcas líderes de laboratorio.",
+        heading: "Columnas de cromatografía y consumibles de laboratorio",
+      },
+      pt: {
+        title: "Colunas HPLC e GC e consumíveis para cromatografia | ROWELL",
+        description:
+          "Explore o catálogo da ROWELL: colunas HPLC, colunas GC e consumíveis para cromatografia de marcas líderes de laboratório.",
+        heading: "Colunas de cromatografia e consumíveis de laboratório",
+      },
+      ar: {
+        title: "أعمدة HPLC وGC ومستهلكات الكروماتوغرافيا | ROWELL",
+        description:
+          "استكشف كتالوج ROWELL من أعمدة HPLC وأعمدة GC ومستهلكات الكروماتوغرافيا من علامات تجارية رائدة في المختبرات.",
+        heading: "أعمدة الكروماتوغرافيا ومستهلكات المختبرات",
+      },
+      ko: {
+        title: "HPLC·GC 컬럼 및 크로마토그래피 소모품 | ROWELL",
+        description:
+          "주요 실험실 브랜드의 HPLC 컬럼, GC 컬럼 및 크로마토그래피 소모품을 담은 ROWELL 카탈로그를 살펴보세요.",
+        heading: "크로마토그래피 컬럼과 실험실 소모품",
+      },
+    },
+  },
+  "/catalogues": {
+    type: "WebPage",
+    copy: {
+      // Body copy on this route is still English-only, so the metadata stays
+      // English too: a translated title over untranslated content promises
+      // something the page does not deliver. Move it back into the translated
+      // set once the page copy itself is localized.
+      en: {
+        title: "Download Chromatography Catalogues | ROWELL",
+        description:
+          "Download ROWELL's customer-facing technical catalogues for HPLC, UHPLC, GC, SPE, filtration, vials, syringes, and flow-path consumables.",
+        heading: "Download Chromatography Catalogues",
+      },
+    },
+  },
+  "/resources": {
+    type: "WebPage",
+    copy: {
+      // Body copy on this route is still English-only, so the metadata stays
+      // English too: a translated title over untranslated content promises
+      // something the page does not deliver. Move it back into the translated
+      // set once the page copy itself is localized.
+      en: {
+        title: "Chromatography Technical Guides & Application Notes | ROWELL",
+        description:
+          "Browse practical chromatography technical guides, application notes, column selection advice, and troubleshooting resources from ROWELL.",
+        heading: "Chromatography Technical Resources",
+      },
+    },
+  },
+  "/guides/c18-spe-cartridge-selection": {
+    type: "WebPage",
+    // The guide body is English-only, so it publishes English metadata in every
+    // language. It is listed here so the route stays a known public page; the
+    // SSR injector for this route is injectC18GuideSeoMetaTags, which also emits
+    // the Article and BreadcrumbList structured data.
+    copy: {
+      en: {
+        title: "C18 SPE Selection: Bed Mass & Volume | ROWELL",
+        description:
+          "A practical C18 SPE method-development guide covering bed mass, reservoir volume, loading, washing, elution, and verification boundaries.",
+        heading: "C18 SPE Cartridge Selection",
+      },
+    },
+  },
+  "/learning": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "Chromatography Learning Center | ROWELL",
+        description:
+          "Access practical chromatography learning resources, application notes, technical guides, and laboratory troubleshooting advice.",
+        heading: "Chromatography Learning Center",
+      },
+      zh: {
+        title: "色谱学习中心 | ROWELL",
+        description:
+          "获取实用的色谱学习资源、应用报告、技术指南与实验室故障排查建议。",
+        heading: "色谱学习中心",
+      },
+      ru: {
+        title: "Учебный центр по хроматографии | ROWELL",
+        description:
+          "Практические учебные материалы по хроматографии, прикладные заметки, технические руководства и советы по устранению неполадок.",
+        heading: "Учебный центр по хроматографии",
+      },
+      ja: {
+        title: "クロマトグラフィー学習センター｜ROWELL",
+        description:
+          "実践的なクロマトグラフィー学習リソース、アプリケーションノート、技術ガイド、ラボのトラブルシューティングをご利用ください。",
+        heading: "クロマトグラフィー学習センター",
+      },
+      es: {
+        title: "Centro de aprendizaje de cromatografía | ROWELL",
+        description:
+          "Acceda a recursos prácticos de aprendizaje, notas de aplicación, guías técnicas y consejos de solución de problemas de laboratorio.",
+        heading: "Centro de aprendizaje de cromatografía",
+      },
+      pt: {
+        title: "Centro de aprendizagem em cromatografia | ROWELL",
+        description:
+          "Acesse recursos práticos de aprendizagem, notas de aplicação, guias técnicos e dicas de solução de problemas de laboratório.",
+        heading: "Centro de aprendizagem em cromatografia",
+      },
+      ar: {
+        title: "مركز تعلّم الكروماتوغرافيا | ROWELL",
+        description:
+          "اطّلع على موارد تعليمية عملية في الكروماتوغرافيا وملاحظات تطبيقية وأدلة تقنية ونصائح لاستكشاف أعطال المختبر.",
+        heading: "مركز تعلّم الكروماتوغرافيا",
+      },
+      ko: {
+        title: "크로마토그래피 학습 센터 | ROWELL",
+        description:
+          "실무 크로마토그래피 학습 자료, 응용 노트, 기술 가이드 및 실험실 문제 해결 조언을 이용하세요.",
+        heading: "크로마토그래피 학습 센터",
+      },
+    },
+  },
+  "/applications": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "Chromatography Applications by Industry | ROWELL",
+        description:
+          "Explore chromatography applications for pharmaceutical, environmental, food safety, chemical, and analytical laboratory workflows.",
+        heading: "Chromatography Applications by Industry",
+      },
+      zh: {
+        title: "按行业划分的色谱应用 | ROWELL",
+        description:
+          "探索制药、环境、食品安全、化工及分析实验室工作流程中的色谱应用。",
+        heading: "按行业划分的色谱应用",
+      },
+      ru: {
+        title: "Применение хроматографии по отраслям | ROWELL",
+        description:
+          "Применение хроматографии в фармацевтике, экологии, контроле пищевой безопасности, химической промышленности и аналитических лабораториях.",
+        heading: "Применение хроматографии по отраслям",
+      },
+      ja: {
+        title: "業界別クロマトグラフィーアプリケーション｜ROWELL",
+        description:
+          "製薬、環境、食品安全、化学、分析ラボのワークフローにおけるクロマトグラフィーの用途をご紹介します。",
+        heading: "業界別クロマトグラフィーアプリケーション",
+      },
+      es: {
+        title: "Aplicaciones de cromatografía por sector | ROWELL",
+        description:
+          "Descubra aplicaciones de cromatografía para flujos de trabajo farmacéuticos, ambientales, de seguridad alimentaria, químicos y de laboratorio analítico.",
+        heading: "Aplicaciones de cromatografía por sector",
+      },
+      pt: {
+        title: "Aplicações de cromatografia por setor | ROWELL",
+        description:
+          "Conheça aplicações de cromatografia para fluxos de trabalho farmacêuticos, ambientais, de segurança alimentar, químicos e de laboratório analítico.",
+        heading: "Aplicações de cromatografia por setor",
+      },
+      ar: {
+        title: "تطبيقات الكروماتوغرافيا حسب القطاع | ROWELL",
+        description:
+          "استكشف تطبيقات الكروماتوغرافيا في سير العمل الصيدلاني والبيئي وسلامة الغذاء والكيميائي ومختبرات التحليل.",
+        heading: "تطبيقات الكروماتوغرافيا حسب القطاع",
+      },
+      ko: {
+        title: "산업별 크로마토그래피 응용 | ROWELL",
+        description:
+          "제약, 환경, 식품 안전, 화학 및 분석 실험실 워크플로에 적용되는 크로마토그래피 응용을 살펴보세요.",
+        heading: "산업별 크로마토그래피 응용",
+      },
+    },
+  },
+  "/about": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "About ROWELL | Global Chromatography Consumables Supplier",
+        description:
+          "Learn about ROWELL's commitment to reliable chromatography consumables, technical expertise, and global laboratory support.",
+        heading: "About ROWELL",
+      },
+      zh: {
+        title: "关于 ROWELL | 全球色谱耗材供应商",
+        description:
+          "了解 ROWELL 在可靠色谱耗材、专业技术与全球实验室支持方面的承诺。",
+        heading: "关于 ROWELL",
+      },
+      ru: {
+        title: "О компании ROWELL | Поставщик расходных материалов",
+        description:
+          "Узнайте о приверженности ROWELL надёжным расходным материалам для хроматографии, технической экспертизе и поддержке лабораторий по всему миру.",
+        heading: "О компании ROWELL",
+      },
+      ja: {
+        title:
+          "ROWELLについて｜クロマトグラフィー消耗品のグローバルサプライヤー",
+        description:
+          "信頼性の高いクロマトグラフィー消耗品、技術力、世界各地のラボ支援に対するROWELLの取り組みをご紹介します。",
+        heading: "ROWELLについて",
+      },
+      es: {
+        title: "Sobre ROWELL | Proveedor global de consumibles",
+        description:
+          "Conozca el compromiso de ROWELL con consumibles de cromatografía fiables, experiencia técnica y soporte global a laboratorios.",
+        heading: "Sobre ROWELL",
+      },
+      pt: {
+        title: "Sobre a ROWELL | Fornecedor global de consumíveis",
+        description:
+          "Conheça o compromisso da ROWELL com consumíveis de cromatografia confiáveis, expertise técnica e suporte global a laboratórios.",
+        heading: "Sobre a ROWELL",
+      },
+      ar: {
+        title: "عن ROWELL | مورّد عالمي لمستهلكات الكروماتوغرافيا",
+        description:
+          "تعرّف على التزام ROWELL بمستهلكات كروماتوغرافيا موثوقة وخبرة تقنية ودعم للمختبرات حول العالم.",
+        heading: "عن ROWELL",
+      },
+      ko: {
+        title: "ROWELL 소개 | 글로벌 크로마토그래피 소모품 공급사",
+        description:
+          "신뢰할 수 있는 크로마토그래피 소모품, 기술 전문성 및 글로벌 실험실 지원에 대한 ROWELL의 약속을 확인하세요.",
+        heading: "ROWELL 소개",
+      },
+    },
+  },
+  "/contact": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "Contact ROWELL | Chromatography Consumables Support",
+        description:
+          "Contact ROWELL for product sourcing, chromatography column selection, technical support, and quotation requests.",
+        heading: "Contact ROWELL",
+      },
+      zh: {
+        title: "联系 ROWELL | 色谱耗材支持",
+        description:
+          "如需产品采购、色谱柱选型、技术支持或报价请求，请联系 ROWELL。",
+        heading: "联系 ROWELL",
+      },
+      ru: {
+        title: "Связаться с ROWELL | Поддержка по расходным материалам",
+        description:
+          "Свяжитесь с ROWELL по вопросам закупки продукции, выбора хроматографических колонок, технической поддержки и запросов коммерческих предложений.",
+        heading: "Связаться с ROWELL",
+      },
+      ja: {
+        title: "ROWELLへのお問い合わせ｜クロマトグラフィー消耗品サポート",
+        description:
+          "製品調達、カラム選定、技術サポート、見積依頼についてはROWELLまでお問い合わせください。",
+        heading: "ROWELLへのお問い合わせ",
+      },
+      es: {
+        title: "Contacto con ROWELL | Soporte de consumibles",
+        description:
+          "Contacte con ROWELL para compra de productos, selección de columnas de cromatografía, soporte técnico y solicitudes de cotización.",
+        heading: "Contacto con ROWELL",
+      },
+      pt: {
+        title: "Fale com a ROWELL | Suporte em consumíveis",
+        description:
+          "Fale com a ROWELL para compra de produtos, seleção de colunas de cromatografia, suporte técnico e pedidos de cotação.",
+        heading: "Fale com a ROWELL",
+      },
+      ar: {
+        title: "اتصل بـ ROWELL | دعم مستهلكات الكروماتوغرافيا",
+        description:
+          "تواصل مع ROWELL لتوريد المنتجات واختيار أعمدة الكروماتوغرافيا والدعم الفني وطلبات عروض الأسعار.",
+        heading: "اتصل بـ ROWELL",
+      },
+      ko: {
+        title: "ROWELL 문의 | 크로마토그래피 소모품 지원",
+        description:
+          "제품 소싱, 크로마토그래피 컬럼 선택, 기술 지원 및 견적 요청은 ROWELL로 문의하세요.",
+        heading: "ROWELL 문의",
+      },
+    },
+  },
+  "/inquiry": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "Request a Quote from ROWELL | Chromatography Consumables",
+        description:
+          "Submit a product or technical quotation request to ROWELL without creating an account.",
+        heading: "Request a Quote from ROWELL",
+      },
+      zh: {
+        title: "向 ROWELL 询价 | 色谱耗材",
+        description: "无需注册账户，即可向 ROWELL 提交产品或技术报价请求。",
+        heading: "向 ROWELL 询价",
+      },
+      ru: {
+        title: "Запрос цены в ROWELL | Расходные материалы",
+        description:
+          "Отправьте запрос цены на продукцию или техническое предложение в ROWELL без создания учётной записи.",
+        heading: "Запрос цены в ROWELL",
+      },
+      ja: {
+        title: "ROWELLへの見積依頼｜クロマトグラフィー消耗品",
+        description:
+          "アカウントを作成せずに、製品または技術に関する見積依頼をROWELLへ送信できます。",
+        heading: "ROWELLへの見積依頼",
+      },
+      es: {
+        title: "Solicite una cotización a ROWELL | Consumibles",
+        description:
+          "Envíe a ROWELL una solicitud de cotización de producto o técnica sin crear una cuenta.",
+        heading: "Solicite una cotización a ROWELL",
+      },
+      pt: {
+        title: "Solicite uma cotação à ROWELL | Consumíveis",
+        description:
+          "Envie à ROWELL um pedido de cotação de produto ou técnico sem criar uma conta.",
+        heading: "Solicite uma cotação à ROWELL",
+      },
+      ar: {
+        title: "اطلب عرض سعر من ROWELL | مستهلكات الكروماتوغرافيا",
+        description:
+          "أرسل طلب عرض سعر لمنتج أو طلبًا فنيًا إلى ROWELL دون إنشاء حساب.",
+        heading: "اطلب عرض سعر من ROWELL",
+      },
+      ko: {
+        title: "ROWELL 견적 요청 | 크로마토그래피 소모품",
+        description:
+          "계정을 만들지 않고도 ROWELL에 제품 또는 기술 견적을 요청할 수 있습니다.",
+        heading: "ROWELL 견적 요청",
+      },
+    },
+  },
+  "/usp-standards": {
+    type: "WebPage",
+    copy: {
+      // Body copy on this route is still English-only, so the metadata stays
+      // English too: a translated title over untranslated content promises
+      // something the page does not deliver. Move it back into the translated
+      // set once the page copy itself is localized.
+      en: {
+        title: "USP Column Classification (L-Codes) | ROWELL",
+        description:
+          "Browse chromatography catalog products by recorded USP stationary-phase classification (L-codes) and compare exact product specifications for method evaluation.",
+        heading: "USP Column Classification (L-Codes)",
+      },
+    },
+  },
+};
+
+/** og:locale is the one metadata field that wants a territory, not a bare code. */
+const OG_LOCALE: Record<SeoLanguage, string> = {
+  en: "en_US",
+  zh: "zh_CN",
+  ru: "ru_RU",
+  ja: "ja_JP",
+  es: "es_ES",
+  pt: "pt_BR",
+  ar: "ar_AR",
+  ko: "ko_KR",
+};
+
+export function normalizeSeoLanguage(
+  value: string | null | undefined,
+): SeoLanguage {
+  const code = (value ?? "").trim().toLowerCase();
+  return (SEO_LANGUAGES as readonly string[]).includes(code)
+    ? (code as SeoLanguage)
+    : "en";
+}
+
+export function isStaticSeoPath(path: string): boolean {
+  return Object.prototype.hasOwnProperty.call(STATIC_PAGE_SEO, path);
+}
+
+/**
+ * Resolves the copy for one static route. Returns undefined for paths that have
+ * no entry (product, article and category routes carry their own metadata).
+ */
+export function staticSeoFor(
+  path: string,
+  language?: string | null,
+):
+  | (StaticSeoCopy & {
+      type: StaticPageSeo["type"];
+      language: SeoLanguage;
+      ogLocale: string;
+    })
+  | undefined {
+  const normalizedPath = path.split("?")[0].replace(/\/+$/, "") || "/";
+  const page = STATIC_PAGE_SEO[normalizedPath];
+  if (!page) return undefined;
+  const resolved = normalizeSeoLanguage(language);
+  const copy = page.copy[resolved] ?? page.copy.en;
+  if (!copy) return undefined;
+  return {
+    ...copy,
+    type: page.type,
+    language: resolved,
+    ogLocale: OG_LOCALE[resolved],
+  };
+}

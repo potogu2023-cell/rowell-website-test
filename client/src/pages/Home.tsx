@@ -167,8 +167,7 @@ export default function Home() {
     <div className="flex flex-col">
       {/* SEO Meta Tags */}
       <SEOHead
-        title="ROWELL | Chromatography Consumables Catalog | HPLC, GC & SPE"
-        description="Browse HPLC columns, GC columns, SPE consumables, and recorded product specifications. Submit an inquiry to confirm current product details for your application."
+        path="/"
         keywords="HPLC columns, GC columns, chromatography consumables, Waters columns, Agilent columns, Phenomenex columns, SPE cartridges, laboratory consumables"
         url="/"
         type="website"
