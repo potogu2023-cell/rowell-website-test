@@ -5,6 +5,11 @@
  */
 import { ZH_CATEGORY_LANDING_COPY } from "./categoryLandingContent.zh";
 import { JA_CATEGORY_LANDING_COPY } from "./categoryLandingContent.ja";
+import { KO_CATEGORY_LANDING_COPY } from "./categoryLandingContent.ko";
+import { ES_CATEGORY_LANDING_COPY } from "./categoryLandingContent.es";
+import { PT_CATEGORY_LANDING_COPY } from "./categoryLandingContent.pt";
+import { RU_CATEGORY_LANDING_COPY } from "./categoryLandingContent.ru";
+import { AR_CATEGORY_LANDING_COPY } from "./categoryLandingContent.ar";
 
 export const CATEGORY_LANDING_LANGUAGES = ["en", "zh", "ru", "ja", "es", "pt", "ar", "ko"] as const;
 export type CategoryLandingLanguage = (typeof CATEGORY_LANDING_LANGUAGES)[number];
@@ -1559,6 +1564,11 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
 const LANDING_TRANSLATIONS: Array<[CategoryLandingLanguage, Record<string, CategoryLandingCopy>]> = [
   ["zh", ZH_CATEGORY_LANDING_COPY],
   ["ja", JA_CATEGORY_LANDING_COPY],
+  ["ko", KO_CATEGORY_LANDING_COPY],
+  ["es", ES_CATEGORY_LANDING_COPY],
+  ["pt", PT_CATEGORY_LANDING_COPY],
+  ["ru", RU_CATEGORY_LANDING_COPY],
+  ["ar", AR_CATEGORY_LANDING_COPY],
 ];
 
 for (const [language, table] of LANDING_TRANSLATIONS) {

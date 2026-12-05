@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search, FlaskConical, Loader2, ArrowRight, ChevronRight } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
 
 // Category icon mapping
 const CATEGORY_ICONS: Record<string, string> = {
@@ -40,6 +41,7 @@ export default function Standards() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead path="/standards" url="/standards" />
       {/* Hero Section */}
       <div className="bg-gradient-to-br from-emerald-50 via-teal-50 to-blue-50 py-16 border-b">
         <div className="container max-w-6xl mx-auto px-4">

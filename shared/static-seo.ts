@@ -535,6 +535,59 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
       },
     },
   },
+  "/standards": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "Reference Standards Catalog | ROWELL",
+        description:
+          "Browse reference standards and certified reference materials by application category, and confirm part numbers, CAS numbers and specifications before method use.",
+        heading: "Reference Standards for Analytical Methods",
+      },
+      zh: {
+        title: "标准品目录 | ROWELL",
+        description:
+          "按应用类别浏览标准品与有证标准物质，并在方法使用前核对货号、CAS 号与规格。",
+        heading: "面向分析方法的标准品",
+      },
+      ja: {
+        title: "標準品カタログ｜ROWELL",
+        description:
+          "用途別カテゴリから標準品および認証標準物質を探し、メソッド適用前に品番、CAS 番号、規格を確認できます。",
+        heading: "分析法のための標準品",
+      },
+      ko: {
+        title: "표준품 카탈로그 | ROWELL",
+        description:
+          "용도별 카테고리로 표준품과 인증 표준물질을 살펴보고, 방법 적용 전에 품번, CAS 번호, 규격을 확인하세요.",
+        heading: "분석법을 위한 표준품",
+      },
+      ru: {
+        title: "Каталог стандартных образцов | ROWELL",
+        description:
+          "Просматривайте стандартные образцы и сертифицированные стандартные материалы по категориям применения и уточняйте номера по каталогу, номера CAS и характеристики до использования методики.",
+        heading: "Стандартные образцы для аналитических методик",
+      },
+      es: {
+        title: "Catálogo de estándares de referencia | ROWELL",
+        description:
+          "Consulte estándares de referencia y materiales de referencia certificados por categoría de aplicación y confirme números de parte, números CAS y especificaciones antes de aplicar el método.",
+        heading: "Estándares de referencia para métodos analíticos",
+      },
+      pt: {
+        title: "Catálogo de padrões de referência | ROWELL",
+        description:
+          "Consulte padrões de referência e materiais de referência certificados por categoria de aplicação e confirme números de peça, números CAS e especificações antes de usar o método.",
+        heading: "Padrões de referência para métodos analíticos",
+      },
+      ar: {
+        title: "كتالوج المعايير المرجعية | ROWELL",
+        description:
+          "تصفح المعايير المرجعية والمواد المرجعية المعتمدة حسب فئة التطبيق، وتأكد من أرقام الأجزاء وأرقام CAS والمواصفات قبل استخدام الطريقة.",
+        heading: "المعايير المرجعية للطرق التحليلية",
+      },
+    },
+  },
   "/usp-standards": {
     type: "WebPage",
     copy: {
