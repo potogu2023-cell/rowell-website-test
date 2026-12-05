@@ -18,11 +18,15 @@ import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
 import { SEOHead } from "@/components/SEOHead";
 
 // Keep client navigation synchronized with the server-rendered SEO collection pages.
-const CATEGORY_HUBS = Object.entries(CATEGORY_LANDING_PROFILES).map(([slug, profile]) => ({
-  slug,
-  label: profile.name,
-  description: profile.eyebrow,
-}));
+// Families flagged `promoted: false` have no active catalogue records; their pages
+// still exist, but they are not advertised as shopping entry points here.
+const CATEGORY_HUBS = Object.entries(CATEGORY_LANDING_PROFILES)
+  .filter(([, profile]) => profile.promoted !== false)
+  .map(([slug, profile]) => ({
+    slug,
+    label: profile.name,
+    description: profile.eyebrow,
+  }));
 
 const ADVANCED_FILTER_URL_PARAMS: Record<keyof AdvancedFiltersState, string> = {
   particleSizeMin: 'particleSizeMin',

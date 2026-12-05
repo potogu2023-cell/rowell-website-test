@@ -9,7 +9,14 @@ import { getDb } from "../db";
 import { resources, products, articles, literature } from "../../drizzle/schema";
 import { and, desc, eq, or } from "drizzle-orm";
 import { ENV } from "./env";
-import { CATEGORY_LANDING_PROFILES, CATEGORY_LANDING_SLUGS } from "../../shared/categoryLandingContent";
+import {
+  CATEGORY_LANDING_PROFILES,
+  CATEGORY_LANDING_SLUGS,
+  categoryLandingLanguages,
+  categoryPageChrome,
+  fillCategoryChrome,
+  resolveCategoryLanding,
+} from "../../shared/categoryLandingContent";
 import { USP_LANDING_PROFILES, USP_LANDING_CODES } from "../../shared/uspLandingContent";
 import { canonicalUrlForPath, normalizeCanonicalPath, ROWELL_CANONICAL_ORIGIN } from "../../shared/canonical";
 import { buildStandardMeta } from "../../shared/seoInquiry";
@@ -154,13 +161,24 @@ function alternateUrl(path: string, code: string): string {
  * English. Without this, the same address returned different languages to
  * different visitors and no language version could rank on its own.
  */
-function applyLanguageAlternates(template: string, requestPath: string, search: string): string {
+function applyLanguageAlternates(
+  template: string,
+  requestPath: string,
+  search: string,
+  available?: readonly string[],
+): string {
   const path = normalizeCanonicalPath(requestPath);
   const requested = new URLSearchParams(search || "").get("lng")?.trim().toLowerCase() ?? "";
-  const language = (SEO_LANGUAGES as readonly string[]).includes(requested) ? requested : "en";
+  // A page may be published in fewer languages than the site as a whole. When a
+  // requested language has no copy, the document served is the English one, so
+  // its canonical and its <html lang> must say so - otherwise six URLs would
+  // claim six languages while all six render the same English page.
+  const languages = available ?? SEO_LANGUAGES;
+  const language = languages.includes(requested) ? requested : "en";
   const canonical = alternateUrl(path, language);
 
-  const alternates = SEO_LANGUAGES
+  // Only the languages this page actually exists in join the hreflang cluster.
+  const alternates = languages
     .map((code) => `<link rel="alternate" hreflang="${code}" href="${alternateUrl(path, code)}" />`)
     .join("\n");
 
@@ -810,11 +828,21 @@ function injectC18GuideSeoMetaTags(template: string): string {
   return template.replace(/<div id="root"><\/div>/i, body);
 }
 
-async function injectCategoryLandingSeoMetaTags(template: string, requestPath: string): Promise<string> {
+async function injectCategoryLandingSeoMetaTags(
+  template: string,
+  requestPath: string,
+  language: string,
+): Promise<string> {
   const slug = extractCategoryLandingSlug(requestPath);
-  const profile = slug ? CATEGORY_LANDING_PROFILES[slug] : null;
+  const profile = slug ? resolveCategoryLanding(slug, language) : null;
   if (!slug || !profile) return template;
 
+  // Everything below reads from the resolved copy, so a translated page injects
+  // the same language into the title, the H1, the FAQ entities and the visible
+  // body. `profile.language` reports the language actually served, which is the
+  // English source whenever the requested one has no finished translation.
+  const chrome = categoryPageChrome(profile.language);
+  const pageTitle = `${profile.heading} | ROWELL`;
   const fullUrl = `${SITE_URL}/categories/${encodeURIComponent(slug)}`;
   const catalogPath = profile.catalogHref ?? `/products?category=${encodeURIComponent(profile.catalogSlug)}`;
   const catalogUrl = `${SITE_URL}${catalogPath}`;
@@ -831,7 +859,7 @@ async function injectCategoryLandingSeoMetaTags(template: string, requestPath: s
       name: profile.heading,
       description: profile.summary,
       url: fullUrl,
-      inLanguage: "en",
+      inLanguage: profile.language,
       isPartOf: { "@type": "WebSite", name: "ROWELL", url: SITE_URL },
     },
     {
@@ -839,8 +867,8 @@ async function injectCategoryLandingSeoMetaTags(template: string, requestPath: s
       "@type": "BreadcrumbList",
       "@id": `${fullUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` },
+        { "@type": "ListItem", position: 1, name: chrome.home, item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: chrome.products, item: `${SITE_URL}/products` },
         { "@type": "ListItem", position: 3, name: profile.name, item: fullUrl },
       ],
     },
@@ -858,7 +886,7 @@ async function injectCategoryLandingSeoMetaTags(template: string, requestPath: s
     .map((item) => `<section><h3>${escapeHtml(item.heading)}</h3><p>${escapeHtml(item.body)}</p></section>`)
     .join("");
   const selectionFrameworkSectionHtml = selectionFrameworkHtml
-    ? `<section><h2>${escapeHtml(profile.name)} Selection Framework</h2><p>Use this framework to organize a method-level comparison before reviewing exact product listings. It is a selection aid, not a substitute for product-specific manufacturer documentation or method-suitability testing.</p>${selectionFrameworkHtml}</section>`
+    ? `<section><h2>${escapeHtml(fillCategoryChrome(chrome.frameworkTitle, profile.name))}</h2><p>${escapeHtml(chrome.frameworkIntro)}</p>${selectionFrameworkHtml}</section>`
     : "";
   const faqHtml = profile.faq
     .map((item) => `<section><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></section>`)
@@ -866,15 +894,17 @@ async function injectCategoryLandingSeoMetaTags(template: string, requestPath: s
   const relatedLinksHtml = (profile.relatedLinks ?? [])
     .map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a><p>${escapeHtml(item.description)}</p></li>`)
     .join("");
-  const relatedSectionHtml = relatedLinksHtml ? `<section><h2>Related Method Resources</h2><ul>${relatedLinksHtml}</ul></section>` : "";
+  const relatedSectionHtml = relatedLinksHtml
+    ? `<section><h2>${escapeHtml(chrome.relatedResources)}</h2><ul>${relatedLinksHtml}</ul></section>`
+    : "";
   const catalogSectionHtml = await renderCategoryRelatedSections(slug, profile.name);
   const metaTags = `
-    <title>${escapeHtml(profile.heading)} | ROWELL</title>
+    <title>${escapeHtml(pageTitle)}</title>
     <meta name="description" content="${escapeHtml(profile.summary)}" />
     <link rel="canonical" href="${fullUrl}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${fullUrl}" />
-    <meta property="og:title" content="${escapeHtml(profile.heading)} | ROWELL" />
+    <meta property="og:title" content="${escapeHtml(pageTitle)}" />
     <meta property="og:description" content="${escapeHtml(profile.summary)}" />
     <meta property="og:site_name" content="ROWELL" />
     <meta name="twitter:card" content="summary" />
@@ -884,7 +914,7 @@ async function injectCategoryLandingSeoMetaTags(template: string, requestPath: s
   template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
   template = template.replace(
     /<div id="root"><\/div>/,
-    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products">Products</a> / ${escapeHtml(profile.name)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><h2>Selection Considerations</h2><p>${escapeHtml(profile.overview)}</p><ul>${selectionHtml}</ul>${selectionFrameworkSectionHtml}<p><a href="${catalogUrl}">Browse ${escapeHtml(profile.name)}</a></p>${relatedSectionHtml}${catalogSectionHtml}<h2>Frequently Asked Questions</h2>${faqHtml}</main></div>`
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">${escapeHtml(chrome.home)}</a> / <a href="/products">${escapeHtml(chrome.products)}</a> / ${escapeHtml(profile.name)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><h2>${escapeHtml(chrome.selectionConsiderations)}</h2><p>${escapeHtml(profile.overview)}</p><ul>${selectionHtml}</ul>${selectionFrameworkSectionHtml}<p><a href="${catalogUrl}">${escapeHtml(fillCategoryChrome(chrome.browse, profile.name))}</a></p>${relatedSectionHtml}${catalogSectionHtml}<h2>${escapeHtml(chrome.faq)}</h2>${faqHtml}</main></div>`
   );
   return template;
 }
@@ -1438,7 +1468,7 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
   } else {
     const categorySlug = extractCategoryLandingSlug(effectivePath);
     if (categorySlug && CATEGORY_LANDING_SLUGS.includes(categorySlug)) {
-      rendered = await injectCategoryLandingSeoMetaTags(template, effectivePath);
+      rendered = await injectCategoryLandingSeoMetaTags(template, effectivePath, language);
     } else if (effectivePath === "/resources") {
       rendered = await injectResourcesIndexSeoMetaTags(template, language);
     } else if (effectivePath === "/guides/c18-spe-cartridge-selection") {
@@ -1466,7 +1496,12 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
 
   // Every indexable document declares its language cluster and its own
   // language-specific canonical, so translations never compete as duplicates.
-  finalHtml = applyLanguageAlternates(finalHtml, effectivePath, search);
+  const categorySlugForLanguages = extractCategoryLandingSlug(effectivePath);
+  const availableLanguages =
+    categorySlugForLanguages && CATEGORY_LANDING_SLUGS.includes(categorySlugForLanguages)
+      ? categoryLandingLanguages(categorySlugForLanguages)
+      : undefined;
+  finalHtml = applyLanguageAlternates(finalHtml, effectivePath, search, availableLanguages);
 
   // Reference-standard detail pages are one-line database records. They stay
   // reachable for visitors and imports but no longer consume crawl budget.

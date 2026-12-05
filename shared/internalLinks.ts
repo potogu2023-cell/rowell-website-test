@@ -131,6 +131,61 @@ export const LINKABLE_CATEGORIES: LinkableCategory[] = [
     strong: true,
   },
   {
+    slug: "silica-columns",
+    label: "Silica columns",
+    anchors: [
+      "bare silica columns for normal-phase work",
+      "normal-phase silica columns",
+      "Browse silica column options",
+    ],
+    patterns: [/bare silica/i, /normal[-\s]phase silica/i, /silica gel column/i],
+    strong: true,
+  },
+  {
+    slug: "cyano-columns",
+    label: "Cyano columns",
+    anchors: [
+      "cyano (CN) columns",
+      "nitrile stationary phases",
+      "Browse cyano column options",
+    ],
+    patterns: [/cyano column/i, /\bcn column/i, /nitrile (?:stationary )?phase/i, /cyanopropyl/i],
+    strong: true,
+  },
+  {
+    slug: "amino-columns",
+    label: "Amino columns",
+    anchors: [
+      "amino (NH2) columns",
+      "aminopropyl stationary phases",
+      "Browse amino column options",
+    ],
+    patterns: [/amino column/i, /\bnh2 column/i, /aminopropyl/i],
+    strong: true,
+  },
+  {
+    slug: "c4-columns",
+    label: "C4 columns",
+    anchors: [
+      "C4 (butyl) columns for proteins",
+      "butyl reversed-phase columns",
+      "Browse C4 column options",
+    ],
+    patterns: [/\bc4 column/i, /\bc-4 column/i, /butyl column/i, /butyl phase/i],
+    strong: true,
+  },
+  {
+    slug: "filters",
+    label: "Syringe filters",
+    anchors: [
+      "syringe filters for sample preparation",
+      "membrane filters for HPLC samples",
+      "Browse syringe filter options",
+    ],
+    patterns: [/syringe filter/i, /membrane filter/i, /filter membrane/i],
+    strong: true,
+  },
+  {
     slug: "kinetex-hplc-columns",
     label: "Kinetex columns",
     anchors: ["Kinetex core-shell columns", "Phenomenex Kinetex columns"],

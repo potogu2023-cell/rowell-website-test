@@ -1,7 +1,15 @@
-export interface CategoryLandingProfile {
+/**
+ * The languages a category page can be written in. English is the source copy
+ * and the fallback; a page carries a translation only once a full one exists,
+ * because a half-translated landing page reads worse than an English one.
+ */
+import { ZH_CATEGORY_LANDING_COPY } from "./categoryLandingContent.zh";
+
+export const CATEGORY_LANDING_LANGUAGES = ["en", "zh", "ru", "ja", "es", "pt", "ar", "ko"] as const;
+export type CategoryLandingLanguage = (typeof CATEGORY_LANDING_LANGUAGES)[number];
+
+export interface CategoryLandingCopy {
   name: string;
-  catalogSlug: string;
-  catalogHref?: string;
   eyebrow: string;
   heading: string;
   summary: string;
@@ -10,6 +18,148 @@ export interface CategoryLandingProfile {
   selectionFramework?: Array<{ heading: string; body: string }>;
   relatedLinks?: Array<{ href: string; label: string; description: string }>;
   faq: Array<{ question: string; answer: string }>;
+}
+
+export interface CategoryLandingProfile extends CategoryLandingCopy {
+  catalogSlug: string;
+  catalogHref?: string;
+  /**
+   * Translations, keyed by language. A language is used only when the whole
+   * copy object is present, so an unfinished translation can never mix
+   * languages on one page.
+   */
+  copy?: Partial<Record<CategoryLandingLanguage, CategoryLandingCopy>>;
+  /**
+   * False keeps the page out of the /products guide grid. The page itself still
+   * renders and is still crawled; families with no active catalogue records are
+   * simply not promoted as a shopping entry point.
+   */
+  promoted?: boolean;
+}
+
+export function normalizeCategoryLandingLanguage(value?: string | null): CategoryLandingLanguage {
+  const requested = (value ?? "").trim().toLowerCase().split("-")[0];
+  return (CATEGORY_LANDING_LANGUAGES as readonly string[]).includes(requested)
+    ? (requested as CategoryLandingLanguage)
+    : "en";
+}
+
+export interface ResolvedCategoryLanding extends CategoryLandingCopy {
+  slug: string;
+  catalogSlug: string;
+  catalogHref?: string;
+  language: CategoryLandingLanguage;
+}
+
+/**
+ * One resolver for both renderers: the server calls it while injecting the SSR
+ * document, the browser calls it again when React mounts, so the language in
+ * the HTML and the language on screen come from the same table.
+ */
+export function resolveCategoryLanding(slug: string, language?: string | null): ResolvedCategoryLanding | null {
+  const profile = CATEGORY_LANDING_PROFILES[slug];
+  if (!profile) return null;
+  const resolved = normalizeCategoryLandingLanguage(language);
+  const translated = profile.copy?.[resolved];
+  const source: CategoryLandingCopy = translated ?? {
+    name: profile.name,
+    eyebrow: profile.eyebrow,
+    heading: profile.heading,
+    summary: profile.summary,
+    overview: profile.overview,
+    selectionPoints: profile.selectionPoints,
+    selectionFramework: profile.selectionFramework,
+    relatedLinks: profile.relatedLinks,
+    faq: profile.faq,
+  };
+  return {
+    ...source,
+    slug,
+    catalogSlug: profile.catalogSlug,
+    catalogHref: profile.catalogHref,
+    language: translated ? resolved : "en",
+  };
+}
+
+/**
+ * Page furniture around the copy above. It lives here rather than in the locale
+ * JSON so the injector and the component cannot drift; only languages with a
+ * finished translation are listed, and everything else falls back to English.
+ */
+export interface CategoryPageChrome {
+  selectionConsiderations: string;
+  frameworkTitle: string;
+  frameworkIntro: string;
+  browse: string;
+  technicalResources: string;
+  findProducts: string;
+  findProductsNote: string;
+  openCatalog: string;
+  relatedResources: string;
+  faq: string;
+  home: string;
+  products: string;
+  notFoundTitle: string;
+  notFoundBody: string;
+  browseProducts: string;
+}
+
+export const CATEGORY_PAGE_CHROME: Partial<Record<CategoryLandingLanguage, CategoryPageChrome>> = {
+  en: {
+    selectionConsiderations: "Selection Considerations",
+    frameworkTitle: "{{name}} Selection Framework",
+    frameworkIntro: "Use this framework to organize a method-level comparison before reviewing exact product listings. It is a selection aid, not a substitute for product-specific manufacturer documentation or method-suitability testing.",
+    browse: "Browse {{name}}",
+    technicalResources: "Explore Technical Resources",
+    findProducts: "Find Compatible Products",
+    findProductsNote: "Use the catalog to review current products, compare available specifications, and request sourcing support for your method.",
+    openCatalog: "Open {{name}} catalog",
+    relatedResources: "Related Method Resources",
+    faq: "Frequently Asked Questions",
+    home: "Home",
+    products: "Products",
+    notFoundTitle: "Category Not Found",
+    notFoundBody: "Browse ROWELL's current chromatography product catalog.",
+    browseProducts: "Browse products",
+  },
+  zh: {
+    selectionConsiderations: "选型要点",
+    frameworkTitle: "{{name}}选型框架",
+    frameworkIntro: "先用这套框架把方法层面的比较理清，再去看具体产品记录。它是选型辅助，不能替代具体型号的厂家文档和方法适用性验证。",
+    browse: "浏览{{name}}",
+    technicalResources: "查看技术资料",
+    findProducts: "查找兼容产品",
+    findProductsNote: "在目录中查看当前在售产品、比较所列规格，并就您的方法索取选型支持。",
+    openCatalog: "打开{{name}}目录",
+    relatedResources: "相关方法资料",
+    faq: "常见问题",
+    home: "首页",
+    products: "产品",
+    notFoundTitle: "分类不存在",
+    notFoundBody: "请浏览 ROWELL 当前的色谱产品目录。",
+    browseProducts: "浏览产品",
+  },
+};
+
+export function categoryPageChrome(language?: string | null): CategoryPageChrome {
+  return CATEGORY_PAGE_CHROME[normalizeCategoryLandingLanguage(language)] ?? CATEGORY_PAGE_CHROME.en!;
+}
+
+/**
+ * The languages a specific page is published in, English first. Used to keep
+ * the hreflang cluster honest: a page that only exists in English and Chinese
+ * must not advertise six language variants of itself.
+ */
+export function categoryLandingLanguages(slug: string): CategoryLandingLanguage[] {
+  const profile = CATEGORY_LANDING_PROFILES[slug];
+  if (!profile) return ["en"];
+  return CATEGORY_LANDING_LANGUAGES.filter(
+    (code) => code === "en" || Boolean(profile.copy?.[code]),
+  );
+}
+
+export function fillCategoryChrome(template: string, name: string): string {
+  return template.replace(/\{\{name\}\}/g, name);
 }
 
 export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> = {
@@ -212,6 +362,183 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       { question: "Can I transfer a GC method to a different column?", answer: "Method transfer should be evaluated experimentally. Match the phase type and dimensions as closely as possible, then verify retention, resolution, and suitability criteria under the intended conditions." },
       { question: "What are the main factors when comparing capillary GC columns?", answer: "Compare the exact stationary phase, length, internal diameter, film thickness, temperature limits and hardware format with the analytes, oven program, inlet configuration and required separation objective." },
       { question: "Does a longer GC column always provide a better method?", answer: "A longer column can change efficiency and run time, but the appropriate choice depends on the phase, dimensions, analytes, instrument conditions and method criteria. Evaluate the complete method rather than selecting by length alone." },
+    ],
+  },
+  "capillary-gc-columns": {
+    name: "Capillary GC Columns",
+    catalogSlug: "capillary-gc-columns",
+    promoted: false,
+    eyebrow: "Open-Tubular Column Selection",
+    heading: "Capillary GC Columns: Specifying an Open-Tubular Column for a Method",
+    summary: "Review how internal diameter, length, film thickness and phase polarity work together on a capillary GC column, and which limits to confirm before a method transfer.",
+    overview: "A capillary GC column is an open tubular column: the stationary phase is coated or bonded on the inner wall of a fused-silica tube, so the flow path is open and efficiency is high. Four parameters define the column together. Internal diameter sets efficiency and sample capacity, with 0.25 to 0.32 mm the usual analytical compromise and 0.53 mm used where larger injections or a simpler inlet are needed. Length sets the number of theoretical plates and run time. Film thickness sets retention, capacity and the highest usable oven temperature, and a thicker film retains volatiles more strongly at the cost of bleed and elution temperature. Phase polarity then determines selectivity for the analyte classes in the method. Capillary columns are currently recorded under the parent GC columns family rather than in a separate sub-family, so compare the recorded phase, dimensions and film thickness there, and confirm the exact part number before a transfer.",
+    selectionPoints: [
+      "Compare internal diameter, length and film thickness together; changing one of them changes efficiency, capacity and run time at the same time.",
+      "Match phase polarity to the analyte classes and keep the documented temperature limits in view when the oven programme reaches high temperatures.",
+      "Check the inlet and carrier-gas configuration against the column dimensions, because narrow columns need different flow and split settings than wide-bore ones.",
+      "Confirm the exact part number, film thickness and temperature limit before a method transfer or a column replacement.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. State the separation and the sample load",
+        body: "Record the analyte boiling range, the number of components that must be resolved, the expected concentration range and the detector. Those four answers set the efficiency and capacity the column has to deliver, and therefore the internal diameter and film thickness.",
+      },
+      {
+        heading: "2. Choose phase polarity deliberately",
+        body: "Compare the documented phase polarity with the analyte classes, then check the application guidance for the exact part number. A phase label such as non-polar or mid-polar is a starting point; retention and elution order still have to be verified.",
+      },
+      {
+        heading: "3. Fix the oven programme and the inlet conditions",
+        body: "Set the temperature programme, carrier gas and inlet mode before comparing columns, so that observed differences come from the column. Confirm that the maximum oven temperature in the programme stays inside the documented limit for the selected film thickness.",
+      },
+      {
+        heading: "4. Confirm dimensions against the instrument",
+        body: "Narrow columns require higher linear velocity and lower flows than wide-bore columns, and the inlet, detector and autosampler must suit the format. Check the instrument documentation against the listed dimensions before ordering.",
+      },
+      {
+        heading: "5. Verify suitability before routine use",
+        body: "Evaluate retention, resolution, peak shape, bleed and system-suitability criteria under the intended conditions. Keep the comparison record so a later column replacement can be traced to an evaluated result.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Capillary records are currently listed under the parent GC family; compare phase and dimensions there." },
+      { href: "/categories/packed-gc-columns", label: "Compare packed GC columns", description: "Review the alternative when higher sample capacity or a permanent-gas separation is required." },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame phase and dimension comparisons before reviewing listings." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when inlet or peak-shape problems are being investigated." },
+    ],
+    faq: [
+      { question: "What does film thickness change on a capillary column?", answer: "Film thickness affects retention, sample capacity and the highest usable temperature. Thicker films retain volatile analytes more strongly and can reduce bleed-limited upper temperature." },
+      { question: "Which internal diameter should be used?", answer: "0.25 to 0.32 mm is the usual analytical compromise between efficiency and capacity; 0.53 mm is chosen when larger injections or a simpler inlet are needed, at some cost in efficiency." },
+      { question: "Where are capillary columns listed in this catalogue?", answer: "They are recorded under the parent GC columns family rather than a separate sub-family. Compare the recorded phase, dimensions and film thickness there, and confirm the exact part number before ordering." },
+    ],
+  },
+  "packed-gc-columns": {
+    name: "Packed GC Columns",
+    catalogSlug: "packed-gc-columns",
+    promoted: false,
+    eyebrow: "Packed Column Selection",
+    heading: "Packed GC Columns: Support, Loading and Method Requirements",
+    summary: "Review the support material, phase loading, dimensions and conditioning that define a packed GC column, and the applications where a packed column is still the practical choice.",
+    overview: "A packed GC column is filled with a solid support, usually a diatomaceous earth, coated with a liquid phase at a stated loading percentage. Compared with a capillary column, it offers a larger sample capacity and a simpler path for permanent gases and very volatile compounds, at the cost of efficiency and of longer conditioning. Selection depends on the support mesh and pretreatment, the phase and its loading, the tubing material and dimensions, and the conditioning programme the manufacturer specifies. Column dimensions are usually quoted in imperial units, and the inlet must be configured for packed-column flows rather than capillary flows. Packed columns remain common for gas analysis, light hydrocarbon work and applications where a high-capacity injection is needed. The catalogue currently records these products under the parent GC columns family rather than a separate sub-family, so confirm the exact part number, support and loading before a method transfer.",
+    selectionPoints: [
+      "Confirm that a packed column is the right format: it trades efficiency for capacity and is usually chosen for permanent gases or high-concentration samples.",
+      "Compare the support material, mesh size and phase loading percentage, because they set retention and capacity together.",
+      "Check tubing material and dimensions against the inlet, oven and detector configuration before ordering.",
+      "Follow the manufacturer's conditioning programme; a packed column that is not conditioned as specified can bleed or shift retention.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Define why a packed column is needed",
+        body: "State the analytes, concentration range and required detection limit. If the method needs high efficiency on a complex mixture, a capillary column is usually the better comparison; a packed column is chosen when capacity, permanent-gas analysis or a legacy method requires it.",
+      },
+      {
+        heading: "2. Compare support and loading",
+        body: "Support mesh, pretreatment and phase loading percentage determine retention, capacity and bleeding behaviour. Compare the documented values for the exact part number rather than assuming that two packed columns of the same length are equivalent.",
+      },
+      {
+        heading: "3. Match the format to the instrument",
+        body: "Packed columns require higher carrier-gas flows and a different inlet configuration than capillary columns, and the tubing material must suit the oven and connections. Check the instrument documentation before installation.",
+      },
+      {
+        heading: "4. Condition and verify before use",
+        body: "Condition the column as the manufacturer specifies, then verify baseline stability, retention and peak shape with the intended method. Record the conditioning and the first suitability run so later replacement can be compared against it.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Packed records are currently listed under the parent GC family; compare support and loading there." },
+      { href: "/categories/capillary-gc-columns", label: "Compare capillary GC columns", description: "Review the higher-efficiency alternative for complex mixtures and trace analysis." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded resource when baseline, bleed or retention problems are being investigated." },
+    ],
+    faq: [
+      { question: "When is a packed GC column still used?", answer: "Packed columns are used where high sample capacity, permanent-gas analysis or an established legacy method calls for them. They trade efficiency for capacity compared with capillary columns." },
+      { question: "What does phase loading mean?", answer: "Loading is the percentage of liquid phase on the support. It affects retention, capacity and bleeding, and should be compared together with the support mesh and pretreatment for the exact part number." },
+      { question: "Where are packed columns listed in this catalogue?", answer: "They are recorded under the parent GC columns family rather than a separate sub-family. Confirm the exact part number, support and loading before ordering." },
+    ],
+  },
+  "gc-guard-columns": {
+    name: "GC Guard Columns",
+    catalogSlug: "gc-guard-columns",
+    promoted: false,
+    eyebrow: "GC Inlet Protection Selection",
+    heading: "GC Guard Columns and Retention Gaps for Protecting the Analytical Column",
+    summary: "Review the role of a guard column or retention gap in capillary GC, how it is matched to the analytical column, and when it should be replaced.",
+    overview: "A GC guard column is a short, deactivated length of tubing placed before the analytical column. In capillary GC it is often used as a retention gap for on-column or large-volume injection, where the sample solvent is evaporated in the deactivated section before the analytes reach the stationary phase, and it also protects the analytical column from non-volatile residue that would otherwise deposit at the inlet. The guard is matched to the analytical column by internal diameter and by the connection used, since an unbroken, leak-free union matters as much as the tubing itself. Unlike an HPLC guard cartridge, it carries no stationary phase in the retention-gap configuration, so it does not change selectivity; it changes where residue accumulates. Replacement is driven by observed symptoms - peak shape, retention shift, tailing of active compounds, or a rise in background - rather than by a fixed interval. Records for this sub-family are currently held under the parent GC columns family, so confirm the exact part number and dimensions there.",
+    selectionPoints: [
+      "Confirm whether the method needs a retention gap for solvent effects or a guard length for residue protection; the two configurations are fitted for different reasons.",
+      "Match internal diameter and connection to the analytical column, and use a leak-free union; a poor connection causes more trouble than the residue it prevents.",
+      "Check the deactivation and temperature rating against the oven programme before installation.",
+      "Replace on observed symptoms rather than a fixed interval, and record the symptoms so the next replacement has a baseline.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Identify what is being protected against",
+        body: "Record the injection technique, sample solvent, matrix residue and the symptoms observed at the inlet. A retention gap addresses solvent effects and on-column injection, while a guard length addresses non-volatile deposit; the choice follows from that diagnosis.",
+      },
+      {
+        heading: "2. Match the guard to the analytical column",
+        body: "Compare internal diameter, deactivation and temperature rating with the analytical column, and confirm the union or connector type. The guard must not introduce dead volume or a leak, because either would degrade the separation it is meant to protect.",
+      },
+      {
+        heading: "3. Fit it into the oven programme",
+        body: "Check that the guard's temperature rating covers the maximum oven temperature and that its length does not move the analytical column out of the calibrated oven zone. Adjust the method only after confirming the physical fit.",
+      },
+      {
+        heading: "4. Manage replacement from method indicators",
+        body: "Track peak shape, retention time, response for active compounds and background. Replace the guard when those indicators move, and keep the observations so that a replacement interval can be justified by data rather than habit.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Guard and retention-gap records are currently held under the parent GC family." },
+      { href: "/categories/capillary-gc-columns", label: "Review capillary column selection", description: "Compare the analytical column dimensions that the guard has to match." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded guide when peak shape or retention changes suggest inlet contamination." },
+    ],
+    faq: [
+      { question: "What is a GC guard column for?", answer: "It protects the analytical column from non-volatile residue and, as a retention gap, gives the injected solvent a place to evaporate before the analytes reach the stationary phase." },
+      { question: "Does a guard column change selectivity?", answer: "In the retention-gap configuration it carries no stationary phase, so it is intended not to change selectivity. It changes where residue accumulates and how solvent effects are handled." },
+      { question: "When should a GC guard be replaced?", answer: "When method indicators move: peak shape, retention time, response of active compounds or background level. A fixed interval is only reasonable once it has been justified with data for that method." },
+    ],
+  },
+  "other-gc-columns": {
+    name: "Other GC Columns",
+    catalogSlug: "other-gc-columns",
+    promoted: false,
+    eyebrow: "Records Outside the Named GC Families",
+    heading: "Other GC Columns: Locating Records Outside the Named GC Families",
+    summary: "Understand what the remaining GC bucket contains, how to identify a column that is not filed under a named family, and which attributes to confirm before ordering.",
+    overview: "This bucket collects GC column records that the catalogue has not filed under a named sub-family. It typically holds porous-layer and PLOT formats, specialty and application-specific columns, and records whose phase or format has not yet been classified. Like the equivalent HPLC bucket, it is a search aid rather than a chemistry: two records here may share nothing except the absence of a family. The practical route is to identify the exact part number, read the manufacturer documentation for its phase, format, dimensions and temperature limits, and then compare it with the closest named family page - capillary, packed or guard. PLOT columns in particular behave differently from wall-coated columns, because the porous layer provides both retention and capacity. No active records are currently listed in this bucket; the guidance below describes how to handle a record that appears here later.",
+    selectionPoints: [
+      "Identify the part number and its documented format - wall-coated, porous-layer, packed or guard - before comparing it with anything.",
+      "Confirm phase, dimensions, film or layer thickness and the documented temperature limits for that part number.",
+      "Use the closest named family page for selection guidance, and treat the bucket label as a filing detail rather than a chemistry.",
+      "Check the inlet and flow requirements, because PLOT and packed formats place different demands on the instrument than a wall-coated capillary column.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Establish the format first",
+        body: "A wall-coated capillary, a porous-layer open tubular column and a packed column are compared on different attributes. Read the recorded format and dimensions before drawing any conclusion from the bucket the record sits in.",
+      },
+      {
+        heading: "2. Read the phase and layer details",
+        body: "For PLOT columns the porous layer determines retention and capacity, and the layer thickness matters as much as the phase name. Compare the documented layer and dimensions with the analytes and the required capacity.",
+      },
+      {
+        heading: "3. Match the format to the instrument",
+        body: "Porous-layer and packed formats need different flows and inlet configurations from wall-coated capillaries. Check the instrument documentation and the column's documented limits before installation.",
+      },
+      {
+        heading: "4. Evaluate under the intended method",
+        body: "Because the bucket carries no family-level baseline, treat any use as its own evaluation: condition as specified, then verify retention, resolution, peak shape and suitability with the actual sample.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/gc-columns", label: "Start from the GC column overview", description: "Use the parent page to see which sub-families the catalogue does classify, and compare within them first." },
+      { href: "/categories/capillary-gc-columns", label: "Review capillary column selection", description: "Compare the wall-coated open-tubular baseline before evaluating a specialty format." },
+      { href: "/products", label: "Search the catalogue by part number", description: "Look up a specific record and confirm its recorded format before comparing it with a family page." },
+    ],
+    faq: [
+      { question: "What belongs in the other GC columns bucket?", answer: "Records not attributed to a named GC sub-family: porous-layer and PLOT formats, specialty or application-specific columns, and columns whose phase or format is still unclassified." },
+      { question: "How does a PLOT column differ from a wall-coated column?", answer: "A PLOT column carries a porous layer that provides both retention and capacity, so it is compared on layer thickness and capacity as well as on phase. It also places different flow demands on the instrument." },
+      { question: "Where should I look first for GC selection guidance?", answer: "Match the documented format to a named page - capillary, packed or guard - and use that page for the selection factors. Confirm the exact part number before ordering." },
     ],
   },
   "kinetex-pfp-columns": {
@@ -797,6 +1124,140 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       { question: "Can an SPE workflow be selected from sorbent name alone?", answer: "No. The analyte, matrix, intended retention mechanism and the conditioning, loading, wash and elution steps all affect performance. Verify recovery and cleanup using representative samples." },
     ],
   },
+  "diol-columns": {
+    name: "Diol HPLC Columns",
+    catalogSlug: "diol-columns",
+    promoted: false,
+    eyebrow: "Neutral Polar Phase Selection",
+    heading: "Diol HPLC Columns for Normal-Phase and Aqueous Normal-Phase Separations",
+    summary: "Review the selection factors for diol (vicinal diol) bonded phases, including adsorption level, solvent range and equilibration, before comparing a specific part number.",
+    overview: "A diol phase carries vicinal diol groups on a bonded support, which makes it a neutral, weakly polar stationary phase: it has no charged or ion-exchange function, and it adsorbs less strongly than bare silica or an amino phase. That combination is useful when a normal-phase method needs less retention of strongly polar compounds, or when the analytes are sensitive to the more adsorptive surfaces. Diol columns are also used in aqueous normal-phase and HILIC-like conditions, where a small water fraction in a high-organic mobile phase drives retention. Because the phase is neutral, retention depends mainly on hydrogen bonding and polarity rather than on pH-driven charge, but the pH range of the support still limits the mobile phase. Within a catalogue, diol products differ in pore size, particle size, bonding coverage, endcapping and hardware, so compare the listed attributes rather than the phase name. No active records are listed under this sub-family at present; the factors below are what to check once stock is available, and current listings can be reviewed from the parent HPLC columns page.",
+    selectionPoints: [
+      "Confirm whether the method needs a neutral polar phase rather than silica or an amino phase, because the three differ in adsorption strength and in how they respond to water content.",
+      "Compare listed pore size, particle size and dimensions with the analytes and the instrument pressure limit before a transfer.",
+      "Check the documented pH and solvent range for the exact part number; a neutral phase removes charge effects but not the support's chemical limits.",
+      "Treat the water content of a high-organic mobile phase as a controlled variable, since it drives retention on a diol phase as it does on other polar phases.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Decide whether a neutral polar phase is the right tool",
+        body: "State the analytes, their polarity and any acid-base character, then decide whether the separation needs adsorption, partitioning or a mixed mechanism. A diol phase is a candidate when a silica or amino phase adsorbs too strongly or introduces charge-based interactions the method does not want.",
+      },
+      {
+        heading: "2. Fix the solvent system and the water content",
+        body: "Choose the base solvent, the polarity modifier and the water fraction, then define the equilibration volume. Diol phases equilibrate faster than bare silica in many normal-phase methods, but retention still depends on the water taken up by the surface, so the method should specify it rather than leave it to the atmosphere.",
+      },
+      {
+        heading: "3. Compare support attributes and geometry",
+        body: "Pore size, particle size, bonding coverage and endcapping shape retention, efficiency and loading, while internal diameter and length set sensitivity and run time. Compare the listed attributes as a set against the reference method and the instrument limits.",
+      },
+      {
+        heading: "4. Confirm limits and method suitability",
+        body: "Before routine use, check the documented pH, temperature, pressure and solvent range for the exact part number, then evaluate retention, peak shape and system suitability under the intended conditions. A phase class match is not evidence of equivalence between two products.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/silica-columns", label: "Compare bare silica for normal-phase work", description: "Review the stronger adsorption option when a diol phase does not retain the analyte set sufficiently." },
+      { href: "/categories/amino-columns", label: "Compare an amino phase", description: "Consider aminopropyl chemistry when weak anion exchange or carbohydrate retention is required." },
+      { href: "/categories/hilic-hplc-columns", label: "Compare HILIC phases", description: "Review bonded HILIC options for polar analytes in high-organic mobile phases." },
+      { href: "/categories/hplc-columns", label: "Browse the current HPLC column catalogue", description: "Compare records that are actually listed today before specifying a diol part number." },
+    ],
+    faq: [
+      { question: "What is a diol HPLC phase?", answer: "A diol phase is a bonded stationary phase carrying vicinal diol groups. It is neutral and weakly polar, used in normal-phase and aqueous normal-phase separations." },
+      { question: "Why choose a diol phase instead of silica?", answer: "A diol phase adsorbs less strongly than bare silica and carries no charge, which can suit polar analytes that are over-retained or degraded on a more adsorptive surface. The choice should still be verified with the actual method." },
+      { question: "Are diol columns used in HILIC mode?", answer: "They can be, when a high-organic mobile phase with a small water fraction is used. Confirm the intended mode and the documented solvent range for the exact product before transferring a method." },
+    ],
+  },
+  "c30-columns": {
+    name: "C30 HPLC Columns",
+    catalogSlug: "c30-columns",
+    promoted: false,
+    eyebrow: "Long-Chain Alkyl Phase Selection",
+    heading: "C30 HPLC Columns for Highly Hydrophobic Compounds and Isomer Separations",
+    summary: "Review the selection factors for C30 (triacontyl) phases, including organic-solvent demand, shape selectivity, temperature control and run time, before comparing a part number.",
+    overview: "A C30 phase carries a thirty-carbon alkyl chain, the longest of the common reversed-phase chemistries, and is correspondingly the most hydrophobic. Retention is strong enough that methods often run at high organic content, sometimes with 100 percent methanol, acetonitrile or acetone, and run times are usually longer than on C18. The long chain also produces shape selectivity that plain C18 does not: C30 phases are used for carotenoid isomers, vitamins A, D and E, tocopherols and tocotrienols, and lipid or terpenoid isomers where cis/trans and positional order matters. Because retention is so hydrophobic, column temperature becomes a meaningful method variable, and the choice of organic solvent changes selectivity as much as it changes elution strength. C30 products differ in bonding density, endcapping, pore size and hardware, so compare listed attributes rather than the phase name. No active records are listed under this sub-family at present; the factors below are what to check when stock is available, and current listings can be reviewed from the parent HPLC columns page.",
+    selectionPoints: [
+      "Confirm that the separation genuinely needs a C30 phase; if a C18 already resolves the mixture, the longer chain mostly adds run time and solvent consumption.",
+      "Plan for high organic content and for solvent selection as a selectivity variable, not only as an elution-strength knob.",
+      "Control column temperature explicitly, because retention and isomer selectivity on a long-chain phase respond to it.",
+      "Check the documented solvent, temperature and pH range for the exact part number before a method transfer.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Define the hydrophobicity and isomer problem",
+        body: "Record the analyte class, logP range and the specific isomers that must be resolved. A C30 evaluation is justified when hydrophobic retention and shape selectivity are both required, not simply because the analytes are hydrophobic.",
+      },
+      {
+        heading: "2. Choose the organic solvent for selectivity",
+        body: "Methanol, acetonitrile and acetone give different selectivity on a long-chain phase. Compare candidate solvents against the required isomer order and detection mode, then confirm that the chosen solvent is within the documented range for the product.",
+      },
+      {
+        heading: "3. Fix temperature and gradient before comparing columns",
+        body: "Set the column temperature and gradient programme first, so that differences observed between C30 products can be attributed to the phase rather than to the method. Long-chain phases can show noticeable temperature dependence.",
+      },
+      {
+        heading: "4. Match geometry and particle size to the system",
+        body: "High-organic mobile phases are viscous and generate more backpressure, so compare the listed particle size, internal diameter and length with the pump and pressure limits before shortening or lengthening the method.",
+      },
+      {
+        heading: "5. Verify resolution and suitability under the method",
+        body: "Before routine use, evaluate retention, isomer resolution, peak shape and system-suitability criteria with the actual sample. Confirm the documented limits for the exact part number rather than inferring them from another C30 product.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/c18-columns", label: "Compare the C18 reference method", description: "Review C18 selectivity first when the isomer separation may already be achievable on a standard alkyl phase." },
+      { href: "/categories/phenyl-hplc-columns", label: "Compare phenyl phases", description: "Consider aromatic selectivity when the separation problem is shape or pi-interaction rather than pure hydrophobicity." },
+      { href: "/categories/hplc-columns", label: "Browse the current HPLC column catalogue", description: "Compare records that are actually listed today before specifying a C30 part number." },
+    ],
+    faq: [
+      { question: "What is a C30 HPLC column used for?", answer: "C30 phases are used for highly hydrophobic compounds and for isomer separations where the long alkyl chain provides shape selectivity, such as carotenoids, fat-soluble vitamins and related lipids." },
+      { question: "Why does a C30 method need so much organic solvent?", answer: "The phase is the most hydrophobic of the common alkyl chemistries, so analytes are retained strongly and are eluted with a high organic fraction. Solvent choice also changes selectivity on this phase." },
+      { question: "Is a C30 column interchangeable with a C18 column?", answer: "No. Retention, selectivity and run time differ substantially. Any substitution should be evaluated with the actual analytes, temperature, solvent system and suitability criteria." },
+    ],
+  },
+  "other-columns": {
+    name: "Other HPLC Columns",
+    catalogSlug: "other-columns",
+    promoted: false,
+    eyebrow: "Records Outside the Named Families",
+    heading: "Other HPLC Columns: Locating Records Outside the Named Stationary-Phase Families",
+    summary: "Understand what the remaining HPLC column bucket contains, how to identify a phase that is not filed under a named family, and which attributes to confirm before ordering.",
+    overview: "This bucket collects HPLC column records that the catalogue has not filed under a named stationary-phase family. It usually holds mixed-mode and specialty phases, columns described only by a series or application name, and records whose phase chemistry has not yet been classified. That makes it a search aid rather than a chemistry: two records in this bucket may have nothing in common beyond the fact that neither has been attributed a family. The practical approach is to identify the exact part number first, then read the manufacturer documentation for its stated phase, USP classification and operating limits, and only then compare it with a named family page. When a record can be attributed to a family such as C18, C8, phenyl, HILIC, silica or cyano, that family page is the better comparison point because its selection factors are written for that chemistry. No active records are listed under this bucket at present; the guidance below describes how to handle a record that appears here later.",
+    selectionPoints: [
+      "Identify the exact part number and its manufacturer-stated phase before drawing any conclusion from the bucket it sits in.",
+      "Check the USP classification letter, if one is documented, and use the matching family page for the selection factors.",
+      "Confirm dimensions, particle size, pore size and the documented pH, solvent and pressure limits for that part number.",
+      "Treat a bucket record as unclassified until the phase is confirmed; do not infer chemistry from the category label.",
+    ],
+    selectionFramework: [
+      {
+        heading: "1. Start from the part number, not the category",
+        body: "Search the catalogue by part number or brand, then read the recorded phase description. A record in this bucket has no family-level selection guidance attached to it, so the part number is the only reliable anchor.",
+      },
+      {
+        heading: "2. Attribute the phase before comparing",
+        body: "Match the documented phase to a named family - C18, C8, phenyl, PFP, HILIC, silica, cyano, amino, diol or C30 - and use that page for the comparison. If the phase is genuinely mixed-mode or specialty, the manufacturer documentation is the only basis for the operating limits.",
+      },
+      {
+        heading: "3. Confirm the attributes that drive a method transfer",
+        body: "Collect dimensions, particle size, pore size, hardware format and documented limits, then compare them with the current method and instrument. A missing attribute is a reason to ask before ordering, not a detail to assume.",
+      },
+      {
+        heading: "4. Evaluate the record under the intended method",
+        body: "Because these records lack a family-level baseline, treat any use in a method as its own evaluation: check retention, selectivity, peak shape and system suitability with the actual analytes and conditions.",
+      },
+    ],
+    relatedLinks: [
+      { href: "/categories/hplc-columns", label: "Start from the HPLC column overview", description: "Use the parent page to see which families the catalogue does classify, and compare within them first." },
+      { href: "/products", label: "Search the catalogue by part number", description: "Look up a specific record and confirm its recorded phase before comparing it with a family page." },
+      { href: "/contact", label: "Ask for a phase confirmation", description: "Provide the part number and intended method so the recorded phase and limits can be checked against the documentation." },
+    ],
+    faq: [
+      { question: "What belongs in the other HPLC columns bucket?", answer: "Records that have not been attributed to a named stationary-phase family: mixed-mode and specialty phases, series-only descriptions, and phases that are still unclassified in the catalogue." },
+      { question: "Can I compare two products from this bucket directly?", answer: "Only after confirming what each phase actually is. The bucket carries no chemistry-level guidance, so the part number and its manufacturer documentation are the basis for any comparison." },
+      { question: "Where should I look first for a selection guide?", answer: "Match the documented phase to a named family page. If it is genuinely mixed-mode or specialty, work from the manufacturer documentation and confirm the operating limits for that part number." },
+    ],
+  },
   "filters": {
     name: "Syringe Filters & Membrane Filters",
     catalogSlug: "filters",
@@ -939,5 +1400,12 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     ],
   },
 };
+
+// Attach the translations after the English table is defined, so the source copy
+// stays readable in one place and a translation is a pure addition.
+for (const [slug, copy] of Object.entries(ZH_CATEGORY_LANDING_COPY)) {
+  const profile = CATEGORY_LANDING_PROFILES[slug];
+  if (profile) profile.copy = { ...(profile.copy ?? {}), zh: copy };
+}
 
 export const CATEGORY_LANDING_SLUGS = Object.keys(CATEGORY_LANDING_PROFILES);
