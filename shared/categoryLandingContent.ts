@@ -4,6 +4,7 @@
  * because a half-translated landing page reads worse than an English one.
  */
 import { ZH_CATEGORY_LANDING_COPY } from "./categoryLandingContent.zh";
+import { JA_CATEGORY_LANDING_COPY } from "./categoryLandingContent.ja";
 
 export const CATEGORY_LANDING_LANGUAGES = ["en", "zh", "ru", "ja", "es", "pt", "ar", "ko"] as const;
 export type CategoryLandingLanguage = (typeof CATEGORY_LANDING_LANGUAGES)[number];
@@ -1516,10 +1517,19 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
 };
 
 // Attach the translations after the English table is defined, so the source copy
-// stays readable in one place and a translation is a pure addition.
-for (const [slug, copy] of Object.entries(ZH_CATEGORY_LANDING_COPY)) {
-  const profile = CATEGORY_LANDING_PROFILES[slug];
-  if (profile) profile.copy = { ...(profile.copy ?? {}), zh: copy };
+// stays readable in one place and a translation is a pure addition. A language
+// joins a page only when that page has a whole copy object, which keeps a
+// partly translated page from ever being served.
+const LANDING_TRANSLATIONS: Array<[CategoryLandingLanguage, Record<string, CategoryLandingCopy>]> = [
+  ["zh", ZH_CATEGORY_LANDING_COPY],
+  ["ja", JA_CATEGORY_LANDING_COPY],
+];
+
+for (const [language, table] of LANDING_TRANSLATIONS) {
+  for (const [slug, copy] of Object.entries(table)) {
+    const profile = CATEGORY_LANDING_PROFILES[slug];
+    if (profile) profile.copy = { ...(profile.copy ?? {}), [language]: copy };
+  }
 }
 
 export const CATEGORY_LANDING_SLUGS = Object.keys(CATEGORY_LANDING_PROFILES);
