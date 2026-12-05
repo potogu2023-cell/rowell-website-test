@@ -338,7 +338,7 @@ export default function Products() {
         <div className="container">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Online Product Catalogue</p>
+              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary">{t('products.eyebrow')}</p>
               <h1 className="text-4xl font-bold mb-4">{t('products.title')}</h1>
               <p className="text-lg text-muted-foreground">
                 {t('products.subtitle')}
@@ -346,21 +346,34 @@ export default function Products() {
             </div>
             <Link href="/catalogues" className="inline-flex shrink-0 items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:border-primary hover:text-primary">
               <Download className="h-4 w-4" />
-              Download technical catalogues
+              {t('products.download_catalogues')}
             </Link>
           </div>
         </div>
       </div>
 
-      <section className="container mx-auto px-4 pt-8" aria-label="Featured chromatography category guides">
+      <section className="container mx-auto px-4 pt-8" aria-label={t('products.hub_aria')}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORY_HUBS.map((hub) => (
-            <Link key={hub.slug} href={`/categories/${hub.slug}`} className="rounded-lg border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md">
-              <span className="block font-semibold text-slate-900">{hub.label}</span>
-              <span className="mt-1 block text-sm text-slate-600">{hub.description}</span>
-              <span className="mt-3 block text-sm font-medium text-primary">Selection guide →</span>
-            </Link>
-          ))}
+          {CATEGORY_HUBS.map((hub) => {
+            // The landing pages behind these cards are still English-only, and the
+            // profile copy is the English source. Falling back to it keeps a missing
+            // translation on English prose instead of rendering a raw i18n key.
+            const hubName = t(`categoryHubs.${hub.slug}.name`, { defaultValue: hub.label });
+            const hubEyebrow = t(`categoryHubs.${hub.slug}.eyebrow`, { defaultValue: hub.description });
+            return (
+              <Link key={hub.slug} href={`/categories/${hub.slug}`} className="rounded-lg border border-slate-200 bg-white p-5 transition-shadow hover:shadow-md">
+                <span className="block font-semibold text-slate-900">{hubName}</span>
+                <span className="mt-1 block text-sm text-slate-600">{hubEyebrow}</span>
+                <span className="mt-3 block text-sm font-medium text-primary">
+                  {t('products.hub_cta')}{' '}
+                  {/* The arrow points into the text in Arabic unless it is flipped. */}
+                  <span aria-hidden="true" className="inline-block rtl:rotate-180">
+                    →
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -457,7 +470,7 @@ export default function Products() {
                       <Badge variant="secondary">{t('products.inner_diameter_max')} {advancedFilters.innerDiameterMax} mm</Badge>
                     )}
                     {advancedFilters.productTypes && advancedFilters.productTypes.length > 0 && (
-                      <Badge variant="secondary">Product type: {advancedFilters.productTypes.join(', ')}</Badge>
+                      <Badge variant="secondary">{t('products.product_type_label')}: {advancedFilters.productTypes.join(', ')}</Badge>
                     )}
                     {advancedFilters.phaseTypes && advancedFilters.phaseTypes.length > 0 && (
                       <Badge variant="secondary">{t('products.phase_types')}: {advancedFilters.phaseTypes.join(', ')}</Badge>
@@ -504,20 +517,21 @@ export default function Products() {
 
             {/* Results Count */}
             <div className="mb-4 text-sm text-muted-foreground">
-              {t('products.showing_results')} {filteredProducts.length} {t('products.of')} {total} {t('products.products_count')}
-              {selectedCategoryName && ` ${t('products.in_category')} ${translateCategory(selectedCategoryName, i18n.language)}`}
+              {t('products.results_line', { shown: filteredProducts.length, total })}
+              {selectedCategoryName &&
+                ` ${t('products.in_category', { category: translateCategory(selectedCategoryName, i18n.language) })}`}
             </div>
 
             {/* Product Grid / No-results recovery */}
             {!isFetching && total === 0 ? (
               <Card className="mb-8 border-dashed bg-slate-50">
                 <CardContent className="py-12 text-center">
-                  <h2 className="text-xl font-semibold text-slate-900">No matching active products</h2>
+                  <h2 className="text-xl font-semibold text-slate-900">{t('products.no_results_title')}</h2>
                   <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600">
-                    Try a full part number, a manufacturer name, or a broader verified specification range. Products without a recorded specification are intentionally not included in a specification-filtered result.
+                    {t('products.no_results_body')}
                   </p>
                   <Button className="mt-5" variant="outline" onClick={handleClearFilters}>
-                    Clear all filters
+                    {t('products.clear_all_filters')}
                   </Button>
                 </CardContent>
               </Card>
@@ -543,7 +557,12 @@ export default function Products() {
                   </div>
                   <CardHeader>
                     <div className="flex justify-between items-start mb-2">
-                      <Badge variant="outline">{product.status}</Badge>
+                      {/* The catalogue stores a status flag, not a label, so it is
+                          translated here and falls back to the raw value for any
+                          status this build does not know yet. */}
+                      <Badge variant="outline">
+                        {t(`productStatus.${product.status}`, { defaultValue: product.status })}
+                      </Badge>
                       <Badge>{product.brand}</Badge>
                     </div>
                     <CardTitle className="text-lg">{product.productId}</CardTitle>
@@ -555,8 +574,8 @@ export default function Products() {
                     {/* Show only product facts that are actually recorded for the SKU. */}
                     <div className="space-y-2 mb-4 text-sm">
                       <div className="flex justify-between gap-4">
-                        <span className="text-muted-foreground">Category:</span>
-                        <span className="font-medium text-right">{product.category || product.productType || 'Chromatography consumable'}</span>
+                        <span className="text-muted-foreground">{t('products.card_category')}:</span>
+                        <span className="font-medium text-right">{product.category || product.productType || t('products.card_category_fallback')}</span>
                       </div>
                       {product.particleSize && (
                         <div className="flex justify-between gap-4">

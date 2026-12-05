@@ -124,10 +124,7 @@
     "phase_types": "相类型",
     "ph_min": "pH ≥",
     "ph_max": "pH ≤",
-    "showing_results": "显示",
-    "of": "/",
-    "products_count": "款产品",
-    "in_category": "在",
+    "in_category": "· 分类：{{category}}",
     "loading": "正在加载产品……",
     "particle_size": "粒径",
     "pore_size": "孔径",
@@ -137,7 +134,98 @@
     "previous": "上一页",
     "next": "下一页",
     "product_added": "产品已加入询价车！",
-    "add_failed": "加入购物车失败"
+    "add_failed": "加入购物车失败",
+    "eyebrow": "在线产品目录",
+    "download_catalogues": "下载技术目录",
+    "hub_aria": "重点色谱分类导览",
+    "hub_cta": "选型指南",
+    "no_results_title": "没有符合条件的在售产品",
+    "no_results_body": "可以尝试输入完整货号、品牌名称，或放宽已核实的规格范围。未记录规格的产品不会出现在按规格筛选的结果中，这是有意为之。",
+    "clear_all_filters": "清除全部筛选",
+    "card_category": "分类",
+    "card_category_fallback": "色谱耗材",
+    "product_type_label": "产品类型",
+    "results_line": "显示 {{shown}} / {{total}} 款产品"
+  },
+  "productStatus": {
+    "active": "在售",
+    "inactive": "已下架",
+    "discontinued": "已停产"
+  },
+  "categoryNav": {
+    "aria_label": "产品分类导航",
+    "title": "按产品线浏览",
+    "note": "按产品类别筛选在售目录记录。",
+    "all_lines": "全部产品线",
+    "expand": "展开",
+    "collapse": "收起",
+    "subcategories": "{{label}} 子分类"
+  },
+  "categoryHubs": {
+    "hplc-columns": {
+      "name": "液相色谱柱",
+      "eyebrow": "按分离模式选择液相色谱柱"
+    },
+    "c18-columns": {
+      "name": "C18 液相色谱柱",
+      "eyebrow": "反相液相色谱柱选型"
+    },
+    "guard-columns": {
+      "name": "液相色谱保护柱",
+      "eyebrow": "分析柱保护"
+    },
+    "gc-columns": {
+      "name": "气相色谱柱",
+      "eyebrow": "毛细管气相色谱柱选型"
+    },
+    "kinetex-pfp-columns": {
+      "name": "Phenomenex Kinetex F5 / PFP（USP L43）柱",
+      "eyebrow": "Kinetex F5 / PFP（USP L43）柱选型"
+    },
+    "chiral-hplc-columns": {
+      "name": "手性液相色谱柱",
+      "eyebrow": "手性分离柱选型"
+    },
+    "hilic-hplc-columns": {
+      "name": "HILIC 液相色谱柱",
+      "eyebrow": "按极性化合物保留能力选型"
+    },
+    "c8-hplc-columns": {
+      "name": "C8 液相色谱柱",
+      "eyebrow": "按反相选择性选型"
+    },
+    "phenyl-hplc-columns": {
+      "name": "苯基液相色谱柱",
+      "eyebrow": "反相选择性的替代方案"
+    },
+    "kinetex-hplc-columns": {
+      "name": "Phenomenex Kinetex 液相色谱柱",
+      "eyebrow": "Kinetex 核壳液相色谱柱选型"
+    },
+    "agilent-poroshell-columns": {
+      "name": "Agilent InfinityLab Poroshell 液相色谱柱",
+      "eyebrow": "Poroshell 核壳柱选型"
+    },
+    "spe-cartridges": {
+      "name": "固相萃取柱",
+      "eyebrow": "固相萃取选型"
+    },
+    "vials": {
+      "name": "色谱样品瓶",
+      "eyebrow": "色谱样品瓶选型"
+    },
+    "caps-septa": {
+      "name": "样品瓶盖与隔垫",
+      "eyebrow": "瓶盖与隔垫选型"
+    },
+    "chromatography-syringes": {
+      "name": "色谱进样针",
+      "eyebrow": "气相色谱与进样针选型"
+    },
+    "hplc-fittings-tubing": {
+      "name": "液相色谱接头与管路",
+      "eyebrow": "液相色谱流路连接选型"
+    }
   },
   "auth": {
     "register_title": "注册账户",
@@ -230,7 +318,8 @@
     "location_value": "中国上海"
   },
   "common": {
-    "cancel": "取消"
+    "cancel": "取消",
+    "skip_to_content": "跳到主要内容"
   },
   "productDetail": {
     "loading": "加载产品详细信息……",

@@ -46,7 +46,7 @@ const IndustryApplication = lazy(() => import("./pages/IndustryApplication"));
 
 
 function Router() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Update document direction when language changes
   useEffect(() => {
@@ -61,7 +61,7 @@ function Router() {
         href="#main-content"
         className="skip-link"
       >
-        Skip to main content
+        {t('common.skip_to_content')}
       </a>
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">

@@ -124,10 +124,7 @@
     "phase_types": "相タイプ",
     "ph_min": "pH ≥",
     "ph_max": "pH ≤",
-    "showing_results": "表示中",
-    "of": "の",
-    "products_count": "製品",
-    "in_category": "内",
+    "in_category": "· {{category}}内",
     "loading": "製品を読み込み中...",
     "particle_size": "粒子径",
     "pore_size": "細孔径",
@@ -137,7 +134,98 @@
     "previous": "前へ",
     "next": "次へ",
     "product_added": "製品が見積もりカートに追加されました！",
-    "add_failed": "カートへの追加に失敗しました"
+    "add_failed": "カートへの追加に失敗しました",
+    "eyebrow": "オンライン製品カタログ",
+    "download_catalogues": "技術カタログをダウンロード",
+    "hub_aria": "主要なクロマトグラフィー分類ガイド",
+    "hub_cta": "選定ガイド",
+    "no_results_title": "条件に一致する有効な製品がありません",
+    "no_results_body": "完全な部品番号、メーカー名、または確認済み仕様の範囲を広げてお試しください。仕様が記録されていない製品は、仕様で絞り込んだ結果には意図的に含まれません。",
+    "clear_all_filters": "すべての絞り込みを解除",
+    "card_category": "カテゴリ",
+    "card_category_fallback": "クロマトグラフィー消耗品",
+    "product_type_label": "製品タイプ",
+    "results_line": "{{total}} 製品中 {{shown}} 件を表示"
+  },
+  "productStatus": {
+    "active": "販売中",
+    "inactive": "取扱停止",
+    "discontinued": "製造終了"
+  },
+  "categoryNav": {
+    "aria_label": "製品カテゴリのナビゲーション",
+    "title": "製品ラインから探す",
+    "note": "製品ファミリー別に有効なカタログ項目を絞り込みます。",
+    "all_lines": "すべての製品ライン",
+    "expand": "展開",
+    "collapse": "折りたたむ",
+    "subcategories": "{{label}} のサブカテゴリ"
+  },
+  "categoryHubs": {
+    "hplc-columns": {
+      "name": "HPLCカラム",
+      "eyebrow": "分離モード別のHPLCカラム選定"
+    },
+    "c18-columns": {
+      "name": "C18 HPLCカラム",
+      "eyebrow": "逆相HPLCカラムの選定"
+    },
+    "guard-columns": {
+      "name": "HPLCガードカラム",
+      "eyebrow": "分析カラムの保護"
+    },
+    "gc-columns": {
+      "name": "GCカラム",
+      "eyebrow": "キャピラリーGCカラムの選定"
+    },
+    "kinetex-pfp-columns": {
+      "name": "Phenomenex Kinetex F5 / PFP（USP L43）カラム",
+      "eyebrow": "Kinetex F5 / PFP（USP L43）カラムの選定"
+    },
+    "chiral-hplc-columns": {
+      "name": "キラルHPLCカラム",
+      "eyebrow": "キラル分離カラムの選定"
+    },
+    "hilic-hplc-columns": {
+      "name": "HILIC HPLCカラム",
+      "eyebrow": "極性化合物の保持を重視した選定"
+    },
+    "c8-hplc-columns": {
+      "name": "C8 HPLCカラム",
+      "eyebrow": "逆相選択性に着目した選定"
+    },
+    "phenyl-hplc-columns": {
+      "name": "フェニルHPLCカラム",
+      "eyebrow": "代替の逆相選択性"
+    },
+    "kinetex-hplc-columns": {
+      "name": "Phenomenex Kinetex HPLCカラム",
+      "eyebrow": "Kinetex コアシェルLCカラムの選定"
+    },
+    "agilent-poroshell-columns": {
+      "name": "Agilent InfinityLab Poroshell HPLCカラム",
+      "eyebrow": "Poroshell コアシェルカラムの選定"
+    },
+    "spe-cartridges": {
+      "name": "SPEカートリッジ",
+      "eyebrow": "固相抽出の選定"
+    },
+    "vials": {
+      "name": "クロマトグラフィー用バイアル",
+      "eyebrow": "サンプルバイアルの選定"
+    },
+    "caps-septa": {
+      "name": "バイアルキャップとセプタム",
+      "eyebrow": "キャップとセプタムの選定"
+    },
+    "chromatography-syringes": {
+      "name": "クロマトグラフィー用シリンジ",
+      "eyebrow": "GCおよびシリンジの選定"
+    },
+    "hplc-fittings-tubing": {
+      "name": "HPLC継手とチューブ",
+      "eyebrow": "HPLC流路接続の選定"
+    }
   },
   "auth": {
     "register_title": "アカウント作成",
@@ -230,7 +318,8 @@
     "location_value": "中国・上海"
   },
   "common": {
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "skip_to_content": "本文へスキップ"
   },
   "productDetail": {
     "loading": "製品詳細を読み込み中...",

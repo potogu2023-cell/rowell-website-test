@@ -124,10 +124,7 @@
     "phase_types": "Tipos de fase",
     "ph_min": "pH ≥",
     "ph_max": "pH ≤",
-    "showing_results": "Mostrando",
-    "of": "de",
-    "products_count": "productos",
-    "in_category": "en",
+    "in_category": "en {{category}}",
     "loading": "Cargando productos...",
     "particle_size": "Tamaño de partícula",
     "pore_size": "Tamaño de poro",
@@ -135,9 +132,100 @@
     "add_to_inquiry": "Añadir a la consulta",
     "contact_whatsapp": "Contactar vía WhatsApp",
     "previous": "Anterior",
-    "next": "Próximo",
+    "next": "Siguiente",
     "product_added": "¡Producto agregado al carrito de consultas!",
-    "add_failed": "No se pudo agregar al carrito"
+    "add_failed": "No se pudo agregar al carrito",
+    "eyebrow": "Catálogo de productos en línea",
+    "download_catalogues": "Descargar catálogos técnicos",
+    "hub_aria": "Guías destacadas por categoría cromatográfica",
+    "hub_cta": "Guía de selección",
+    "no_results_title": "No hay productos activos que coincidan",
+    "no_results_body": "Pruebe con un número de pieza completo, el nombre de un fabricante o un rango más amplio de especificaciones verificadas. Los productos sin especificaciones registradas no se incluyen de forma intencionada en un resultado filtrado por especificaciones.",
+    "clear_all_filters": "Borrar todos los filtros",
+    "card_category": "Categoría",
+    "card_category_fallback": "Consumible de cromatografía",
+    "product_type_label": "Tipo de producto",
+    "results_line": "Mostrando {{shown}} de {{total}} productos"
+  },
+  "productStatus": {
+    "active": "activo",
+    "inactive": "inactivo",
+    "discontinued": "descatalogado"
+  },
+  "categoryNav": {
+    "aria_label": "Navegación por categorías de producto",
+    "title": "Explorar por línea de producto",
+    "note": "Filtre los registros activos del catálogo por familia de productos.",
+    "all_lines": "Todas las líneas de producto",
+    "expand": "Expandir",
+    "collapse": "Contraer",
+    "subcategories": "Subcategorías de {{label}}"
+  },
+  "categoryHubs": {
+    "hplc-columns": {
+      "name": "Columnas HPLC",
+      "eyebrow": "Selección de columnas HPLC por modo de separación"
+    },
+    "c18-columns": {
+      "name": "Columnas HPLC C18",
+      "eyebrow": "Selección de columnas HPLC en fase inversa"
+    },
+    "guard-columns": {
+      "name": "Columnas de guarda HPLC",
+      "eyebrow": "Protección de la columna analítica"
+    },
+    "gc-columns": {
+      "name": "Columnas GC",
+      "eyebrow": "Selección de columnas GC capilares"
+    },
+    "kinetex-pfp-columns": {
+      "name": "Columnas Phenomenex Kinetex F5 / PFP (USP L43)",
+      "eyebrow": "Selección de columnas Kinetex F5 / PFP (USP L43)"
+    },
+    "chiral-hplc-columns": {
+      "name": "Columnas HPLC quirales",
+      "eyebrow": "Selección de columnas para separación quiral"
+    },
+    "hilic-hplc-columns": {
+      "name": "Columnas HPLC HILIC",
+      "eyebrow": "Selección centrada en la retención de analitos polares"
+    },
+    "c8-hplc-columns": {
+      "name": "Columnas HPLC C8",
+      "eyebrow": "Selección por selectividad en fase inversa"
+    },
+    "phenyl-hplc-columns": {
+      "name": "Columnas HPLC de fenilo",
+      "eyebrow": "Selectividad alternativa en fase inversa"
+    },
+    "kinetex-hplc-columns": {
+      "name": "Columnas HPLC Phenomenex Kinetex",
+      "eyebrow": "Selección de columnas Kinetex de núcleo-sólido"
+    },
+    "agilent-poroshell-columns": {
+      "name": "Columnas HPLC Agilent InfinityLab Poroshell",
+      "eyebrow": "Selección de columnas Poroshell de núcleo-sólido"
+    },
+    "spe-cartridges": {
+      "name": "Cartuchos SPE",
+      "eyebrow": "Selección de extracción en fase sólida"
+    },
+    "vials": {
+      "name": "Viales de cromatografía",
+      "eyebrow": "Selección de viales para muestras"
+    },
+    "caps-septa": {
+      "name": "Tapones y septos para viales",
+      "eyebrow": "Selección de tapones y septos"
+    },
+    "chromatography-syringes": {
+      "name": "Jeringas de cromatografía",
+      "eyebrow": "Selección de jeringas GC y de cromatografía"
+    },
+    "hplc-fittings-tubing": {
+      "name": "Conexiones y tubos para HPLC",
+      "eyebrow": "Selección de conexiones fluidas para HPLC"
+    }
   },
   "auth": {
     "register_title": "Crear una cuenta",
@@ -230,7 +318,8 @@
     "location_value": "Shanghái, China"
   },
   "common": {
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "skip_to_content": "Ir al contenido principal"
   },
   "productDetail": {
     "loading": "Cargando detalles del producto...",

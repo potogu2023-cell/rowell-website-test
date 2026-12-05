@@ -17,7 +17,7 @@ export const categoryTranslations: Record<string, Record<string, string>> = {
     es: 'Preparación de Muestras',
     pt: 'Preparação de Amostras',
     ar: 'تحضير العينات',
-    ko: '샘플 전처理',
+    ko: '샘플 전처리',
     ru: 'Подготовка образцов',
     zh: '样品前处理'
   },

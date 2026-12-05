@@ -124,20 +124,108 @@
     "phase_types": "Типы фаз",
     "ph_min": "pH ≥",
     "ph_max": "pH ≤",
-    "showing_results": "Показано",
-    "of": "из",
-    "products_count": "продуктов",
-    "in_category": "в",
+    "in_category": "в категории {{category}}",
     "loading": "Загрузка продуктов...",
     "particle_size": "Размер частиц",
     "pore_size": "Размер пор",
     "dimensions": "Размеры",
     "add_to_inquiry": "Добавить в запрос",
     "contact_whatsapp": "Связаться через WhatsApp",
-    "previous": "Предыдущий",
-    "next": "Следующий",
+    "previous": "Назад",
+    "next": "Далее",
     "product_added": "Продукт добавлен в корзину запросов!",
-    "add_failed": "Не удалось добавить в корзину"
+    "add_failed": "Не удалось добавить в корзину",
+    "eyebrow": "Онлайн-каталог продукции",
+    "download_catalogues": "Скачать технические каталоги",
+    "hub_aria": "Избранные разделы по хроматографии",
+    "hub_cta": "Руководство по выбору",
+    "no_results_title": "Нет подходящих активных продуктов",
+    "no_results_body": "Попробуйте полный номер детали, название производителя или более широкий диапазон подтверждённых характеристик. Продукты без записанных характеристик намеренно не включаются в результаты с фильтром по характеристикам.",
+    "clear_all_filters": "Сбросить все фильтры",
+    "card_category": "Категория",
+    "card_category_fallback": "Расходный материал для хроматографии",
+    "product_type_label": "Тип продукта",
+    "results_line": "Показано {{shown}} из {{total}} продуктов"
+  },
+  "productStatus": {
+    "active": "в продаже",
+    "inactive": "снят с продажи",
+    "discontinued": "снят с производства"
+  },
+  "categoryNav": {
+    "aria_label": "Навигация по категориям продуктов",
+    "title": "Просмотр по продуктовым линиям",
+    "note": "Фильтр активных записей каталога по семейству продуктов.",
+    "all_lines": "Все продуктовые линии",
+    "expand": "Развернуть",
+    "collapse": "Свернуть",
+    "subcategories": "Подкатегории {{label}}"
+  },
+  "categoryHubs": {
+    "hplc-columns": {
+      "name": "Колонки ВЭЖХ",
+      "eyebrow": "Выбор колонок ВЭЖХ по режимам разделения"
+    },
+    "c18-columns": {
+      "name": "Колонки C18 ВЭЖХ",
+      "eyebrow": "Выбор колонок для обращённо-фазовой ВЭЖХ"
+    },
+    "guard-columns": {
+      "name": "Защитные колонки ВЭЖХ",
+      "eyebrow": "Защита аналитической колонки"
+    },
+    "gc-columns": {
+      "name": "Колонки ГХ",
+      "eyebrow": "Выбор капиллярных колонок для ГХ"
+    },
+    "kinetex-pfp-columns": {
+      "name": "Колонки Phenomenex Kinetex F5 / PFP (USP L43)",
+      "eyebrow": "Выбор колонок Kinetex F5 / PFP (USP L43)"
+    },
+    "chiral-hplc-columns": {
+      "name": "Хиральные колонки ВЭЖХ",
+      "eyebrow": "Выбор колонок для хирального разделения"
+    },
+    "hilic-hplc-columns": {
+      "name": "Колонки HILIC ВЭЖХ",
+      "eyebrow": "Выбор с учётом удержания полярных соединений"
+    },
+    "c8-hplc-columns": {
+      "name": "Колонки C8 ВЭЖХ",
+      "eyebrow": "Выбор по селективности обращённой фазы"
+    },
+    "phenyl-hplc-columns": {
+      "name": "Фенильные колонки ВЭЖХ",
+      "eyebrow": "Альтернативная селективность обращённой фазы"
+    },
+    "kinetex-hplc-columns": {
+      "name": "Колонки Phenomenex Kinetex ВЭЖХ",
+      "eyebrow": "Выбор колонок Kinetex с ядро-оболочечными частицами"
+    },
+    "agilent-poroshell-columns": {
+      "name": "Колонки Agilent InfinityLab Poroshell ВЭЖХ",
+      "eyebrow": "Выбор ядро-оболочечных колонок Poroshell"
+    },
+    "spe-cartridges": {
+      "name": "Картриджи ТФЭ",
+      "eyebrow": "Выбор для твёрдофазной экстракции"
+    },
+    "vials": {
+      "name": "Виалы для хроматографии",
+      "eyebrow": "Выбор виал для образцов"
+    },
+    "caps-septa": {
+      "name": "Крышки и септы для виал",
+      "eyebrow": "Выбор крышек и септ"
+    },
+    "chromatography-syringes": {
+      "name": "Шприцы для хроматографии",
+      "eyebrow": "Выбор шприцев для ГХ и хроматографии"
+    },
+    "hplc-fittings-tubing": {
+      "name": "Фитинги и трубки для ВЭЖХ",
+      "eyebrow": "Выбор жидкостных соединений для ВЭЖХ"
+    }
   },
   "auth": {
     "register_title": "Создать аккаунт",
@@ -230,7 +318,8 @@
     "location_value": "Шанхай, Китай"
   },
   "common": {
-    "cancel": "Отмена"
+    "cancel": "Отмена",
+    "skip_to_content": "Перейти к основному содержимому"
   },
   "productDetail": {
     "loading": "Загрузка сведений о продукте...",

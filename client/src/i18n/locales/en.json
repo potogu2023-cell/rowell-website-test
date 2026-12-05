@@ -124,10 +124,7 @@
     "phase_types": "Phase Types",
     "ph_min": "pH ≥",
     "ph_max": "pH ≤",
-    "showing_results": "Showing",
-    "of": "of",
-    "products_count": "products",
-    "in_category": "in",
+    "in_category": "in {{category}}",
     "loading": "Loading products...",
     "particle_size": "Particle Size",
     "pore_size": "Pore Size",
@@ -137,7 +134,98 @@
     "previous": "Previous",
     "next": "Next",
     "product_added": "Product added to inquiry cart!",
-    "add_failed": "Failed to add to cart"
+    "add_failed": "Failed to add to cart",
+    "eyebrow": "Online Product Catalogue",
+    "download_catalogues": "Download technical catalogues",
+    "hub_aria": "Featured chromatography category guides",
+    "hub_cta": "Selection guide",
+    "no_results_title": "No matching active products",
+    "no_results_body": "Try a full part number, a manufacturer name, or a broader verified specification range. Products without a recorded specification are intentionally not included in a specification-filtered result.",
+    "clear_all_filters": "Clear all filters",
+    "card_category": "Category",
+    "card_category_fallback": "Chromatography consumable",
+    "product_type_label": "Product type",
+    "results_line": "Showing {{shown}} of {{total}} products"
+  },
+  "productStatus": {
+    "active": "active",
+    "inactive": "inactive",
+    "discontinued": "discontinued"
+  },
+  "categoryNav": {
+    "aria_label": "Product category navigation",
+    "title": "Browse by product line",
+    "note": "Filter active catalogue records by product family.",
+    "all_lines": "All product lines",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "subcategories": "{{label}} subcategories"
+  },
+  "categoryHubs": {
+    "hplc-columns": {
+      "name": "HPLC Columns",
+      "eyebrow": "HPLC Column Selection Across Separation Modes"
+    },
+    "c18-columns": {
+      "name": "C18 HPLC Columns",
+      "eyebrow": "Reversed-Phase HPLC Column Selection"
+    },
+    "guard-columns": {
+      "name": "HPLC Guard Columns",
+      "eyebrow": "Analytical Column Protection"
+    },
+    "gc-columns": {
+      "name": "GC Columns",
+      "eyebrow": "Capillary GC Column Selection"
+    },
+    "kinetex-pfp-columns": {
+      "name": "Phenomenex Kinetex F5 / PFP (USP L43) Columns",
+      "eyebrow": "Kinetex F5 / PFP (USP L43) Column Selection"
+    },
+    "chiral-hplc-columns": {
+      "name": "Chiral HPLC Columns",
+      "eyebrow": "Chiral Separation Column Selection"
+    },
+    "hilic-hplc-columns": {
+      "name": "HILIC HPLC Columns",
+      "eyebrow": "Polar Analyte Retention Selection"
+    },
+    "c8-hplc-columns": {
+      "name": "C8 HPLC Columns",
+      "eyebrow": "Reversed-Phase Selectivity Selection"
+    },
+    "phenyl-hplc-columns": {
+      "name": "Phenyl HPLC Columns",
+      "eyebrow": "Alternative Reversed-Phase Selectivity"
+    },
+    "kinetex-hplc-columns": {
+      "name": "Phenomenex Kinetex HPLC Columns",
+      "eyebrow": "Kinetex Core-Shell LC Column Selection"
+    },
+    "agilent-poroshell-columns": {
+      "name": "Agilent InfinityLab Poroshell HPLC Columns",
+      "eyebrow": "Poroshell Core-Shell Column Selection"
+    },
+    "spe-cartridges": {
+      "name": "SPE Cartridges",
+      "eyebrow": "Solid-Phase Extraction Selection"
+    },
+    "vials": {
+      "name": "Chromatography Vials",
+      "eyebrow": "Chromatography Sample Vial Selection"
+    },
+    "caps-septa": {
+      "name": "Vial Caps & Septa",
+      "eyebrow": "Vial Closure and Septum Selection"
+    },
+    "chromatography-syringes": {
+      "name": "Chromatography Syringes",
+      "eyebrow": "GC and Chromatography Syringe Selection"
+    },
+    "hplc-fittings-tubing": {
+      "name": "HPLC Fittings & Tubing",
+      "eyebrow": "HPLC Fluidic Connection Selection"
+    }
   },
   "auth": {
     "register_title": "Create Account",
@@ -230,7 +318,8 @@
     "location_value": "Shanghai, China"
   },
   "common": {
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "skip_to_content": "Skip to main content"
   },
   "productDetail": {
     "loading": "Loading product details...",

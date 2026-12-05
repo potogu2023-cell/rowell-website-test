@@ -111,12 +111,11 @@
     "search_placeholder": "제품 ID, 부품 번호 또는 브랜드로 검색...",
     "loading": "로딩 중...",
     "no_products": "제품을 찾을 수 없습니다",
-    "showing_results": "표시 중",
     "advanced_filters": "고급 필터",
     "clear_filters": "필터 지우기",
     "brand": "브랜드",
     "current_filters": "현재 필터",
-    "in_category": "카테고리 내",
+    "in_category": "· {{category}} 내",
     "contact_whatsapp": "WhatsApp으로 문의",
     "add_to_inquiry": "견적에 추가",
     "add_failed": "추가 실패",
@@ -138,9 +137,98 @@
     "phase_types": "고정상 유형",
     "ph_min": "pH ≥",
     "ph_max": "pH ≤",
-    "of": "/",
-    "products_count": "제품",
-    "product_added": "문의 장바구니에 제품을 추가했습니다!"
+    "product_added": "문의 장바구니에 제품을 추가했습니다!",
+    "eyebrow": "온라인 제품 카탈로그",
+    "download_catalogues": "기술 카탈로그 다운로드",
+    "hub_aria": "주요 크로마토그래피 분류 가이드",
+    "hub_cta": "선정 가이드",
+    "no_results_title": "조건에 맞는 판매 중인 제품이 없습니다",
+    "no_results_body": "전체 품번, 제조사 이름 또는 확인된 사양 범위를 넓혀 다시 시도해 보세요. 사양이 기록되지 않은 제품은 사양 필터 결과에 의도적으로 포함되지 않습니다.",
+    "clear_all_filters": "모든 필터 해제",
+    "card_category": "분류",
+    "card_category_fallback": "크로마토그래피 소모품",
+    "product_type_label": "제품 유형",
+    "results_line": "{{total}} 제품 중 {{shown}}개 표시"
+  },
+  "productStatus": {
+    "active": "판매 중",
+    "inactive": "판매 중지",
+    "discontinued": "단종"
+  },
+  "categoryNav": {
+    "aria_label": "제품 분류 탐색",
+    "title": "제품 라인별 찾아보기",
+    "note": "제품군별로 판매 중인 카탈로그 항목을 필터링합니다.",
+    "all_lines": "전체 제품 라인",
+    "expand": "펼치기",
+    "collapse": "접기",
+    "subcategories": "{{label}} 하위 분류"
+  },
+  "categoryHubs": {
+    "hplc-columns": {
+      "name": "HPLC 컬럼",
+      "eyebrow": "분리 모드별 HPLC 컬럼 선정"
+    },
+    "c18-columns": {
+      "name": "C18 HPLC 컬럼",
+      "eyebrow": "역상 HPLC 컬럼 선정"
+    },
+    "guard-columns": {
+      "name": "HPLC 가드 컬럼",
+      "eyebrow": "분석 컬럼 보호"
+    },
+    "gc-columns": {
+      "name": "GC 컬럼",
+      "eyebrow": "모세관 GC 컬럼 선정"
+    },
+    "kinetex-pfp-columns": {
+      "name": "Phenomenex Kinetex F5 / PFP(USP L43) 컬럼",
+      "eyebrow": "Kinetex F5 / PFP(USP L43) 컬럼 선정"
+    },
+    "chiral-hplc-columns": {
+      "name": "키랄 HPLC 컬럼",
+      "eyebrow": "키랄 분리 컬럼 선정"
+    },
+    "hilic-hplc-columns": {
+      "name": "HILIC HPLC 컬럼",
+      "eyebrow": "극성 화합물 보유를 기준으로 한 선정"
+    },
+    "c8-hplc-columns": {
+      "name": "C8 HPLC 컬럼",
+      "eyebrow": "역상 선택성을 기준으로 한 선정"
+    },
+    "phenyl-hplc-columns": {
+      "name": "페닐 HPLC 컬럼",
+      "eyebrow": "대체 역상 선택성"
+    },
+    "kinetex-hplc-columns": {
+      "name": "Phenomenex Kinetex HPLC 컬럼",
+      "eyebrow": "Kinetex 코어셸 LC 컬럼 선정"
+    },
+    "agilent-poroshell-columns": {
+      "name": "Agilent InfinityLab Poroshell HPLC 컬럼",
+      "eyebrow": "Poroshell 코어셸 컬럼 선정"
+    },
+    "spe-cartridges": {
+      "name": "SPE 카트리지",
+      "eyebrow": "고체상 추출 선정"
+    },
+    "vials": {
+      "name": "크로마토그래피 바이알",
+      "eyebrow": "시료 바이알 선정"
+    },
+    "caps-septa": {
+      "name": "바이알 캡 및 격막",
+      "eyebrow": "캡 및 격막 선정"
+    },
+    "chromatography-syringes": {
+      "name": "크로마토그래피 주사기",
+      "eyebrow": "GC 및 주사기 선정"
+    },
+    "hplc-fittings-tubing": {
+      "name": "HPLC 피팅 및 튜빙",
+      "eyebrow": "HPLC 유로 연결 선정"
+    }
   },
   "productInquiry": {
     "request_quote": "견적 요청",
@@ -232,7 +320,8 @@
     "go_to_analytics": "분석으로 이동"
   },
   "common": {
-    "cancel": "취소"
+    "cancel": "취소",
+    "skip_to_content": "본문으로 건너뛰기"
   },
   "footer": {
     "company_description": "ROWELL은 크로마토그래피 소모품의 카탈로그와 문의 경로를 제공합니다.",

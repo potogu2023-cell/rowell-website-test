@@ -124,10 +124,7 @@
     "phase_types": "أنواع الأطوار",
     "ph_min": "الأس الهيدروجيني ≥",
     "ph_max": "الأس الهيدروجيني ≤",
-    "showing_results": "عرض",
-    "of": "من",
-    "products_count": "المنتجات",
-    "in_category": "في",
+    "in_category": "ضمن {{category}}",
     "loading": "جاري تحميل المنتجات...",
     "particle_size": "حجم الجسيمات",
     "pore_size": "حجم المسام",
@@ -137,7 +134,98 @@
     "previous": "السابق",
     "next": "التالي",
     "product_added": "تمت إضافة المنتج إلى سلة الاستفسارات!",
-    "add_failed": "فشل في الإضافة إلى السلة"
+    "add_failed": "فشل في الإضافة إلى السلة",
+    "eyebrow": "كتالوج المنتجات على الإنترنت",
+    "download_catalogues": "تنزيل الكتالوجات الفنية",
+    "hub_aria": "أدلة الفئات البارزة في الكروماتوغرافيا",
+    "hub_cta": "دليل الاختيار",
+    "no_results_title": "لا توجد منتجات نشطة مطابقة",
+    "no_results_body": "جرّب رقم قطعة كاملاً، أو اسم مصنّع، أو نطاقاً أوسع من المواصفات الموثّقة. لا تتضمّن نتائج التصفية حسب المواصفات، عن قصد، المنتجات التي لا تحتوي على مواصفات مسجّلة.",
+    "clear_all_filters": "مسح كل عوامل التصفية",
+    "card_category": "الفئة",
+    "card_category_fallback": "مستهلكات الكروماتوغرافيا",
+    "product_type_label": "نوع المنتج",
+    "results_line": "عرض {{shown}} من {{total}} من المنتجات"
+  },
+  "productStatus": {
+    "active": "متوفر",
+    "inactive": "غير متوفر",
+    "discontinued": "متوقف"
+  },
+  "categoryNav": {
+    "aria_label": "التنقل بين فئات المنتجات",
+    "title": "تصفّح حسب خط المنتجات",
+    "note": "تصفية سجلات الكتالوج النشطة حسب عائلة المنتجات.",
+    "all_lines": "كل خطوط المنتجات",
+    "expand": "توسيع",
+    "collapse": "طي",
+    "subcategories": "الفئات الفرعية لـ {{label}}"
+  },
+  "categoryHubs": {
+    "hplc-columns": {
+      "name": "أعمدة HPLC",
+      "eyebrow": "اختيار أعمدة HPLC حسب أوضاع الفصل"
+    },
+    "c18-columns": {
+      "name": "أعمدة C18 HPLC",
+      "eyebrow": "اختيار أعمدة HPLC بالطور العكسي"
+    },
+    "guard-columns": {
+      "name": "أعمدة حماية HPLC",
+      "eyebrow": "حماية العمود التحليلي"
+    },
+    "gc-columns": {
+      "name": "أعمدة GC",
+      "eyebrow": "اختيار أعمدة GC الشعرية"
+    },
+    "kinetex-pfp-columns": {
+      "name": "أعمدة Phenomenex Kinetex F5 / PFP (USP L43)",
+      "eyebrow": "اختيار أعمدة Kinetex F5 / PFP (USP L43)"
+    },
+    "chiral-hplc-columns": {
+      "name": "أعمدة HPLC الكيرالية",
+      "eyebrow": "اختيار أعمدة الفصل الكيرالي"
+    },
+    "hilic-hplc-columns": {
+      "name": "أعمدة HILIC HPLC",
+      "eyebrow": "اختيار يركز على احتباس المركبات القطبية"
+    },
+    "c8-hplc-columns": {
+      "name": "أعمدة C8 HPLC",
+      "eyebrow": "اختيار حسب الانتقائية في الطور العكسي"
+    },
+    "phenyl-hplc-columns": {
+      "name": "أعمدة HPLC الفينيلية",
+      "eyebrow": "انتقائية بديلة في الطور العكسي"
+    },
+    "kinetex-hplc-columns": {
+      "name": "أعمدة Phenomenex Kinetex HPLC",
+      "eyebrow": "اختيار أعمدة Kinetex ذات الجسيمات اللبية"
+    },
+    "agilent-poroshell-columns": {
+      "name": "أعمدة Agilent InfinityLab Poroshell HPLC",
+      "eyebrow": "اختيار أعمدة Poroshell اللبية"
+    },
+    "spe-cartridges": {
+      "name": "خراطيش الاستخلاص الصلب",
+      "eyebrow": "اختيار الاستخلاص بالطور الصلب"
+    },
+    "vials": {
+      "name": "قوارير الكروماتوغرافيا",
+      "eyebrow": "اختيار قوارير العينات"
+    },
+    "caps-septa": {
+      "name": "أغطية القوارير والحواجز",
+      "eyebrow": "اختيار الأغطية والحواجز"
+    },
+    "chromatography-syringes": {
+      "name": "محاقن الكروماتوغرافيا",
+      "eyebrow": "اختيار محاقن GC والكروماتوغرافيا"
+    },
+    "hplc-fittings-tubing": {
+      "name": "وصلات وأنابيب HPLC",
+      "eyebrow": "اختيار وصلات السوائل في HPLC"
+    }
   },
   "auth": {
     "register_title": "إنشاء حساب",
@@ -230,7 +318,8 @@
     "location_value": "شنغهاي، الصين"
   },
   "common": {
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "skip_to_content": "تخطَّ إلى المحتوى الرئيسي"
   },
   "productDetail": {
     "loading": "جارٍ تحميل تفاصيل المنتج...",
