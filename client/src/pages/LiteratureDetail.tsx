@@ -85,11 +85,11 @@ export default function LiteratureDetail() {
     return (
       <div className="min-h-screen bg-background py-12">
         <div className="container mx-auto px-4 max-w-4xl text-center">
-          <h1 className="text-3xl font-bold mb-4">{t('common.notFound')}</h1>
+          <h1 className="text-3xl font-bold mb-4">{t('common.not_found')}</h1>
           <Link href="/learning-center">
             <Button variant="outline">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              {t('common.backToLearningCenter')}
+              {t('common.back_to_learning_center')}
             </Button>
           </Link>
         </div>
@@ -105,7 +105,7 @@ export default function LiteratureDetail() {
           <Link href="/learning-center">
             <Button variant="ghost" className="mb-6">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              {t('common.backToLearningCenter')}
+              {t('common.back_to_learning_center')}
             </Button>
           </Link>
 

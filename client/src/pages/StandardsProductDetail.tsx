@@ -48,7 +48,7 @@ export default function StandardsProductDetail({ params }: StandardsProductDetai
   if (!product) {
     return (
       <div className="container max-w-4xl mx-auto px-4 py-16 text-center">
-        <p className="text-muted-foreground">Product not found.</p>
+        <p className="text-muted-foreground">{t("standards.product_not_found")}</p>
         <Link href="/standards">
           <Button variant="outline" className="mt-4">
             <ChevronLeft className="h-4 w-4 mr-2" />

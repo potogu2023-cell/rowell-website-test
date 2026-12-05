@@ -108,9 +108,9 @@ export default function ProductDetail() {
     return (
       <main id="main-content" className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
         <div className="max-w-xl text-center">
-          <h1 className="text-2xl font-bold mb-4 text-slate-950">Content No Longer Available</h1>
+          <h1 className="text-2xl font-bold mb-4 text-slate-950">{t('productDetail.gone_title')}</h1>
           <p className="text-muted-foreground mb-6">
-            This catalog record is no longer active. Browse the active catalog for current product information.
+            {t('productDetail.gone_body')}
           </p>
           <Button onClick={() => setLocation('/products')}>
             <ArrowLeft className="w-4 h-4 mr-2" />
@@ -141,15 +141,15 @@ export default function ProductDetail() {
   if (product.productType === 'HPLC Column' && /\bc18\b/i.test(productContext)) {
     catalogContextLinks.push({
       href: '/categories/c18-columns',
-      label: 'Explore C18 columns',
-      description: 'Compare active C18 column options by dimensions, particle size, and listed phase details.',
+      label: t('productDetail.c18_label'),
+      description: t('productDetail.c18_body'),
     });
   }
   if (product.productType === 'GC Column') {
     catalogContextLinks.push({
       href: '/categories/gc-columns',
-      label: 'Explore GC columns',
-      description: 'Browse active GC column options and compare the listed phase and dimensional specifications.',
+      label: t('productDetail.gc_label'),
+      description: t('productDetail.gc_body'),
     });
   }
   const matrixSeries = getMatrixSeriesForProduct({
@@ -172,7 +172,7 @@ export default function ProductDetail() {
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <li>
-              <Link href="/" className="hover:text-primary hover:underline">Home</Link>
+              <Link href="/" className="hover:text-primary hover:underline">{t('nav.home', 'Home')}</Link>
             </li>
             <li aria-hidden="true">/</li>
             <li>
@@ -204,23 +204,23 @@ export default function ProductDetail() {
                   />
                 ) : (
                   <p className="max-w-md px-6 text-center text-sm text-muted-foreground" role="status">
-                    Product image pending verification.
+                    {t('productDetail.image_pending')}
                   </p>
                 )}
               </div>
               <CardHeader>
                 <div className="flex justify-between items-start gap-4">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-muted-foreground">Part number: {product.partNumber}</p>
+                    <p className="text-sm font-medium text-muted-foreground">{t('productDetail.part_number_line')}: {product.partNumber}</p>
                     <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">{product.name || product.productId}</h1>
-                    <p className="mt-2 text-sm text-muted-foreground">Catalog ID: {product.productId}</p>
+                    <p className="mt-2 text-sm text-muted-foreground">{t('productDetail.catalog_id_line')}: {product.productId}</p>
                   </div>
                   <Badge className="shrink-0 text-base px-3 py-1.5">{product.brand}</Badge>
                 </div>
               </CardHeader>
               <CardContent>
                 <div className="mb-6 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-                  Review the catalog information below, then use the inquiry form to confirm current product details and suitability for your application.
+                  {t('productDetail.review_notice')}
                 </div>
                 {relatedCatalogue && (
                   <div className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
@@ -230,22 +230,22 @@ export default function ProductDetail() {
                           <FileText className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">Related technical catalogue</p>
+                          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">{t('productDetail.catalogue_label')}</p>
                           <h2 className="mt-1 font-semibold leading-6 text-emerald-950">{relatedCatalogue.title}</h2>
-                          <p className="mt-1 text-sm text-emerald-900">{relatedCatalogue.pages} pages · {relatedCatalogue.sizeLabel} · PDF</p>
+                          <p className="mt-1 text-sm text-emerald-900">{t('productDetail.catalogue_meta', { pages: relatedCatalogue.pages, size: relatedCatalogue.sizeLabel })}</p>
                         </div>
                       </div>
                       <span className="shrink-0 text-xs font-medium text-emerald-800">ROWELL v2.0</span>
                     </div>
-                    <p className="mt-4 text-sm leading-6 text-emerald-900">Use this product-line guide for additional selection context and recorded technical references.</p>
+                    <p className="mt-4 text-sm leading-6 text-emerald-900">{t('productDetail.catalogue_body')}</p>
                     <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                       <a href={relatedCatalogue.url} target="_blank" rel="noopener noreferrer" download className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">
                         <Download className="h-4 w-4" aria-hidden="true" />
-                        Download PDF
+                        {t('productDetail.catalogue_download')}
                       </a>
                       <Link href={`/catalogues#catalogue-${relatedCatalogue.id}`} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-emerald-300 bg-white px-4 py-2 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2">
                         <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        View catalogue details
+                        {t('productDetail.catalogue_details')}
                       </Link>
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default function ProductDetail() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {hasCatalogValue(product.manufacturerPartNumber) && (
                       <div className="flex justify-between gap-4 p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">Manufacturer Part Number:</span>
+                        <span className="text-muted-foreground">{t('productDetail.manufacturer_part_number')}:</span>
                         <span className="text-right font-medium">{product.manufacturerPartNumber}</span>
                       </div>
                     )}
@@ -292,13 +292,13 @@ export default function ProductDetail() {
                     )}
                     {hasCatalogValue(product.carbonLoad) && (
                       <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">Carbon Load:</span>
+                        <span className="text-muted-foreground">{t('productDetail.carbon_load')}:</span>
                         <span className="font-medium">{product.carbonLoad}</span>
                       </div>
                     )}
                     {hasCatalogValue(product.columnLength) && (
                       <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{isCartridgeVolume ? 'Cartridge volume' : isGcCapillary ? 'GC capillary length' : isGcLiner ? 'Liner length' : t('productDetail.column_length')}:</span>
+                        <span className="text-muted-foreground">{isCartridgeVolume ? t('productDetail.cartridge_volume') : isGcCapillary ? t('productDetail.gc_capillary_length') : isGcLiner ? t('productDetail.liner_length') : t('productDetail.column_length')}:</span>
                         <span className="font-medium">{product.columnLength}</span>
                       </div>
                     )}
@@ -397,11 +397,11 @@ export default function ProductDetail() {
 
                 {publishedUspCodes.length > 0 && (
                   <div className="rounded-lg border border-blue-100 bg-blue-50 p-4 text-sm text-slate-700">
-                    <h4 className="font-semibold text-slate-900">USP classification guide</h4>
-                    <p className="mt-2 leading-6">This product is recorded with a USP stationary-phase classification. Use the guide to compare catalog options, then verify the exact method and product requirements before use.</p>
+                    <h4 className="font-semibold text-slate-900">{t('productDetail.usp_guide_title')}</h4>
+                    <p className="mt-2 leading-6">{t('productDetail.usp_guide_body')}</p>
                     <div className="mt-3 flex flex-wrap gap-x-3 gap-y-2">
                       {publishedUspCodes.map((code) => (
-                        <Link key={code} href={`/usp/${code}`} className="font-medium text-primary hover:underline">View {USP_LANDING_PROFILES[code].code} guide</Link>
+                        <Link key={code} href={`/usp/${code}`} className="font-medium text-primary hover:underline">{t('productDetail.usp_guide_link', { code: USP_LANDING_PROFILES[code].code })}</Link>
                       ))}
                     </div>
                   </div>
@@ -409,7 +409,7 @@ export default function ProductDetail() {
 
                 {catalogContextLinks.length > 0 && (
                   <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-4 text-sm text-slate-700">
-                    <h4 className="font-semibold text-slate-900">Explore related catalog options</h4>
+                    <h4 className="font-semibold text-slate-900">{t('productDetail.explore_title')}</h4>
                     {catalogContextLinks.map((link) => (
                       <div key={link.href} className="mt-2">
                         <Link href={link.href} className="font-medium text-primary hover:underline">{link.label}</Link>
@@ -421,28 +421,28 @@ export default function ProductDetail() {
 
                 {matrixSeries && (
                   <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-700" data-testid="matrix-context-link">
-                    <h4 className="font-semibold text-slate-900">Related recorded series</h4>
+                    <h4 className="font-semibold text-slate-900">{t('productDetail.series_title')}</h4>
                     <p className="mt-2 leading-6">
                       <Link
                         href={`/products/matrix/${slugifyMatrixSeries(matrixSeries.seriesName)}`}
                         className="font-medium text-emerald-800 hover:underline"
                       >
-                        Compare recorded variants in the {matrixSeries.seriesName} matrix →
+                        {t('productDetail.series_link', { name: matrixSeries.seriesName })}
                       </Link>
                     </p>
                   </div>
                 )}
 
                 <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-4 text-sm text-slate-700">
-                  <h4 className="font-semibold text-slate-900">Common Reference Standards</h4>
+                  <h4 className="font-semibold text-slate-900">{t('productDetail.standards_title')}</h4>
                   <p className="mt-2 leading-6">
-                    Find reference standards commonly used with chromatography columns and filter the standards library by analyte, CAS number, or category.
+                    {t('productDetail.standards_body')}
                   </p>
                   <a
                     href="/standards"
                     className="mt-3 inline-flex items-center font-medium text-emerald-700 hover:underline"
                   >
-                    Browse and filter reference standards
+                    {t('productDetail.standards_cta')}
                   </a>
                 </div>
 
@@ -469,8 +469,8 @@ export default function ProductDetail() {
             productId={product.productId}
             productName={product.name || undefined}
             productPartNumber={product.partNumber || undefined}
-            title="Have Questions About This Product?"
-            description="Send your product question and contact details for review."
+            title={t('productDetail.form_title')}
+            description={t('productDetail.form_body')}
           />
         </div>
       </div>

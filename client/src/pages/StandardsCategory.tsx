@@ -77,7 +77,7 @@ export default function StandardsCategory({ params }: StandardsCategoryProps) {
   if (!category) {
     return (
       <div className="container max-w-6xl mx-auto px-4 py-16 text-center">
-        <p className="text-muted-foreground">Category not found.</p>
+        <p className="text-muted-foreground">{t("standards.category_not_found")}</p>
         <Link href="/standards">
           <Button variant="outline" className="mt-4">
             <ChevronLeft className="h-4 w-4 mr-2" />
