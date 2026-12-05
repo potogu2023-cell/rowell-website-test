@@ -1354,6 +1354,9 @@
     "readFullPaper": "전문 읽기"
   },
   "standards": {
+    "catalog_link_title": "온라인 카탈로그 전체 보기",
+    "catalog_link_desc": "18,000개 이상의 표준품 · 검색 가능 · 즉시 접근",
+    "catalog_link_cta": "카탈로그 열기",
     "nav_label": "표준품",
     "page_title": "ANPEL 참고 표준물질",
     "page_subtitle": "분석화학, 식품 안전, 환경 모니터링 및 제약 시험을 위한 18,000개 이상의 인증된 참고 표준물질 종합 라이브러리입니다.",
@@ -1414,5 +1417,13 @@
     "max_ph": "최대 pH"
   },
   "internal_links": {
-    "category_products": "이 카테고리의 제품"
+    "category_products": "이 카테고리의 제품",
+    "related_catalog": "관련 카탈로그",
+    "representative_products": "대표 제품",
+    "part_number": "품번",
+    "disclaimer": "정지상 이름은 화학 계열을 나타낼 뿐 호환성을 보장하지 않습니다. 검증된 방법에서 컬럼을 교체하기 전에 정확한 품번, 치수, 문서화된 작동 한계를 확인하세요.",
+    "category_products_note": "브랜드를 아우르는 대표 등재 제품입니다. 주문하거나 방법을 이관하기 전에 정확한 품번으로 사양을 확인하세요.",
+    "browse_all": "카탈로그에서 {{name}} 모두 보기",
+    "related_reading": "관련 자료",
+    "latest_reading": "러닝 센터 최신 자료"
   }}

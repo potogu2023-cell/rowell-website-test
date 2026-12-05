@@ -1350,6 +1350,9 @@
     "readFullPaper": "Read Full Paper"
   },
   "standards": {
+    "catalog_link_title": "Browse Full Online Catalog",
+    "catalog_link_desc": "18,000+ reference standards · Searchable · Instant access",
+    "catalog_link_cta": "Open Catalog",
     "nav_label": "Reference Standards",
     "page_title": "ANPEL Reference Standards",
     "page_subtitle": "A comprehensive library of 18,000+ certified reference standards for analytical chemistry, food safety, environmental monitoring, and pharmaceutical testing.",
@@ -1410,5 +1413,13 @@
     }
   },
   "internal_links": {
-    "category_products": "Products in this category"
+    "category_products": "Products in this category",
+    "related_catalog": "Related catalog",
+    "representative_products": "Representative products",
+    "part_number": "Part",
+    "disclaimer": "Stationary-phase names describe a chemistry family, not a guarantee of interchangeability. Confirm the exact part number, dimensions and documented operating limits before substituting a column in a validated method.",
+    "category_products_note": "Representative listings across brands. Confirm specifications against the exact part number before ordering or transferring a method.",
+    "browse_all": "Browse all {{name}}",
+    "related_reading": "Related reading",
+    "latest_reading": "Latest from the Learning Center"
   }}

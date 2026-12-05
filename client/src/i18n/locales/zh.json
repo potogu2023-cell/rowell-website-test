@@ -1350,6 +1350,9 @@
     "readFullPaper": "阅读全文"
   },
   "standards": {
+    "catalog_link_title": "浏览完整在线目录",
+    "catalog_link_desc": "18,000+ 标准品 · 可检索 · 即时访问",
+    "catalog_link_cta": "打开目录",
     "nav_label": "参考标准品",
     "page_title": "ANPEL参考标准品",
     "page_subtitle": "涵盖18000+认证参考标准品的综合库，适用于分析化学、食品安全、环境监测及药物检测。",
@@ -1410,5 +1413,13 @@
     }
   },
   "internal_links": {
-    "category_products": "该分类下的产品"
+    "category_products": "该分类下的产品",
+    "related_catalog": "相关目录",
+    "representative_products": "代表产品",
+    "part_number": "货号",
+    "disclaimer": "固定相名称只描述一种化学类别，不代表可以互换。在已验证的方法中更换色谱柱前，请核对具体货号、尺寸与文档载明的操作限值。",
+    "category_products_note": "跨品牌的代表性收录。下单或转移方法前，请针对具体货号核对规格。",
+    "browse_all": "在目录中浏览全部{{name}}",
+    "related_reading": "相关阅读",
+    "latest_reading": "学习中心最新内容"
   }}

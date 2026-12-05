@@ -1350,6 +1350,9 @@
     "readFullPaper": "Leer artículo completo"
   },
   "standards": {
+    "catalog_link_title": "Ver el catálogo completo en línea",
+    "catalog_link_desc": "Más de 18.000 estándares de referencia · Búsqueda · Acceso inmediato",
+    "catalog_link_cta": "Abrir catálogo",
     "nav_label": "Estándares de Referencia",
     "page_title": "Estándares de Referencia ANPEL",
     "page_subtitle": "Una biblioteca completa de más de 18,000 estándares de referencia certificados para química analítica, seguridad alimentaria, monitoreo ambiental y pruebas farmacéuticas.",
@@ -1410,5 +1413,13 @@
     "reset": "Restablecer"
   },
   "internal_links": {
-    "category_products": "Productos en esta categoría"
+    "category_products": "Productos en esta categoría",
+    "related_catalog": "Catálogo relacionado",
+    "representative_products": "Productos representativos",
+    "part_number": "N.º",
+    "disclaimer": "El nombre de la fase estacionaria describe una familia química, no garantiza la intercambiabilidad. Antes de sustituir una columna en un método validado, confirme la referencia exacta, las dimensiones y los límites de operación documentados.",
+    "category_products_note": "Listados representativos de varias marcas. Confirme las especificaciones con la referencia exacta antes de pedir o transferir un método.",
+    "browse_all": "Ver todos los {{name}} en el catálogo",
+    "related_reading": "Lecturas relacionadas",
+    "latest_reading": "Novedades del centro de aprendizaje"
   }}

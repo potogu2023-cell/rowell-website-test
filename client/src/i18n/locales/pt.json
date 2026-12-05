@@ -1350,6 +1350,9 @@
     "readFullPaper": "Ler Artigo Completo"
   },
   "standards": {
+    "catalog_link_title": "Ver o catálogo completo online",
+    "catalog_link_desc": "Mais de 18.000 padrões de referência · Pesquisável · Acesso imediato",
+    "catalog_link_cta": "Abrir catálogo",
     "nav_label": "Padrões de Referência",
     "page_title": "Padrões de Referência ANPEL",
     "page_subtitle": "Uma biblioteca abrangente com mais de 18.000 padrões de referência certificados para química analítica, segurança alimentar, monitoramento ambiental e testes farmacêuticos.",
@@ -1410,5 +1413,13 @@
     "reset": "Repor"
   },
   "internal_links": {
-    "category_products": "Produtos nesta categoria"
+    "category_products": "Produtos nesta categoria",
+    "related_catalog": "Catálogo relacionado",
+    "representative_products": "Produtos representativos",
+    "part_number": "Ref.",
+    "disclaimer": "O nome da fase estacionária descreve uma família química e não garante intercambiabilidade. Antes de substituir uma coluna em um método validado, confirme a referência exata, as dimensões e os limites de operação documentados.",
+    "category_products_note": "Listagens representativas de várias marcas. Confirme as especificações com a referência exata antes de encomendar ou transferir um método.",
+    "browse_all": "Ver todos os {{name}} no catálogo",
+    "related_reading": "Leituras relacionadas",
+    "latest_reading": "Novidades do centro de aprendizagem"
   }}

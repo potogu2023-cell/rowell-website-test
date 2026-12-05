@@ -110,7 +110,7 @@ export function CategoryCatalogLinks({ slug, profileName }: { slug: string; prof
           </ul>
           {data.catalogHref && (
             <Link href={data.catalogHref} className="mt-6 inline-flex items-center gap-2 font-medium text-primary hover:underline">
-              {t("internal_links.browse_all", { defaultValue: "Browse all" })} {profileName}
+              {t("internal_links.browse_all", { name: profileName, defaultValue: "Browse all {{name}}" })}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           )}

@@ -1350,6 +1350,9 @@
     "readFullPaper": "論文全文を読む"
   },
   "standards": {
+    "catalog_link_title": "オンラインカタログ全体を見る",
+    "catalog_link_desc": "18,000 以上の標準品・検索可能・すぐにアクセス",
+    "catalog_link_cta": "カタログを開く",
     "nav_label": "参照標準品",
     "page_title": "ANPEL 参照標準品",
     "page_subtitle": "分析化学、食品安全、環境モニタリング、医薬品試験のための18,000点以上の認証済み参照標準品の包括的ライブラリ。",
@@ -1410,5 +1413,13 @@
     "reset": "リセット"
   },
   "internal_links": {
-    "category_products": "このカテゴリの製品"
+    "category_products": "このカテゴリの製品",
+    "related_catalog": "関連カタログ",
+    "representative_products": "代表的な製品",
+    "part_number": "品番",
+    "disclaimer": "固定相の名称は化学的なファミリーを示すものであり、互換性を保証するものではありません。バリデーション済みのメソッドでカラムを交換する前に、正確な品番、寸法、文書化された操作限界を確認してください。",
+    "category_products_note": "ブランドを横断した代表的な掲載品です。発注やメソッド移管の前に、正確な品番で仕様を確認してください。",
+    "browse_all": "{{name}}をカタログで見る",
+    "related_reading": "関連記事",
+    "latest_reading": "ラーニングセンターの最新記事"
   }}
