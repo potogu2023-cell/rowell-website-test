@@ -6,9 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
 import { SEOHead } from "@/components/SEOHead";
 import { WHATSAPP_CHAT_URL, WHATSAPP_QR_CODE_SRC } from "@/lib/whatsapp";
+import { uspStandardName } from "@shared/uspStandardNames";
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Add Organization Schema for SEO
   useEffect(() => {
@@ -453,7 +454,9 @@ export default function Home() {
               <Card key={standard.code} className="hover:shadow-lg transition-shadow">
                 <CardHeader>
                   <CardTitle className="text-2xl font-bold text-primary">{standard.code}</CardTitle>
-                  <CardDescription className="text-base">{standard.name}</CardDescription>
+                  <CardDescription className="text-base">
+                    {uspStandardName(standard.code, i18n.language, standard.name)}
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-4">{standard.description}</p>

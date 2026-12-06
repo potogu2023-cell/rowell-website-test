@@ -1,9 +1,11 @@
 import type { SeoLanguage } from "./static-seo";
 
 /**
- * Frame text for the USP L-code index page. The standard names and descriptions
- * are catalogue data and stay in their recorded form; what is translated here is
- * the page's own explanation of what an L-code does and does not mean.
+ * Frame text for the USP L-code index page. The card body - description, common
+ * applications - is catalogue data and stays in its recorded form; what is
+ * translated here is the page's own explanation of what an L-code does and does
+ * not mean. The standard names have their own display table in
+ * shared/uspStandardNames.ts, which falls back to the recorded name.
  */
 export interface UspPageCopy {
   eyebrow: string;

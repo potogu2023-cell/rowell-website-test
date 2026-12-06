@@ -7,6 +7,7 @@ import { ArrowRight, AlertTriangle, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { USP_LANDING_CODES } from "@shared/uspLandingContent";
 import { uspPageCopy } from "@shared/uspPageCopy";
+import { uspStandardName } from "@shared/uspStandardNames";
 import { SEOHead } from "@/components/SEOHead";
 
 export default function USPStandards() {
@@ -69,7 +70,9 @@ export default function USPStandards() {
                     <div>
                       <CardTitle className="text-2xl text-primary">{usp.code}</CardTitle>
                       <CardDescription className="font-semibold text-lg mt-1">
-                        {usp.name}
+                        {/* The catalogue name is the fallback; a code with a
+                            localised name is shown in the reader's language. */}
+                        {uspStandardName(usp.code, i18n.language, usp.name)}
                       </CardDescription>
                     </div>
                     {usp.isPopular === 1 && (
