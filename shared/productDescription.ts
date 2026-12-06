@@ -51,11 +51,13 @@ export function specSummaryLine(
   const type = typeLabel(source, (language ?? "en").toLowerCase().split(/[-_]/)[0]);
   if (type) parts.push(type);
 
-  // A phase type can itself hold a line break and a mode ("Reversed Phase\nEndcapped");
-  // the first line is the part that reads as a specification. Split before
-  // collapsing whitespace, otherwise the break is gone.
+  // A phase type is either a name ("C18", "Biphenyl", "PFP") or a sentence
+  // ("C18 organic/inorganic hybrid silica, reversed phase"). Only the name is
+  // kept in a compact line: a sentence would put English back into the card.
+  // A phase type can also hold a line break and a mode, so split first -
+  // collapsing whitespace beforehand would swallow the break.
   const phase = compact((source.phaseType ?? "").split(/[\n;]/)[0]);
-  if (phase) parts.push(phase);
+  if (phase && phase.length <= 22 && !phase.includes(",")) parts.push(phase);
 
   const particle = compact(source.particleSize);
   if (particle) parts.push(particle);

@@ -28,6 +28,13 @@ describe("catalogue specification summary", () => {
     expect(specSummaryLine(spe, "zh")).toBe("固相萃取柱 · C18 · 40 µm");
   });
 
+  it("drops a phase that is a sentence rather than a name", () => {
+    expect(specSummaryLine(
+      { category: "HPLC Column", phaseType: "C18 organic/inorganic hybrid silica, reversed phase", particleSize: "2.7 µm" },
+      "zh",
+    )).toBe("HPLC色谱柱 · 2.7 µm");
+  });
+
   it("omits parts the row does not record", () => {
     expect(specSummaryLine({ category: "GC Column", columnLength: "30 m" }, "zh")).toBe("气相色谱柱 · 30 m");
     expect(specSummaryLine({ phaseType: "C18" }, "ja")).toBe("C18");

@@ -33,6 +33,8 @@ import { canonicalUrlForPath, normalizeCanonicalPath, ROWELL_CANONICAL_ORIGIN } 
 import { buildStandardMeta } from "../../shared/seoInquiry";
 import { getSpeMatrixSeries } from "../../shared/speMatrixData";
 import { fillSeriesName, speMatrixChrome } from "../../shared/speMatrixChrome";
+import { productFallbackCopy, fallbackDropsEnglishProse } from "../../shared/productFallbackCopy";
+import { localiseProductName } from "../../shared/productTypeNames";
 import { renderMarkdownToHtml } from "./markdown-ssr";
 import { prepareArticleMarkdown } from "../../shared/articleContent";
 import { getArticleInternalLinks, getCategoryInternalLinks } from "../internal-links";
@@ -549,7 +551,7 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
  * Google crawlers see empty <div id="root"></div> in SPA mode, which triggers soft 404.
  * By injecting full meta tags server-side, we give Google enough content to index properly.
  */
-async function injectProductSeoMetaTags(template: string, req: any, overridePath?: string): Promise<string> {
+async function injectProductSeoMetaTags(template: string, req: any, overridePath?: string, language?: string | null): Promise<string> {
   const slug = extractProductSlugFromPath(overridePath || req.path);
   if (!slug) {
     return template;
@@ -601,10 +603,24 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
     const cleanName = brandPrefix && rawName.toLowerCase().startsWith(brandPrefix.toLowerCase())
       ? rawName.slice(brandPrefix.length).replace(/^[\s|,\-]+/, '')
       : rawName;
-    const title = product.metaTitle ||
-      `${brandPrefix} ${cleanName} ${product.partNumber || ''} | ROWELL`.trim();
-    const description = product.metaDescription ||
-      `${brandPrefix} ${cleanName} (${product.partNumber || ''}). Review catalog specifications and submit an inquiry to confirm product details for your application.`.trim();
+    // The response advertises this URL's language through hreflang, so the
+    // title and description have to be written in it too. The recorded
+    // metaTitle/metaDescription are English, so a translated page builds its
+    // own from the localised name and the fallback copy instead of reusing them.
+    const copy = productFallbackCopy(language);
+    const fallbackLang = (language || "en") as string;
+    const fallbackDir = fallbackLang === "ar" ? ' dir="rtl"' : "";
+    const dropProse = fallbackDropsEnglishProse(fallbackLang);
+    const displayName = localiseProductName(product.name, fallbackLang) || product.name || "";
+
+    const title = fallbackLang === "en"
+      ? (product.metaTitle
+        || `${brandPrefix} ${cleanName} ${product.partNumber || ''} | ROWELL`.trim())
+      : `${brandPrefix} ${displayName || cleanName} ${product.partNumber || ''} | ROWELL`.trim();
+    const description = fallbackLang === "en"
+      ? (product.metaDescription
+        || `${brandPrefix} ${cleanName} (${product.partNumber || ''}). Review catalog specifications and submit an inquiry to confirm product details for your application.`.trim())
+      : `${copy.summary}: ${displayName || cleanName} (${product.partNumber || ''}). ${copy.cta}`.trim();
 
     // Use absolute image URLs for social previews and Product structured data.
     const brandFolder = (product.brand || '').replace(/\s+/g, '');
@@ -635,31 +651,34 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
     const displayPoreSize = product.poreSize;
     const displayPhRange = product.phRange;
     const displayUspCode = hasCatalogValue(product.uspCode) ? product.uspCode : product.usp;
+    // The fallback is the page a crawler or a no-JS client reads, so its
+    // labels follow the requested language and the English prose is dropped
+    // rather than printed under a translated heading.
     const specsRows = [
-      hasCatalogValue(product.manufacturerPartNumber) ? `<tr><td>Manufacturer Part Number</td><td>${escapeHtml(product.manufacturerPartNumber)}</td></tr>` : '',
-      hasCatalogValue(product.particleSize) ? `<tr><td>Particle Size</td><td>${escapeHtml(product.particleSize)}</td></tr>` : '',
-      hasCatalogValue(displayPoreSize) ? `<tr><td>Pore Size</td><td>${escapeHtml(displayPoreSize)}</td></tr>` : '',
-      hasCatalogValue(product.carbonLoad) ? `<tr><td>Carbon Load</td><td>${escapeHtml(product.carbonLoad)}</td></tr>` : '',
-      hasCatalogValue(product.columnLength) ? `<tr><td>${isCartridgeVolume ? 'Cartridge Volume' : isGcCapillary ? 'GC Capillary Length' : isGcLiner ? 'Liner Length' : 'Column Length'}</td><td>${escapeHtml(product.columnLength)}</td></tr>` : '',
-      hasCatalogValue(product.innerDiameter) ? `<tr><td>Inner Diameter</td><td>${escapeHtml(product.innerDiameter)}</td></tr>` : '',
-      hasCatalogValue(displayPhRange) ? `<tr><td>pH Range</td><td>${escapeHtml(displayPhRange)}</td></tr>` : '',
-      hasCatalogValue(displayUspCode) ? `<tr><td>USP Designation</td><td>${escapeHtml(displayUspCode)}</td></tr>` : '',
-      hasCatalogValue(product.phaseType) ? `<tr><td>Phase Type</td><td>${escapeHtml(product.phaseType)}</td></tr>` : '',
+      hasCatalogValue(product.manufacturerPartNumber) ? `<tr><td>${copy.mfrPartNumber}</td><td>${escapeHtml(product.manufacturerPartNumber)}</td></tr>` : '',
+      hasCatalogValue(product.particleSize) ? `<tr><td>${copy.particleSize}</td><td>${escapeHtml(product.particleSize)}</td></tr>` : '',
+      hasCatalogValue(displayPoreSize) ? `<tr><td>${copy.poreSize}</td><td>${escapeHtml(displayPoreSize)}</td></tr>` : '',
+      hasCatalogValue(product.carbonLoad) ? `<tr><td>${copy.carbonLoad}</td><td>${escapeHtml(product.carbonLoad)}</td></tr>` : '',
+      hasCatalogValue(product.columnLength) ? `<tr><td>${isCartridgeVolume ? copy.cartridgeVolume : isGcCapillary ? copy.gcCapillaryLength : isGcLiner ? copy.linerLength : copy.columnLength}</td><td>${escapeHtml(product.columnLength)}</td></tr>` : '',
+      hasCatalogValue(product.innerDiameter) ? `<tr><td>${copy.innerDiameter}</td><td>${escapeHtml(product.innerDiameter)}</td></tr>` : '',
+      hasCatalogValue(displayPhRange) ? `<tr><td>${copy.phRange}</td><td>${escapeHtml(displayPhRange)}</td></tr>` : '',
+      hasCatalogValue(displayUspCode) ? `<tr><td>${copy.uspDesignation}</td><td>${escapeHtml(displayUspCode)}</td></tr>` : '',
+      hasCatalogValue(product.phaseType) ? `<tr><td>${copy.phaseType}</td><td>${escapeHtml(product.phaseType)}</td></tr>` : '',
     ].filter(Boolean).join('');
 
     const contentSkeleton = `
-    <main id="seo-product-fallback" aria-label="Product summary" style="max-width:72rem;margin:2rem auto;padding:0 1rem;font-family:Arial,sans-serif;color:#0f172a">
-      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products">Products</a> / ${escapeHtml(product.partNumber || product.name || "Product")}</nav>
-      <h1>${escapeHtml(title)}</h1>
+    <main id="seo-product-fallback" lang="${fallbackLang}"${fallbackDir} aria-label="${copy.summary}" style="max-width:72rem;margin:2rem auto;padding:0 1rem;font-family:Arial,sans-serif;color:#0f172a">
+      <nav aria-label="Breadcrumb"><a href="/?lng=${fallbackLang}">${copy.home}</a> / <a href="/products?lng=${fallbackLang}">${copy.products}</a> / ${escapeHtml(product.partNumber || displayName || copy.summary)}</nav>
+      <h1>${escapeHtml(displayName || title)}</h1>
       <p>${escapeHtml(description)}</p>
       <dl>
-        ${product.brand ? `<dt>Brand</dt><dd>${escapeHtml(product.brand)}</dd>` : ''}
-        <dt>Part Number</dt><dd>${escapeHtml(product.partNumber || '')}</dd>
-        ${product.name ? `<dt>Product Name</dt><dd>${escapeHtml(product.name)}</dd>` : ''}
+        ${product.brand ? `<dt>${copy.brand}</dt><dd>${escapeHtml(product.brand)}</dd>` : ''}
+        <dt>${copy.partNumber}</dt><dd>${escapeHtml(product.partNumber || '')}</dd>
+        ${displayName ? `<dt>${copy.productName}</dt><dd>${escapeHtml(displayName)}</dd>` : ''}
       </dl>
-      ${product.description ? `<section><h2>Product Details</h2><p>${escapeHtml((product.description || '').substring(0, 800))}</p></section>` : ''}
-      ${specsRows ? `<section><h2>Recorded Specifications</h2><table><tbody>${specsRows}</tbody></table></section>` : ''}
-      <p><a href="#product-message-form">Submit a product inquiry</a> to discuss your application requirements.</p>
+      ${product.description && !dropProse ? `<section><h2>${copy.productDetails}</h2><p>${escapeHtml((product.description || '').substring(0, 800))}</p></section>` : ''}
+      ${specsRows ? `<section><h2>${copy.specs}</h2><table><tbody>${specsRows}</tbody></table></section>` : ''}
+      <p><a href="#product-message-form">${copy.cta}</a></p>
     </main>`;
 
     // JSON-LD structured data for Google Merchant Listings
@@ -667,8 +686,8 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
       "@context": "https://schema.org/",
       "@type": "Product",
       "@id": `${fullUrl}#product`,
-      "name": product.name || product.partNumber,
-      "description": product.description || description,
+      "name": displayName || product.partNumber,
+      "description": (dropProse ? description : (product.description || description)),
       "sku": product.partNumber,
       "mpn": product.manufacturerPartNumber || product.partNumber,
       "brand": {
@@ -689,7 +708,7 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
         { "@type": "ListItem", "position": 2, "name": "Products", "item": `${SITE_URL}/products` },
-        { "@type": "ListItem", "position": 3, "name": product.name || product.partNumber, "item": fullUrl }
+        { "@type": "ListItem", "position": 3, "name": displayName || product.partNumber, "item": fullUrl }
       ]
     };
 
@@ -1560,7 +1579,7 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
     } else if (effectivePath.startsWith('/standards/product/')) {
       rendered = await injectStandardsProductSeoMetaTags(template, req, effectivePath);
     } else if (effectivePath.startsWith('/products/')) {
-      rendered = await injectProductSeoMetaTags(template, req, effectivePath);
+      rendered = await injectProductSeoMetaTags(template, req, effectivePath, language);
     // Then try article pages (/resources/, /learning/, and /learning/literature/).
     } else if (effectivePath.startsWith('/resources/')) {
       rendered = await injectArticleSeoMetaTags(template, req, effectivePath);

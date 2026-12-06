@@ -682,7 +682,6 @@ export const appRouter = router({
       }
 
       const { resources } = await import('../drizzle/schema');
-      const { sql } = await import('drizzle-orm');
       const { articleCategoryGroup } = await import('../shared/articleCategoryNames');
 
       const results = await db
@@ -690,7 +689,7 @@ export const appRouter = router({
         .from(resources)
         .groupBy(resources.category);
 
-      // Eleven recorded spellings collapse into the five families the filter
+      // Eleven recorded spellings collapse into the seven families the filter
       // shows, so the badge row does not list "Technical Guides",
       // "technical-guides" and "guide" as three separate choices.
       const groups = new Set<string>();
