@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Search, Clock, TrendingUp, X } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
+import { productTypeName } from "@shared/productTypeNames";
 
 interface EnhancedSearchProps {
   value: string;
@@ -15,6 +17,7 @@ interface EnhancedSearchProps {
 }
 
 export default function EnhancedSearch({ value, onChange, onSearchCommit, placeholder }: EnhancedSearchProps) {
+  const { i18n } = useTranslation();
   const [, setLocation] = useLocation();
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
@@ -235,7 +238,7 @@ export default function EnhancedSearch({ value, onChange, onSearchCommit, placeh
                           </span>
                         </div>
                         <p className="text-xs text-muted-foreground truncate">
-                          {product.name}{product.category ? ` · ${product.category}` : ''}
+                          {product.name}{product.category ? ` · ${productTypeName(product.category, i18n.language)}` : ''}
                         </p>
                       </div>
                     </div>

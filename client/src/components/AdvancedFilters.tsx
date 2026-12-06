@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { productTypeName } from '@shared/productTypeNames';
 
 export interface AdvancedFiltersState {
   particleSizeMin?: number;
@@ -41,7 +42,7 @@ export function AdvancedFilters({
   onFiltersChange,
   onClose,
 }: AdvancedFiltersProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // 使用单独的状态变量而不是一个大对象
   const [particleSizeMin, setParticleSizeMin] = useState<string>(initialFilters.particleSizeMin?.toString() || '');
   const [particleSizeMax, setParticleSizeMax] = useState<string>(initialFilters.particleSizeMax?.toString() || '');
@@ -129,7 +130,7 @@ export function AdvancedFilters({
         <div className="p-6 space-y-6">
           {productTypeOptions.length > 0 && (
             <fieldset>
-              <legend className="block text-sm font-medium text-gray-700 mb-2">Product Type</legend>
+              <legend className="block text-sm font-medium text-gray-700 mb-2">{t('products.product_type_label')}</legend>
               <div className="grid gap-2 sm:grid-cols-2">
                 {productTypeOptions.map((option) => (
                   <label key={option.value} className="flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-gray-700">
@@ -140,7 +141,7 @@ export function AdvancedFilters({
                         ? [...current, option.value]
                         : current.filter((value) => value !== option.value))}
                     />
-                    <span>{option.value} ({option.count})</span>
+                    <span>{productTypeName(option.value, i18n.language)} ({option.count})</span>
                   </label>
                 ))}
               </div>
@@ -150,7 +151,7 @@ export function AdvancedFilters({
           {phaseTypeOptions.length > 0 && (
             <fieldset>
               <details>
-                <summary className="cursor-pointer text-sm font-medium text-gray-700">Stationary Phase ({phaseTypeOptions.length})</summary>
+                <summary className="cursor-pointer text-sm font-medium text-gray-700">{t('products.phase_types')} ({phaseTypeOptions.length})</summary>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {phaseTypeOptions.map((option) => (
                     <label key={option.value} className="flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-gray-700">

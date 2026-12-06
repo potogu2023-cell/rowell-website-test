@@ -14,6 +14,7 @@ import { AdvancedFilters, AdvancedFiltersState } from "@/components/AdvancedFilt
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { categoryName } from '@shared/categoryNames';
+import { productTypeList, productTypeName } from '@shared/productTypeNames';
 import { markdownPreview } from '@/lib/markdownText';
 import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
 import { SEOHead } from "@/components/SEOHead";
@@ -474,7 +475,7 @@ export default function Products() {
                       <Badge variant="secondary">{t('products.inner_diameter_max')} {advancedFilters.innerDiameterMax} mm</Badge>
                     )}
                     {advancedFilters.productTypes && advancedFilters.productTypes.length > 0 && (
-                      <Badge variant="secondary">{t('products.product_type_label')}: {advancedFilters.productTypes.join(', ')}</Badge>
+                      <Badge variant="secondary">{t('products.product_type_label')}: {productTypeList(advancedFilters.productTypes, i18n.language)}</Badge>
                     )}
                     {advancedFilters.phaseTypes && advancedFilters.phaseTypes.length > 0 && (
                       <Badge variant="secondary">{t('products.phase_types')}: {advancedFilters.phaseTypes.join(', ')}</Badge>
@@ -579,7 +580,7 @@ export default function Products() {
                     <div className="space-y-2 mb-4 text-sm">
                       <div className="flex justify-between gap-4">
                         <span className="text-muted-foreground">{t('products.card_category')}:</span>
-                        <span className="font-medium text-right">{product.category || product.productType || t('products.card_category_fallback')}</span>
+                        <span className="font-medium text-right">{productTypeName(product.category || product.productType, i18n.language) || t('products.card_category_fallback')}</span>
                       </div>
                       {product.particleSize && (
                         <div className="flex justify-between gap-4">

@@ -2,7 +2,9 @@ import { trpc } from "@/lib/trpc";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Columns3 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { recommendedColumnPath } from "@shared/crossLinking";
+import { productTypeName } from "@shared/productTypeNames";
 
 interface RecommendedColumnsForStandardProps {
   standardCategorySlug?: string | null;
@@ -11,6 +13,7 @@ interface RecommendedColumnsForStandardProps {
 export default function RecommendedColumnsForStandard({
   standardCategorySlug,
 }: RecommendedColumnsForStandardProps) {
+  const { i18n } = useTranslation();
   const { data: columns, isLoading } = trpc.products.getRecommendedForStandard.useQuery({
     standardCategorySlug: standardCategorySlug || undefined,
     limit: 4,
@@ -52,7 +55,7 @@ export default function RecommendedColumnsForStandard({
                 />
               </div>
               <CardContent className="p-4">
-                <Badge variant="secondary" className="mb-2">{column.productType}</Badge>
+                <Badge variant="secondary" className="mb-2">{productTypeName(column.productType, i18n.language)}</Badge>
                 <p className="font-mono text-xs text-emerald-700 mb-1">{column.productId}</p>
                 <h3 className="font-semibold text-sm line-clamp-2 min-h-10">{column.name || column.productId}</h3>
                 {column.phaseType && (

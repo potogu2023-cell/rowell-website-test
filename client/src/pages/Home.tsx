@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { SEOHead } from "@/components/SEOHead";
 import { WHATSAPP_CHAT_URL, WHATSAPP_QR_CODE_SRC } from "@/lib/whatsapp";
 import { uspStandardName } from "@shared/uspStandardNames";
+import { productTypeName } from "@shared/productTypeNames";
 
 export default function Home() {
   const { t, i18n } = useTranslation();
@@ -343,7 +344,7 @@ export default function Home() {
                   <div className="flex items-start justify-between">
                     <div>
                       <CardTitle className="text-xl">{brand.name}</CardTitle>
-                      <CardDescription>{brand.category}</CardDescription>
+                      <CardDescription>{productTypeName(brand.category, i18n.language)}</CardDescription>
                     </div>
                     <span className={`brand-badge brand-badge-${brand.color}`}>
                       {brand.prefix}
