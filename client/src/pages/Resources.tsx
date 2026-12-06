@@ -11,6 +11,8 @@ import { useTranslation } from "react-i18next";
 import { resourcesPageCopy } from "@shared/resourcesPageCopy";
 import { articleCategoryName } from "@shared/articleCategoryNames";
 import { SEOHead } from "@/components/SEOHead";
+import { useArticleCopyMap } from "@/hooks/useArticleCopy";
+import { articleSummary } from "@shared/articleI18n";
 
 export default function Resources() {
   const [page, setPage] = useState(1);
@@ -20,6 +22,7 @@ export default function Resources() {
   // The page furniture follows the site language even though the article query
   // intentionally returns every recorded language.
   const { i18n } = useTranslation();
+  const articleMap = useArticleCopyMap(i18n.language);
   const copy = resourcesPageCopy(i18n.language);
 
   const { data, isLoading } = trpc.resources.list.useQuery({
@@ -118,10 +121,10 @@ export default function Resources() {
                   <Link key={article.id} href={`/resources/${article.slug}`} className="block h-full">
                     <Card className="h-full transition-shadow hover:shadow-lg">
                       <CardHeader>
-                        <CardTitle className="line-clamp-2">{article.title}</CardTitle>
-                        {article.excerpt && (
+                        <CardTitle className="line-clamp-2">{articleMap?.[article.slug]?.title || article.title}</CardTitle>
+                        {articleSummary(articleMap?.[article.slug], article.excerpt) && (
                           <CardDescription className="line-clamp-3">
-                            {article.excerpt}
+                            {articleSummary(articleMap?.[article.slug], article.excerpt)}
                           </CardDescription>
                         )}
                       </CardHeader>

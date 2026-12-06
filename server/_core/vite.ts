@@ -35,6 +35,14 @@ import { getSpeMatrixSeries } from "../../shared/speMatrixData";
 import { fillSeriesName, speMatrixChrome } from "../../shared/speMatrixChrome";
 import { productFallbackCopy, fallbackDropsEnglishProse } from "../../shared/productFallbackCopy";
 import { localiseProductName } from "../../shared/productTypeNames";
+import { phaseTypeName } from "../../shared/phaseTypeNames";
+import {
+  ARTICLE_COPY_LANGUAGES,
+  articleCopyLanguage,
+  articleSummary,
+  resolveArticleCopy,
+  type ArticleCopyMap,
+} from "../../shared/articleI18n";
 import { renderMarkdownToHtml } from "./markdown-ssr";
 import { prepareArticleMarkdown } from "../../shared/articleContent";
 import { getArticleInternalLinks, getCategoryInternalLinks } from "../internal-links";
@@ -225,7 +233,72 @@ function applyLanguageAlternates(
 /**
  * Inject SEO meta tags into HTML template for article pages
  */
-async function injectArticleSeoMetaTags(template: string, req: any, overridePath?: string): Promise<string> {
+
+/**
+ * Translated article bodies are static assets, one JSON file per language.
+ * The built site may keep them either in the source public directory or in the
+ * Vite output directory, so both are probed. Maps are cached per process; a
+ * missing file resolves to null and the recorded English article is served.
+ */
+function articleCopyDir(): string | null {
+  const candidates = [
+    path.resolve(process.cwd(), "client", "public", "article-i18n"),
+    path.resolve(process.cwd(), "public", "article-i18n"),
+    path.resolve(process.cwd(), "dist", "public", "article-i18n"),
+  ];
+  for (const candidate of candidates) {
+    try {
+      if (fs.statSync(candidate).isDirectory()) return candidate;
+    } catch { /* try the next layout */ }
+  }
+  return null;
+}
+
+const articleCopyCache = new Map<string, ArticleCopyMap | null>();
+function loadArticleCopyMap(
+  language: string | null | undefined,
+): ArticleCopyMap | null {
+  const lang = articleCopyLanguage(language);
+  if (!lang) return null;
+  if (articleCopyCache.has(lang)) return articleCopyCache.get(lang) ?? null;
+  const dir = articleCopyDir();
+  let map: ArticleCopyMap | null = null;
+  if (dir) {
+    try {
+      map = JSON.parse(fs.readFileSync(path.join(dir, `${lang}.json`), "utf-8"));
+    } catch { map = null; }
+  }
+  articleCopyCache.set(lang, map);
+  return map;
+}
+
+let cachedArticleLanguages: string[] | null = null;
+/** Only languages with a published translation join an article's hreflang cluster. */
+function articleLanguagesAvailable(): string[] {
+  if (cachedArticleLanguages) return cachedArticleLanguages;
+  const dir = articleCopyDir();
+  cachedArticleLanguages = dir
+    ? ARTICLE_COPY_LANGUAGES.filter((lang) => fs.existsSync(path.join(dir, `${lang}.json`)))
+    : [];
+  return cachedArticleLanguages;
+}
+
+/**
+ * A slug without a translation (for example a literature record imported after
+ * the batch) must not advertise seven language variants that all serve English.
+ */
+function articleLanguagesFor(slug: string | null | undefined): string[] {
+  if (!slug) return ["en"];
+  return [
+    "en",
+    ...articleLanguagesAvailable().filter((lang) => {
+      const map = loadArticleCopyMap(lang);
+      return Boolean(map && map[slug]);
+    }),
+  ];
+}
+
+async function injectArticleSeoMetaTags(template: string, req: any, overridePath?: string, language?: string | null): Promise<string> {
   const requestPath = overridePath || req.path;
   const resourceSlug = extractSlugFromPath(requestPath);
   const literatureSlug = extractLiteratureSlugFromPath(requestPath);
@@ -274,19 +347,21 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
 
     const SITE_TITLE = "ROWELL";
     const SITE_LOGO = `${SITE_URL}/images/rowell-logo-1024.webp`;
-    const title = article.title || SITE_TITLE;
-    const description = article.excerpt || "";
+    const copy = resolveArticleCopy(loadArticleCopyMap(language), article.slug, language);
+    const title = copy?.title || article.title || SITE_TITLE;
+    const description = articleSummary(copy, article.excerpt) || "";
+    const bodyMarkdown = copy?.content || article.content || "";
     const image = SITE_LOGO;
     // Render the authored Markdown into real HTML so non-JavaScript crawlers
     // receive the same heading hierarchy, lists and tables that a browser sees.
     // The legacy implementation collapsed the whole article into one <p>, which
     // stripped every H2 and made long guides look like thin content.
-    const contentHtml = renderMarkdownToHtml(prepareArticleMarkdown(article.content, title), {
+    const contentHtml = renderMarkdownToHtml(prepareArticleMarkdown(bodyMarkdown, title), {
       stripLeadingTitle: title,
     });
     // Preserve one verified, same-site product-catalog link in the server-side
     // fallback. The strict pattern prevents arbitrary URLs or HTML injection.
-    const internalLinkMatch = (article.content || "").match(
+    const internalLinkMatch = bodyMarkdown.match(
       /\[([^\]]{1,120})\]\((\/products(?:\?[A-Za-z0-9%=&._-]+)?)\)/
     );
     const internalCatalogLink = internalLinkMatch
@@ -455,7 +530,7 @@ async function renderCategoryRelatedSections(
   }
 }
 
-async function injectLearningArticleSeoMetaTags(template: string, requestPath: string): Promise<string> {
+async function injectLearningArticleSeoMetaTags(template: string, requestPath: string, language?: string | null): Promise<string> {
   const requestedSlug = extractLearningArticleSlug(requestPath);
   if (!requestedSlug) return template;
 
@@ -471,13 +546,16 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
 
     const article = records[0];
     const fullUrl = canonicalUrlForPath(`/learning/${encodeURIComponent(article.slug)}`);
-    const title = article.title || "Chromatography Learning Article";
-    const description = article.metaDescription || article.content
+    const copy = resolveArticleCopy(loadArticleCopyMap(language), article.slug, language);
+    const fallbackDescription = article.metaDescription || article.content
       .replace(/<[^>]*>/g, " ")
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 255);
-    const contentHtml = renderMarkdownToHtml(prepareArticleMarkdown(article.content, title), {
+    const title = copy?.title || article.title || "Chromatography Learning Article";
+    const description = articleSummary(copy, fallbackDescription);
+    const bodyMarkdown = copy?.content || article.content;
+    const contentHtml = renderMarkdownToHtml(prepareArticleMarkdown(bodyMarkdown, title), {
       stripLeadingTitle: title,
     });
     const relatedSectionHtml = await renderArticleRelatedSection({
@@ -663,7 +741,7 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
       hasCatalogValue(product.innerDiameter) ? `<tr><td>${copy.innerDiameter}</td><td>${escapeHtml(product.innerDiameter)}</td></tr>` : '',
       hasCatalogValue(displayPhRange) ? `<tr><td>${copy.phRange}</td><td>${escapeHtml(displayPhRange)}</td></tr>` : '',
       hasCatalogValue(displayUspCode) ? `<tr><td>${copy.uspDesignation}</td><td>${escapeHtml(displayUspCode)}</td></tr>` : '',
-      hasCatalogValue(product.phaseType) ? `<tr><td>${copy.phaseType}</td><td>${escapeHtml(product.phaseType)}</td></tr>` : '',
+      hasCatalogValue(product.phaseType) ? `<tr><td>${copy.phaseType}</td><td>${escapeHtml(phaseTypeName(product.phaseType, fallbackLang))}</td></tr>` : '',
     ].filter(Boolean).join('');
 
     const contentSkeleton = `
@@ -1582,11 +1660,11 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
       rendered = await injectProductSeoMetaTags(template, req, effectivePath, language);
     // Then try article pages (/resources/, /learning/, and /learning/literature/).
     } else if (effectivePath.startsWith('/resources/')) {
-      rendered = await injectArticleSeoMetaTags(template, req, effectivePath);
+      rendered = await injectArticleSeoMetaTags(template, req, effectivePath, language);
     } else if (effectivePath.startsWith('/learning/literature/')) {
       rendered = await injectArticleSeoMetaTags(template, req, effectivePath);
     } else if (effectivePath.startsWith('/learning/')) {
-      rendered = await injectLearningArticleSeoMetaTags(template, effectivePath);
+      rendered = await injectLearningArticleSeoMetaTags(template, effectivePath, language);
     } else {
       rendered = injectStaticPageSeoMetaTags(template, effectivePath, language);
     }
@@ -1604,7 +1682,13 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
         ? c18GuideLanguages()
         : uspCode && USP_LANDING_CODES.includes(uspCode)
           ? uspLandingLanguages()
-          : undefined;
+          : (effectivePath.startsWith("/resources/") || effectivePath.startsWith("/learning/"))
+            ? articleLanguagesFor(
+                (extractSlugFromPath(effectivePath) ||
+                  extractLiteratureSlugFromPath(effectivePath) ||
+                  extractLearningArticleSlug(effectivePath) || "").split("/").pop() || null,
+              )
+            : undefined;
   finalHtml = applyLanguageAlternates(
     finalHtml,
     effectivePath,

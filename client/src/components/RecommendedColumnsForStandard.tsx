@@ -5,6 +5,7 @@ import { ArrowRight, Columns3 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { recommendedColumnPath } from "@shared/crossLinking";
 import { localiseProductName, productTypeName } from "@shared/productTypeNames";
+import { phaseTypeName } from "@shared/phaseTypeNames";
 
 interface RecommendedColumnsForStandardProps {
   standardCategorySlug?: string | null;
@@ -59,7 +60,7 @@ export default function RecommendedColumnsForStandard({
                 <p className="font-mono text-xs text-emerald-700 mb-1">{column.productId}</p>
                 <h3 className="font-semibold text-sm line-clamp-2 min-h-10">{localiseProductName(column.name, i18n.language) || column.productId}</h3>
                 {column.phaseType && (
-                  <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{column.phaseType}</p>
+                  <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{phaseTypeName(column.phaseType, i18n.language)}</p>
                 )}
                 <span className="inline-flex items-center gap-1 text-sm text-emerald-700 font-medium mt-3">
                   View column <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

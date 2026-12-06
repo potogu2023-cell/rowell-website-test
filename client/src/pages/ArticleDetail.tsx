@@ -11,11 +11,14 @@ import { prepareArticleMarkdown } from "@/lib/articleContent";
 import { ArticleCatalogLinks } from "@/components/InternalLinkBlocks";
 import { articleCategoryName } from "@shared/articleCategoryNames";
 import { useTranslation } from "react-i18next";
+import { useArticleCopy } from "@/hooks/useArticleCopy";
+import { articleSummary } from "@shared/articleI18n";
 
 export default function ArticleDetail() {
   const { t, i18n } = useTranslation();
   const params = useParams();
   const slug = params.slug as string;
+  const copy = useArticleCopy(slug, i18n.language);
 
   const { data: article, isLoading } = trpc.learningCenter.articles.bySlug.useQuery(
     { slug },
@@ -99,11 +102,11 @@ export default function ArticleDetail() {
           </div>
           
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
-            {article.title}
+            {copy?.title || article.title}
           </h1>
           
           <p className="text-xl text-gray-600 mb-6">
-            {article.metaDescription}
+            {articleSummary(copy, article.metaDescription)}
           </p>
 
           {/* Author Info */}
@@ -188,7 +191,7 @@ export default function ArticleDetail() {
               ),
             }}
           >
-            {prepareArticleMarkdown(article.content, article.title)}
+            {prepareArticleMarkdown(copy?.content || article.content, copy?.title || article.title)}
           </ReactMarkdown>
         </div>
 

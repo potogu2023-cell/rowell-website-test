@@ -17,6 +17,7 @@ import { USP_LANDING_PROFILES } from "@shared/uspLandingContent";
 import { getMatrixSeriesForProduct, slugifyMatrixSeries } from "@shared/speMatrixData";
 import { getCatalogueForProduct } from "@/lib/catalogueDownloads";
 import { localiseProductName } from "@shared/productTypeNames";
+import { phaseTypeName } from "@shared/phaseTypeNames";
 import { isEnglishLanguage } from "@shared/productDescription";
 
 function withParticleUnit(value: string) {
@@ -331,7 +332,7 @@ export default function ProductDetail() {
                     {hasCatalogValue(product.phaseType) && (
                       <div className="flex justify-between p-3 bg-gray-50 rounded">
                         <span className="text-muted-foreground">{t('productDetail.phase_type')}:</span>
-                        <span className="font-medium">{product.phaseType}</span>
+                        <span className="font-medium">{phaseTypeName(product.phaseType, i18n.language)}</span>
                       </div>
                     )}
                     {((product.phMin !== null && product.phMin !== undefined && product.phMax !== null && product.phMax !== undefined) || hasCatalogValue(displayPhRange)) ? (
@@ -384,17 +385,17 @@ export default function ProductDetail() {
                 {/* 询价按钮 */}
                 <ProductInquiryButton 
                   productId={product.productId}
-                  productName={product.name || product.productId}
+                  productName={localiseProductName(product.name, i18n.language) || product.productId}
                   productPartNumber={product.partNumber}
-                  specification={[product.phaseType, product.particleSize, product.poreSize, product.columnLength, product.innerDiameter].filter(Boolean).join("; ") || undefined}
+                  specification={[phaseTypeName(product.phaseType, i18n.language), product.particleSize, product.poreSize, product.columnLength, product.innerDiameter].filter(Boolean).join("; ") || undefined}
                 />
                 
                 {/* 留言按钮 */}
                 <ProductMessageButton 
                   productId={product.productId}
-                  productName={product.name || product.productId}
+                  productName={localiseProductName(product.name, i18n.language) || product.productId}
                   productPartNumber={product.partNumber}
-                  specification={[product.phaseType, product.particleSize, product.poreSize, product.columnLength, product.innerDiameter].filter(Boolean).join("; ") || undefined}
+                  specification={[phaseTypeName(product.phaseType, i18n.language), product.particleSize, product.poreSize, product.columnLength, product.innerDiameter].filter(Boolean).join("; ") || undefined}
                 />
 
                 <div className="pt-4 border-t">

@@ -12,6 +12,8 @@ import { getResourceCatalogLinks } from "@/lib/resourceCatalogLinks";
 import { prepareArticleMarkdown } from "@/lib/articleContent";
 import { articleCategoryName } from "@shared/articleCategoryNames";
 import { useTranslation } from "react-i18next";
+import { useArticleCopy } from "@/hooks/useArticleCopy";
+import { articleSummary } from "@shared/articleI18n";
 // import { Helmet } from "react-helmet-async";
 
 function normalizeTagLabels(value: unknown): string[] {
@@ -34,6 +36,7 @@ export default function ResourceDetail() {
   const { t, i18n } = useTranslation();
   const params = useParams();
   const slug = params.slug as string;
+  const copy = useArticleCopy(slug, i18n.language);
 
   const { data: article, isLoading, error } = trpc.resources.getBySlug.useQuery(
     { slug },
@@ -47,8 +50,8 @@ export default function ResourceDetail() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: article?.title,
-          text: article?.excerpt || "",
+          title: copy?.title || article?.title,
+          text: articleSummary(copy, article?.excerpt),
           url: window.location.href,
         });
       } catch (err) {
@@ -112,7 +115,7 @@ export default function ResourceDetail() {
               {/* Article Header */}
               <header className="mb-8">
                 <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                  {article.title}
+                  {copy?.title || article.title}
                 </h1>
 
                 {/* Meta Information */}
@@ -198,7 +201,7 @@ export default function ResourceDetail() {
                     },
                   }}
                 >
-                  {prepareArticleMarkdown(article.content, article.title)}
+                  {prepareArticleMarkdown(copy?.content || article.content, copy?.title || article.title)}
                 </ReactMarkdown>
               </div>
 

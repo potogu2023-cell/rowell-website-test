@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { categoryName } from '@shared/categoryNames';
 import { localiseProductName, productTypeList, productTypeName } from '@shared/productTypeNames';
+import { phaseTypeList } from '@shared/phaseTypeNames';
 import { markdownPreview } from '@/lib/markdownText';
 import { hasSpecSummary, isEnglishLanguage, specSummaryLine } from '@shared/productDescription';
 import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
@@ -489,7 +490,7 @@ export default function Products() {
                       <Badge variant="secondary">{t('products.product_type_label')}: {productTypeList(advancedFilters.productTypes, i18n.language)}</Badge>
                     )}
                     {advancedFilters.phaseTypes && advancedFilters.phaseTypes.length > 0 && (
-                      <Badge variant="secondary">{t('products.phase_types')}: {advancedFilters.phaseTypes.join(', ')}</Badge>
+                      <Badge variant="secondary">{t('products.phase_types')}: {phaseTypeList(advancedFilters.phaseTypes, i18n.language)}</Badge>
                     )}
                     {advancedFilters.phMin && (
                       <Badge variant="secondary">pH ≥ {advancedFilters.phMin}</Badge>

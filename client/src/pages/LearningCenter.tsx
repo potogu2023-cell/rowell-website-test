@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
+import { useArticleCopyMap } from "@/hooks/useArticleCopy";
+import { articleSummary } from "@shared/articleI18n";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +15,7 @@ import { articleCategoryName } from "@shared/articleCategoryNames";
 
 export default function LearningCenter() {
   const { t, i18n } = useTranslation();
+  const articleMap = useArticleCopyMap(i18n.language);
   const [page, setPage] = useState(1);
   const [category, setCategory] = useState<string | undefined>();
   const [area, setArea] = useState<string | undefined>();
@@ -172,9 +175,9 @@ export default function LearningCenter() {
                               </Badge>
                             )}
                           </div>
-                          <CardTitle className="line-clamp-2">{article.title}</CardTitle>
+                          <CardTitle className="line-clamp-2">{articleMap?.[article.slug]?.title || article.title}</CardTitle>
                           <CardDescription className="line-clamp-3">
-                            {article.meta_description}
+                            {articleSummary(articleMap?.[article.slug], article.meta_description)}
                           </CardDescription>
                         </CardHeader>
                         <CardFooter className="flex items-center justify-between text-sm text-muted-foreground">

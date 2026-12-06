@@ -7,9 +7,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { ArrowLeft, Calendar, Eye, BookOpen } from "lucide-react";
 import { articleCategoryName } from "@shared/articleCategoryNames";
 import { useTranslation } from "react-i18next";
+import { useArticleCopyMap } from "@/hooks/useArticleCopy";
+import { articleSummary } from "@shared/articleI18n";
 
 export default function AuthorDetail() {
   const { t, i18n } = useTranslation();
+  const articleMap = useArticleCopyMap(i18n.language);
   const params = useParams();
   const slug = params.slug as string;
 
@@ -212,9 +215,9 @@ export default function AuthorDetail() {
                         <Badge variant={badge.variant}>{badge.label}</Badge>
                         <Badge variant="outline">{article.applicationArea}</Badge>
                       </div>
-                      <CardTitle className="line-clamp-2">{article.title}</CardTitle>
+                      <CardTitle className="line-clamp-2">{articleMap?.[article.slug]?.title || article.title}</CardTitle>
                       <CardDescription className="line-clamp-3">
-                        {article.metaDescription}
+                        {articleSummary(articleMap?.[article.slug], article.metaDescription)}
                       </CardDescription>
                     </CardHeader>
                     <CardFooter className="flex items-center justify-between text-sm text-muted-foreground">

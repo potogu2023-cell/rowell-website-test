@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { productTypeName } from '@shared/productTypeNames';
+import { phaseTypeName } from '@shared/phaseTypeNames';
 
 export interface AdvancedFiltersState {
   particleSizeMin?: number;
@@ -162,7 +163,7 @@ export function AdvancedFilters({
                           ? [...current, option.value]
                           : current.filter((value) => value !== option.value))}
                       />
-                      <span>{option.value} ({option.count})</span>
+                      <span>{phaseTypeName(option.value, i18n.language)} ({option.count})</span>
                     </label>
                   ))}
                 </div>

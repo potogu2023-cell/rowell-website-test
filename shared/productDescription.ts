@@ -1,4 +1,5 @@
 import { productTypeName } from "./productTypeNames";
+import { phaseTypeName } from "./phaseTypeNames";
 
 /**
  * The catalogue stores product copy as English free text: a one-line
@@ -56,8 +57,9 @@ export function specSummaryLine(
   // kept in a compact line: a sentence would put English back into the card.
   // A phase type can also hold a line break and a mode, so split first -
   // collapsing whitespace beforehand would swallow the break.
-  const phase = compact((source.phaseType ?? "").split(/[\n;]/)[0]);
-  if (phase && phase.length <= 22 && !phase.includes(",")) parts.push(phase);
+  const recordedPhase = compact((source.phaseType ?? "").split(/[\n;]/)[0]);
+  const phase = phaseTypeName(recordedPhase, language);
+  if (recordedPhase && recordedPhase.length <= 22 && !recordedPhase.includes(",")) parts.push(phase);
 
   const particle = compact(source.particleSize);
   if (particle) parts.push(particle);
