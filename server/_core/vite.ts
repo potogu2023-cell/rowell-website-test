@@ -32,6 +32,7 @@ import {
 import { canonicalUrlForPath, normalizeCanonicalPath, ROWELL_CANONICAL_ORIGIN } from "../../shared/canonical";
 import { buildStandardMeta } from "../../shared/seoInquiry";
 import { getSpeMatrixSeries } from "../../shared/speMatrixData";
+import { fillSeriesName, speMatrixChrome } from "../../shared/speMatrixChrome";
 import { renderMarkdownToHtml } from "./markdown-ssr";
 import { prepareArticleMarkdown } from "../../shared/articleContent";
 import { getArticleInternalLinks, getCategoryInternalLinks } from "../internal-links";
@@ -1429,14 +1430,19 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string, lang
   return template;
 }
 
-function injectMatrixSeriesSeoMetaTags(template: string, requestPath: string): string {
+function injectMatrixSeriesSeoMetaTags(template: string, requestPath: string, language: string): string {
   const seriesSlug = extractMatrixSeriesSlug(requestPath);
   const series = seriesSlug ? getSpeMatrixSeries(seriesSlug) : undefined;
   if (!series) return template;
 
-  const seriesName = series.seriesName;
-  const title = `${seriesName} SPE Cartridges | ROWELL`;
-  const description = `Compare recorded ${seriesName} SPE cartridge variants by bed mass, volume, particle size, and part number.`;
+  // The series name, part numbers and bed/volume/pore values are recorded data
+  // and stay as recorded; the frame around the table follows the served
+  // language, and the canonical that applyLanguageAlternates writes later
+  // carries the matching ?lng=.
+  const chrome = speMatrixChrome(language);
+  const title = fillSeriesName(chrome.title, series.seriesName);
+  const description = fillSeriesName(chrome.description, series.seriesName);
+  const bodyNote = chrome.bodyNote;
   const fullUrl = canonicalUrlForPath(requestPath);
   const structuredData = {
     "@context": "https://schema.org",
@@ -1444,6 +1450,7 @@ function injectMatrixSeriesSeoMetaTags(template: string, requestPath: string): s
     name: title,
     description,
     url: fullUrl,
+    inLanguage: language,
     isPartOf: { "@type": "WebSite", name: "ROWELL", url: SITE_URL },
   };
   const metaTags = `
@@ -1455,13 +1462,15 @@ function injectMatrixSeriesSeoMetaTags(template: string, requestPath: string): s
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:site_name" content="ROWELL" />
+    <meta name="language" content="${language}" />
+    <meta http-equiv="Content-Language" content="${language}" />
     <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
 
   template = template.replace(/<title>.*?<\/title>/i, "");
-  template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
   return template.replace(
     /<div id="root"><\/div>/i,
-    `<div id="root"><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p><p>Review recorded catalog variants and confirm the exact part number before method use.</p></main></div>`
+    `<div id="root"><main><h1>${escapeHtml(series.seriesName)}</h1><p>${escapeHtml(description)}</p><p>${escapeHtml(bodyNote)}</p></main></div>`
   );
 }
 
@@ -1547,7 +1556,7 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
       rendered = injectC18GuideSeoMetaTags(template, language);
     // Try standard and catalog product pages before generic article/static routes.
     } else if (effectivePath.startsWith('/products/matrix/')) {
-      rendered = injectMatrixSeriesSeoMetaTags(template, effectivePath);
+      rendered = injectMatrixSeriesSeoMetaTags(template, effectivePath, language);
     } else if (effectivePath.startsWith('/standards/product/')) {
       rendered = await injectStandardsProductSeoMetaTags(template, req, effectivePath);
     } else if (effectivePath.startsWith('/products/')) {

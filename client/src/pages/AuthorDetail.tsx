@@ -5,8 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, Calendar, Eye, BookOpen } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function AuthorDetail() {
+  const { t, i18n } = useTranslation();
   const params = useParams();
   const slug = params.slug as string;
 
@@ -16,8 +18,9 @@ export default function AuthorDetail() {
   );
 
 
+  // Dates follow the interface language instead of always printing US order.
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(i18n.language || "en-US", {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -26,10 +29,10 @@ export default function AuthorDetail() {
 
   const getCategoryBadge = (cat: string) => {
     const badges: Record<string, { label: string; variant: "default" | "secondary" | "outline" }> = {
-      'application-notes': { label: 'Application Note', variant: 'default' },
-      'technical-guides': { label: 'Technical Guide', variant: 'secondary' },
-      'industry-trends': { label: 'Industry Trend', variant: 'outline' },
-      'literature-reviews': { label: 'Literature Review', variant: 'outline' },
+      'application-notes': { label: t('learningDetail.badgeApplicationNote'), variant: 'default' },
+      'technical-guides': { label: t('learningDetail.badgeTechnicalGuide'), variant: 'secondary' },
+      'industry-trends': { label: t('learningDetail.badgeIndustryTrend'), variant: 'outline' },
+      'literature-reviews': { label: t('learningDetail.badgeLiteratureReview'), variant: 'outline' },
     };
     return badges[cat] || { label: cat, variant: 'outline' };
   };
@@ -54,14 +57,14 @@ export default function AuthorDetail() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">Author Not Found</h1>
+          <h1 className="text-4xl font-bold mb-4">{t('learningDetail.authorNotFoundTitle')}</h1>
           <p className="text-muted-foreground mb-8">
-            The author you're looking for doesn't exist.
+            {t('learningDetail.authorNotFoundBody')}
           </p>
           <Link href="/learning">
             <Button>
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Learning Center
+              {t('learningDetail.backToLearningCenter')}
             </Button>
           </Link>
         </div>
@@ -79,7 +82,7 @@ export default function AuthorDetail() {
           <Link href="/learning">
             <Button variant="ghost" size="sm">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Learning Center
+              {t('learningDetail.backToLearningCenter')}
             </Button>
           </Link>
         </div>
@@ -108,10 +111,10 @@ export default function AuthorDetail() {
                     {author.yearsOfExperience && (
                       <div>
                         <div className="text-sm font-semibold text-muted-foreground mb-1">
-                          Experience
+                          {t('learningDetail.experience')}
                         </div>
                         <div className="text-sm">
-                          {author.yearsOfExperience} years in chromatography
+                          {t('learningDetail.yearsInChromatography', { count: author.yearsOfExperience })}
                         </div>
                       </div>
                     )}
@@ -119,7 +122,7 @@ export default function AuthorDetail() {
                     {author.education && (
                       <div>
                         <div className="text-sm font-semibold text-muted-foreground mb-1">
-                          Education
+                          {t('learningDetail.education')}
                         </div>
                         <div className="text-sm whitespace-pre-line">
                           {author.education}
@@ -130,7 +133,7 @@ export default function AuthorDetail() {
                     {author.expertise && (
                       <div>
                         <div className="text-sm font-semibold text-muted-foreground mb-1">
-                          Expertise
+                          {t('learningDetail.expertise')}
                         </div>
                         <div className="flex flex-wrap gap-2 mt-2">
                           {author.expertise.split(',').map((skill: string, index: number) => (
@@ -146,7 +149,9 @@ export default function AuthorDetail() {
                       <div className="flex items-center gap-2 text-primary">
                         <BookOpen className="w-5 h-5" />
                         <span className="font-semibold">
-                          {articles.length} {articles.length === 1 ? 'Article' : 'Articles'}
+                          {articles.length === 1
+                            ? t('learningDetail.articleCountOne')
+                            : t('learningDetail.articleCount', { count: articles.length })}
                         </span>
                       </div>
                     </div>
@@ -159,7 +164,7 @@ export default function AuthorDetail() {
             <div className="md:col-span-2">
               <Card>
                 <CardHeader>
-                  <CardTitle>About {author.fullName}</CardTitle>
+                  <CardTitle>{t('learningDetail.aboutAuthor', { name: author.fullName })}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   {author.biography ? (
@@ -183,7 +188,7 @@ export default function AuthorDetail() {
       {/* Articles by Author */}
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         <h2 className="text-3xl font-bold mb-8">
-          Articles by {author.fullName}
+          {t('learningDetail.articlesBy', { name: author.fullName })}
         </h2>
 
         {authorLoading ? (
@@ -235,7 +240,7 @@ export default function AuthorDetail() {
           <div className="text-center py-12">
             <BookOpen className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
             <p className="text-muted-foreground">
-              No articles published yet.
+              {t('learningDetail.noArticles')}
             </p>
           </div>
         )}

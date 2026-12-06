@@ -9,8 +9,10 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { prepareArticleMarkdown } from "@/lib/articleContent";
 import { ArticleCatalogLinks } from "@/components/InternalLinkBlocks";
+import { useTranslation } from "react-i18next";
 
 export default function ArticleDetail() {
+  const { t, i18n } = useTranslation();
   const params = useParams();
   const slug = params.slug as string;
 
@@ -19,8 +21,9 @@ export default function ArticleDetail() {
     { enabled: !!slug }
   );
 
+  // Dates follow the interface language instead of always printing US order.
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(i18n.language || "en-US", {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -29,10 +32,10 @@ export default function ArticleDetail() {
 
   const getCategoryBadge = (cat: string) => {
     const badges: Record<string, { label: string; variant: "default" | "secondary" | "outline" }> = {
-      'application-notes': { label: 'Application Note', variant: 'default' },
-      'technical-guides': { label: 'Technical Guide', variant: 'secondary' },
-      'industry-trends': { label: 'Industry Trend', variant: 'outline' },
-      'literature-reviews': { label: 'Literature Review', variant: 'outline' },
+      'application-notes': { label: t('learningDetail.badgeApplicationNote'), variant: 'default' },
+      'technical-guides': { label: t('learningDetail.badgeTechnicalGuide'), variant: 'secondary' },
+      'industry-trends': { label: t('learningDetail.badgeIndustryTrend'), variant: 'outline' },
+      'literature-reviews': { label: t('learningDetail.badgeLiteratureReview'), variant: 'outline' },
     };
     return badges[cat] || { label: cat, variant: 'outline' };
   };
@@ -54,14 +57,14 @@ export default function ArticleDetail() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">Article Not Found</h1>
+          <h1 className="text-4xl font-bold mb-4">{t('learningDetail.articleNotFoundTitle')}</h1>
           <p className="text-muted-foreground mb-8">
-            The article you're looking for doesn't exist.
+            {t('learningDetail.articleNotFoundBody')}
           </p>
           <Link href="/learning">
             <Button>
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Learning Center
+              {t('learningDetail.backToLearningCenter')}
             </Button>
           </Link>
         </div>
@@ -79,7 +82,7 @@ export default function ArticleDetail() {
           <Link href="/learning">
             <Button variant="ghost" size="sm">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Learning Center
+              {t('learningDetail.backToLearningCenter')}
             </Button>
           </Link>
         </div>
@@ -113,7 +116,7 @@ export default function ArticleDetail() {
                 {article.authorPhoto && (
                   <img
                     src={article.authorPhoto}
-                    alt={article.authorName || 'Author'}
+                    alt={article.authorName || t('learningDetail.authorAlt')}
                     className="w-10 h-10 rounded-full object-cover"
                   />
                 )}
@@ -128,7 +131,7 @@ export default function ArticleDetail() {
               {article.authorPhoto && (
                 <img
                   src={article.authorPhoto}
-                  alt={article.authorName || 'Author'}
+                  alt={article.authorName || t('learningDetail.authorAlt')}
                   className="w-10 h-10 rounded-full object-cover"
                 />
               )}
@@ -146,7 +149,7 @@ export default function ArticleDetail() {
             
             <div className="flex items-center gap-1">
               <Eye className="w-4 h-4" />
-              <span>{article.viewCount} views</span>
+              <span>{article.viewCount === 1 ? t('learningDetail.viewsOne') : t('learningDetail.views', { count: article.viewCount })}</span>
             </div>
           </div>
         </div>
@@ -196,7 +199,7 @@ export default function ArticleDetail() {
         {/* Keywords */}
         {article.keywords && (
           <div className="mt-12 pt-8 border-t">
-            <h3 className="text-lg font-semibold mb-4">Keywords</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('learningDetail.keywords')}</h3>
             <div className="flex flex-wrap gap-2">
               {article.keywords.split(',').map((keyword: string, index: number) => (
                 <Badge key={index} variant="secondary">
@@ -214,7 +217,7 @@ export default function ArticleDetail() {
               {article.authorPhoto && (
                 <img
                   src={article.authorPhoto}
-                  alt={article.authorName || 'Author'}
+                  alt={article.authorName || t('learningDetail.authorAlt')}
                   className="w-20 h-20 rounded-full object-cover"
                 />
               )}
@@ -224,7 +227,7 @@ export default function ArticleDetail() {
                 {article.authorSlug && (
                   <Link href={`/learning/authors/${article.authorSlug}`}>
                     <Button variant="outline" size="sm">
-                      View Profile
+                      {t('learningDetail.viewProfile')}
                     </Button>
                   </Link>
                 )}

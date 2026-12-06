@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "wouter";
+import { useTranslation } from "react-i18next";
 import { ArrowLeft, Check, ImageOff, MessageCircle, PackageCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +11,7 @@ import { SEOHead } from "@/components/SEOHead";
 import CustomerMessageForm from "@/components/CustomerMessageForm";
 import { getSpeMatrixSeries } from "@shared/speMatrixData";
 import { buildMatrixInquiryContext } from "@shared/speMatrix";
+import { fillSeriesName, speMatrixChrome } from "@shared/speMatrixChrome";
 
 function displayValue(value: string | null | undefined) {
   return value && !/^(?:n\/a|n\/|none|null|-)$/i.test(value.trim()) ? value : "—";
@@ -18,6 +20,7 @@ function displayValue(value: string | null | undefined) {
 export default function SpeMatrixSeries() {
   const { seriesSlug = "" } = useParams<{ seriesSlug: string }>();
   const [, setLocation] = useLocation();
+  const { t, i18n } = useTranslation();
   const series = getSpeMatrixSeries(seriesSlug);
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [imageFailed, setImageFailed] = useState(false);
@@ -41,13 +44,17 @@ export default function SpeMatrixSeries() {
   if (!series) {
     return (
       <main className="container py-16">
-        <SEOHead title="SPE Matrix Not Found | ROWELL" description="The requested SPE cartridge matrix could not be found." url={`/products/matrix/${seriesSlug}`} />
+        <SEOHead
+          title={`${t('speMatrix.notFoundTitle')} | ROWELL`}
+          description={t('speMatrix.seoNotFoundDesc')}
+          url={`/products/matrix/${seriesSlug}`}
+        />
         <Card className="mx-auto max-w-xl text-center">
           <CardHeader>
-            <CardTitle>Series matrix not found</CardTitle>
-            <CardDescription>This series is not available in the current local matrix catalog.</CardDescription>
+            <CardTitle>{t('speMatrix.notFoundTitle')}</CardTitle>
+            <CardDescription>{t('speMatrix.notFoundBody')}</CardDescription>
           </CardHeader>
-          <CardContent><Button onClick={() => setLocation("/products")}><ArrowLeft className="mr-2 h-4 w-4" />Back to products</Button></CardContent>
+          <CardContent><Button onClick={() => setLocation("/products")}><ArrowLeft className="mr-2 h-4 w-4 rtl:rotate-180" />{t('speMatrix.backToProducts')}</Button></CardContent>
         </Card>
       </main>
     );
@@ -59,24 +66,28 @@ export default function SpeMatrixSeries() {
   const selectAll = () => setSelectedIds(selectedIds.length === series.variants.length ? [] : series.variants.map((variant) => variant.id));
   const focusInquiry = () => {
     if (!selectedVariants.length) {
-      toast.error("Select at least one variant before requesting a quote.");
+      toast.error(t('speMatrix.toastNoSelection'));
       return;
     }
     document.getElementById("matrix-inquiry-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    toast.success(`${selectedVariants.length} variant${selectedVariants.length === 1 ? "" : "s"} added to the inquiry context.`);
+    toast.success(
+      selectedVariants.length === 1
+        ? t('speMatrix.toastAddedOne')
+        : t('speMatrix.toastAdded', { count: selectedVariants.length }),
+    );
   };
 
   return (
     <div className="min-h-screen bg-slate-50">
       <SEOHead
-        title={`${series.seriesName} SPE Cartridges | ROWELL`}
-        description={`Compare ${series.skuCount} ${series.seriesName} SPE cartridge variants by bed mass, volume, particle size, and P/N. Request a quote from ROWELL.`}
+        title={fillSeriesName(speMatrixChrome(i18n.language).title, series.seriesName)}
+        description={fillSeriesName(speMatrixChrome(i18n.language).description, series.seriesName)}
         url={`/products/matrix/${seriesSlug}`}
         image={representative?.imageUrl || undefined}
       />
       <div className="container py-8">
         <Link href="/products" className="mb-6 inline-flex items-center text-sm font-medium text-slate-600 hover:text-emerald-700">
-          <ArrowLeft className="mr-2 h-4 w-4" />Back to product catalog
+          <ArrowLeft className="mr-2 h-4 w-4 rtl:rotate-180" />{t('speMatrix.backToCatalog')}
         </Link>
 
         <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]" aria-labelledby="matrix-series-title">
@@ -84,11 +95,11 @@ export default function SpeMatrixSeries() {
             <div className="mb-7 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <Badge className="bg-emerald-700">SPE Matrix</Badge>
-                  <Badge variant="outline">{series.skuCount} variants</Badge>
+                  <Badge className="bg-emerald-700">{t('speMatrix.badge')}</Badge>
+                  <Badge variant="outline">{t('speMatrix.variantsCount', { count: series.skuCount })}</Badge>
                 </div>
                 <h1 id="matrix-series-title" className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{series.seriesName}</h1>
-                <p className="mt-2 max-w-2xl text-slate-600">Compare available SPE cartridge configurations and select one or more variants for a consolidated laboratory quote.</p>
+                <p className="mt-2 max-w-2xl text-slate-600">{t('speMatrix.intro')}</p>
               </div>
             </div>
 
@@ -96,26 +107,26 @@ export default function SpeMatrixSeries() {
               <CardHeader className="border-b border-slate-100 bg-white">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <CardTitle>Variant Matrix</CardTitle>
-                    <CardDescription>Choose individual rows or select the complete series.</CardDescription>
+                    <CardTitle>{t('speMatrix.matrixTitle')}</CardTitle>
+                    <CardDescription>{t('speMatrix.matrixDesc')}</CardDescription>
                   </div>
                   <Button variant="outline" size="sm" onClick={selectAll} data-testid="matrix-select-all">
-                    <Check className="mr-2 h-4 w-4" />{selectedIds.length === series.variants.length ? "Clear all" : "Select all"}
+                    <Check className="mr-2 h-4 w-4" />{selectedIds.length === series.variants.length ? t('speMatrix.clearAll') : t('speMatrix.selectAll')}
                   </Button>
                 </div>
               </CardHeader>
               <CardContent className="p-0">
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[760px] text-left text-sm" data-testid="matrix-variant-table">
+                  <table className="w-full min-w-[760px] text-start text-sm" data-testid="matrix-variant-table">
                     <thead className="bg-slate-100 text-xs uppercase tracking-wide text-slate-600">
                       <tr>
-                        <th className="w-12 px-5 py-4"><span className="sr-only">Select</span></th>
-                        <th className="px-3 py-4">Part Number</th>
-                        <th className="px-3 py-4">Bed Mass</th>
-                        <th className="px-3 py-4">Volume</th>
-                        <th className="px-3 py-4">Particle Size</th>
-                        <th className="px-3 py-4">Pore Size</th>
-                        <th className="px-5 py-4 text-right">Action</th>
+                        <th className="w-12 px-5 py-4"><span className="sr-only">{t('speMatrix.colSelect')}</span></th>
+                        <th className="px-3 py-4">{t('speMatrix.colPartNumber')}</th>
+                        <th className="px-3 py-4">{t('speMatrix.colBedMass')}</th>
+                        <th className="px-3 py-4">{t('speMatrix.colVolume')}</th>
+                        <th className="px-3 py-4">{t('speMatrix.colParticleSize')}</th>
+                        <th className="px-3 py-4">{t('speMatrix.colPoreSize')}</th>
+                        <th className="px-5 py-4 text-end">{t('speMatrix.colAction')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -123,13 +134,13 @@ export default function SpeMatrixSeries() {
                         const selected = selectedIds.includes(variant.id);
                         return (
                           <tr key={variant.id} className={`transition-colors ${selected ? "bg-emerald-50" : "bg-white hover:bg-slate-50"}`} data-testid={`matrix-row-${variant.id}`}>
-                            <td className="px-5 py-4 align-middle"><Checkbox checked={selected} onCheckedChange={() => toggleVariant(variant.id)} aria-label={`Select ${variant.partNumber || variant.name}`} /></td>
+                            <td className="px-5 py-4 align-middle"><Checkbox checked={selected} onCheckedChange={() => toggleVariant(variant.id)} aria-label={`${t('speMatrix.colSelect')} ${variant.partNumber || variant.name}`} /></td>
                             <td className="px-3 py-4 align-middle"><div className="font-semibold text-slate-950">{displayValue(variant.partNumber)}</div><div className="mt-1 max-w-[260px] text-xs text-slate-500">{variant.name}</div></td>
                             <td className="px-3 py-4 align-middle font-medium text-slate-700">{displayValue(variant.bedMass)}</td>
                             <td className="px-3 py-4 align-middle font-medium text-slate-700">{displayValue(variant.volume)}</td>
                             <td className="px-3 py-4 align-middle text-slate-700">{displayValue(variant.particleSize)}</td>
                             <td className="px-3 py-4 align-middle text-slate-700">{displayValue(variant.poreSize)}</td>
-                            <td className="px-5 py-4 text-right align-middle"><Button variant="ghost" size="sm" onClick={() => { setSelectedIds([variant.id]); setTimeout(focusInquiry, 0); }}><MessageCircle className="mr-1.5 h-4 w-4" />Quote</Button></td>
+                            <td className="px-5 py-4 text-end align-middle"><Button variant="ghost" size="sm" onClick={() => { setSelectedIds([variant.id]); setTimeout(focusInquiry, 0); }}><MessageCircle className="mr-1.5 h-4 w-4" />{t('speMatrix.quote')}</Button></td>
                           </tr>
                         );
                       })}
@@ -137,8 +148,8 @@ export default function SpeMatrixSeries() {
                   </table>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-5 py-4">
-                  <p className="text-sm text-slate-600"><strong className="text-slate-950">{selectedVariants.length}</strong> variant{selectedVariants.length === 1 ? "" : "s"} selected</p>
-                  <Button onClick={focusInquiry} disabled={!selectedVariants.length} data-testid="matrix-request-quote"><MessageCircle className="mr-2 h-4 w-4" />Request quote for selected</Button>
+                  <p className="text-sm text-slate-600">{t('speMatrix.selectedCount', { count: selectedVariants.length })}</p>
+                  <Button onClick={focusInquiry} disabled={!selectedVariants.length} data-testid="matrix-request-quote"><MessageCircle className="mr-2 h-4 w-4" />{t('speMatrix.requestQuote')}</Button>
                 </div>
               </CardContent>
             </Card>
@@ -147,16 +158,16 @@ export default function SpeMatrixSeries() {
           <aside className="space-y-5">
             <Card className="overflow-hidden border-slate-200 shadow-sm">
               <div className="flex aspect-square items-center justify-center bg-white p-6">
-                {representative?.imageUrl && !imageFailed ? <img src={representative.imageUrl} alt={`${series.seriesName} SPE cartridge`} className="max-h-full max-w-full object-contain" onError={() => setImageFailed(true)} /> : <ImageOff className="h-12 w-12 text-slate-300" aria-label="Product image unavailable" />}
+                {representative?.imageUrl && !imageFailed ? <img src={representative.imageUrl} alt={t('speMatrix.imageAlt', { series: series.seriesName })} className="max-h-full max-w-full object-contain" onError={() => setImageFailed(true)} /> : <ImageOff className="h-12 w-12 text-slate-300" aria-label={t('speMatrix.imageUnavailable')} />}
               </div>
-              <CardHeader><CardTitle className="text-lg">Series information</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-lg">{t('speMatrix.seriesInfo')}</CardTitle></CardHeader>
               <CardContent className="space-y-4 pt-0 text-sm">
-                <div className="flex items-center gap-2 text-slate-700"><PackageCheck className="h-4 w-4 text-emerald-700" /><span>Brand: <strong>{representative?.brand || "—"}</strong></span></div>
+                <div className="flex items-center gap-2 text-slate-700"><PackageCheck className="h-4 w-4 text-emerald-700" /><span>{t('speMatrix.brand')}: <strong>{representative?.brand || "—"}</strong></span></div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-lg bg-slate-50 p-3"><div className="text-xs text-slate-500">Particle size</div><div className="mt-1 font-semibold text-slate-900">{sharedParticleSize ? displayValue(sharedParticleSize) : "Multiple"}</div></div>
-                  <div className="rounded-lg bg-slate-50 p-3"><div className="text-xs text-slate-500">Pore size</div><div className="mt-1 font-semibold text-slate-900">{sharedPoreSize ? displayValue(sharedPoreSize) : "Multiple"}</div></div>
+                  <div className="rounded-lg bg-slate-50 p-3"><div className="text-xs text-slate-500">{t('speMatrix.particleSize')}</div><div className="mt-1 font-semibold text-slate-900">{sharedParticleSize ? displayValue(sharedParticleSize) : t('speMatrix.multiple')}</div></div>
+                  <div className="rounded-lg bg-slate-50 p-3"><div className="text-xs text-slate-500">{t('speMatrix.poreSize')}</div><div className="mt-1 font-semibold text-slate-900">{sharedPoreSize ? displayValue(sharedPoreSize) : t('speMatrix.multiple')}</div></div>
                 </div>
-                <p className="text-xs leading-5 text-slate-500">Common series attributes are shown here; confirm the selected row’s exact specification before purchase.</p>
+                <p className="text-xs leading-5 text-slate-500">{t('speMatrix.seriesNote')}</p>
               </CardContent>
             </Card>
           </aside>
@@ -168,11 +179,17 @@ export default function SpeMatrixSeries() {
             productId={`matrix:${seriesSlug}`}
             productName={series.seriesName}
             productPartNumber={selectedVariants.map((variant) => variant.partNumber || variant.productId || "P/N pending").join(", ") || undefined}
-            specification={selectedSummary || "Select one or more matrix variants above to prefill this inquiry."}
-            title="Request a quote for matrix variants"
-            description="Selected P/Ns and variant specifications are prefilled below. Add your quantity and application details."
+            specification={selectedSummary || t('speMatrix.formSpecPlaceholder')}
+            title={t('speMatrix.formTitle')}
+            description={t('speMatrix.formDesc')}
           />
-          <p id="matrix-inquiry-title" className="mt-3 text-center text-xs text-slate-500">{selectedVariants.length ? `${selectedVariants.length} selected variant${selectedVariants.length === 1 ? "" : "s"} will be included in the inquiry context.` : "Select a matrix row to prepare an inquiry."}</p>
+          <p id="matrix-inquiry-title" className="mt-3 text-center text-xs text-slate-500">
+            {selectedVariants.length === 0
+              ? t('speMatrix.tailNone')
+              : selectedVariants.length === 1
+                ? t('speMatrix.tailOne')
+                : t('speMatrix.tailSome', { count: selectedVariants.length })}
+          </p>
         </section>
       </div>
     </div>

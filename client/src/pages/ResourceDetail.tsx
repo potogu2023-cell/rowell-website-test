@@ -10,6 +10,7 @@ import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { getResourceCatalogLinks } from "@/lib/resourceCatalogLinks";
 import { prepareArticleMarkdown } from "@/lib/articleContent";
+import { useTranslation } from "react-i18next";
 // import { Helmet } from "react-helmet-async";
 
 function normalizeTagLabels(value: unknown): string[] {
@@ -29,6 +30,7 @@ function normalizeTagLabels(value: unknown): string[] {
 }
 
 export default function ResourceDetail() {
+  const { t, i18n } = useTranslation();
   const params = useParams();
   const slug = params.slug as string;
 
@@ -55,7 +57,7 @@ export default function ResourceDetail() {
     } else {
       // Fallback: copy to clipboard
       navigator.clipboard.writeText(window.location.href);
-      alert("Link copied to clipboard!");
+      alert(t('learningDetail.linkCopied'));
     }
   };
 
@@ -63,15 +65,15 @@ export default function ResourceDetail() {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">Article Not Found</h1>
+          <h1 className="text-4xl font-bold mb-4">{t('learningDetail.articleNotFoundTitle')}</h1>
           <p className="text-muted-foreground mb-8">
-            The article you're looking for doesn't exist or has been removed.
+            {t('learningDetail.articleNotFoundBody')}
           </p>
           <Link href="/resources">
             <a>
               <Button>
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Resources
+                {t('learningDetail.backToResources')}
               </Button>
             </a>
           </Link>
@@ -91,7 +93,7 @@ export default function ResourceDetail() {
           <Link href="/resources">
             <a className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-8 transition-colors">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Resources
+              {t('learningDetail.backToResources')}
             </a>
           </Link>
 
@@ -118,21 +120,21 @@ export default function ResourceDetail() {
                     <Calendar className="h-4 w-4" />
                     <span>
                       {article.publishedAt
-                        ? new Date(article.publishedAt).toLocaleDateString("en-US", {
+                        ? new Date(article.publishedAt).toLocaleDateString(i18n.language || "en-US", {
                             year: "numeric",
                             month: "long",
                             day: "numeric",
                           })
-                        : "Draft"}
+                        : t('learningDetail.draft')}
                     </span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Eye className="h-4 w-4" />
-                    <span>{article.views ?? 0} views</span>
+                    <span>{(article.views ?? 0) === 1 ? t('learningDetail.viewsOne') : t('learningDetail.views', { count: article.views ?? 0 })}</span>
                   </div>
                   {article.author && (
                     <div>
-                      By <span className="font-medium">{article.author}</span>
+                      {t('learningDetail.byAuthor', { name: article.author })}
                     </div>
                   )}
                 </div>
@@ -200,9 +202,9 @@ export default function ResourceDetail() {
               </div>
 
               {catalogLinks.length > 0 && (
-                <aside aria-label="Related catalog collections" className="mt-12 rounded-lg border border-emerald-100 bg-emerald-50 p-6">
-                  <h2 className="text-xl font-bold text-slate-900">Explore related catalog collections</h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-700">These links are based on this article’s recorded technical tags. Confirm the listed product facts and suitability for your application before inquiry.</p>
+                <aside aria-label={t('learningDetail.relatedCollections')} className="mt-12 rounded-lg border border-emerald-100 bg-emerald-50 p-6">
+                  <h2 className="text-xl font-bold text-slate-900">{t('learningDetail.exploreRelatedCollections')}</h2>
+                  <p className="mt-2 text-sm leading-6 text-slate-700">{t('learningDetail.relatedNote')}</p>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {catalogLinks.map((link) => (
                       <Link key={link.href} href={link.href} className="rounded-md border border-emerald-200 bg-white p-4 transition-colors hover:border-emerald-400 hover:bg-emerald-50">
@@ -216,16 +218,16 @@ export default function ResourceDetail() {
 
               {/* Call to Action */}
               <div className="mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
-                <h3 className="text-xl font-bold mb-2">Need Help with Your HPLC Analysis?</h3>
+                <h3 className="text-xl font-bold mb-2">{t('learningDetail.ctaTitle')}</h3>
                 <p className="text-muted-foreground mb-4">
-                  Our team of chromatography experts is here to help you find the right solution for your application.
+                  {t('learningDetail.ctaBody')}
                 </p>
                 <div className="flex gap-4">
                   <Button asChild>
-                    <Link href="/contact">Contact Us</Link>
+                    <Link href="/contact">{t('learningDetail.contactUs')}</Link>
                   </Button>
                   <Button asChild variant="outline">
-                    <Link href="/products">Browse Products</Link>
+                    <Link href="/products">{t('learningDetail.browseProducts')}</Link>
                   </Button>
                 </div>
               </div>
