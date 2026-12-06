@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle, Home } from "lucide-react";
@@ -8,13 +8,28 @@ import { useLocation } from "wouter";
 export default function NotFound() {
   const [, setLocation] = useLocation();
   const { t, i18n } = useTranslation();
+  // A locale chunk arrives after first paint and re-emits languageChanged without
+  // changing i18n.language, so an effect keyed on the language alone would keep
+  // the English fallback title for the rest of the visit. Counting the events
+  // makes the title effect run again once the real strings are in memory.
+  const [revision, setRevision] = useState(0);
+
+  useEffect(() => {
+    const refresh = () => setRevision((value) => value + 1);
+    i18n.on("languageChanged", refresh);
+    i18n.on("loaded", refresh);
+    return () => {
+      i18n.off("languageChanged", refresh);
+      i18n.off("loaded", refresh);
+    };
+  }, [i18n]);
 
   // The route is rendered inside the SPA shell, so the server has no 404 title of
   // its own: without this the tab (and any history entry) keeps the landing-page
   // title while the body says the page is missing.
   useEffect(() => {
     document.title = `${t("notFound.title")} | ROWELL`;
-  }, [t, i18n.language]);
+  }, [t, i18n.language, revision]);
 
   const handleGoHome = () => {
     setLocation("/");
