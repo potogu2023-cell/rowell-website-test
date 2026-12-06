@@ -111,7 +111,10 @@ export default function USPStandards() {
                         )}
                       </div>
                       
-                      {usp.productCount > 0 && (
+                      {/* A code with a written landing page is linked even when it
+                          currently has no catalog products: the page exists, and
+                          without this link the only path to it was the sitemap. */}
+                      {(USP_LANDING_CODES.includes(usp.code.toLowerCase()) || usp.productCount > 0) && (
                         <Link href={USP_LANDING_CODES.includes(usp.code.toLowerCase()) ? `/usp/${usp.code.toLowerCase()}` : `/products?usp=${usp.code}`}>
                           <Button variant="ghost" size="sm" className="group">
                             {USP_LANDING_CODES.includes(usp.code.toLowerCase()) ? copy.viewGuide : copy.viewProducts}
