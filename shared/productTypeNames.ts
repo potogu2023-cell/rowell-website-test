@@ -34,7 +34,7 @@ export const PRODUCT_TYPE_NAMES: Record<string, Partial<Record<SeoLanguage, stri
     ar: "أعمدة GC",
   },
   "spe cartridge": {
-    zh: "固相萃取柱（SPE）",
+    zh: "固相萃取柱",
     en: "SPE Cartridge",
     ja: "SPEカートリッジ",
     ko: "SPE 카트리지",
@@ -162,6 +162,26 @@ export const PRODUCT_TYPE_NAMES: Record<string, Partial<Record<SeoLanguage, stri
     es: "Jeringas",
     pt: "Seringas",
     ar: "المحاقن",
+  },
+  "tubing": {
+    zh: "管路",
+    en: "Tubing",
+    ja: "チュービング",
+    ko: "튜빙",
+    ru: "Трубки",
+    es: "Tubos",
+    pt: "Tubos",
+    ar: "الأنابيب",
+  },
+  "kit": {
+    zh: "套装",
+    en: "Kit",
+    ja: "キット",
+    ko: "키트",
+    ru: "Набор",
+    es: "Kit",
+    pt: "Kit",
+    ar: "طقم",
   },
   "vial cap and septum": {
     zh: "样品瓶盖与隔垫",
@@ -426,4 +446,60 @@ export function productTypeList(
     .map((value) => productTypeName(value, language))
     .filter(Boolean)
     .join(separator);
+}
+
+/**
+ * Phrases inside a product name, longest first. The product name is
+ * "Bond Elut C18 SPE Cartridge, 500 mg, 3 mL": the model number and the
+ * dimensions are the identity and must survive untouched, while the type words
+ * are what a non-English reader cannot parse. Sorting by length keeps
+ * "HPLC Guard Column" from being cut down by "HPLC Column" first, and keeping
+ * "other" out of the list avoids rewriting the ordinary English word.
+ */
+const NAME_PHRASES = (() => {
+  const phrases = new Set<string>();
+  for (const key of Object.keys(PRODUCT_TYPE_NAMES)) {
+    if (key !== "other") phrases.add(key);
+  }
+  for (const alias of Object.keys(PRODUCT_TYPE_ALIASES)) {
+    if (alias !== "other") phrases.add(alias);
+  }
+  return Array.from(phrases).sort((left, right) => right.length - left.length);
+})();
+
+/**
+ * Compound spellings that occur in names before the type words themselves do.
+ * Folding them onto a listed phrase first keeps "HPLC Guard Column Cartridge"
+ * from being half-translated into "HPLC保护柱 Cartridge".
+ */
+const NAME_FOLDING: Array<[RegExp, string]> = [
+  [/(?<![\w-])hplc guard column cartridges?(?![\w-])/gi, "hplc guard cartridge"],
+  [/(?<![\w-])guard column cartridges?(?![\w-])/gi, "guard cartridge"],
+];
+
+/**
+ * Replaces the type words inside a recorded product name with their localised
+ * form, leaving brand, series, part number and dimensions as recorded. Returns
+ * the name unchanged for English, and for any name that holds no type phrase.
+ */
+export function localiseProductName(
+  name: string | null | undefined,
+  language: string | null | undefined,
+): string {
+  const raw = (name ?? "").trim();
+  if (!raw) return "";
+  const lang = languageKey(language);
+  if (lang === "en") return raw;
+
+  let result = raw;
+  for (const [pattern, replacement] of NAME_FOLDING) {
+    result = result.replace(pattern, replacement);
+  }
+  for (const phrase of NAME_PHRASES) {
+    const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp(`(?<![\\w-])${escaped}(?![\\w-])`, "gi");
+    if (!pattern.test(result)) continue;
+    result = result.replace(pattern, (match) => productTypeName(match, lang) || match);
+  }
+  return result.replace(/\s{2,}/g, " ").replace(/\s+([,;])/g, "$1").trim();
 }

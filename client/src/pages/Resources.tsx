@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Search, Calendar, Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { resourcesPageCopy } from "@shared/resourcesPageCopy";
+import { articleCategoryName } from "@shared/articleCategoryNames";
 import { SEOHead } from "@/components/SEOHead";
 
 export default function Resources() {
@@ -91,7 +92,7 @@ export default function Resources() {
                   className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
                   onClick={() => { setSelectedCategory(category); setPage(1); }}
                 >
-                  {category}
+                  {articleCategoryName(category, i18n.language)}
                 </Badge>
               ))}
             </div>

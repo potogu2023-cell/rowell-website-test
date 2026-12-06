@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useTranslation } from 'react-i18next';
+import { localiseProductName } from '@shared/productTypeNames';
 
 interface RelatedProductsProps {
   productId: string;
@@ -18,7 +19,7 @@ function productDetailPath(product: { slug?: string | null }): string {
 }
 
 export default function RelatedProducts({ productId, limit = 6 }: RelatedProductsProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [, setLocation] = useLocation();
   const relatedProductsLabel = t('products.related_products', { defaultValue: 'Related Products' });
   const relatedProductsBadge = t('products.related_products_badge', { defaultValue: 'Based on similar specs & brand' });
@@ -106,7 +107,7 @@ export default function RelatedProducts({ productId, limit = 6 }: RelatedProduct
 
               {/* Product Name */}
               <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
-                {product.name}
+                {localiseProductName(product.name, i18n.language) || product.productId}
               </p>
 
               {/* Key Specs */}

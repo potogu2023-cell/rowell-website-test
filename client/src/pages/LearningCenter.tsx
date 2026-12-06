@@ -9,9 +9,10 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Search, Calendar, Eye, User, BookOpen, Microscope, FlaskConical, Leaf, Apple, Pill, Dna } from "lucide-react";
+import { articleCategoryName } from "@shared/articleCategoryNames";
 
 export default function LearningCenter() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [page, setPage] = useState(1);
   const [category, setCategory] = useState<string | undefined>();
   const [area, setArea] = useState<string | undefined>();
@@ -45,13 +46,8 @@ export default function LearningCenter() {
   };
 
   const getCategoryBadge = (cat: string) => {
-    const badges: Record<string, { label: string; variant: "default" | "secondary" | "outline" }> = {
-      'application-notes': { label: t('learningCenter.categoryBadges.applicationNote'), variant: 'default' },
-      'technical-guides': { label: t('learningCenter.categoryBadges.technicalGuide'), variant: 'secondary' },
-      'industry-trends': { label: t('learningCenter.categoryBadges.industryTrend'), variant: 'outline' },
-      'literature-reviews': { label: t('learningCenter.categoryBadges.literatureReview'), variant: 'outline' },
-    };
-    return badges[cat] || { label: cat, variant: 'outline' };
+    const variant = cat === 'application-notes' ? 'default' : cat === 'technical-guides' ? 'secondary' : 'outline';
+    return { label: articleCategoryName(cat, i18n.language), variant } as const;
   };
 
   return (

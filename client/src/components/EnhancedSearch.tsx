@@ -7,7 +7,7 @@ import { Search, Clock, TrendingUp, X } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
-import { productTypeName } from "@shared/productTypeNames";
+import { localiseProductName, productTypeName } from "@shared/productTypeNames";
 
 interface EnhancedSearchProps {
   value: string;
@@ -238,7 +238,7 @@ export default function EnhancedSearch({ value, onChange, onSearchCommit, placeh
                           </span>
                         </div>
                         <p className="text-xs text-muted-foreground truncate">
-                          {product.name}{product.category ? ` · ${productTypeName(product.category, i18n.language)}` : ''}
+                          {localiseProductName(product.name, i18n.language)}{product.category ? ` · ${productTypeName(product.category, i18n.language)}` : ''}
                         </p>
                       </div>
                     </div>

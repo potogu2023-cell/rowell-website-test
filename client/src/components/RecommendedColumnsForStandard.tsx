@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Columns3 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { recommendedColumnPath } from "@shared/crossLinking";
-import { productTypeName } from "@shared/productTypeNames";
+import { localiseProductName, productTypeName } from "@shared/productTypeNames";
 
 interface RecommendedColumnsForStandardProps {
   standardCategorySlug?: string | null;
@@ -57,7 +57,7 @@ export default function RecommendedColumnsForStandard({
               <CardContent className="p-4">
                 <Badge variant="secondary" className="mb-2">{productTypeName(column.productType, i18n.language)}</Badge>
                 <p className="font-mono text-xs text-emerald-700 mb-1">{column.productId}</p>
-                <h3 className="font-semibold text-sm line-clamp-2 min-h-10">{column.name || column.productId}</h3>
+                <h3 className="font-semibold text-sm line-clamp-2 min-h-10">{localiseProductName(column.name, i18n.language) || column.productId}</h3>
                 {column.phaseType && (
                   <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{column.phaseType}</p>
                 )}

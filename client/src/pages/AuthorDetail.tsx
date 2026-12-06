@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, Calendar, Eye, BookOpen } from "lucide-react";
+import { articleCategoryName } from "@shared/articleCategoryNames";
 import { useTranslation } from "react-i18next";
 
 export default function AuthorDetail() {
@@ -28,13 +29,8 @@ export default function AuthorDetail() {
   };
 
   const getCategoryBadge = (cat: string) => {
-    const badges: Record<string, { label: string; variant: "default" | "secondary" | "outline" }> = {
-      'application-notes': { label: t('learningDetail.badgeApplicationNote'), variant: 'default' },
-      'technical-guides': { label: t('learningDetail.badgeTechnicalGuide'), variant: 'secondary' },
-      'industry-trends': { label: t('learningDetail.badgeIndustryTrend'), variant: 'outline' },
-      'literature-reviews': { label: t('learningDetail.badgeLiteratureReview'), variant: 'outline' },
-    };
-    return badges[cat] || { label: cat, variant: 'outline' };
+    const variant = cat === 'application-notes' ? 'default' : cat === 'technical-guides' ? 'secondary' : 'outline';
+    return { label: articleCategoryName(cat, i18n.language), variant } as const;
   };
 
   if (authorLoading) {

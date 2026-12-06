@@ -10,6 +10,7 @@ import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { getResourceCatalogLinks } from "@/lib/resourceCatalogLinks";
 import { prepareArticleMarkdown } from "@/lib/articleContent";
+import { articleCategoryName } from "@shared/articleCategoryNames";
 import { useTranslation } from "react-i18next";
 // import { Helmet } from "react-helmet-async";
 
@@ -142,7 +143,7 @@ export default function ResourceDetail() {
                 {/* Category and Tags */}
                 <div className="flex flex-wrap items-center gap-2 mb-6">
                   {article.category && (
-                    <Badge variant="secondary">{article.category}</Badge>
+                    <Badge variant="secondary">{articleCategoryName(article.category, i18n.language)}</Badge>
                   )}
                   {tagLabels.map((tag) => (
                     <Badge key={tag} variant="outline">{tag}</Badge>

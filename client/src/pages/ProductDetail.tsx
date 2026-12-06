@@ -16,6 +16,8 @@ import { SEOHead } from "@/components/SEOHead";
 import { USP_LANDING_PROFILES } from "@shared/uspLandingContent";
 import { getMatrixSeriesForProduct, slugifyMatrixSeries } from "@shared/speMatrixData";
 import { getCatalogueForProduct } from "@/lib/catalogueDownloads";
+import { localiseProductName } from "@shared/productTypeNames";
+import { isEnglishLanguage } from "@shared/productDescription";
 
 function withParticleUnit(value: string) {
   const normalized = value.trim();
@@ -42,7 +44,7 @@ function hasCatalogValue(value: unknown): value is string {
 }
 
 export default function ProductDetail() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const params = useParams<{ id: string }>();
   const [, setLocation] = useLocation();
   const slug = params.id || "";
@@ -180,7 +182,7 @@ export default function ProductDetail() {
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="max-w-[22rem] truncate text-foreground">
-              {product.name || product.partNumber}
+              {localiseProductName(product.name, i18n.language) || product.partNumber}
             </li>
           </ol>
         </nav>
@@ -212,7 +214,7 @@ export default function ProductDetail() {
                 <div className="flex justify-between items-start gap-4">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-muted-foreground">{t('productDetail.part_number_line')}: {product.partNumber}</p>
-                    <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">{product.name || product.productId}</h1>
+                    <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">{localiseProductName(product.name, i18n.language) || product.productId}</h1>
                     <p className="mt-2 text-sm text-muted-foreground">{t('productDetail.catalog_id_line')}: {product.productId}</p>
                   </div>
                   <Badge className="shrink-0 text-base px-3 py-1.5">{product.brand}</Badge>
@@ -251,20 +253,38 @@ export default function ProductDetail() {
                   </div>
                 )}
 
-                {/* Product Description */}
-                <div className="mb-6">
-                  <h2 className="text-lg font-semibold mb-2">{t('productDetail.product_description')}</h2>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {product.description || t('productDetail.no_description')}
-                  </p>
-                </div>
+                {/* Product Description - recorded as an English sentence, so it
+                    is shown as recorded only on the English page. Elsewhere the
+                    specification table below carries the same information in
+                    the reader's language. */}
+                {isEnglishLanguage(i18n.language) && (
+                  <div className="mb-6">
+                    <h2 className="text-lg font-semibold mb-2">{t('productDetail.product_description')}</h2>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {product.description || t('productDetail.no_description')}
+                    </p>
+                  </div>
+                )}
 
-                {/* Detailed Description - the catalogue stores markdown, so it is
-                    rendered as formatted blocks instead of printing the syntax. */}
+                {/* Detailed Description - English manufacturer prose on every
+                    row. On a translated page it is kept verbatim but folded
+                    behind an explicit disclosure, so the page reads in its own
+                    language by default without hiding the source copy. */}
                 {product.detailedDescription && (
                   <div className="mb-6">
                     <h2 className="text-lg font-semibold mb-2">{t('productDetail.detailed_overview')}</h2>
-                    <MarkdownContent value={product.detailedDescription} />
+                    {isEnglishLanguage(i18n.language) ? (
+                      <MarkdownContent value={product.detailedDescription} />
+                    ) : (
+                      <details className="group rounded-md border border-slate-200 bg-slate-50">
+                        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700 group-open:rounded-b-none">
+                          {t('productDetail.manufacturer_description')}
+                        </summary>
+                        <div className="border-t border-slate-200 bg-white px-4 py-3">
+                          <MarkdownContent value={product.detailedDescription} />
+                        </div>
+                      </details>
+                    )}
                   </div>
                 )}
 

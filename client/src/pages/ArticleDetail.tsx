@@ -9,6 +9,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { prepareArticleMarkdown } from "@/lib/articleContent";
 import { ArticleCatalogLinks } from "@/components/InternalLinkBlocks";
+import { articleCategoryName } from "@shared/articleCategoryNames";
 import { useTranslation } from "react-i18next";
 
 export default function ArticleDetail() {
@@ -31,13 +32,10 @@ export default function ArticleDetail() {
   };
 
   const getCategoryBadge = (cat: string) => {
-    const badges: Record<string, { label: string; variant: "default" | "secondary" | "outline" }> = {
-      'application-notes': { label: t('learningDetail.badgeApplicationNote'), variant: 'default' },
-      'technical-guides': { label: t('learningDetail.badgeTechnicalGuide'), variant: 'secondary' },
-      'industry-trends': { label: t('learningDetail.badgeIndustryTrend'), variant: 'outline' },
-      'literature-reviews': { label: t('learningDetail.badgeLiteratureReview'), variant: 'outline' },
-    };
-    return badges[cat] || { label: cat, variant: 'outline' };
+    // Label comes from the shared table so the four enum values read the same
+    // here, in the learning centre and on the resource pages.
+    const variant = cat === 'application-notes' ? 'default' : cat === 'technical-guides' ? 'secondary' : 'outline';
+    return { label: articleCategoryName(cat, i18n.language), variant } as const;
   };
 
   if (isLoading) {

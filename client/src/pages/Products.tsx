@@ -14,8 +14,9 @@ import { AdvancedFilters, AdvancedFiltersState } from "@/components/AdvancedFilt
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { categoryName } from '@shared/categoryNames';
-import { productTypeList, productTypeName } from '@shared/productTypeNames';
+import { localiseProductName, productTypeList, productTypeName } from '@shared/productTypeNames';
 import { markdownPreview } from '@/lib/markdownText';
+import { hasSpecSummary, isEnglishLanguage, specSummaryLine } from '@shared/productDescription';
 import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
 import { SEOHead } from "@/components/SEOHead";
 
@@ -584,7 +585,7 @@ export default function Products() {
                     <p className="text-sm text-muted-foreground">{product.partNumber}</p>
                   </CardHeader>
                   <CardContent>
-                    <h3 className="font-semibold mb-3 line-clamp-2">{product.name}</h3>
+                    <h3 className="font-semibold mb-3 line-clamp-2">{localiseProductName(product.name, i18n.language)}</h3>
                     
                     {/* Show only product facts that are actually recorded for the SKU. */}
                     <div className="space-y-2 mb-4 text-sm">
@@ -614,12 +615,21 @@ export default function Products() {
                       )}
                     </div>
 
-                    {/* Detailed Description - markdown in the catalogue row, previewed as text */}
-                    {product.detailedDescription && (
-                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
-                        {markdownPreview(product.detailedDescription)}
-                      </p>
-                    )}
+                    {/* The catalogue copy is English-only prose. A non-English
+                        card shows the structured specification instead, so the
+                        list never mixes an English paragraph into a translated
+                        page; the English page keeps its original preview. */}
+                    {isEnglishLanguage(i18n.language)
+                      ? product.detailedDescription && (
+                          <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
+                            {markdownPreview(product.detailedDescription)}
+                          </p>
+                        )
+                      : hasSpecSummary(product) && (
+                          <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
+                            {specSummaryLine(product, i18n.language)}
+                          </p>
+                        )}
 
                     <Button 
                       className="w-full bg-green-600 hover:bg-green-700"

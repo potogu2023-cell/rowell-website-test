@@ -605,7 +605,8 @@ export const appRouter = router({
         }
 
         const { resources } = await import('../drizzle/schema');
-        const { eq, like, and, desc } = await import('drizzle-orm');
+        const { eq, like, and, desc, inArray } = await import('drizzle-orm');
+        const { articleCategoryVariants } = await import('../shared/articleCategoryNames');
 
         // The public Resource Center must expose only pages that the SSR layer
         // is willing to serve as indexable content. This prevents clients from
@@ -617,7 +618,12 @@ export const appRouter = router({
           );
         }
         if (input?.category) {
-          conditions.push(eq(resources.category, input.category));
+          // The column holds eleven spellings of five families, so a filter on
+          // the group has to match every spelling it was recorded under.
+          const variants = articleCategoryVariants(input.category);
+          conditions.push(variants.length > 0
+            ? inArray(resources.category, variants)
+            : eq(resources.category, input.category));
         }
 
         // Get total count
@@ -677,13 +683,22 @@ export const appRouter = router({
 
       const { resources } = await import('../drizzle/schema');
       const { sql } = await import('drizzle-orm');
+      const { articleCategoryGroup } = await import('../shared/articleCategoryNames');
 
       const results = await db
         .select({ category: resources.category })
         .from(resources)
         .groupBy(resources.category);
 
-      return results.map(r => r.category).filter(Boolean);
+      // Eleven recorded spellings collapse into the five families the filter
+      // shows, so the badge row does not list "Technical Guides",
+      // "technical-guides" and "guide" as three separate choices.
+      const groups = new Set<string>();
+      for (const row of results) {
+        const group = articleCategoryGroup(row.category);
+        if (group) groups.add(group);
+      }
+      return Array.from(groups).sort();
     }),
   }),
 
