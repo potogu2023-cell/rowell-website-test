@@ -36,6 +36,8 @@ import { fillSeriesName, speMatrixChrome } from "../../shared/speMatrixChrome";
 import { productFallbackCopy, fallbackDropsEnglishProse } from "../../shared/productFallbackCopy";
 import { localiseProductName } from "../../shared/productTypeNames";
 import { phaseTypeName } from "../../shared/phaseTypeNames";
+import { articleCategoryName } from "../../shared/articleCategoryNames";
+import { seoListLabel, seoListLabelSeparator } from "../../shared/seoListChrome";
 import {
   ARTICLE_COPY_LANGUAGES,
   articleCopyLanguage,
@@ -1426,10 +1428,22 @@ async function injectResourcesIndexSeoMetaTags(template: string, language: SeoLa
       .orderBy(desc(resources.publishedAt))
       .limit(12);
 
-    const itemList = latestResources.map((article, index) => ({
+    // The no-JS fallback is what a crawler reads, so every card label and
+    // summary here must follow the served language rather than the DB row.
+    const copyMap = loadArticleCopyMap(language);
+    const localised = latestResources.map((article) => {
+      const copy = resolveArticleCopy(copyMap, article.slug, language);
+      return {
+        ...article,
+        displayTitle: copy?.title || article.title,
+        displayExcerpt: articleSummary(copy, article.excerpt),
+        displayCategory: articleCategoryName(article.category, language),
+      };
+    });
+    const itemList = localised.map((article, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: article.title,
+      name: article.displayTitle,
       url: `${SITE_URL}/resources/${encodeURIComponent(article.slug)}`,
     }));
     const structuredData = [
@@ -1446,7 +1460,7 @@ async function injectResourcesIndexSeoMetaTags(template: string, language: SeoLa
         "@context": "https://schema.org",
         "@type": "ItemList",
         "@id": `${fullUrl}#latest-resources`,
-        name: "Latest Chromatography Resources",
+        name: seoListLabel("latestChromatographyResources", language),
         itemListElement: itemList,
       },
       {
@@ -1454,16 +1468,16 @@ async function injectResourcesIndexSeoMetaTags(template: string, language: SeoLa
         "@type": "BreadcrumbList",
         "@id": `${fullUrl}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Resources", item: fullUrl },
+          { "@type": "ListItem", position: 1, name: seoListLabel("home", language), item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: seoListLabel("resources", language), item: fullUrl },
         ],
       },
     ];
-    const articleLinks = latestResources.map((article) => {
+    const articleLinks = localised.map((article) => {
       const articleUrl = `/resources/${encodeURIComponent(article.slug)}`;
-      const excerpt = article.excerpt ? `<p>${escapeHtml(article.excerpt)}</p>` : "";
-      const category = article.category ? `<p>${escapeHtml(article.category)}</p>` : "";
-      return `<article><h2><a href="${articleUrl}">${escapeHtml(article.title)}</a></h2>${category}${excerpt}</article>`;
+      const excerpt = article.displayExcerpt ? `<p>${escapeHtml(article.displayExcerpt)}</p>` : "";
+      const category = article.displayCategory ? `<p>${escapeHtml(article.displayCategory)}</p>` : "";
+      return `<article><h2><a href="${articleUrl}">${escapeHtml(article.displayTitle)}</a></h2>${category}${excerpt}</article>`;
     }).join("");
     const metaTags = `
       <title>${escapeHtml(page.title)}</title>
@@ -1480,7 +1494,7 @@ async function injectResourcesIndexSeoMetaTags(template: string, language: SeoLa
     template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
     return template.replace(
       /<div id="root"><\/div>/,
-      `<div id="root"><main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p><section><h2>Latest Technical Resources</h2>${articleLinks}</section></main></div>`
+      `<div id="root"><main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p><section><h2>${escapeHtml(seoListLabel("latestResources", language))}</h2>${articleLinks}</section></main></div>`
     );
   } catch (error) {
     console.error("[SEO] Failed to render resources index:", error);
@@ -1526,9 +1540,11 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string, lang
   template = template.replace(/<title>.*?<\/title>/i, "");
   template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
   const categoryHubLinks = canonicalPath === "/products"
-    ? `<nav aria-label="Featured product category guides"><ul>${CATEGORY_LANDING_SLUGS.map((slug) => {
+    ? `<nav aria-label="${escapeHtml(seoListLabel("featuredCategories", language))}"><ul>${CATEGORY_LANDING_SLUGS.map((slug) => {
         const profile = CATEGORY_LANDING_PROFILES[slug];
-        return `<li><a href="/categories/${encodeURIComponent(slug)}">${escapeHtml(profile.name)} selection guide</a></li>`;
+        const landing = resolveCategoryLanding(slug, language);
+        const name = landing?.name || profile.name;
+        return `<li><a href="/categories/${encodeURIComponent(slug)}">${escapeHtml(name)}${seoListLabelSeparator(language)}${escapeHtml(seoListLabel("selectionGuide", language))}</a></li>`;
       }).join("")}</ul></nav>`
     : "";
   template = template.replace(

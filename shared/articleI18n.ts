@@ -38,6 +38,11 @@ export function articleCopyUrl(language: ArticleCopyLanguage): string {
   return `/article-i18n/${language}.json`;
 }
 
+/** Titles and excerpts only: small enough for list pages to localise on the first frame. */
+export function articleSummaryUrl(language: ArticleCopyLanguage): string {
+  return `/article-i18n/${language}.summary.json`;
+}
+
 export function resolveArticleCopy(
   map: ArticleCopyMap | null | undefined,
   slug: string | null | undefined,

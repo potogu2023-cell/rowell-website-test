@@ -9,6 +9,8 @@ export const STANDARD_VOLUME_SIZE = 5000;
 export const STANDARDS_SITEMAP_TARGET = 17303;
 const XMLNS = "http://www.sitemaps.org/schemas/sitemap/0.9";
 const IMAGE_XMLNS = "http://www.google.com/schemas/sitemap-image/1.1";
+const XHTML_XMLNS = "http://www.w3.org/1999/xhtml";
+const ALTERNATE_LANGUAGES = ["en", "zh", "ja", "ko", "ru", "es", "pt", "ar"] as const;
 
 export type SitemapPage = {
   path: string;
@@ -83,20 +85,41 @@ export function isoDate(value: unknown, fallback: Date): string {
   return Number.isNaN(date.getTime()) ? fallback.toISOString() : date.toISOString();
 }
 
+/**
+ * Every URL is the English canonical (no ?lng). The xhtml:link set points at
+ * the same page in the seven other languages plus x-default, matching the
+ * hreflang tags the SSR layer emits in each page head.
+ */
+function alternateLinks(loc: string): string {
+  const separator = loc.includes("?") ? "&" : "?";
+  const links = ALTERNATE_LANGUAGES.map((lang) => {
+    const href = lang === "en" ? loc : `${loc}${separator}lng=${lang}`;
+    return `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(href)}" />`;
+  });
+  links.push(`\n    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(loc)}" />`);
+  return links.join("");
+}
+
 function urlEntry(
   loc: string,
   lastmod: string,
-  options: { image?: string } = {},
+  options: { image?: string; alternates?: boolean } = {},
 ): string {
   const image = options.image
     ? `\n    <image:image>\n      <image:loc>${xmlEscape(options.image)}</image:loc>\n    </image:image>`
     : "";
-  return `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <lastmod>${xmlEscape(lastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>${image}\n  </url>\n`;
+  const alternates = options.alternates ? alternateLinks(loc) : "";
+  return `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <lastmod>${xmlEscape(lastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>${image}${alternates}\n  </url>\n`;
 }
 
-export function renderUrlset(entries: string[], withImages = false): string {
-  const namespace = withImages ? ` xmlns:image="${IMAGE_XMLNS}"` : "";
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="${XMLNS}"${namespace}>\n${entries.join("")}</urlset>\n`;
+export function renderUrlset(
+  entries: string[],
+  withImages = false,
+  withAlternates = false,
+): string {
+  const imageNamespace = withImages ? ` xmlns:image="${IMAGE_XMLNS}"` : "";
+  const xhtmlNamespace = withAlternates ? ` xmlns:xhtml="${XHTML_XMLNS}"` : "";
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="${XMLNS}"${imageNamespace}${xhtmlNamespace}>\n${entries.join("")}</urlset>\n`;
 }
 
 export function renderSitemapIndex(lastmod: string): string {
@@ -147,7 +170,7 @@ export async function generateColumnsSitemap(_req: Request, res: Response): Prom
     if (!db) return void res.status(500).send("Database not available");
     const generatedAt = new Date();
     const lastmod = generatedAt.toISOString();
-    const entries = STATIC_PAGES.map((page) => urlEntry(`${BASE_URL}${page.path}`, lastmod));
+    const entries = STATIC_PAGES.map((page) => urlEntry(`${BASE_URL}${page.path}`, lastmod, { alternates: true }));
 
     const activeProducts = await db
       .select({ slug: products.slug, updatedAt: products.updatedAt, imageUrl: products.imageUrl })
@@ -158,11 +181,11 @@ export async function generateColumnsSitemap(_req: Request, res: Response): Prom
       entries.push(urlEntry(
         `${BASE_URL}/products/${encodeURIComponent(product.slug)}`,
         isoDate(product.updatedAt, generatedAt),
-        { image: normalizedImageUrl(product.imageUrl) },
+        { image: normalizedImageUrl(product.imageUrl), alternates: true },
       ));
     }
 
-    sendXml(res, renderUrlset(entries, true));
+    sendXml(res, renderUrlset(entries, true, true));
     console.log(`[Sitemap] columns volume generated entries=${entries.length} activeProducts=${activeProducts.length}`);
   } catch (error) {
     console.error("[Sitemap] columns volume failed:", error);
@@ -190,6 +213,7 @@ export async function generateResourcesSitemap(_req: Request, res: Response): Pr
       .map((row) => urlEntry(
         `${BASE_URL}/resources/${encodeURIComponent(row.slug)}`,
         isoDate(row.updatedAt ?? row.publishedAt, generatedAt),
+        { alternates: true },
       ));
 
     // Learning Center articles serve at /learning/:slug but were absent from
@@ -203,9 +227,10 @@ export async function generateResourcesSitemap(_req: Request, res: Response): Pr
       .map((row) => urlEntry(
         `${BASE_URL}/learning/${encodeURIComponent(row.slug)}`,
         isoDate(row.updatedAt ?? row.publishedAt, generatedAt),
+        { alternates: true },
       ));
 
-    sendXml(res, renderUrlset([...entries, ...articleEntries]));
+    sendXml(res, renderUrlset([...entries, ...articleEntries], false, true));
     console.log(`[Sitemap] resources volume generated resources=${entries.length} learning=${articleEntries.length}`);
   } catch (error) {
     console.error("[Sitemap] resources volume failed:", error);
@@ -218,8 +243,9 @@ export function generateMatrixSitemap(_req: Request, res: Response): void {
   const entries = SPE_MATRIX_SERIES.map((series) => urlEntry(
     `${BASE_URL}/products/matrix/${encodeURIComponent(slugifyMatrixSeries(series.seriesName))}`,
     generatedAt,
+    { alternates: true },
   ));
-  sendXml(res, renderUrlset(entries));
+  sendXml(res, renderUrlset(entries, false, true));
   console.log(`[Sitemap] matrix volume generated entries=${entries.length}`);
 }
 
