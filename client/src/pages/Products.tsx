@@ -19,6 +19,16 @@ import { markdownPreview } from '@/lib/markdownText';
 import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
 import { SEOHead } from "@/components/SEOHead";
 
+// The catalogue records "Other" for 2,353 of its 2,644 rows, while the
+// productType column still carries the real family on most of them. Rendering
+// "Other" would throw that away, so the card falls back to the type whenever
+// the category says nothing useful.
+function cardCategoryFor(product: { category?: string | null; productType?: string | null }): string {
+  const category = (product.category ?? "").trim();
+  if (category && category.toLowerCase() !== "other") return category;
+  return (product.productType ?? "").trim() || category;
+}
+
 // Keep client navigation synchronized with the server-rendered SEO collection pages.
 // Families flagged `promoted: false` have no active catalogue records; their pages
 // still exist, but they are not advertised as shopping entry points here.
@@ -580,7 +590,7 @@ export default function Products() {
                     <div className="space-y-2 mb-4 text-sm">
                       <div className="flex justify-between gap-4">
                         <span className="text-muted-foreground">{t('products.card_category')}:</span>
-                        <span className="font-medium text-right">{productTypeName(product.category || product.productType, i18n.language) || t('products.card_category_fallback')}</span>
+                        <span className="font-medium text-right">{productTypeName(cardCategoryFor(product), i18n.language) || t('products.card_category_fallback')}</span>
                       </div>
                       {product.particleSize && (
                         <div className="flex justify-between gap-4">
