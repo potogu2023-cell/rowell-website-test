@@ -3,9 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 import CustomerMessageForm from "@/components/CustomerMessageForm";
+import { SEOHead } from "@/components/SEOHead";
 import { WHATSAPP_CHAT_URL, WHATSAPP_QR_CODE_SRC } from "@/lib/whatsapp";
 
 export default function Contact() {
@@ -13,6 +14,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead path="/contact" url="/contact" />
       <div className="bg-gradient-to-b from-blue-50 to-white py-12">
         <div className="container">
           <h1 className="text-4xl font-bold mb-4">{t('home.contact_title')}</h1>
@@ -51,15 +53,15 @@ export default function Contact() {
               </CardHeader>
               <CardContent>
                 <a href="tel:+862157852663" className="text-primary font-medium hover:underline">
-                  +86 021 57852663
+                  +86 21 5785 2663
                 </a>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                  <MessageSquare className="w-6 h-6 text-purple-600" />
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                  <MessageCircle className="w-6 h-6 text-green-600" />
                 </div>
                 <CardTitle>{t('home.contact_whatsapp_title')}</CardTitle>
                 <CardDescription>{t('home.contact_whatsapp_desc')}</CardDescription>
@@ -67,22 +69,32 @@ export default function Contact() {
               <CardContent>
                 <div className="space-y-4">
                   <p className="text-muted-foreground text-sm">{t('contact.whatsapp_instruction')}</p>
-                  <img
-                    src={WHATSAPP_QR_CODE_SRC}
-                    alt="WhatsApp contact QR code"
-                    width={160}
-                    height={160}
-                    loading="lazy"
-                    className="h-40 w-40 rounded-md border border-slate-200 bg-white p-2"
-                  />
+                  {/* The QR image is 319x335: pinning it to a square box would
+                      stretch the modules. The anchor keeps the code clickable on
+                      phones, where scanning a screen is not possible. */}
                   <a
                     href={WHATSAPP_CHAT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex text-sm font-medium text-primary hover:underline"
+                    aria-label={t('whatsapp.aria')}
+                    className="block w-fit rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
                   >
-                    Open WhatsApp chat
+                    <img
+                      src={WHATSAPP_QR_CODE_SRC}
+                      alt={t('whatsapp.qr_alt')}
+                      width={319}
+                      height={335}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto w-[176px]"
+                    />
                   </a>
+                  <Button asChild className="w-full bg-green-500 text-white hover:bg-green-600 sm:w-auto">
+                    <a href={WHATSAPP_CHAT_URL} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="mr-2 h-4 w-4" />
+                      {t('whatsapp.open')}
+                    </a>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -105,8 +117,8 @@ export default function Contact() {
           <div>
             <CustomerMessageForm 
               type="inquiry"
-              title="Quick Inquiry"
-              description="Send product or technical inquiry details for review."
+              title={t('contact.quick_inquiry_title')}
+              description={t('contact.quick_inquiry_desc')}
             />
           </div>
         </div>
