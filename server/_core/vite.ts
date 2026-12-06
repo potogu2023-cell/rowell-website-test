@@ -1430,13 +1430,22 @@ async function injectResourcesIndexSeoMetaTags(template: string, language: SeoLa
 
     // The no-JS fallback is what a crawler reads, so every card label and
     // summary here must follow the served language rather than the DB row.
+    // A slug with no translation (e.g. an English article published after the
+    // batch) keeps its recorded English title -- missing translations fall back
+    // to English -- but its English excerpt is prose: printing it under a
+    // ?lng=xx URL reintroduces the exact English block that SSR localisation
+    // is meant to remove. English and unsupported-language (fr) requests keep
+    // the recorded excerpt exactly as before.
     const copyMap = loadArticleCopyMap(language);
+    const localising = articleCopyLanguage(language) !== null;
     const localised = latestResources.map((article) => {
       const copy = resolveArticleCopy(copyMap, article.slug, language);
       return {
         ...article,
         displayTitle: copy?.title || article.title,
-        displayExcerpt: articleSummary(copy, article.excerpt),
+        displayExcerpt: localising
+          ? (copy ? articleSummary(copy, "") : "")
+          : articleSummary(copy, article.excerpt),
         displayCategory: articleCategoryName(article.category, language),
       };
     });
