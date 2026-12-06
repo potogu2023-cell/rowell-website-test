@@ -13,7 +13,7 @@ import { ShoppingCart, ChevronLeft, ChevronRight, Filter, Bot, MessageCircle, Li
 import { AdvancedFilters, AdvancedFiltersState } from "@/components/AdvancedFilters";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
-import { translateCategory } from '@/lib/categoryTranslations';
+import { categoryName } from '@shared/categoryNames';
 import { markdownPreview } from '@/lib/markdownText';
 import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
 import { SEOHead } from "@/components/SEOHead";
@@ -80,7 +80,6 @@ export default function Products() {
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
-  const [selectedCategoryName, setSelectedCategoryName] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFiltersState>({});
@@ -91,6 +90,9 @@ export default function Products() {
   // Get all categories
   const { data: categoriesData } = trpc.category.getWithProductCount.useQuery();
   const categories = categoriesData || [];
+  // The label follows the row, not a name captured when the filter was clicked:
+  // a category renamed in the catalogue should show its new name immediately.
+  const selectedCategory = categories.find((category: any) => category.id === selectedCategoryId) || null;
 
   // Read category, brand, and page from URL parameters on mount
   useEffect(() => {
@@ -114,14 +116,12 @@ export default function Products() {
         setSelectedCategoryId(categoryId);
         const category = categories.find((c: any) => c.id === categoryId);
         if (category) {
-          setSelectedCategoryName(category.name);
         }
       } else {
         // Try to find by slug
         const category = categories.find((c: any) => c.slug === categoryParam);
         if (category) {
           setSelectedCategoryId(category.id);
-          setSelectedCategoryName(category.name);
         }
       }
     }
@@ -192,19 +192,16 @@ export default function Products() {
         setSelectedCategoryId(categoryId);
         const category = categories.find((c: any) => c.id === categoryId);
         if (category) {
-          setSelectedCategoryName(category.name);
         }
       } else {
         const category = categories.find((c: any) => c.slug === categoryParam);
         if (category) {
           setSelectedCategoryId(category.id);
-          setSelectedCategoryName(category.name);
         }
       }
     } else if (!categoryParam) {
       // Clear category selection if no category in URL
       setSelectedCategoryId(null);
-      setSelectedCategoryName(null);
     }
   }, [location, categories]);
 
@@ -237,16 +234,19 @@ export default function Products() {
   };
 
   // Reset to page 1 when category changes
-  const handleCategorySelect = (categoryId: number | null, categoryName: string | null) => {
+  const handleCategorySelect = (categoryId: number | null) => {
     setSelectedCategoryId(categoryId);
-    setSelectedCategoryName(categoryName);
     setCurrentPage(1);
     
     // Update URL parameter
     const params = new URLSearchParams(window.location.search);
     params.set('page', '1');
+    // Write the slug when the row is known: it is the readable form that the
+    // category pages and shared links already use. The numeric id stays
+    // supported on read for older links.
     if (categoryId) {
-      params.set('category', categoryId.toString());
+      const slug = categories.find((category: any) => category.id === categoryId)?.slug;
+      params.set('category', slug || categoryId.toString());
     } else {
       params.delete('category');
     }
@@ -282,7 +282,6 @@ export default function Products() {
     setSelectedBrand(null);
     setSelectedUSP(null);
     setSelectedCategoryId(null);
-    setSelectedCategoryName(null);
     setSearchTerm("");
     setDebouncedSearchTerm("");
     setCurrentPage(1);
@@ -523,8 +522,8 @@ export default function Products() {
             {/* Results Count */}
             <div className="mb-4 text-sm text-muted-foreground">
               {t('products.results_line', { shown: filteredProducts.length, total })}
-              {selectedCategoryName &&
-                ` ${t('products.in_category', { category: translateCategory(selectedCategoryName, i18n.language) })}`}
+              {selectedCategory &&
+                ` ${t('products.in_category', { category: categoryName(selectedCategory.slug, i18n.language, selectedCategory) })}`}
             </div>
 
             {/* Product Grid / No-results recovery */}

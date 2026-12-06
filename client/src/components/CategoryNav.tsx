@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
 import { trpc } from "@/lib/trpc";
 import { ChevronDown, ChevronRight, FolderTree, ListFilter } from "lucide-react";
-import { translateCategory } from "@/lib/categoryTranslations";
+import { categoryName } from "@shared/categoryNames";
 
 interface Category {
   id: number;
@@ -22,7 +22,7 @@ interface Category {
 }
 
 interface CategoryNavProps {
-  onCategorySelect?: (categoryId: number | null, categoryName: string | null) => void;
+  onCategorySelect?: (categoryId: number | null) => void;
   selectedCategoryId?: number | null;
 }
 
@@ -65,19 +65,19 @@ export default function CategoryNav({ onCategorySelect, selectedCategoryId }: Ca
     return grouped;
   }, [activeCategories]);
 
-  const getLabel = (category: Category) => {
-    if (i18n.language === "en" && category.nameEn) return category.nameEn;
-    return translateCategory(category.name, i18n.language);
-  };
+  // Keyed by slug: the recorded name is the fallback, not the lookup key, so a
+  // renamed category keeps its label instead of dropping back to Chinese.
+  const getLabel = (category: Category) =>
+    categoryName(category.slug, i18n.language, category);
 
   const selectCategory = (category: Category | null) => {
     if (!category) {
-      onCategorySelect?.(null, null);
+      onCategorySelect?.(null);
       if (!onCategorySelect) setLocation("/products");
       return;
     }
 
-    onCategorySelect?.(category.id, category.name);
+    onCategorySelect?.(category.id);
     if (!onCategorySelect) setLocation(`/products?category=${encodeURIComponent(category.slug)}`);
   };
 

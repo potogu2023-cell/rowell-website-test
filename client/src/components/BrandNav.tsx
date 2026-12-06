@@ -1,11 +1,10 @@
 import { trpc } from "@/lib/trpc";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
-import { translateCategory } from "@/lib/categoryTranslations";
 
 export function BrandNav() {
   const [location, setLocation] = useLocation();
-  const { i18n } = useTranslation();
+  const { t } = useTranslation();
   const { data: brands, isLoading } = trpc.brand.getWithProductCount.useQuery();
 
   // Parse current brand from URL
@@ -46,7 +45,7 @@ export function BrandNav() {
 
   return (
     <div className="space-y-2">
-      <h3 className="font-semibold text-gray-900 mb-3">{translateCategory('品牌筛选', i18n.language)}</h3>
+      <h3 className="font-semibold text-gray-900 mb-3">{t('products.brand_filter')}</h3>
       <div className="space-y-1">
         {brands.map((brand: any) => (
           <div
