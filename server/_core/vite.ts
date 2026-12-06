@@ -351,6 +351,12 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
     const title = copy?.title || article.title || SITE_TITLE;
     const description = articleSummary(copy, article.excerpt) || "";
     const bodyMarkdown = copy?.content || article.content || "";
+    // Inline the one article the crawler just received. React hydration can
+    // then start from the translated copy instead of flashing the recorded
+    // English row while the full per-language map is fetched in the background.
+    const inlineCopyScript = copy
+      ? `<script id="article-copy" data-lang="${articleCopyLanguage(language) ?? ""}" type="application/json">${serializeJsonLd({ [article.slug]: copy })}</script>`
+      : "";
     const image = SITE_LOGO;
     // Render the authored Markdown into real HTML so non-JavaScript crawlers
     // receive the same heading hierarchy, lists and tables that a browser sees.
@@ -428,7 +434,8 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
     <!-- Article metadata -->
     <meta property="article:published_time" content="${article.publishedAt || ''}" />
     <meta property="article:author" content="${article.author || 'ROWELL Team'}" />
-    <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
+    <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>
+    ${inlineCopyScript}`;
 
     // Replace default title and inject meta tags
     template = template.replace(/<title>.*?<\/title>/i, "");
@@ -555,6 +562,9 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
     const title = copy?.title || article.title || "Chromatography Learning Article";
     const description = articleSummary(copy, fallbackDescription);
     const bodyMarkdown = copy?.content || article.content;
+    const inlineCopyScript = copy
+      ? `<script id="article-copy" data-lang="${articleCopyLanguage(language) ?? ""}" type="application/json">${serializeJsonLd({ [article.slug]: copy })}</script>`
+      : "";
     const contentHtml = renderMarkdownToHtml(prepareArticleMarkdown(bodyMarkdown, title), {
       stripLeadingTitle: title,
     });
@@ -607,7 +617,8 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
       <meta property="og:description" content="${escapeHtml(description)}" />
       <meta property="og:site_name" content="ROWELL" />
       <meta property="article:published_time" content="${publishedAt}" />
-      <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
+      <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>
+      ${inlineCopyScript}`;
 
     template = template.replace(/<title>.*?<\/title>/i, "");
     template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
