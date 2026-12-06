@@ -460,7 +460,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-4">{standard.description}</p>
-                  <p className="text-sm font-medium">Browse matching catalog entries</p>
+                  <p className="text-sm font-medium">{t('home.usp_browse_matching')}</p>
                 </CardContent>
               </Card>
             ))}
