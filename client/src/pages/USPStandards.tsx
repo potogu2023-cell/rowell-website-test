@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { USP_LANDING_CODES } from "@shared/uspLandingContent";
 import { uspPageCopy } from "@shared/uspPageCopy";
 import { uspStandardName } from "@shared/uspStandardNames";
+import { uspStandardCard } from "@shared/uspStandardCards";
 import { SEOHead } from "@/components/SEOHead";
 
 export default function USPStandards() {
@@ -60,7 +61,14 @@ export default function USPStandards() {
         {/* USP Standards Grid */}
         {uspStandards && uspStandards.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {uspStandards.map((usp) => (
+            {uspStandards.map((usp) => {
+              // One lookup per card: name, description and applications all
+              // fall back to the catalogue record when this language has none.
+              const body = uspStandardCard(usp.code, i18n.language, {
+                description: usp.description,
+                applications: usp.commonApplications,
+              });
+              return (
               <Card 
                 key={usp.code} 
                 className="hover:shadow-lg transition-shadow duration-300 flex flex-col"
@@ -86,7 +94,7 @@ export default function USPStandards() {
                 <CardContent className="flex-1 flex flex-col">
                   {/* Description */}
                   <p className="text-sm text-muted-foreground mb-3">
-                    {usp.description}
+                    {body.description}
                   </p>
                   
                   {/* Chemical Formula (if available) */}
@@ -97,9 +105,9 @@ export default function USPStandards() {
                   )}
                   
                   {/* Applications (if available) */}
-                  {usp.commonApplications && (
+                  {body.applications && (
                     <p className="text-xs text-muted-foreground mb-4">
-                      <span className="font-semibold">{copy.applications}</span> {usp.commonApplications}
+                      <span className="font-semibold">{copy.applications}</span> {body.applications}
                     </p>
                   )}
                   
@@ -129,7 +137,8 @@ export default function USPStandards() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+              );
+            })}
           </div>
         )}
 
