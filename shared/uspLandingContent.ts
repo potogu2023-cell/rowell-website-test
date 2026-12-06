@@ -1,3 +1,11 @@
+import { USP_PROFILES_AR } from "./uspLandingContent.ar";
+import { USP_PROFILES_ES } from "./uspLandingContent.es";
+import { USP_PROFILES_JA } from "./uspLandingContent.ja";
+import { USP_PROFILES_KO } from "./uspLandingContent.ko";
+import { USP_PROFILES_PT } from "./uspLandingContent.pt";
+import { USP_PROFILES_RU } from "./uspLandingContent.ru";
+import { USP_PROFILES_ZH } from "./uspLandingContent.zh";
+
 export interface USPLandingProfile {
   code: string;
   name: string;
@@ -99,3 +107,72 @@ export const USP_LANDING_PROFILES: Record<string, USPLandingProfile> = {
 };
 
 export const USP_LANDING_CODES = Object.keys(USP_LANDING_PROFILES);
+
+/**
+ * The copy a landing page renders when it is not the English source: everything
+ * the page body shows, minus the L-code itself, which is language-independent.
+ */
+export type USPLandingCopy = Omit<USPLandingProfile, "code">;
+
+export const USP_LANDING_LANGUAGES = ["en", "zh", "ja", "ko", "ru", "es", "pt", "ar"] as const;
+
+export type USPLandingLanguage = (typeof USP_LANDING_LANGUAGES)[number];
+
+/**
+ * One table per language, keyed by L-code. A language is listed here only when
+ * it carries every code: a page published in a language must be translated in
+ * full, otherwise the reader gets a translated heading over English prose. The
+ * page falls back to the English document as a whole rather than mixing them.
+ */
+export const USP_LANDING_TRANSLATIONS: Partial<Record<USPLandingLanguage, Record<string, USPLandingCopy>>> = {
+  zh: USP_PROFILES_ZH,
+  ja: USP_PROFILES_JA,
+  ko: USP_PROFILES_KO,
+  ru: USP_PROFILES_RU,
+  es: USP_PROFILES_ES,
+  pt: USP_PROFILES_PT,
+  ar: USP_PROFILES_AR,
+};
+
+export interface ResolvedUSPLanding extends USPLandingCopy {
+  code: string;
+  /** The language actually served: the requested one only if it is complete. */
+  language: USPLandingLanguage;
+}
+
+export function normalizeUSPLandingLanguage(requested?: string | null): USPLandingLanguage {
+  const value = (requested ?? "").trim().toLowerCase().split(/[-_]/)[0];
+  return (USP_LANDING_LANGUAGES as readonly string[]).includes(value)
+    ? (value as USPLandingLanguage)
+    : "en";
+}
+
+export function resolveUSPLanding(code?: string | null, language?: string | null): ResolvedUSPLanding | null {
+  const key = (code ?? "").toLowerCase();
+  const profile = USP_LANDING_PROFILES[key];
+  if (!profile) return null;
+  const resolved = normalizeUSPLandingLanguage(language);
+  const translated = USP_LANDING_TRANSLATIONS[resolved]?.[key];
+  const source: USPLandingCopy = translated ?? {
+    name: profile.name,
+    heading: profile.heading,
+    summary: profile.summary,
+    overview: profile.overview,
+    selectionPoints: profile.selectionPoints,
+    faq: profile.faq,
+  };
+  return { ...source, code: profile.code, language: translated ? resolved : "en" };
+}
+
+/**
+ * Languages that may join the hreflang cluster for these pages: a language only
+ * counts when every L-code exists in it, because the cluster is shared by the
+ * whole `/usp/*` family.
+ */
+export function uspLandingLanguages(): string[] {
+  return USP_LANDING_LANGUAGES.filter(
+    (language) =>
+      language === "en" ||
+      USP_LANDING_CODES.every((code) => Boolean(USP_LANDING_TRANSLATIONS[language]?.[code])),
+  );
+}

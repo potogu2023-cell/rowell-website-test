@@ -17,7 +17,12 @@ import {
   fillCategoryChrome,
   resolveCategoryLanding,
 } from "../../shared/categoryLandingContent";
-import { USP_LANDING_PROFILES, USP_LANDING_CODES } from "../../shared/uspLandingContent";
+import {
+  resolveUSPLanding,
+  uspLandingLanguages,
+  USP_LANDING_CODES,
+} from "../../shared/uspLandingContent";
+import { uspChromeText, uspPageChrome } from "../../shared/uspPageChrome";
 import {
   c18GuideCopy,
   c18GuideLanguage,
@@ -172,6 +177,8 @@ function applyLanguageAlternates(
   requestPath: string,
   search: string,
   available?: readonly string[],
+  /** The page renders its own cluster through Helmet and will replace these. */
+  helmetOwned = false,
 ): string {
   const path = normalizeCanonicalPath(requestPath);
   const requested = new URLSearchParams(search || "").get("lng")?.trim().toLowerCase() ?? "";
@@ -184,8 +191,11 @@ function applyLanguageAlternates(
   const canonical = alternateUrl(path, language);
 
   // Only the languages this page actually exists in join the hreflang cluster.
+  // A route that also writes its cluster on the client marks these as Helmet's,
+  // so hydration replaces them instead of leaving two identical clusters behind.
+  const own = helmetOwned ? ' data-rh="true"' : "";
   const alternates = languages
-    .map((code) => `<link rel="alternate" hreflang="${code}" href="${alternateUrl(path, code)}" />`)
+    .map((code) => `<link rel="alternate" hreflang="${code}" href="${alternateUrl(path, code)}"${own} />`)
     .join("\n");
 
   let result = template.replace(
@@ -197,7 +207,7 @@ function applyLanguageAlternates(
   result = result.replace(/\s*<link\b(?=[^>]*\bhreflang\s*=)[^>]*>\s*/gi, "\n");
   result = result.replace(
     /(<link rel="canonical"[^>]*>)/i,
-    `$1\n${alternates}\n<link rel="alternate" hreflang="x-default" href="${alternateUrl(path, "en")}" />`,
+    `$1\n${alternates}\n<link rel="alternate" hreflang="x-default" href="${alternateUrl(path, "en")}"${own} />`,
   );
 
   result = result.replace(/<html\b([^>]*)>/i, (_match, attributes: string) => {
@@ -971,12 +981,18 @@ async function injectCategoryLandingSeoMetaTags(
   return template;
 }
 
-function injectUSPLandingSeoMetaTags(template: string, requestPath: string): string {
+function injectUSPLandingSeoMetaTags(template: string, requestPath: string, language: string): string {
   const code = extractUSPLandingCode(requestPath);
-  const profile = code ? USP_LANDING_PROFILES[code] : null;
+  // The page is published in a language only when its body exists in it; every
+  // string below - title, H1, caveat, FAQ - comes from the resolved copy, so a
+  // ?lng= without a translation returns the English document as a whole.
+  const profile = code ? resolveUSPLanding(code, language) : null;
   if (!code || !profile) return template;
 
-  const fullUrl = `${SITE_URL}/usp/${encodeURIComponent(code)}`;
+  const chrome = uspPageChrome(profile.language);
+  const pagePath = `/usp/${encodeURIComponent(code.toLowerCase())}`;
+  const fullUrl =
+    profile.language === "en" ? `${SITE_URL}${pagePath}` : `${SITE_URL}${pagePath}?lng=${profile.language}`;
   const catalogUrl = `${SITE_URL}/products?usp=${encodeURIComponent(profile.code)}`;
   const faqEntities = profile.faq.map((item) => ({
     "@type": "Question",
@@ -991,7 +1007,7 @@ function injectUSPLandingSeoMetaTags(template: string, requestPath: string): str
       name: profile.heading,
       description: profile.summary,
       url: fullUrl,
-      inLanguage: "en",
+      inLanguage: profile.language,
       isPartOf: { "@type": "WebSite", name: "ROWELL", url: SITE_URL },
     },
     {
@@ -999,8 +1015,8 @@ function injectUSPLandingSeoMetaTags(template: string, requestPath: string): str
       "@type": "BreadcrumbList",
       "@id": `${fullUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "USP Column Classification", item: `${SITE_URL}/usp-standards` },
+        { "@type": "ListItem", position: 1, name: chrome.home, item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: chrome.breadcrumb, item: `${SITE_URL}/usp-standards` },
         { "@type": "ListItem", position: 3, name: profile.code, item: fullUrl },
       ],
     },
@@ -1012,7 +1028,9 @@ function injectUSPLandingSeoMetaTags(template: string, requestPath: string): str
     },
   ];
   const selectionHtml = profile.selectionPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("");
-  const faqHtml = profile.faq.map((item) => `<section><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></section>`).join("");
+  const faqHtml = profile.faq
+    .map((item) => `<section><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></section>`)
+    .join("");
   const metaTags = `
     <title>${escapeHtml(profile.heading)} | ROWELL</title>
     <meta name="description" content="${escapeHtml(profile.summary)}" />
@@ -1023,13 +1041,15 @@ function injectUSPLandingSeoMetaTags(template: string, requestPath: string): str
     <meta property="og:description" content="${escapeHtml(profile.summary)}" />
     <meta property="og:site_name" content="ROWELL" />
     <meta name="twitter:card" content="summary" />
+    <meta name="language" content="${profile.language}" />
+    <meta http-equiv="Content-Language" content="${profile.language}" />
     <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
 
   template = template.replace(/<title>.*?<\/title>/i, "");
-  template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
   return template.replace(
     /<div id="root"><\/div>/,
-    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/usp-standards">USP Column Classification</a> / ${escapeHtml(profile.code)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><p>${escapeHtml(profile.overview)}</p><h2>Selection Considerations</h2><ul>${selectionHtml}</ul><p><a href="${catalogUrl}">Browse products recorded with ${escapeHtml(profile.code)}</a></p><p>USP L-codes identify stationary-phase classifications. They do not establish product certification, approval, endorsement, or automatic method replacement.</p><h2>Frequently Asked Questions</h2>${faqHtml}</main></div>`
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">${escapeHtml(chrome.home)}</a> / <a href="/usp-standards">${escapeHtml(chrome.breadcrumb)}</a> / ${escapeHtml(profile.code)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><p>${escapeHtml(profile.overview)}</p><h2>${escapeHtml(uspChromeText(chrome.howToUse, profile.code))}</h2><ul>${selectionHtml}</ul><p><a href="${catalogUrl}">${escapeHtml(uspChromeText(chrome.browseProducts, profile.code))}</a></p><h2>${escapeHtml(chrome.noticeTitle)}</h2><p>${escapeHtml(chrome.noticeBody)}</p><p>${escapeHtml(chrome.catalogBody)}</p><h2>${escapeHtml(chrome.faq)}</h2>${faqHtml}</main></div>`
   );
 }
 
@@ -1516,7 +1536,7 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
   let rendered = template;
   const uspCode = extractUSPLandingCode(effectivePath);
   if (uspCode && USP_LANDING_CODES.includes(uspCode)) {
-    rendered = injectUSPLandingSeoMetaTags(template, effectivePath);
+    rendered = injectUSPLandingSeoMetaTags(template, effectivePath, language);
   } else {
     const categorySlug = extractCategoryLandingSlug(effectivePath);
     if (categorySlug && CATEGORY_LANDING_SLUGS.includes(categorySlug)) {
@@ -1554,8 +1574,16 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
       ? categoryLandingLanguages(categorySlugForLanguages)
       : effectivePath === C18_GUIDE_PATH
         ? c18GuideLanguages()
-        : undefined;
-  finalHtml = applyLanguageAlternates(finalHtml, effectivePath, search, availableLanguages);
+        : uspCode && USP_LANDING_CODES.includes(uspCode)
+          ? uspLandingLanguages()
+          : undefined;
+  finalHtml = applyLanguageAlternates(
+    finalHtml,
+    effectivePath,
+    search,
+    availableLanguages,
+    Boolean(uspCode && USP_LANDING_CODES.includes(uspCode)),
+  );
 
   // Reference-standard detail pages are one-line database records. They stay
   // reachable for visitors and imports but no longer consume crawl budget.
