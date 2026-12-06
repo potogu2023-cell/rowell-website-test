@@ -257,16 +257,58 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
   },
   "/guides/c18-spe-cartridge-selection": {
     type: "WebPage",
-    // The guide body is English-only, so it publishes English metadata in every
-    // language. It is listed here so the route stays a known public page; the
-    // SSR injector for this route is injectC18GuideSeoMetaTags, which also emits
-    // the Article and BreadcrumbList structured data.
+    // The guide body is now translated, so the route publishes one entry per
+    // language it exists in. Keep this table in step with
+    // shared/c18GuideContent.ts: the SSR injector reads that file for the body
+    // and this one for a route that is indexable at all.
     copy: {
       en: {
-        title: "C18 SPE Selection: Bed Mass & Volume | ROWELL",
+        title: "C18 SPE Cartridge Selection: Bed Mass & Volume | ROWELL",
         description:
           "A practical C18 SPE method-development guide covering bed mass, reservoir volume, loading, washing, elution, and verification boundaries.",
         heading: "C18 SPE Cartridge Selection",
+      },
+      zh: {
+        title: "C18 SPE 小柱选择：填料量与储液体积 | ROWELL",
+        description:
+          "一份实用的 C18 SPE 方法开发指南，覆盖填料量、储液体积、上样、淋洗、洗脱与验证边界。",
+        heading: "C18 SPE 小柱选择：填料量与储液体积",
+      },
+      ru: {
+        title: "Выбор картриджей C18 SPE: масса сорбента и объём резервуара | ROWELL",
+        description:
+          "Практическое руководство по разработке метода C18 SPE: масса сорбента, объём резервуара, нанесение, промывка, элюирование и границы проверки.",
+        heading: "Выбор картриджей C18 SPE: масса сорбента и объём резервуара",
+      },
+      ja: {
+        title: "C18 SPE カートリッジ選定：充填量とリザーバー容量｜ROWELL",
+        description:
+          "充填量、リザーバー容量、ローディング、洗浄、溶出、検証の境界を扱う実践的な C18 SPE メソッド開発ガイド。",
+        heading: "C18 SPE カートリッジ選定：充填量とリザーバー容量",
+      },
+      es: {
+        title: "Selección de cartuchos C18 SPE: masa de lecho y volumen | ROWELL",
+        description:
+          "Guía práctica de desarrollo de métodos C18 SPE que abarca masa de lecho, volumen de reservorio, carga, lavado, elución y límites de verificación.",
+        heading: "Selección de cartuchos C18 SPE: masa de lecho y volumen de reservorio",
+      },
+      pt: {
+        title: "Seleção de cartuchos C18 SPE: massa de leito e volume | ROWELL",
+        description:
+          "Guia prático de desenvolvimento de métodos C18 SPE que abrange massa de leito, volume do reservatório, carregamento, lavagem, eluição e limites de verificação.",
+        heading: "Seleção de cartuchos C18 SPE: massa de leito e volume do reservatório",
+      },
+      ar: {
+        title: "اختيار خراطيش C18 SPE: كتلة الطبقة وحجم الخزان | ROWELL",
+        description:
+          "دليل عملي لتطوير طرق C18 SPE يغطي كتلة الطبقة وحجم الخزان والتحميل والغسل والإزاحة وحدود التحقق.",
+        heading: "اختيار خراطيش C18 SPE: كتلة الطبقة وحجم الخزان",
+      },
+      ko: {
+        title: "C18 SPE 카트리지 선택: 충전량과 저장 용량 | ROWELL",
+        description:
+          "충전량, 저장 용량, 로딩, 세척, 용출, 검증 경계를 다루는 실무형 C18 SPE 방법 개발 가이드입니다.",
+        heading: "C18 SPE 카트리지 선택: 충전량과 저장 용량",
       },
     },
   },

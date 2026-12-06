@@ -18,6 +18,12 @@ import {
   resolveCategoryLanding,
 } from "../../shared/categoryLandingContent";
 import { USP_LANDING_PROFILES, USP_LANDING_CODES } from "../../shared/uspLandingContent";
+import {
+  c18GuideCopy,
+  c18GuideLanguage,
+  c18GuideLanguages,
+  type C18GuideCopy,
+} from "../../shared/c18GuideContent";
 import { canonicalUrlForPath, normalizeCanonicalPath, ROWELL_CANONICAL_ORIGIN } from "../../shared/canonical";
 import { buildStandardMeta } from "../../shared/seoInquiry";
 import { getSpeMatrixSeries } from "../../shared/speMatrixData";
@@ -797,20 +803,62 @@ function markHelmetOwned(tags: string): string {
   return tags.replace(/<(meta|link)\b(?![^>]*\bdata-rh=)/gi, '<$1 data-rh="true"');
 }
 
-function injectC18GuideSeoMetaTags(template: string): string {
-  const path = "/guides/c18-spe-cartridge-selection";
-  const fullUrl = `${SITE_URL}${path}`;
-  const title = "C18 SPE Cartridge Selection: Bed Mass & Volume | ROWELL";
-  const description = "A practical C18 SPE method-development guide covering bed mass, reservoir volume, loading, washing, elution, and verification boundaries.";
+const C18_GUIDE_PATH = "/guides/c18-spe-cartridge-selection";
+
+/**
+ * Server-rendered body for the guide. It reads the same shared copy table as the
+ * client component, so a crawler that never runs JavaScript sees the exact
+ * wording a visitor sees after hydration.
+ */
+function c18GuideBodyHtml(copy: C18GuideCopy): string {
+  const sections = copy.sections
+    .map((section) => {
+      const paragraphs = (section.paragraphs ?? []).map((item) => `<p>${escapeHtml(item)}</p>`).join("");
+      const links = section.links
+        ? `<ul>${section.links
+            .map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`)
+            .join("")}</ul>`
+        : "";
+      const steps = section.steps
+        ? `<ol>${section.steps.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`
+        : "";
+      const cta = section.cta
+        ? `<p><a href="${escapeHtml(section.cta.href)}">${escapeHtml(section.cta.label)}</a></p>`
+        : "";
+      return `<section><h2>${escapeHtml(section.heading)}</h2>${paragraphs}${links}${steps}${cta}</section>`;
+    })
+    .join("");
+  return (
+    `<div id="root"><main><nav aria-label="Breadcrumb">` +
+    `<a href="/">${escapeHtml(copy.breadcrumb.home)}</a> / ` +
+    `<a href="/resources">${escapeHtml(copy.breadcrumb.resources)}</a> / ` +
+    `${escapeHtml(copy.breadcrumb.current)}</nav><article>` +
+    `<p>${escapeHtml(copy.eyebrow)}</p>` +
+    `<h1>${escapeHtml(copy.h1)}</h1>` +
+    `<p>${escapeHtml(copy.lede)}</p>` +
+    `<p>${escapeHtml(copy.byline)}</p>` +
+    `${sections}</article></main></div>`
+  );
+}
+
+function injectC18GuideSeoMetaTags(template: string, language: string): string {
+  // The guide keeps its language contract: a language appears in the copy table
+  // only when the whole body exists in it. Here we take the language actually
+  // served, so `?lng=fr` still returns the English document, canonical and
+  // <html lang> included, instead of a translated title over English prose.
+  const served = c18GuideLanguage(language);
+  const copy = c18GuideCopy(served);
+  const fullUrl =
+    served === "en" ? `${SITE_URL}${C18_GUIDE_PATH}` : `${SITE_URL}${C18_GUIDE_PATH}?lng=${served}`;
   const structuredData = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
       "@id": `${fullUrl}#article`,
-      headline: title,
-      description,
+      headline: copy.h1,
+      description: copy.description,
       url: fullUrl,
-      inLanguage: "en",
+      inLanguage: served,
       author: { "@type": "Organization", name: "ROWELL Technical Editorial" },
       publisher: { "@type": "Organization", name: "ROWELL", url: SITE_URL },
       mainEntityOfPage: { "@type": "WebPage", "@id": fullUrl },
@@ -820,17 +868,16 @@ function injectC18GuideSeoMetaTags(template: string): string {
       "@type": "BreadcrumbList",
       "@id": `${fullUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Technical Guides", item: `${SITE_URL}/guides/c18-spe-cartridge-selection` },
-        { "@type": "ListItem", position: 3, name: "C18 SPE Cartridge Selection", item: fullUrl },
+        { "@type": "ListItem", position: 1, name: copy.breadcrumb.home, item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: copy.breadcrumb.resources, item: `${SITE_URL}/resources` },
+        { "@type": "ListItem", position: 3, name: copy.breadcrumb.current, item: fullUrl },
       ],
     },
   ];
-  const metaTags = `<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}" /><link rel="canonical" href="${fullUrl}" /><meta property="og:type" content="article" /><meta property="og:url" content="${fullUrl}" /><meta property="og:title" content="${escapeHtml(title)}" /><meta property="og:description" content="${escapeHtml(description)}" /><meta property="og:site_name" content="ROWELL" /><script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
-  const body = `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources">Technical Resources</a> / C18 SPE Cartridge Selection</nav><article><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p><h2>Start with the method question</h2><p>Define the analyte, sample matrix, loading objective, and required cleanup before selecting a cartridge configuration. A catalog dimension is a starting point for method development, not evidence of a guaranteed result.</p><h2>Bed mass and reservoir volume</h2><p>Bed mass is one of the variables to evaluate when a method may be limited by sorbent capacity or matrix loading. Reservoir volume affects handling and loading workflow, while the exact relationship between dimensions and method performance must be checked with the selected product and sample.</p><h2>Recorded series references</h2><ul><li><a href="/products/matrix/hypersep-c18">HyperSep C18 recorded matrix</a></li><li><a href="/products/matrix/bond-elut-c18">Bond Elut C18 recorded matrix</a></li><li><a href="/products/matrix/bakerbond-c18">BAKERBOND C18 recorded matrix</a></li></ul><h2>Verification checklist</h2><p>Confirm conditioning, loading, washing, elution, blank control, breakthrough, recovery, repeatability, and matrix effects with the exact part number and representative samples. This guide does not replace manufacturer documentation or laboratory validation.</p><p>For a technical product inquiry, provide the exact part number, sample matrix, analyte group, and intended workflow so the catalog record can be reviewed accurately.</p></article></main></div>`;
+  const metaTags = `<title>${escapeHtml(copy.title)}</title><meta name="description" content="${escapeHtml(copy.description)}" /><link rel="canonical" href="${fullUrl}" /><meta property="og:type" content="article" /><meta property="og:url" content="${fullUrl}" /><meta property="og:title" content="${escapeHtml(copy.title)}" /><meta property="og:description" content="${escapeHtml(copy.description)}" /><meta property="og:site_name" content="ROWELL" /><meta name="language" content="${served}" /><meta http-equiv="Content-Language" content="${served}" /><script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
   template = template.replace(/<title>.*?<\/title>/i, "");
   template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
-  return template.replace(/<div id="root"><\/div>/i, body);
+  return template.replace(/<div id="root"><\/div>/i, c18GuideBodyHtml(copy));
 }
 
 async function injectCategoryLandingSeoMetaTags(
@@ -1476,8 +1523,8 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
       rendered = await injectCategoryLandingSeoMetaTags(template, effectivePath, language);
     } else if (effectivePath === "/resources") {
       rendered = await injectResourcesIndexSeoMetaTags(template, language);
-    } else if (effectivePath === "/guides/c18-spe-cartridge-selection") {
-      rendered = injectC18GuideSeoMetaTags(template);
+    } else if (effectivePath === C18_GUIDE_PATH) {
+      rendered = injectC18GuideSeoMetaTags(template, language);
     // Try standard and catalog product pages before generic article/static routes.
     } else if (effectivePath.startsWith('/products/matrix/')) {
       rendered = injectMatrixSeriesSeoMetaTags(template, effectivePath);
@@ -1505,7 +1552,9 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
   const availableLanguages =
     categorySlugForLanguages && CATEGORY_LANDING_SLUGS.includes(categorySlugForLanguages)
       ? categoryLandingLanguages(categorySlugForLanguages)
-      : undefined;
+      : effectivePath === C18_GUIDE_PATH
+        ? c18GuideLanguages()
+        : undefined;
   finalHtml = applyLanguageAlternates(finalHtml, effectivePath, search, availableLanguages);
 
   // Reference-standard detail pages are one-line database records. They stay

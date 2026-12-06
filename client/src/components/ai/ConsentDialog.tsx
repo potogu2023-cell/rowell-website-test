@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Shield, Lock, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,9 +18,24 @@ interface ConsentDialogProps {
   onSkip: () => void;
 }
 
+const STANDARD_POINTS = ['standard_point_1', 'standard_point_2', 'standard_point_3', 'standard_point_4'];
+const PRIVACY_POINTS = ['privacy_point_1', 'privacy_point_2', 'privacy_point_3', 'privacy_point_4'];
+const DETAIL_ROWS: Array<[string, string]> = [
+  ['enc_label', 'enc_value'],
+  ['retention_label', 'retention_value'],
+  ['access_label', 'access_value'],
+  ['gdpr_label', 'gdpr_value'],
+  ['rights_label', 'rights_value'],
+  ['sharing_label', 'sharing_value'],
+];
+
+// Consent copy is legal text, so it lives in the locale files next to the rest of
+// the interface rather than in this component: a visitor who reads Arabic should
+// not be asked to accept terms written in English.
 export default function ConsentDialog({ onConsent, onSkip }: ConsentDialogProps) {
   const [selectedMode, setSelectedMode] = useState<'standard' | 'privacy'>('standard');
   const [showDetails, setShowDetails] = useState(false);
+  const { t } = useTranslation();
 
   return (
     <Dialog open={true} onOpenChange={() => {}}>
@@ -27,10 +43,10 @@ export default function ConsentDialog({ onConsent, onSkip }: ConsentDialogProps)
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Shield className="w-5 h-5 text-blue-600" />
-            Privacy & Data Storage
+            {t('consent.title')}
           </DialogTitle>
           <DialogDescription>
-            Choose how you'd like to use the AI Product Advisor
+            {t('consent.subtitle')}
           </DialogDescription>
         </DialogHeader>
 
@@ -42,17 +58,15 @@ export default function ConsentDialog({ onConsent, onSkip }: ConsentDialogProps)
               <Label htmlFor="standard" className="flex-1 cursor-pointer">
                 <div className="flex items-center gap-2 font-semibold mb-1">
                   <Eye className="w-4 h-4 text-blue-600" />
-                  Standard Mode (Recommended)
+                  {t('consent.standard_label')}
                 </div>
                 <p className="text-sm text-gray-600">
-                  Your conversations are encrypted and stored for 120 days to provide personalized recommendations 
-                  and improve service quality. You can delete your data anytime.
+                  {t('consent.standard_body')}
                 </p>
                 <div className="mt-2 text-xs text-gray-500 space-y-1">
-                  <div>✅ Conversation history</div>
-                  <div>✅ Personalized recommendations</div>
-                  <div>✅ AES-256 encryption</div>
-                  <div>✅ Self-service deletion</div>
+                  {STANDARD_POINTS.map((key) => (
+                    <div key={key}>✅ {t(`consent.${key}`)}</div>
+                  ))}
                 </div>
               </Label>
             </div>
@@ -63,17 +77,15 @@ export default function ConsentDialog({ onConsent, onSkip }: ConsentDialogProps)
               <Label htmlFor="privacy" className="flex-1 cursor-pointer">
                 <div className="flex items-center gap-2 font-semibold mb-1">
                   <EyeOff className="w-4 h-4 text-green-600" />
-                  Privacy Mode
+                  {t('consent.privacy_label')}
                 </div>
                 <p className="text-sm text-gray-600">
-                  Your conversations are NOT stored. Each session is independent with no history. 
-                  Maximum privacy but limited personalization.
+                  {t('consent.privacy_body')}
                 </p>
                 <div className="mt-2 text-xs text-gray-500 space-y-1">
-                  <div>✅ Zero data storage</div>
-                  <div>✅ Maximum privacy</div>
-                  <div>⚠️ No conversation history</div>
-                  <div>⚠️ Limited personalization</div>
+                  {PRIVACY_POINTS.map((key, index) => (
+                    <div key={key}>{index < 2 ? '✅' : '⚠️'} {t(`consent.${key}`)}</div>
+                  ))}
                 </div>
               </Label>
             </div>
@@ -84,7 +96,7 @@ export default function ConsentDialog({ onConsent, onSkip }: ConsentDialogProps)
             onClick={() => setShowDetails(!showDetails)}
             className="text-sm text-blue-600 hover:underline"
           >
-            {showDetails ? 'Hide details' : 'Show technical details'}
+            {showDetails ? t('consent.hide_details') : t('consent.show_details')}
           </button>
 
           {/* Technical Details */}
@@ -92,23 +104,20 @@ export default function ConsentDialog({ onConsent, onSkip }: ConsentDialogProps)
             <div className="bg-gray-50 p-4 rounded-lg text-sm space-y-2">
               <h4 className="font-semibold flex items-center gap-2">
                 <Lock className="w-4 h-4" />
-                Data Protection & Compliance
+                {t('consent.protection_title')}
               </h4>
-              
+
               <div className="space-y-2 text-gray-700">
-                <p><strong>Encryption:</strong> AES-256-CBC encryption for all stored messages</p>
-                <p><strong>Retention:</strong> Standard mode: 120 days, then auto-deleted</p>
-                <p><strong>Access Control:</strong> Only you can access your conversation history</p>
-                <p><strong>GDPR Compliant:</strong> Full compliance with EU data protection regulations</p>
-                <p><strong>Your Rights:</strong> View, export, or delete your data anytime</p>
-                <p><strong>No Sharing:</strong> Your conversations are never shared with third parties</p>
+                {DETAIL_ROWS.map(([labelKey, valueKey]) => (
+                  <p key={labelKey}>
+                    <strong>{t(`consent.${labelKey}`)}</strong> {t(`consent.${valueKey}`)}
+                  </p>
+                ))}
               </div>
 
               <div className="mt-3 pt-3 border-t">
                 <p className="text-xs text-gray-600">
-                  <strong>Disclaimer:</strong> AI suggestions are for reference only. 
-                  For pricing, ordering, and commercial inquiries, please contact Sofia directly
-                  at sofia@rowellhplc.com or WhatsApp +86 180 1705 0064.
+                  <strong>{t('consent.disclaimer_label')}</strong> {t('consent.disclaimer_value')}
                 </p>
               </div>
             </div>
@@ -116,12 +125,8 @@ export default function ConsentDialog({ onConsent, onSkip }: ConsentDialogProps)
 
           {/* Legal Notice */}
           <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-lg text-xs text-gray-700">
-            <p className="font-semibold mb-1">⚠️ Important Legal Notice</p>
-            <p>
-              The AI advisor provides technical suggestions only and does not guarantee product performance, 
-              suitability, or results. ROWELL is not liable for decisions made based on AI recommendations. 
-              Always consult with qualified professionals for critical applications.
-            </p>
+            <p className="font-semibold mb-1">{t('consent.legal_title')}</p>
+            <p>{t('consent.legal_body')}</p>
           </div>
         </div>
 
@@ -131,13 +136,13 @@ export default function ConsentDialog({ onConsent, onSkip }: ConsentDialogProps)
             onClick={onSkip}
             className="text-gray-600"
           >
-            Skip (Use Privacy Mode)
+            {t('consent.skip')}
           </Button>
           <Button
             onClick={() => onConsent(selectedMode)}
             className="bg-blue-600 hover:bg-blue-700"
           >
-            Continue with {selectedMode === 'standard' ? 'Standard' : 'Privacy'} Mode
+            {selectedMode === 'standard' ? t('consent.continue_standard') : t('consent.continue_privacy')}
           </Button>
         </DialogFooter>
       </DialogContent>
