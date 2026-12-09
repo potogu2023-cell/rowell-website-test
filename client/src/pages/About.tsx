@@ -1,6 +1,21 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from 'react-i18next';
 
+// GEO entity facts. Kept byte-identical to ROWELL_AT_A_GLANCE in
+// server/_core/vite.ts so the crawler-facing SSR block and the browser-facing
+// React block say the same thing in all eight locales. Only facts already
+// published on the site are listed; no authorization, certification, price,
+// stock, lead time or customer case is added.
+const ROWELL_AT_A_GLANCE: ReadonlyArray<readonly [string, string]> = [
+  ["Legal entity", "Shanghai Luweimei E-commerce Co., Ltd."],
+  ["Founded", "2020"],
+  ["Team experience", "Over 10 years in HPLC"],
+  ["Multi-brand catalog", "11+ chromatography brands"],
+  ["Technical resources", "350+ resources"],
+  ["Service model", "Multi-brand catalog with part-number cross-reference; product status, specifications and suitability are confirmed for each inquiry"],
+  ["Contact", "sofia@rowellhplc.com / +86 21 5785 2663 / Shanghai, China"]
+];
+
 export default function About() {
   const { t } = useTranslation();
   
@@ -83,6 +98,22 @@ export default function About() {
                 <p className="text-muted-foreground">{t('home.about_milestone_3_title')}</p>
               </div>
             </div>
+          </section>
+
+          <section aria-labelledby="rowell-at-a-glance">
+            <h2 id="rowell-at-a-glance" className="text-3xl font-bold mb-6">ROWELL at a glance</h2>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+              {ROWELL_AT_A_GLANCE.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="font-semibold">{label}</dt>
+                  <dd className="text-muted-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-sm text-muted-foreground mt-6">
+              We are not authorized distributors or official agents of the brands listed.
+              Product status, specifications and suitability are confirmed for each inquiry.
+            </p>
           </section>
         </div>
       </div>

@@ -26,10 +26,10 @@ export default function Home() {
         "@type": "ContactPoint",
         "contactType": "sales",
         "availableLanguage": ["en", "zh", "ja", "ko", "ru", "es", "pt", "ar"]
-      },
-      "sameAs": [
-        "https://www.linkedin.com/company/rowell"
-      ]
+      }
+      // GEO: sameAs is intentionally omitted. The previously listed LinkedIn
+      // profile could not be verified; an unverified entity link is worse than
+      // none. Add it back only with a confirmed company-owned profile URL.
     };
 
     const script = document.createElement('script');

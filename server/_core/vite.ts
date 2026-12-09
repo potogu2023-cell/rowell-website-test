@@ -140,6 +140,20 @@ function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+// GEO entity facts. Only values already published on the site are listed:
+// legal name/founding year from /about, team tenure from /about, catalog scale
+// from the homepage, contact details from /contact. No authorization claim,
+// certification, price, stock, lead time or customer case is added.
+const ROWELL_AT_A_GLANCE: ReadonlyArray<readonly [string, string]> = [
+  ["Legal entity", "Shanghai Luweimei E-commerce Co., Ltd."],
+  ["Founded", "2020"],
+  ["Team experience", "Over 10 years in HPLC"],
+  ["Multi-brand catalog", "11+ chromatography brands"],
+  ["Technical resources", "350+ resources"],
+  ["Service model", "Multi-brand catalog with part-number cross-reference; product status, specifications and suitability are confirmed for each inquiry"],
+  ["Contact", "sofia@rowellhplc.com / +86 21 5785 2663 / Shanghai, China"]
+];
+
 function toAbsoluteUrl(value: string): string {
   if (/^https?:\/\//i.test(value)) return value;
   return `${SITE_URL}${value.startsWith("/") ? "" : "/"}${value}`;
@@ -1517,6 +1531,45 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string, lang
   if (!page) return template;
 
   const fullUrl = `${SITE_URL}${canonicalPath === "/" ? "/" : canonicalPath}`;
+  // GEO: /about is the machine-readable entity anchor for the whole site.
+  // Expand publisher from a bare name/url/logo into a citable Organization
+  // record using only verified facts. sameAs is intentionally omitted because
+  // no third-party profile could be confirmed (an unverified profile is worse
+  // than none). Keep the values in sync with ROWELL_AT_A_GLANCE below and with
+  // client/src/pages/About.tsx, which renders the same facts for browsers.
+  const publisher: Record<string, unknown> = canonicalPath === "/about"
+    ? {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        "name": "ROWELL",
+        "legalName": "Shanghai Luweimei E-commerce Co., Ltd.",
+        "foundingDate": "2020",
+        "url": SITE_URL,
+        "logo": { "@type": "ImageObject", "url": `${SITE_URL}/images/rowell-logo-1024.webp` },
+        "description": "Multi-brand catalog and inquiry service for HPLC, GC and SPE chromatography consumables. Product status, specifications and suitability are confirmed for each inquiry.",
+        "knowsAbout": [
+          "HPLC columns",
+          "UHPLC columns",
+          "GC columns",
+          "SPE cartridges",
+          "chromatography vials",
+          "syringe filters",
+          "reference standards"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "sofia@rowellhplc.com",
+          "telephone": "+86-21-57852663",
+          "availableLanguage": ["en", "zh", "ja", "ko", "ru", "es", "pt", "ar"]
+        }
+      }
+    : {
+        "@type": "Organization",
+        "name": "ROWELL",
+        "url": SITE_URL,
+        "logo": { "@type": "ImageObject", "url": `${SITE_URL}/images/rowell-logo-1024.webp` }
+      };
   const structuredData = {
     "@context": "https://schema.org",
     "@type": page.type,
@@ -1524,12 +1577,7 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string, lang
     "description": page.description,
     "url": fullUrl,
     "inLanguage": page.language,
-    "publisher": {
-      "@type": "Organization",
-      "name": "ROWELL",
-      "url": SITE_URL,
-      "logo": { "@type": "ImageObject", "url": `${SITE_URL}/images/rowell-logo-1024.webp` }
-    }
+    publisher
   };
   const metaTags = `
     <title>${escapeHtml(page.title)}</title>
@@ -1556,9 +1604,20 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string, lang
         return `<li><a href="/categories/${encodeURIComponent(slug)}">${escapeHtml(name)}${seoListLabelSeparator(language)}${escapeHtml(seoListLabel("selectionGuide", language))}</a></li>`;
       }).join("")}</ul></nav>`
     : "";
+  // GEO: a short, citable fact block for crawlers that never execute React.
+  // Values are limited to facts already published on the site, in a
+  // language-neutral layout so all eight locales stay byte-identical here.
+  // Browsers render the same block in client/src/pages/About.tsx.
+  const aboutFacts = canonicalPath === "/about"
+    ? `<section aria-labelledby="rowell-at-a-glance"><h2 id="rowell-at-a-glance">ROWELL at a glance</h2><dl>` +
+      ROWELL_AT_A_GLANCE.map(
+        ([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`
+      ).join("") +
+      `</dl><p>We are not authorized distributors or official agents of the brands listed. Product status, specifications and suitability are confirmed for each inquiry.</p></section>`
+    : "";
   template = template.replace(
     /<div id="root"><\/div>/,
-    `<div id="root"><main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>${categoryHubLinks}</main></div>`
+    `<div id="root"><main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>${categoryHubLinks}${aboutFacts}</main></div>`
   );
   return template;
 }
