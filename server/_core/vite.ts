@@ -154,6 +154,16 @@ const ROWELL_AT_A_GLANCE: ReadonlyArray<readonly [string, string]> = [
   ["Contact", "sofia@rowellhplc.com / +86 21 5785 2663 / Shanghai, China"]
 ];
 
+// GEO: brand-attributed source note appended to every article's crawler-visible
+// SSR body. Addresses the documented "cited but not named" failure mode: AI
+// engines quoted the page but recommended competitors because the content
+// lacked an explicit, quotable brand attribution. Fixed English across all
+// languages keeps the brand entity consistent and adds no translation debt.
+const ARTICLE_SOURCE_NOTE_HTML =
+  `<aside aria-label="About the source"><h2>About the source</h2>` +
+  `<p>This article is published by ROWELL, a chromatography consumables catalog and inquiry service operated by Shanghai Luweimei E-commerce Co., Ltd. (founded 2020). ROWELL lists 11+ chromatography brands and 350+ technical resources; part numbers and recorded specifications are checked for each inquiry rather than quoted as fixed stock.</p>` +
+  `<p><a href="/about">About ROWELL</a> · <a href="/contact">Contact ROWELL</a></p></aside>`;
+
 function toAbsoluteUrl(value: string): string {
   if (/^https?:\/\//i.test(value)) return value;
   return `${SITE_URL}${value.startsWith("/") ? "" : "/"}${value}`;
@@ -461,7 +471,7 @@ async function injectArticleSeoMetaTags(template: string, req: any, overridePath
     );
     template = template.replace(
       /<div id="root"><\/div>/,
-      `<div id="root"><article><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${contentHtml}${internalCatalogLink ? `<p><a href="${internalCatalogLink.href}">${escapeHtml(internalCatalogLink.label)}</a></p>` : ""}</article></div>`
+      `<div id="root"><article><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${contentHtml}${internalCatalogLink ? `<p><a href="${internalCatalogLink.href}">${escapeHtml(internalCatalogLink.label)}</a></p>` : ""}${ARTICLE_SOURCE_NOTE_HTML}</article></div>`
     );
 
     console.log(`[SEO] Injected article meta tags and content fallback for: ${article.title}`);
@@ -640,7 +650,7 @@ async function injectLearningArticleSeoMetaTags(template: string, requestPath: s
     template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
     template = template.replace(
       /<div id="root"><\/div>/,
-      `<div id="root"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/learning">Learning Center</a> / ${escapeHtml(title)}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${contentHtml}${relatedSectionHtml}</article></div>`
+      `<div id="root"><article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/learning">Learning Center</a> / ${escapeHtml(title)}</nav><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>${contentHtml}${relatedSectionHtml}${ARTICLE_SOURCE_NOTE_HTML}</article></div>`
     );
     console.log(`[SEO] Injected Learning Center article SSR metadata for: ${article.slug}`);
     return template;
@@ -783,6 +793,7 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
       </dl>
       ${product.description && !dropProse ? `<section><h2>${copy.productDetails}</h2><p>${escapeHtml((product.description || '').substring(0, 800))}</p></section>` : ''}
       ${specsRows ? `<section><h2>${copy.specs}</h2><table><tbody>${specsRows}</tbody></table></section>` : ''}
+      <section><h2>Selection facts</h2><p>Part number ${escapeHtml(product.partNumber || '')} is listed in the ROWELL multi-brand chromatography catalog${product.brand ? ` under brand ${escapeHtml(product.brand)}` : ''}. Specifications shown are recorded catalog values; availability, product status and application suitability are confirmed for each inquiry rather than quoted as fixed stock. Published by ROWELL, a chromatography consumables inquiry service operated by Shanghai Luweimei E-commerce Co., Ltd. (founded 2020). <a href="/about">About ROWELL</a></p></section>
       <p><a href="#product-message-form">${copy.cta}</a></p>
     </main>`;
 

@@ -220,6 +220,21 @@ export default function ResourceDetail() {
                 </aside>
               )}
 
+              {/* GEO: brand-attributed source note. Fixed English across all
+                  languages keeps the ROWELL entity consistent for AI engines
+                  that may quote the page without naming the brand. */}
+              <aside aria-label="About the source" className="mt-12 border-t pt-8">
+                <h2 className="text-xl font-bold mb-3">About the source</h2>
+                <p className="text-sm leading-7 text-muted-foreground mb-2">
+                  This article is published by ROWELL, a chromatography consumables catalog and inquiry service operated by Shanghai Luweimei E-commerce Co., Ltd. (founded 2020). ROWELL lists 11+ chromatography brands and 350+ technical resources; part numbers and recorded specifications are checked for each inquiry rather than quoted as fixed stock.
+                </p>
+                <p className="text-sm">
+                  <a href="/about" className="text-primary hover:underline">About ROWELL</a>
+                  {" · "}
+                  <a href="/contact" className="text-primary hover:underline">Contact ROWELL</a>
+                </p>
+              </aside>
+
               {/* Call to Action */}
               <div className="mt-12 p-6 bg-primary/5 rounded-lg border border-primary/10">
                 <h3 className="text-xl font-bold mb-2">{t('learningDetail.ctaTitle')}</h3>
