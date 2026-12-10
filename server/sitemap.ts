@@ -54,6 +54,7 @@ export const STATIC_PAGES: SitemapPage[] = [
   { path: "/resources", priority: 0.8, changefreq: "weekly" },
   { path: "/learning", priority: 0.8, changefreq: "weekly" },
   { path: "/catalogues", priority: 0.8, changefreq: "monthly" },
+  { path: "/original-packaging", priority: 0.8, changefreq: "weekly" },
   { path: "/guides/c18-spe-cartridge-selection", priority: 0.8, changefreq: "monthly" },
   { path: "/usp-standards", priority: 0.8, changefreq: "weekly" },
   { path: "/usp/l1", priority: 0.8, changefreq: "weekly" },

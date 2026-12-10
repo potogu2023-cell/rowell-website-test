@@ -202,6 +202,59 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
       },
     },
   },
+  "/original-packaging": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "Original Packaging: Photographed Stock | ROWELL",
+        description:
+          "Photographs of manufacturer-sealed chromatography consumables we handle, with brand, catalogue number and specification for each item. Submit an inquiry to confirm batch, availability and lead time.",
+        heading: "Original Packaging: Photographed Stock",
+      },
+      zh: {
+        title: "原厂包装实拍：现货实拍 | ROWELL",
+        description:
+          "我们经手的原厂密封色谱耗材实拍照片，每项标注品牌、料号与规格。批次、现货与交期请提交询盘由业务确认。",
+        heading: "原厂包装实拍",
+      },
+      ja: {
+        title: "純正包装の実写：在庫の実写｜ROWELL",
+        description:
+          "当社が取り扱うメーカー純正の未開封クロマトグラフィー消耗品の実写です。各項目にブランド、カタログ番号、仕様を記載しています。ロット、在庫、納期はお問い合わせ時に確認します。",
+        heading: "純正包装の実写",
+      },
+      ko: {
+        title: "정품 포장 실사: 재고 실사 | ROWELL",
+        description:
+          "당사가 취급하는 제조사 밀봉 크로마토그래피 소모품 실사 사진이며, 각 항목에 브랜드·카탈로그 번호·사양을 표기했습니다. 로트, 재고, 납기는 문의 시 확인합니다.",
+        heading: "정품 포장 실사",
+      },
+      ru: {
+        title: "Заводская упаковка: фотографии со склада | ROWELL",
+        description:
+          "Фотографии заводской запечатанной упаковки расходных материалов для хроматографии, с брендом, каталожным номером и спецификацией. Партию, наличие и срок поставки подтверждаем по запросу.",
+        heading: "Заводская упаковка",
+      },
+      es: {
+        title: "Envase original: existencias fotografiadas | ROWELL",
+        description:
+          "Fotos de consumibles de cromatografía sellados por el fabricante, con marca, número de catálogo y especificación. Confirme lote, disponibilidad y plazo mediante consulta.",
+        heading: "Envase original",
+      },
+      pt: {
+        title: "Embalagem original: estoque fotografado | ROWELL",
+        description:
+          "Fotos de consumíveis de cromatografia lacrados pelo fabricante, com marca, número de catálogo e especificação. Confirme lote, disponibilidade e prazo por consulta.",
+        heading: "Embalagem original",
+      },
+      ar: {
+        title: "العبوة الأصلية: صور من المخزون | ROWELL",
+        description:
+          "صور لمستهلكات كروماتوغرافيا مغلقة من المصنع، مع العلامة والرقم الكتالوجي والمواصفات. تؤكد الدفعة والتوفر ومدة التسليم عبر الاستفسار.",
+        heading: "العبوة الأصلية",
+      },
+    },
+  },
   "/resources": {
     type: "WebPage",
     copy: {
