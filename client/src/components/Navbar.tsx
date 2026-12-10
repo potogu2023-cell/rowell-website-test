@@ -18,6 +18,7 @@ const navItems: NavItem[] = [
   { href: "/usp-standards", labelKey: "nav.usp_standards", fallback: "USP Standards" },
   { href: "/learning", labelKey: "nav.learning", fallback: "Learning Center" },
   { href: "/catalogues", labelKey: "nav.catalogues", fallback: "Catalogues" },
+  { href: "/original-packaging", labelKey: "nav.packing", fallback: "Packing" },
   { href: "/contact", labelKey: "nav.contact", fallback: "Contact" },
 ];
 
