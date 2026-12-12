@@ -255,6 +255,59 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
       },
     },
   },
+  "/singapore": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "HPLC Column Supplier for Singapore Laboratories | ROWELL",
+        description:
+          "ROWELL supplies HPLC and GC columns, SPE cartridges and lab consumables to Singapore laboratories, shipped from Shanghai. Send a catalogue number to confirm price, availability and shipping terms.",
+        heading: "HPLC Column Supplier for Singapore Laboratories",
+      },
+      zh: {
+        title: "新加坡实验室 HPLC 色谱柱供应商 | ROWELL",
+        description:
+          "ROWELL 为新加坡实验室供应 HPLC、GC 色谱柱、SPE 小柱与实验室耗材，自上海发运。发来料号即可确认价格、货期与发运条款。",
+        heading: "新加坡实验室 HPLC 色谱柱供应商",
+      },
+      ja: {
+        title: "シンガポールのラボ向け HPLC カラム供給｜ROWELL",
+        description:
+          "ROWELL はシンガポールのラボ向けに HPLC・GC カラム、SPE カートリッジ、消耗品を上海から出荷しています。型番をお知らせいただければ価格・在庫・出荷条件を確認します。",
+        heading: "シンガポールのラボ向け HPLC カラム供給",
+      },
+      ko: {
+        title: "싱가포르 실험실 HPLC 컬럼 공급 | ROWELL",
+        description:
+          "ROWELL은 싱가포르 실험실에 HPLC·GC 컬럼, SPE 카트리지, 소모품을 상하이에서 출하합니다. 카탈로그 번호를 보내주시면 가격·재고·출하 조건을 확인합니다.",
+        heading: "싱가포르 실험실 HPLC 컬럼 공급",
+      },
+      ru: {
+        title: "Поставка колонок ВЭЖХ для лабораторий Сингапура | ROWELL",
+        description:
+          "ROWELL поставляет колонки ВЭЖХ и ГХ, картриджи ТФЭ и лабораторные расходники в Сингапур с отгрузкой из Шанхая. Пришлите каталожный номер, чтобы подтвердить цену, наличие и условия доставки.",
+        heading: "Поставка колонок ВЭЖХ для лабораторий Сингапура",
+      },
+      es: {
+        title: "Proveedor de columnas HPLC para Singapur | ROWELL",
+        description:
+          "ROWELL suministra columnas HPLC y GC, cartuchos SPE y consumibles a laboratorios de Singapur, con envío desde Shanghái. Envíe su referencia para confirmar precio, disponibilidad y envío.",
+        heading: "Proveedor de columnas HPLC para laboratorios de Singapur",
+      },
+      pt: {
+        title: "Fornecedor de colunas HPLC para Singapura | ROWELL",
+        description:
+          "A ROWELL fornece colunas HPLC e GC, cartuchos SPE e consumíveis a laboratórios em Singapura, com envio de Xangai. Envie a referência para confirmar preço, disponibilidade e envio.",
+        heading: "Fornecedor de colunas HPLC para laboratórios de Singapura",
+      },
+      ar: {
+        title: "مورّد أعمدة HPLC لمختبرات سنغافورة | ROWELL",
+        description:
+          "تورّد ROWELL أعمدة HPLC و GC وخراطيش SPE ومستهلكات المختبرات إلى سنغافورة بشحن من شنغهاي. أرسل الرقم الكتالوجي لتأكيد السعر والتوفر وشروط الشحن.",
+        heading: "مورّد أعمدة HPLC لمختبرات سنغافورة",
+      },
+    },
+  },
   "/resources": {
     type: "WebPage",
     copy: {

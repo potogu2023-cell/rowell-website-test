@@ -44,6 +44,7 @@ const StandardsSearch = lazy(() => import("./pages/StandardsSearch"));
 const ApplicationsHub = lazy(() => import("./pages/ApplicationsHub"));
 const IndustryApplication = lazy(() => import("./pages/IndustryApplication"));
 const OriginalPackaging = lazy(() => import("./pages/OriginalPackaging"));
+const SingaporeSupplier = lazy(() => import("./pages/SingaporeSupplier"));
 
 
 function Router() {
@@ -90,6 +91,7 @@ function Router() {
           <Route path={"/resources"} component={Resources} />
           <Route path={"/catalogues"} component={Catalogues} />
           <Route path={"/original-packaging"} component={OriginalPackaging} />
+          <Route path={"/singapore"} component={SingaporeSupplier} />
           <Route path={"/guides/c18-spe-cartridge-selection"} component={C18SpeGuide} />
           
           <Route path={"/about"} component={About} />
