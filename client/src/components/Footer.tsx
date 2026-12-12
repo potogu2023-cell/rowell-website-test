@@ -67,6 +67,16 @@ export default function Footer() {
                   {t('nav.standards_catalog', 'Standards Catalog')}
                 </Link>
               </li>
+              <li>
+                <Link href="/singapore" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  {t('footer.singapore_supplier', 'Singapore Supplier')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/original-packaging" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  {t('footer.original_packaging', 'Original Packaging')}
+                </Link>
+              </li>
             </ul>
           </div>
 
