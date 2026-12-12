@@ -74,7 +74,7 @@ export const USP_LANDING_PROFILES: Record<string, USPLandingProfile> = {
     code: "L43",
     name: "Pentafluorophenyl (PFP)",
     heading: "USP L43 PFP Columns: Compare Types and Request a Quote",
-    summary: "Find PFP columns recorded under USP L43, compare particle size, pore size, and dimensions across brands, then send the exact part number to ROWELL for availability and pricing.",
+    summary: "Compare PFP columns recorded under USP L43 by particle size, pore size and dimensions, then send the part number to ROWELL for availability and pricing.",
     overview: "L43 is the USP classification for pentafluorophenyl (PFP) stationary phases. This page lists the catalog products recorded under L43 so you can compare the exact phase, dimensions, and operating limits before choosing, rather than assuming that one PFP column reproduces another's separation. Selection is confirmed against your method and instrument limits, and the part number you settle on can be sent to ROWELL for availability and pricing.",
     selectionPoints: [
       "Use L43 to identify candidate products, then confirm the exact PFP chemistry and manufacturer documentation for each part number.",
