@@ -110,7 +110,11 @@ function generateProductMetaTags(product: any, fullUrl: string): string {
   const imageUrl = product.imageUrl ||
     `${SITE_URL}/product-images/${brandFolder}/${product.partNumber}.jpg`;
 
-  // Build JSON-LD structured data for Google Merchant Listings
+  // Product identity only. No `offers` node by design: Google requires a real
+  // price inside an Offer, and this is a request-for-quote catalogue with no
+  // public price. Inventing a price (including 0) or a rating would be misleading
+  // structured data. Commercial terms are stated descriptively instead, and
+  // Search Console's "invalid product snippet" report is expected here.
   const structuredData = {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -123,9 +127,19 @@ function generateProductMetaTags(product: any, fullUrl: string): string {
       "name": product.brand || "ROWELL"
     },
     "image": imageUrl,
-    "url": fullUrl
-    // This is a request-for-quote catalog. No Offer is emitted because current
-    // availability, price, shipping, and return terms must be confirmed per inquiry.
+    "url": fullUrl,
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "Price",
+        "value": "Price on request — confirmed per inquiry",
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Availability",
+        "value": "Confirmed per inquiry against current stock",
+      },
+    ],
   };
 
   return `

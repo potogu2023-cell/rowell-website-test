@@ -73,9 +73,9 @@ export const USP_LANDING_PROFILES: Record<string, USPLandingProfile> = {
   l43: {
     code: "L43",
     name: "Pentafluorophenyl (PFP)",
-    heading: "USP L43 PFP Column Classification for Method Evaluation",
-    summary: "Browse active catalog products recorded with the USP L43 pentafluorophenyl (PFP) stationary-phase classification and compare exact specifications for method evaluation.",
-    overview: "L43 is used for pentafluorophenyl (PFP) stationary-phase classification. It gives laboratories a direct route to catalog products recorded with this classification when reviewing an alternative selectivity option. The L-code does not establish that a product will reproduce another product’s separation; the exact phase, dimensions, operating conditions, and system-suitability evidence must be reviewed.",
+    heading: "USP L43 PFP Columns: Compare Types and Request a Quote",
+    summary: "Find PFP columns recorded under USP L43, compare particle size, pore size, and dimensions across brands, then send the exact part number to ROWELL for availability and pricing.",
+    overview: "L43 is the USP classification for pentafluorophenyl (PFP) stationary phases. This page lists the catalog products recorded under L43 so you can compare the exact phase, dimensions, and operating limits before choosing, rather than assuming that one PFP column reproduces another's separation. Selection is confirmed against your method and instrument limits, and the part number you settle on can be sent to ROWELL for availability and pricing.",
     selectionPoints: [
       "Use L43 to identify candidate products, then confirm the exact PFP chemistry and manufacturer documentation for each part number.",
       "Compare particle size, pore size, internal diameter, length, and documented operating limits with the current method.",
@@ -84,7 +84,7 @@ export const USP_LANDING_PROFILES: Record<string, USPLandingProfile> = {
     faq: [
       { question: "What does USP L43 describe?", answer: "L43 is the USP stationary-phase classification used for pentafluorophenyl (PFP) chemistry. It supports catalog discovery and is not a certification or replacement claim." },
       { question: "Can a PFP product be substituted for a C18 product without method work?", answer: "No. A stationary-phase change can alter retention and selectivity. Evaluate the exact product under the actual method conditions and acceptance criteria." },
-      { question: "Why use the L43 page?", answer: "The page provides a focused route to active catalog products recorded with L43, then directs the user to compare exact product specifications before requesting a quote or beginning method work." }
+      { question: "How do I get pricing for an L43 PFP column?", answer: "Send the exact part number, dimensions, and particle size to ROWELL through the contact form. Availability and pricing are confirmed per item on inquiry rather than published as fixed stock." }
     ]
   },
   l60: {

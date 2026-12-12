@@ -797,7 +797,19 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
       <p><a href="#product-message-form">${copy.cta}</a></p>
     </main>`;
 
-    // JSON-LD structured data for Google Merchant Listings
+    // JSON-LD structured data for product identity.
+    //
+    // No `offers` node is emitted, and this is deliberate. Google's product-snippet
+    // rules need one of offers / review / aggregateRating, but an Offer is only
+    // valid with a real price. This is a request-for-quote catalogue: there is no
+    // public price, so inventing one (even "0") or fabricating a rating would be
+    // misleading markup under Google's structured-data policy and could invite a
+    // manual action. Search Console will keep reporting these pages as "invalid"
+    // product snippets; that warning is expected for a quote-based B2B catalogue
+    // and is not a crawl or ranking problem.
+    //
+    // What we can do honestly is state the commercial terms as descriptive data, so
+    // the record is complete without pretending to be a priced listing.
     const structuredData = {
       "@context": "https://schema.org/",
       "@type": "Product",
@@ -812,10 +824,19 @@ async function injectProductSeoMetaTags(template: string, req: any, overridePath
       },
       "image": imageUrl,
       "url": fullUrl,
-      "mainEntityOfPage": fullUrl
-      // ROWELL is a request-for-quote B2B catalog. No Offer is emitted because
-      // current availability, price, shipping, and return terms are confirmed
-      // only in the context of each inquiry.
+      "mainEntityOfPage": fullUrl,
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Price",
+          "value": "Price on request — confirmed per inquiry",
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Availability",
+          "value": "Confirmed per inquiry against current stock",
+        },
+      ],
     };
     const productBreadcrumbData = {
       "@context": "https://schema.org",
