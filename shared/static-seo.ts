@@ -261,7 +261,7 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
       en: {
         title: "HPLC Column Supplier for Singapore Laboratories | ROWELL",
         description:
-          "ROWELL supplies HPLC and GC columns, SPE cartridges and lab consumables to Singapore laboratories, shipped from Shanghai. Send a catalogue number to confirm price, availability and shipping terms.",
+          "HPLC, GC columns and lab consumables supplied to Singapore laboratories, shipped from Shanghai. Send a catalogue number to confirm price and availability.",
         heading: "HPLC Column Supplier for Singapore Laboratories",
       },
       zh: {
@@ -285,19 +285,19 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
       ru: {
         title: "Поставка колонок ВЭЖХ для лабораторий Сингапура | ROWELL",
         description:
-          "ROWELL поставляет колонки ВЭЖХ и ГХ, картриджи ТФЭ и лабораторные расходники в Сингапур с отгрузкой из Шанхая. Пришлите каталожный номер, чтобы подтвердить цену, наличие и условия доставки.",
+          "Колонки ВЭЖХ и ГХ, картриджи ТФЭ и лабораторные расходники для Сингапура, отгрузка из Шанхая. Пришлите номер для подтверждения цены и наличия.",
         heading: "Поставка колонок ВЭЖХ для лабораторий Сингапура",
       },
       es: {
         title: "Proveedor de columnas HPLC para Singapur | ROWELL",
         description:
-          "ROWELL suministra columnas HPLC y GC, cartuchos SPE y consumibles a laboratorios de Singapur, con envío desde Shanghái. Envíe su referencia para confirmar precio, disponibilidad y envío.",
+          "Columnas HPLC y GC, cartuchos SPE y consumibles para laboratorios de Singapur, con envío desde Shanghái. Envíe su referencia para precio y disponibilidad.",
         heading: "Proveedor de columnas HPLC para laboratorios de Singapur",
       },
       pt: {
         title: "Fornecedor de colunas HPLC para Singapura | ROWELL",
         description:
-          "A ROWELL fornece colunas HPLC e GC, cartuchos SPE e consumíveis a laboratórios em Singapura, com envio de Xangai. Envie a referência para confirmar preço, disponibilidade e envio.",
+          "Colunas HPLC e GC, cartuchos SPE e consumíveis para laboratórios em Singapura, com envio de Xangai. Envie a referência para confirmar preço e disponibilidade.",
         heading: "Fornecedor de colunas HPLC para laboratórios de Singapura",
       },
       ar: {
