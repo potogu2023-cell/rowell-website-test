@@ -1,10 +1,14 @@
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SEOHead } from "@/components/SEOHead";
-import { ChevronRight, Globe, Award, Zap } from "lucide-react";
+import { ChevronRight, Globe, Award, Zap, Download, FileText } from "lucide-react";
+import {
+  applicationNotesChrome,
+  publishedApplicationNotes,
+} from "@shared/applicationNotes";
 
 const INDUSTRY_CARDS = [
   {
@@ -43,7 +47,9 @@ const INDUSTRY_CARDS = [
 
 export default function ApplicationsHub() {
   const [, setLocation] = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const notesChrome = applicationNotesChrome(i18n.language);
+  const notes = publishedApplicationNotes();
 
   return (
     <div className="min-h-screen bg-background">
@@ -147,6 +153,73 @@ export default function ApplicationsHub() {
           })}
         </div>
       </div>
+
+      {/* Application notes (data-driven, published only) */}
+      <section id="application-notes" aria-labelledby="application-notes-title" className="border-t border-gray-100 bg-slate-50/70 py-16">
+        <div className="container">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <h2 id="application-notes-title" className="text-2xl font-bold mb-3">
+              {notesChrome.hubTitle}
+            </h2>
+            <p className="text-muted-foreground">{notesChrome.hubIntro}</p>
+          </div>
+          {notes.length === 0 ? (
+            <p className="text-center text-sm text-muted-foreground">{notesChrome.emptyNote}</p>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {notes.map((note) => {
+                const notePath = `/applications/notes/${note.id}`;
+                return (
+                  <Card key={note.id} className="flex flex-col border-slate-200 bg-white">
+                    <CardHeader>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="secondary">
+                          <FileText className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                          {note.sizeLabel}
+                        </Badge>
+                      </div>
+                      <CardTitle className="text-xl leading-snug">
+                        <Link href={notePath} className="hover:text-primary">
+                          {note.title}
+                        </Link>
+                      </CardTitle>
+                      <CardDescription className="text-sm leading-relaxed">
+                        {note.hook}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex flex-1 flex-col">
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        {notesChrome.standardsLabel}
+                      </p>
+                      <div className="mb-5 flex flex-wrap gap-2">
+                        {note.standards.map((standard) => (
+                          <Badge key={standard} variant="outline" className="text-xs">
+                            {standard}
+                          </Badge>
+                        ))}
+                      </div>
+                      <div className="mt-auto flex flex-wrap gap-3">
+                        <Link href={notePath}>
+                          <Button variant="outline" size="sm">
+                            {notesChrome.viewSummary}
+                            <ChevronRight className="ml-1 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                          </Button>
+                        </Link>
+                        <a href={note.url} target="_blank" rel="noopener">
+                          <Button variant="ghost" size="sm">
+                            <Download className="mr-1 h-4 w-4" aria-hidden="true" />
+                            {notesChrome.downloadPdf}
+                          </Button>
+                        </a>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* CTA */}
       <div className="bg-primary text-primary-foreground py-16">

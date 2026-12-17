@@ -6,7 +6,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
 import { getDb } from "../db";
-import { resources, products, articles, literature } from "../../drizzle/schema";
+import { resources, products, articles, literature, authors } from "../../drizzle/schema";
 import { and, desc, eq, or } from "drizzle-orm";
 import { ENV } from "./env";
 import {
@@ -50,6 +50,15 @@ import { prepareArticleMarkdown } from "../../shared/articleContent";
 import { getArticleInternalLinks, getCategoryInternalLinks } from "../internal-links";
 import { cachedLookup } from "./ssr-cache";
 import { isStaticSeoPath, normalizeSeoLanguage, staticSeoFor, type SeoLanguage } from "../../shared/static-seo";
+import {
+  applicationNoteBodyHtml,
+  applicationNotesChrome,
+  getPublishedApplicationNote,
+} from "../../shared/applicationNotes";
+import { isApplicationIndustrySlug } from "../../shared/applicationIndustries";
+import { APPLICATION_INDUSTRY_SEO } from "../../shared/applicationIndustrySeo";
+import { standardsPageSeo } from "../../shared/standardsPageSeo";
+import { categoryMountsChrome, resolveCategoryMounts, resolveUspMounts } from "../../shared/categoryMounts";
 
 const SITE_URL = ROWELL_CANONICAL_ORIGIN;
 
@@ -119,6 +128,17 @@ function extractCategoryLandingSlug(urlPath: string): string | null {
 function extractUSPLandingCode(urlPath: string): string | null {
   const match = urlPath.match(/^\/usp\/([^\/\?]+)/i);
   return match ? match[1].toLowerCase() : null;
+}
+
+function extractApplicationNoteId(urlPath: string): string | null {
+  const match = urlPath.match(/^\/applications\/notes\/([^\/\?]+)/);
+  return match ? decodePathSegment(match[1]) : null;
+}
+
+function extractApplicationIndustrySlug(urlPath: string): string | null {
+  const match = urlPath.match(/^\/applications\/([^\/\?]+)/);
+  if (!match || match[1] === "notes") return null;
+  return decodePathSegment(match[1]);
 }
 
 /**
@@ -1117,6 +1137,39 @@ async function injectCategoryLandingSeoMetaTags(
     ? `<section><h2>${escapeHtml(chrome.relatedResources)}</h2><ul>${relatedLinksHtml}</ul></section>`
     : "";
   const catalogSectionHtml = await renderCategoryRelatedSections(slug, profile.name, profile.language);
+  const categoryMounts = resolveCategoryMounts(slug);
+  const mountsChrome = categoryMountsChrome(profile.language);
+  const mountList = (items: string[]) => (items.length > 0 ? `<ul>${items.join("")}</ul>` : "");
+  const mountsHtml = [
+    categoryMounts.catalogues.length > 0
+      ? `<section><h2>${escapeHtml(mountsChrome.cataloguesTitle)}</h2>${mountList(
+          categoryMounts.catalogues.map(
+            (item) => `<li><a href="/catalogues#catalogue-${escapeHtml(item.id)}">${escapeHtml(item.title)}</a></li>`,
+          ),
+        )}</section>`
+      : "",
+    categoryMounts.notes.length > 0
+      ? `<section><h2>${escapeHtml(mountsChrome.notesTitle)}</h2>${mountList(
+          categoryMounts.notes.map(
+            (note) => `<li><a href="/applications/notes/${encodeURIComponent(note.id)}">${escapeHtml(note.title)}</a></li>`,
+          ),
+        )}</section>`
+      : "",
+    categoryMounts.uspCodes.length > 0
+      ? `<section><h2>${escapeHtml(mountsChrome.uspTitle)}</h2>${mountList(
+          categoryMounts.uspCodes.map(
+            (code) => `<li><a href="/usp/${code.toLowerCase()}">${escapeHtml(code)}</a></li>`,
+          ),
+        )}</section>`
+      : "",
+    categoryMounts.guides.length > 0
+      ? `<section><h2>${escapeHtml(mountsChrome.guidesTitle)}</h2>${mountList(
+          categoryMounts.guides.map(
+            (guide) => `<li><a href="${escapeHtml(guide.href)}">${escapeHtml(guide.label[profile.language] ?? guide.label.en)}</a></li>`,
+          ),
+        )}</section>`
+      : "",
+  ].join("");
   const metaTags = `
     <title>${escapeHtml(pageTitle)}</title>
     <meta name="description" content="${escapeHtml(profile.summary)}" />
@@ -1133,7 +1186,7 @@ async function injectCategoryLandingSeoMetaTags(
   template = template.replace(/(<head[^>]*>)/i, `$1${metaTags}`);
   template = template.replace(
     /<div id="root"><\/div>/,
-    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">${escapeHtml(chrome.home)}</a> / <a href="/products">${escapeHtml(chrome.products)}</a> / ${escapeHtml(profile.name)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><h2>${escapeHtml(chrome.selectionConsiderations)}</h2><p>${escapeHtml(profile.overview)}</p><ul>${selectionHtml}</ul>${selectionFrameworkSectionHtml}<p><a href="${catalogUrl}">${escapeHtml(fillCategoryChrome(chrome.browse, profile.name))}</a></p>${relatedSectionHtml}${catalogSectionHtml}<h2>${escapeHtml(chrome.faq)}</h2>${faqHtml}</main></div>`
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">${escapeHtml(chrome.home)}</a> / <a href="/products">${escapeHtml(chrome.products)}</a> / ${escapeHtml(profile.name)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><h2>${escapeHtml(chrome.selectionConsiderations)}</h2><p>${escapeHtml(profile.overview)}</p><ul>${selectionHtml}</ul>${selectionFrameworkSectionHtml}<p><a href="${catalogUrl}">${escapeHtml(fillCategoryChrome(chrome.browse, profile.name))}</a></p>${relatedSectionHtml}${catalogSectionHtml}${mountsHtml}<h2>${escapeHtml(chrome.faq)}</h2>${faqHtml}</main></div>`
   );
   return template;
 }
@@ -1185,6 +1238,28 @@ function injectUSPLandingSeoMetaTags(template: string, requestPath: string, lang
     },
   ];
   const selectionHtml = profile.selectionPoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("");
+  const uspMounts = resolveUspMounts(profile.code);
+  const uspMountsChrome = categoryMountsChrome(profile.language);
+  const uspMountsHtml = [
+    uspMounts.categories.length > 0
+      ? `<section><h2>${escapeHtml(uspMountsChrome.categoriesTitle)}</h2><ul>${uspMounts.categories
+          .map((slug) => {
+            const landing = resolveCategoryLanding(slug, profile.language);
+            return `<li><a href="/categories/${encodeURIComponent(slug)}">${escapeHtml(landing?.name ?? slug)}</a></li>`;
+          })
+          .join("")}</ul></section>`
+      : "",
+    uspMounts.catalogues.length > 0
+      ? `<section><h2>${escapeHtml(uspMountsChrome.cataloguesTitle)}</h2><ul>${uspMounts.catalogues
+          .map((item) => `<li><a href="/catalogues#catalogue-${escapeHtml(item.id)}">${escapeHtml(item.title)}</a></li>`)
+          .join("")}</ul></section>`
+      : "",
+    uspMounts.guides.length > 0
+      ? `<section><h2>${escapeHtml(uspMountsChrome.guidesTitle)}</h2><ul>${uspMounts.guides
+          .map((guide) => `<li><a href="${escapeHtml(guide.href)}">${escapeHtml(guide.label[profile.language] ?? guide.label.en)}</a></li>`)
+          .join("")}</ul></section>`
+      : "",
+  ].join("");
   const faqHtml = profile.faq
     .map((item) => `<section><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></section>`)
     .join("");
@@ -1206,7 +1281,329 @@ function injectUSPLandingSeoMetaTags(template: string, requestPath: string, lang
   template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
   return template.replace(
     /<div id="root"><\/div>/,
-    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">${escapeHtml(chrome.home)}</a> / <a href="/usp-standards">${escapeHtml(chrome.breadcrumb)}</a> / ${escapeHtml(profile.code)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><p>${escapeHtml(profile.overview)}</p><h2>${escapeHtml(uspChromeText(chrome.howToUse, profile.code))}</h2><ul>${selectionHtml}</ul><p><a href="${catalogUrl}">${escapeHtml(uspChromeText(chrome.browseProducts, profile.code))}</a></p><h2>${escapeHtml(chrome.noticeTitle)}</h2><p>${escapeHtml(chrome.noticeBody)}</p><p>${escapeHtml(chrome.catalogBody)}</p><h2>${escapeHtml(chrome.faq)}</h2>${faqHtml}</main></div>`
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">${escapeHtml(chrome.home)}</a> / <a href="/usp-standards">${escapeHtml(chrome.breadcrumb)}</a> / ${escapeHtml(profile.code)}</nav><h1>${escapeHtml(profile.heading)}</h1><p>${escapeHtml(profile.summary)}</p><p>${escapeHtml(profile.overview)}</p><h2>${escapeHtml(uspChromeText(chrome.howToUse, profile.code))}</h2><ul>${selectionHtml}</ul><p><a href="${catalogUrl}">${escapeHtml(uspChromeText(chrome.browseProducts, profile.code))}</a></p><h2>${escapeHtml(chrome.noticeTitle)}</h2><p>${escapeHtml(chrome.noticeBody)}</p><p>${escapeHtml(chrome.catalogBody)}</p>${uspMountsHtml}<h2>${escapeHtml(chrome.faq)}</h2>${faqHtml}</main></div>`
+  );
+}
+
+/**
+ * Application note detail (/applications/notes/:id).
+ *
+ * Notes are published in English only, so the head carries an English
+ * self-canonical and no 8-language hreflang cluster. The audited summary body
+ * (shared/applicationNoteBodies.ts, kept in sync with
+ * client/public/application-notes/<id>.html) is injected into #root so crawlers
+ * that do not run JavaScript read the same content React renders.
+ */
+function injectApplicationNoteSeoMetaTags(template: string, requestPath: string, language: string): string {
+  const noteId = extractApplicationNoteId(requestPath);
+  const note = noteId ? getPublishedApplicationNote(noteId) : null;
+  if (!note) return template;
+
+  const chrome = applicationNotesChrome("en");
+  const pagePath = `/applications/notes/${encodeURIComponent(note.id)}`;
+  const fullUrl = `${SITE_URL}${pagePath}`;
+  const pageTitle = `${note.title} | ROWELL`;
+  const description = note.hook;
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": `${fullUrl}#article`,
+      headline: note.title,
+      description,
+      url: fullUrl,
+      inLanguage: "en",
+      author: { "@type": "Organization", name: "ROWELL Technical Editorial" },
+      publisher: { "@type": "Organization", name: "ROWELL", url: SITE_URL },
+      mainEntityOfPage: { "@type": "WebPage", "@id": fullUrl },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${fullUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ROWELL", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: chrome.backToApplications, item: `${SITE_URL}/applications` },
+        { "@type": "ListItem", position: 3, name: note.title, item: fullUrl },
+      ],
+    },
+  ];
+  const standardsHtml = note.standards.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  const metaTags = `
+    <title>${escapeHtml(pageTitle)}</title>
+    <meta name="description" content="${escapeHtml(description)}" />
+    <link rel="canonical" href="${fullUrl}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="${fullUrl}" />
+    <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:site_name" content="ROWELL" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="language" content="en" />
+    <meta http-equiv="Content-Language" content="en" />
+    <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
+
+  template = template.replace(/<title>.*?<\/title>/i, "");
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
+  const body = applicationNoteBodyHtml(note);
+  return template.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root"><main>` +
+      `<nav aria-label="Breadcrumb"><a href="/">ROWELL</a> / <a href="/applications">${escapeHtml(chrome.backToApplications)}</a> / ${escapeHtml(note.title)}</nav>` +
+      `<article><p>${escapeHtml(chrome.hubTitle)}</p>${body}` +
+      `<p><a href="${escapeHtml(note.url)}">${escapeHtml(chrome.downloadPdf)} (${escapeHtml(note.sizeLabel)})</a></p>` +
+      `<p>${escapeHtml(chrome.detailBoundary)}</p></article>` +
+      `<section><h2>${escapeHtml(chrome.detailStandardsTitle)}</h2><ul>${standardsHtml}</ul></section>` +
+      `</main></div>`
+  );
+}
+
+/**
+ * Industry application pages (/applications/:industry). Copy is derived from the
+ * client locale table (shared/applicationIndustrySeo.ts) so title, description
+ * and the React page agree in all eight languages.
+ */
+function injectApplicationIndustrySeoMetaTags(template: string, requestPath: string, language: string): string {
+  const slug = extractApplicationIndustrySlug(requestPath);
+  if (!slug || !isApplicationIndustrySlug(slug)) return template;
+  const served = normalizeSeoLanguage(language);
+  const seo = APPLICATION_INDUSTRY_SEO[served]?.[slug] ?? APPLICATION_INDUSTRY_SEO.en[slug];
+  if (!seo) return template;
+
+  const pagePath = `/applications/${slug}`;
+  const fullUrl = served === "en" ? `${SITE_URL}${pagePath}` : `${SITE_URL}${pagePath}?lng=${served}`;
+  const pageTitle = `${seo.title} | ROWELL`;
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${fullUrl}#webpage`,
+      name: seo.title,
+      description: seo.description,
+      url: fullUrl,
+      inLanguage: served,
+      isPartOf: { "@type": "WebSite", name: "ROWELL", url: SITE_URL },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${fullUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ROWELL", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Applications", item: `${SITE_URL}/applications` },
+        { "@type": "ListItem", position: 3, name: seo.title, item: fullUrl },
+      ],
+    },
+  ];
+  const metaTags = `
+    <title>${escapeHtml(pageTitle)}</title>
+    <meta name="description" content="${escapeHtml(seo.description)}" />
+    <link rel="canonical" href="${fullUrl}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${fullUrl}" />
+    <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+    <meta property="og:description" content="${escapeHtml(seo.description)}" />
+    <meta property="og:site_name" content="ROWELL" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="language" content="${served}" />
+    <meta http-equiv="Content-Language" content="${served}" />
+    <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
+
+  template = template.replace(/<title>.*?<\/title>/i, "");
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
+  return template.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">ROWELL</a> / <a href="/applications">Applications</a> / ${escapeHtml(seo.title)}</nav><h1>${escapeHtml(seo.title)}</h1><p>${escapeHtml(seo.description)}</p><p><a href="/products">Browse products</a> · <a href="/applications#application-notes">Application notes</a> · <a href="/contact">Contact ROWELL</a></p></main></div>`
+  );
+}
+
+function injectStandardsSearchSeoMetaTags(template: string, language: string): string {
+  const seo = standardsPageSeo(language);
+  const served = normalizeSeoLanguage(language);
+  const pagePath = "/standards/search";
+  const fullUrl = served === "en" ? `${SITE_URL}${pagePath}` : `${SITE_URL}${pagePath}?lng=${served}`;
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SearchResultsPage",
+      "@id": `${fullUrl}#search`,
+      name: seo.searchTitle,
+      description: seo.searchDescription,
+      url: fullUrl,
+      inLanguage: served,
+      isPartOf: { "@type": "WebSite", name: "ROWELL", url: SITE_URL },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${fullUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ROWELL", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Reference Standards", item: `${SITE_URL}/standards` },
+        { "@type": "ListItem", position: 3, name: seo.searchTitle, item: fullUrl },
+      ],
+    },
+  ];
+  const metaTags = `
+    <title>${escapeHtml(seo.searchTitle)}</title>
+    <meta name="description" content="${escapeHtml(seo.searchDescription)}" />
+    <link rel="canonical" href="${fullUrl}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${fullUrl}" />
+    <meta property="og:title" content="${escapeHtml(seo.searchTitle)}" />
+    <meta property="og:description" content="${escapeHtml(seo.searchDescription)}" />
+    <meta property="og:site_name" content="ROWELL" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="language" content="${served}" />
+    <meta http-equiv="Content-Language" content="${served}" />
+    <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
+
+  template = template.replace(/<title>.*?<\/title>/i, "");
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
+  return template.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">ROWELL</a> / <a href="/standards">Reference Standards</a> / Search</nav><h1>${escapeHtml(seo.searchTitle)}</h1><p>${escapeHtml(seo.searchDescription)}</p></main></div>`
+  );
+}
+
+async function injectStandardsCategorySeoMetaTags(template: string, requestPath: string, language: string): Promise<string> {
+  const match = requestPath.match(/^\/standards\/category\/([^\/\?]+)/);
+  if (!match) return template;
+  const slug = decodePathSegment(match[1]);
+  const seo = standardsPageSeo(language);
+  const served = normalizeSeoLanguage(language);
+  let categoryName = "";
+  try {
+    const { getStandardsCategoryBySlug } = await import("../db-standards");
+    const category = await getStandardsCategoryBySlug(slug);
+    categoryName = (served === "zh" ? category?.name_cn || category?.name_en : category?.name_en) || "";
+  } catch {
+    categoryName = "";
+  }
+  const name = categoryName || seo.categoryFallbackName;
+  const title = seo.categoryTitle.replace("{name}", name);
+  const description = seo.categoryDescription.replace("{name}", name);
+  const pagePath = `/standards/category/${encodeURIComponent(slug)}`;
+  const fullUrl = served === "en" ? `${SITE_URL}${pagePath}` : `${SITE_URL}${pagePath}?lng=${served}`;
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${fullUrl}#collection`,
+      name: title,
+      description,
+      url: fullUrl,
+      inLanguage: served,
+      isPartOf: { "@type": "WebSite", name: "ROWELL", url: SITE_URL },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${fullUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ROWELL", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Reference Standards", item: `${SITE_URL}/standards` },
+        { "@type": "ListItem", position: 3, name, item: fullUrl },
+      ],
+    },
+  ];
+  const metaTags = `
+    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(description)}" />
+    <link rel="canonical" href="${fullUrl}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${fullUrl}" />
+    <meta property="og:title" content="${escapeHtml(title)}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:site_name" content="ROWELL" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="language" content="${served}" />
+    <meta http-equiv="Content-Language" content="${served}" />
+    <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
+
+  template = template.replace(/<title>.*?<\/title>/i, "");
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
+  return template.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">ROWELL</a> / <a href="/standards">Reference Standards</a> / ${escapeHtml(name)}</nav><h1>${escapeHtml(name)}</h1><p>${escapeHtml(description)}</p></main></div>`
+  );
+}
+
+async function injectAuthorSeoMetaTags(template: string, requestPath: string, language: string): Promise<string> {
+  const match = requestPath.match(/^\/learning\/authors\/([^\/\?]+)/);
+  if (!match) return template;
+  const slug = decodePathSegment(match[1]);
+  const seo = standardsPageSeo(language);
+  const served = normalizeSeoLanguage(language);
+  let authorName = "";
+  let authorTitle = "";
+  try {
+    const db = await getDb();
+    if (db) {
+      const rows = await db
+        .select({ fullName: authors.fullName, title: authors.title })
+        .from(authors)
+        .where(eq(authors.slug, slug))
+        .limit(1);
+      authorName = rows[0]?.fullName || "";
+      authorTitle = rows[0]?.title || "";
+    }
+  } catch {
+    authorName = "";
+  }
+  const name = authorName || seo.authorFallbackName;
+  const title = seo.authorTitle.replace("{name}", name);
+  const description = authorTitle
+    ? `${authorTitle} · ${seo.authorDescription.replace("{name}", name)}`
+    : seo.authorDescription.replace("{name}", name);
+  const pagePath = `/learning/authors/${encodeURIComponent(slug)}`;
+  const fullUrl = served === "en" ? `${SITE_URL}${pagePath}` : `${SITE_URL}${pagePath}?lng=${served}`;
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": `${fullUrl}#profile`,
+      name: title,
+      description,
+      url: fullUrl,
+      inLanguage: served,
+      mainEntity: {
+        "@type": "Person",
+        name,
+        ...(authorTitle ? { jobTitle: authorTitle } : {}),
+        worksFor: { "@type": "Organization", name: "ROWELL", url: SITE_URL },
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${fullUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ROWELL", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Learning Center", item: `${SITE_URL}/learning` },
+        { "@type": "ListItem", position: 3, name, item: fullUrl },
+      ],
+    },
+  ];
+  const metaTags = `
+    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(description)}" />
+    <link rel="canonical" href="${fullUrl}" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="${fullUrl}" />
+    <meta property="og:title" content="${escapeHtml(title)}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:site_name" content="ROWELL" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="language" content="${served}" />
+    <meta http-equiv="Content-Language" content="${served}" />
+    <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>`;
+
+  template = template.replace(/<title>.*?<\/title>/i, "");
+  template = template.replace(/(<head[^>]*>)/i, `$1${markHelmetOwned(metaTags)}`);
+  return template.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root"><main><nav aria-label="Breadcrumb"><a href="/">ROWELL</a> / <a href="/learning">Learning Center</a> / ${escapeHtml(name)}</nav><h1>${escapeHtml(name)}</h1><p>${escapeHtml(description)}</p></main></div>`
   );
 }
 
@@ -1222,15 +1619,19 @@ function isKnownPublicSpaRoute(requestPath: string): boolean {
     const slug = extractCategoryLandingSlug(requestPath);
     return !!slug && CATEGORY_LANDING_SLUGS.includes(slug);
   }
+  if (requestPath.startsWith("/applications/")) {
+    const noteId = extractApplicationNoteId(requestPath);
+    if (noteId) return Boolean(getPublishedApplicationNote(noteId));
+    return isApplicationIndustrySlug(extractApplicationIndustrySlug(requestPath));
+  }
   return [
     /^\/products\/matrix\/[^/]+$/,
     /^\/products\/[^/]+$/,
     /^\/resources\/[^/]+$/,
-    /^\/learning(?:-center)?$/,
+    /^\/learning$/,
     /^\/learning\/authors\/[^/]+$/,
     /^\/learning\/literature\/[^/]+$/,
     /^\/learning\/[^/]+$/,
-    /^\/applications\/[^/]+$/,
     /^\/standards(?:\/search|\/category\/[^/]+|\/product\/[^/]+)?$/,
     /^\/inquiry$/,
     /^\/admin\/(?:login|messages|seed|blog-publish|seo-drafts|product-lookup)$/,
@@ -1258,6 +1659,10 @@ async function getDynamicRouteStatus(requestPath: string): Promise<DynamicRouteS
 }
 
 async function resolveDynamicRouteStatus(requestPath: string): Promise<DynamicRouteStatus> {
+  const noteId = extractApplicationNoteId(requestPath);
+  if (noteId) return getPublishedApplicationNote(noteId) ? "active" : "missing";
+  const industrySlug = extractApplicationIndustrySlug(requestPath);
+  if (industrySlug) return isApplicationIndustrySlug(industrySlug) ? "active" : "missing";
   const matrixSeriesSlug = extractMatrixSeriesSlug(requestPath);
   if (matrixSeriesSlug) return getSpeMatrixSeries(matrixSeriesSlug) ? "active" : "missing";
   const productSlug = extractProductSlugFromPath(requestPath);
@@ -1321,6 +1726,20 @@ async function resolveDynamicRouteStatus(requestPath: string): Promise<DynamicRo
     console.error("[SEO] Dynamic route existence check failed:", error);
     return "unavailable";
   }
+}
+
+/**
+ * `/learning-center` was an alias of `/learning`. It now redirects permanently
+ * and keeps the query string (including ?lng=). Fragments are never sent to the
+ * server, so the browser preserves `#anchor` on the redirected URL by itself.
+ */
+function redirectLearningCenterAlias(req: any, res: any, next: () => void): void {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const raw = typeof req.originalUrl === "string" ? req.originalUrl : "";
+  const [rawPath, rawQuery = ""] = raw.split("?", 2);
+  const normalized = rawPath.replace(/\/+$/, "") || "/";
+  if (normalized !== "/learning-center") return next();
+  return res.redirect(301, `/learning${rawQuery ? `?${rawQuery}` : ""}`);
 }
 
 function redirectLegacyUspIndex(req: any, res: any, next: () => void): void {
@@ -1778,6 +2197,15 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
       rendered = await injectResourcesIndexSeoMetaTags(template, language);
     } else if (effectivePath === C18_GUIDE_PATH) {
       rendered = injectC18GuideSeoMetaTags(template, language);
+    // Application notes must be checked before the industry slug branch.
+    } else if (effectivePath.startsWith('/applications/notes/')) {
+      rendered = injectApplicationNoteSeoMetaTags(template, effectivePath, language);
+    } else if (effectivePath.startsWith('/applications/')) {
+      rendered = injectApplicationIndustrySeoMetaTags(template, effectivePath, language);
+    } else if (effectivePath === '/standards/search') {
+      rendered = injectStandardsSearchSeoMetaTags(template, language);
+    } else if (effectivePath.startsWith('/standards/category/')) {
+      rendered = await injectStandardsCategorySeoMetaTags(template, effectivePath, language);
     // Try standard and catalog product pages before generic article/static routes.
     } else if (effectivePath.startsWith('/products/matrix/')) {
       rendered = injectMatrixSeriesSeoMetaTags(template, effectivePath, language);
@@ -1790,6 +2218,8 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
       rendered = await injectArticleSeoMetaTags(template, req, effectivePath, language);
     } else if (effectivePath.startsWith('/learning/literature/')) {
       rendered = await injectArticleSeoMetaTags(template, req, effectivePath);
+    } else if (effectivePath.startsWith('/learning/authors/')) {
+      rendered = await injectAuthorSeoMetaTags(template, effectivePath, language);
     } else if (effectivePath.startsWith('/learning/')) {
       rendered = await injectLearningArticleSeoMetaTags(template, effectivePath, language);
     } else {
@@ -1802,8 +2232,12 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
   // Every indexable document declares its language cluster and its own
   // language-specific canonical, so translations never compete as duplicates.
   const categorySlugForLanguages = extractCategoryLandingSlug(effectivePath);
+  const isApplicationNotePath = effectivePath.startsWith("/applications/notes/");
   const availableLanguages =
-    categorySlugForLanguages && CATEGORY_LANDING_SLUGS.includes(categorySlugForLanguages)
+    isApplicationNotePath
+      ? // Application notes are published in English only: no 8-language cluster.
+        ["en"]
+      : categorySlugForLanguages && CATEGORY_LANDING_SLUGS.includes(categorySlugForLanguages)
       ? categoryLandingLanguages(categorySlugForLanguages)
       : effectivePath === C18_GUIDE_PATH
         ? c18GuideLanguages()
@@ -1823,6 +2257,15 @@ async function injectSeoMetaTags(template: string, req: any, overridePath?: stri
     availableLanguages,
     Boolean(uspCode && USP_LANDING_CODES.includes(uspCode)),
   );
+
+  // /inquiry is a transactional request page: keep it reachable but out of the
+  // index on every route that renders it (static middleware included).
+  if (effectivePath === "/inquiry") {
+    finalHtml = finalHtml.replace(
+      /(<head[^>]*>)/i,
+      `$1\n<meta name="robots" content="noindex, nofollow" />`,
+    );
+  }
 
   // Reference-standard detail pages are one-line database records. They stay
   // reachable for visitors and imports but no longer consume crawl budget.
@@ -1868,6 +2311,7 @@ export async function setupVite(app: Express, server: Server) {
   });
 
   // Canonicalize malformed and legacy URLs before Vite serves the application shell.
+  app.use(redirectLearningCenterAlias);
   app.use(redirectNonCanonicalPublicPath);
   app.use(redirectLegacyUspIndex);
   app.use(redirectMigratedResourceArticle);
@@ -1943,6 +2387,7 @@ export function serveStatic(app: Express) {
   }
 
   // Canonicalize malformed and legacy URLs before static serving or SEO injection.
+  app.use(redirectLearningCenterAlias);
   app.use(redirectNonCanonicalPublicPath);
   app.use(redirectLegacyUspIndex);
   app.use(redirectMigratedResourceArticle);

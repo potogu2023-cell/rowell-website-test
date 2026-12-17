@@ -65,6 +65,12 @@ export default function LearningCenter() {
             <p className="text-xl text-gray-600 mb-8">
               {t('learningCenter.subtitle')}
             </p>
+            <p className="mb-6 text-sm text-muted-foreground">
+              {t('learningCenter.crosslink_resources')}{' '}
+              <Link href="/resources" className="font-medium text-primary underline">
+                {t('learningCenter.crosslink_resources_cta')}
+              </Link>
+            </p>
             
             {/* Stats */}
             {stats && (

@@ -10,13 +10,13 @@ export interface CatalogueDownload {
 }
 
 /**
- * Customer-facing ROWELL Catalogue Master v3.10 files (line guides v3.3,
+ * Customer-facing ROWELL Catalogue Master v3.11 files (line guides v3.3,
  * company profile and leave-behind v4.0).
  * PDF bytes are served from the site itself (/downloads) so the download
  * attribute works and no third-party CDN has to stay reachable.
  */
 export const CATALOGUE_RELEASE = {
-  name: "ROWELL Catalogue Master v3.10",
+  name: "ROWELL Catalogue Master v3.11",
   published: "December 2026",
   description: "Customer-facing technical references for professional chromatography consumables.",
   note: "These catalogues are selection references, not quotations, inventory, lead-time, MOQ, or universal-compatibility commitments.",
@@ -27,11 +27,11 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     id: "00-master",
     title: "ROWELL Master Product Catalogue",
     shortDescription: "Portfolio overview across HPLC/UHPLC, GC, and SPE consumables.",
-    fileName: "ROWELL_Master_Catalogue_EN_v3.10.pdf",
+    fileName: "ROWELL_Master_Catalogue_EN_v3.11.pdf",
     pages: 26,
     sizeLabel: "1.7 MB",
     featured: true,
-    url: "/downloads/ROWELL_Master_Catalogue_EN_v3.10.pdf",
+    url: "/downloads/ROWELL_Master_Catalogue_EN_v3.11.pdf",
   },
   {
     id: "01-gc-capillary",
@@ -178,6 +178,49 @@ export const CATALOGUE_DOWNLOADS: CatalogueDownload[] = [
     url: "/downloads/ROWELL_LeaveBehind_EN_v4.0.pdf",
   },
 ];
+
+export type CatalogueGroupKey = "master" | "hplc-columns" | "gc-inlet" | "sample-prep" | "company";
+
+/**
+ * Purpose groups used on the /catalogues page and the home download block.
+ * Kept separate from the record list so existing ids, titles and URLs stay
+ * untouched while the presentation can group the same 17 PDFs by workflow.
+ */
+export const CATALOGUE_GROUP_MAP: Record<string, CatalogueGroupKey> = {
+  "00-master": "master",
+  "06-guard-columns": "hplc-columns",
+  "08-analytical-columns": "hplc-columns",
+  "01-gc-capillary": "gc-inlet",
+  "02-gc-inlet-gas-path": "gc-inlet",
+  "03-gc-sample-introduction": "gc-inlet",
+  "04-filtration": "sample-prep",
+  "05-vials-caps-septa": "sample-prep",
+  "07-96well-sample-prep": "sample-prep",
+  "09-syringes-needles": "sample-prep",
+  "10-flow-path": "sample-prep",
+  "11-pump-components": "sample-prep",
+  "12-sample-filtration": "sample-prep",
+  "13-solvent-management": "sample-prep",
+  "14-spe": "sample-prep",
+  "15-company-profile": "company",
+  "16-leave-behind": "company",
+};
+
+export const CATALOGUE_GROUP_ORDER: CatalogueGroupKey[] = [
+  "master",
+  "hplc-columns",
+  "gc-inlet",
+  "sample-prep",
+  "company",
+];
+
+export function catalogueGroupOf(id: string): CatalogueGroupKey {
+  return CATALOGUE_GROUP_MAP[id] ?? "sample-prep";
+}
+
+export function catalogueById(id: string): CatalogueDownload | null {
+  return CATALOGUE_DOWNLOADS.find((catalogue) => catalogue.id === id) ?? null;
+}
 
 /**
  * Resolve a product-line PDF from recorded product facts only.

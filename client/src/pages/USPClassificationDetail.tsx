@@ -5,6 +5,9 @@ import { AlertTriangle, ArrowRight, CheckCircle2 } from "lucide-react";
 import { resolveUSPLanding, uspLandingLanguages } from "@shared/uspLandingContent";
 import { uspChromeText, uspPageChrome } from "@shared/uspPageChrome";
 import { canonicalUrlForLanguage, canonicalUrlForPath } from "@shared/canonical";
+import { resolveUspMounts } from "@shared/categoryMounts";
+import { categoryMountsChrome } from "@shared/categoryMounts";
+import { resolveCategoryLanding } from "@shared/categoryLandingContent";
 
 export default function USPClassificationDetail() {
   const [, params] = useRoute("/usp/:code");
@@ -31,6 +34,10 @@ export default function USPClassificationDetail() {
   const path = `/usp/${profile.code.toLowerCase()}`;
   const canonical = canonicalUrlForLanguage(path, profile.language);
   const catalogHref = `/products?usp=${encodeURIComponent(profile.code)}`;
+  const mounts = resolveUspMounts(profile.code);
+  const mountsChrome = categoryMountsChrome(i18n.language);
+  const hasMounts =
+    mounts.categories.length > 0 || mounts.catalogues.length > 0 || mounts.guides.length > 0;
 
   return (
     <div className="bg-white">
@@ -107,6 +114,60 @@ export default function USPClassificationDetail() {
           </section>
         </aside>
       </main>
+
+      {hasMounts && (
+        <section aria-labelledby="usp-related-title" className="border-t bg-white">
+          <div className="mx-auto max-w-6xl px-6 py-14 lg:py-16">
+            <h2 id="usp-related-title" className="text-2xl font-semibold text-slate-950">
+              {mountsChrome.sectionTitle}
+            </h2>
+            <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {mounts.categories.length > 0 && (
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">{mountsChrome.categoriesTitle}</h3>
+                  <ul className="mt-4 space-y-2">
+                    {mounts.categories.map((slug) => (
+                      <li key={slug}>
+                        <Link href={`/categories/${slug}`} className="font-medium text-primary hover:underline">
+                          {resolveCategoryLanding(slug, i18n.language)?.name ?? slug}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {mounts.catalogues.length > 0 && (
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">{mountsChrome.cataloguesTitle}</h3>
+                  <ul className="mt-4 space-y-2">
+                    {mounts.catalogues.map((catalogue) => (
+                      <li key={catalogue.id}>
+                        <Link href={`/catalogues#catalogue-${catalogue.id}`} className="font-medium text-primary hover:underline">
+                          {catalogue.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {mounts.guides.length > 0 && (
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">{mountsChrome.guidesTitle}</h3>
+                  <ul className="mt-4 space-y-2">
+                    {mounts.guides.map((guide) => (
+                      <li key={guide.id}>
+                        <Link href={guide.href} className="font-medium text-primary hover:underline">
+                          {guide.label[profile.language] ?? guide.label.en}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="border-t bg-slate-50">
         <div className="mx-auto max-w-6xl px-6 py-14 lg:py-20">

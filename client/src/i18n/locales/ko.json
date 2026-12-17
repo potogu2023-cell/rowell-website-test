@@ -22,7 +22,15 @@
     "tagline": "HPLC 솔루션",
     "open_menu": "메뉴 열기",
     "close_menu": "메뉴 닫기",
-    "home_link": "ROWELL 홈"
+    "home_link": "ROWELL 홈",
+    "products_selection": "제품 및 선정",
+    "applications_notes": "응용 및 노트",
+    "standards_learning": "표준 및 학습",
+    "catalogues_downloads": "카탈로그 및 다운로드",
+    "about_cooperation": "회사 소개 및 협력",
+    "c18_guide": "C18 SPE 선택 가이드",
+    "manufacturer_packaging": "제조사 밀봉 포장",
+    "singapore": "싱가포르"
   },
   "home": {
     "ai_powered_badge": "크로마토그래피 소모품 카탈로그",
@@ -153,7 +161,20 @@
     "card_category_fallback": "크로마토그래피 소모품",
     "product_type_label": "제품 유형",
     "results_line": "{{total}} 제품 중 {{shown}}개 표시",
-    "brand_filter": "브랜드 필터"
+    "brand_filter": "브랜드 필터",
+    "selection_eyebrow": "선정 진입점: 설명 / 사양 / 표준 → 품번",
+    "selection_title": "설명·사양·USP 표준으로 품번 찾기",
+    "selection_subtitle": "자신의 말로 검색하고, 기록된 사양으로 좁히거나, USP L 코드에서 시작하세요. 최종 결과는 확인하고 문의할 수 있는 품번입니다.",
+    "search_placeholder_v2": "소모품 설명: 예 C18 2.1 × 100 mm 1.7 µm, 가드 카트리지, 또는 L1",
+    "usp_filter_label": "USP 분류",
+    "usp_all": "모든 USP 분류",
+    "brand_filter_optional": "브랜드 필터(선택)",
+    "brand_index_title": "브랜드 색인(선택)",
+    "family_label": "제품군",
+    "brand_reference": "브랜드 참고",
+    "type_label": "기록 유형",
+    "key_specs": "주요 사양",
+    "phase_type": "고정상 유형"
   },
   "productStatus": {
     "active": "판매 중",
@@ -498,7 +519,11 @@
     "legal_disclaimer_cn": "本网站及上海洛维美电子商务有限公司（ROWELL）并非任何品牌的授权经销商或官方代理商。产品页面仅用于信息展示与询价。所有品牌名称、产品名称和商标均为其各自所有者的财产。我们与原始制造商之间不存在任何隶属、认可或赞助关系。具体产品状态、规格与适配性请在询价时逐项确认。",
     "legal_disclaimer_en": "이 웹사이트와 Shanghai Luweimei E-commerce Co., Ltd. (ROWELL)은 언급된 브랜드의 공식 유통업체나 대리점이 아닙니다. 제품 페이지는 정보 및 문의 목적으로 제공됩니다. 모든 브랜드명, 제품명 및 상표는 해당 소유자의 재산입니다. 당사는 원래 제조업체와 제휴, 승인 또는 후원 관계가 없습니다. 각 문의에서 현재 제품 상태, 사양 및 예정된 용도에 대한 적합성을 확인하십시오.",
     "download_catalogues": "카탈로그 다운로드",
-    "location_value": "중국 상하이"
+    "location_value": "중국 상하이",
+    "original_packaging": "제조사 밀봉 포장",
+    "singapore_supplier": "싱가포르 공급",
+    "col_selection": "선정 및 콘텐츠",
+    "col_company": "회사 및 협력"
   },
   "productDetail": {
     "gone_title": "게시 종료",
@@ -561,7 +586,16 @@
     "need_help_message": "제품 추천 및 기술 지원을 위해 기술 지원팀에 문의하세요.",
     "contact_us": "문의하기",
     "scroll_to_inquiry": "문의 양식으로 이동",
-    "manufacturer_description": "제조사 기술 설명(영문 원문)"
+    "manufacturer_description": "제조사 기술 설명(영문 원문)",
+    "spec_group_chemistry": "분리 화학",
+    "spec_group_dimensions": "치수 및 형식",
+    "spec_group_limits": "한계 및 식별자",
+    "boundary_notice": "기록된 카탈로그 값만 표시합니다. 주문하거나 메서드를 이전하기 전에 정확한 품번, 치수, 사용 한계, 메서드 적합성을 확인하세요. ROWELL은 제조사나 공인 대리점이 아닙니다.",
+    "related_standards_title": "관련 USP 분류",
+    "related_category_title": "관련 카테고리 가이드",
+    "related_notes_title": "관련 애플리케이션 노트",
+    "related_guides_title": "관련 가이드",
+    "view_note": "노트 보기"
   },
   "usp": {
     "title": "USP 표준 참조",
@@ -1427,6 +1461,68 @@
           "description": "식품 중 특정 오염물질의 최대 허용치"
         }
       ]
+    },
+    "biopharmaceutical": {
+      "title": "바이오의약품 분석",
+      "description": "HPLC 및 UHPLC를 이용한 바이오의약품 분석은 단백질, 펩타이드, 단클론항체 및 관련 불순물을 다룹니다. 역상, 이온교환, 크기배제, HILIC 분리를 분석물과 방법 단계에 맞춰 선택하며, 기록된 컬럼 사양은 문의 시 확인합니다.",
+      "analysisItems": [
+        {
+          "name": "펩타이드 매핑",
+          "description": "효소 소화 펩타이드의 역상 분리로, 펩타이드 크기에 맞춰 고정상과 공극 크기를 선택합니다."
+        },
+        {
+          "name": "단클론항체 순도",
+          "description": "크기배제 및 소수성 상호작용 분리로 응집체와 단편을 프로파일링합니다."
+        },
+        {
+          "name": "전하 이질성",
+          "description": "염 또는 pH 구배 이온교환 분리로 산성·염기성 변이체를 분석합니다."
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18(옥타데실실릴)",
+          "usp": "L1",
+          "particleSize": "1.7-5 µm",
+          "dimensions": "150 x 4.6 mm, 100 x 2.1 mm",
+          "applications": "펩타이드 매핑, 단백질 역상 분리"
+        },
+        {
+          "type": "C4(부틸)",
+          "usp": "L26",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 50 x 2.1 mm",
+          "applications": "비변성 단백질 및 대형 펩타이드"
+        },
+        {
+          "type": "HILIC",
+          "usp": "L60",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "글리칸 및 극성 대사물질 분리"
+        }
+      ],
+      "cases": [],
+      "challenges": [
+        {
+          "challenge": "응집체 분리",
+          "solution": "단백질 크기에 맞춰 공극 크기와 컬럼 길이를 선택하고 이동상 조건을 방법과 대조해 확인합니다."
+        },
+        {
+          "challenge": "주입 간 캐리오버",
+          "solution": "저흡착 바이알, 비활성 유로 튜빙 및 전용 세척 단계를 사용합니다."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "USP <621>",
+          "description": "크로마토그래피 일반"
+        },
+        {
+          "standard": "ICH Q2(R2)",
+          "description": "분석법 검증"
+        }
+      ]
     }
   },
   "about": {
@@ -1511,7 +1607,9 @@
       "technicalGuide": "기술 가이드",
       "industryTrend": "산업 트렌드",
       "literatureReview": "문헌 검토"
-    }
+    },
+    "crosslink_resources": "게시된 기술 자료를 검색하시겠습니까? 리소스를 살펴보세요.",
+    "crosslink_resources_cta": "리소스 열기"
   },
   "literature": {
     "summary": "요약",
@@ -1601,5 +1699,9 @@
     "browse_all": "카탈로그에서 {{name}} 모두 보기",
     "related_reading": "관련 자료",
     "latest_reading": "러닝 센터 최신 자료"
+  },
+  "resources": {
+    "crosslink_learning": "장문 기술 가이드와 애플리케이션 노트를 찾으시나요? 학습 센터를 살펴보세요.",
+    "crosslink_learning_cta": "학습 센터 열기"
   }
 }

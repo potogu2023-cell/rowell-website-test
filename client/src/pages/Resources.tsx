@@ -21,7 +21,7 @@ export default function Resources() {
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>();
   // The page furniture follows the site language even though the article query
   // intentionally returns every recorded language.
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const articleMap = useArticleCopyMap(i18n.language);
   const copy = resourcesPageCopy(i18n.language);
 
@@ -77,6 +77,14 @@ export default function Resources() {
       {/* Main Content */}
       <section className="py-12">
         <div className="container mx-auto px-4">
+          {/* Role note + cross-link to Learning Center */}
+          <div className="mb-6 flex flex-col gap-2 rounded-lg border bg-slate-50 p-4 text-sm text-slate-700 sm:flex-row sm:items-center sm:justify-between">
+            <span>{t('resources.crosslink_learning')}</span>
+            <Link href="/learning" className="font-medium text-primary underline">
+              {t('resources.crosslink_learning_cta')}
+            </Link>
+          </div>
+
           {/* Categories Filter */}
           {categories && categories.length > 0 && (
             <div className="mb-8 flex flex-wrap gap-2">

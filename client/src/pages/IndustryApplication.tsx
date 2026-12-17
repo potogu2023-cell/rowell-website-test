@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SEOHead } from "@/components/SEOHead";
 import { ArrowLeft, FlaskConical, CheckCircle, BookOpen, ChevronRight } from "lucide-react";
+import { isApplicationIndustrySlug } from "@shared/applicationIndustries";
 
 // Industry configuration
 const INDUSTRIES = {
@@ -63,8 +64,23 @@ export default function IndustryApplication() {
   const [, setLocation] = useLocation();
   const { t } = useTranslation();
 
-  const industrySlug = params.industry || "pharmaceutical";
-  const config = INDUSTRIES[industrySlug as keyof typeof INDUSTRIES] || INDUSTRIES.pharmaceutical;
+  const industrySlug = params.industry || "";
+  // Unknown slugs must not silently render another industry; the SSR route
+  // status returns 404 for them and the client shows the same not-found state.
+  if (!isApplicationIndustrySlug(industrySlug)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-4">{t('applications.not_found')}</h1>
+          <Button onClick={() => setLocation("/applications")}>
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            {t('applications.back_to_applications')}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+  const config = INDUSTRIES[industrySlug as keyof typeof INDUSTRIES];
 
   // Get translation key mapping
   const translationKey = industrySlug === "food-safety" ? "food_beverage" : industrySlug;

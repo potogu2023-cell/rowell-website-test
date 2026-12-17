@@ -22,7 +22,15 @@
     "tagline": "Soluções HPLC",
     "open_menu": "Abrir menu",
     "close_menu": "Fechar menu",
-    "home_link": "Início da ROWELL"
+    "home_link": "Início da ROWELL",
+    "products_selection": "Produtos e seleção",
+    "applications_notes": "Aplicações e notas",
+    "standards_learning": "Normas e aprendizagem",
+    "catalogues_downloads": "Catálogos e downloads",
+    "about_cooperation": "Sobre e cooperação",
+    "c18_guide": "Guia de seleção C18 SPE",
+    "manufacturer_packaging": "Embalagem lacrada pelo fabricante",
+    "singapore": "Singapura"
   },
   "home": {
     "ai_powered_badge": "Catálogo de consumíveis de cromatografia",
@@ -150,7 +158,21 @@
     "card_category_fallback": "Consumível de cromatografia",
     "product_type_label": "Tipo de produto",
     "results_line": "Exibindo {{shown}} de {{total}} produtos",
-    "brand_filter": "Filtro de Marca"
+    "brand_filter": "Filtro de Marca",
+    "selection_eyebrow": "Entrada de seleção: descrição / parâmetro / norma → número de peça",
+    "selection_title": "Encontre um número de peça por descrição, especificação ou norma USP",
+    "selection_subtitle": "Pesquise com suas palavras, refine por parâmetros registrados ou comece por um código USP L. O resultado é um número de peça que você pode revisar e consultar.",
+    "search_placeholder_v2": "Descreva o consumível: ex. C18 2.1 × 100 mm 1.7 µm, cartucho de guarda ou L1",
+    "usp_filter_label": "Classificação USP",
+    "usp_all": "Todas as classes USP",
+    "brand_filter_optional": "Filtro por marca (opcional)",
+    "brand_index_title": "Índice de marcas (opcional)",
+    "family_label": "Família",
+    "brand_reference": "Marca de referência",
+    "type_label": "Tipo registrado",
+    "key_specs": "Especificações principais",
+    "phase_type": "Tipo de fase",
+    "ph_range": "Faixa de pH"
   },
   "productStatus": {
     "active": "ativo",
@@ -344,7 +366,11 @@
     "legal_disclaimer_cn": "Este site e a Shanghai Luweimei E-commerce Co., Ltd. (ROWELL) não são distribuidores autorizados ou agentes oficiais das marcas mencionadas. As páginas de produto são fornecidas para fins informativos e de consulta. Todos os nomes de marcas, produtos e marcas registradas pertencem aos respetivos proprietários. Não somos afiliados, endossados ou patrocinados pelos fabricantes originais. Confirme o estado atual, as especificações e a adequação do produto ao uso pretendido em cada consulta.",
     "legal_disclaimer_en": "Este website e a Shanghai Luweimei E-commerce Co., Ltd. (ROWELL) não são distribuidores autorizados ou agentes oficiais das marcas aqui mencionadas. As páginas de produto são fornecidas para fins informativos e de consulta. Todos os nomes de marcas, produtos e marcas registradas pertencem aos respetivos proprietários. Não somos afiliados, endossados ou patrocinados pelos fabricantes originais. Confirme o estado atual, as especificações e a adequação do produto ao uso pretendido em cada consulta.",
     "download_catalogues": "Descarregar catálogos",
-    "location_value": "Xangai, China"
+    "location_value": "Xangai, China",
+    "original_packaging": "Embalagem lacrada pelo fabricante",
+    "singapore_supplier": "Fornecedor em Singapura",
+    "col_selection": "Seleção e conteúdo",
+    "col_company": "Empresa e cooperação"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -545,7 +571,16 @@
     "need_help_message": "Entre em contato com nossa equipe de suporte técnico para recomendações de produtos e assistência técnica.",
     "contact_us": "Contacte-nos",
     "scroll_to_inquiry": "Role para o formulário de consulta",
-    "manufacturer_description": "Descrição do fabricante (em inglês)"
+    "manufacturer_description": "Descrição do fabricante (em inglês)",
+    "spec_group_chemistry": "Química de separação",
+    "spec_group_dimensions": "Dimensões e formato",
+    "spec_group_limits": "Limites e identificadores",
+    "boundary_notice": "Apenas valores registrados do catálogo. Confirme o número de peça exato, dimensões, limites de uso e adequação do método antes de pedir ou transferir um método. A ROWELL não é fabricante nem distribuidora autorizada.",
+    "related_standards_title": "Classificações USP relacionadas",
+    "related_category_title": "Guia de categoria relacionada",
+    "related_notes_title": "Notas de aplicação relacionadas",
+    "related_guides_title": "Guias relacionadas",
+    "view_note": "Ver nota"
   },
   "usp": {
     "title": "Referência de Padrões USP",
@@ -1379,6 +1414,68 @@
         }
       ]
     },
+    "biopharmaceutical": {
+      "title": "Análise biofarmacêutica",
+      "description": "A análise biofarmacêutica por HPLC e UHPLC abrange proteínas, peptídeos, anticorpos monoclonais e impurezas relacionadas. As separações por fase reversa, troca iônica, exclusão por tamanho e HILIC são escolhidas conforme o analito e a etapa do método; as especificações registradas da coluna são confirmadas a cada consulta.",
+      "analysisItems": [
+        {
+          "name": "Mapeamento de peptídeos",
+          "description": "Separação em fase reversa de peptídeos de digestão enzimática, com química da coluna e tamanho de poro ajustados ao tamanho do peptídeo."
+        },
+        {
+          "name": "Pureza de anticorpos monoclonais",
+          "description": "Separações por exclusão de tamanho e interação hidrofóbica para perfil de agregados e fragmentos."
+        },
+        {
+          "name": "Variantes de carga",
+          "description": "Separação por troca iônica de variantes ácidas e básicas em gradientes de sal ou pH."
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18 (octadecilsilano)",
+          "usp": "L1",
+          "particleSize": "1.7-5 µm",
+          "dimensions": "150 x 4.6 mm, 100 x 2.1 mm",
+          "applications": "Mapeamento de peptídeos, fase reversa de proteínas"
+        },
+        {
+          "type": "C4 (butil)",
+          "usp": "L26",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 50 x 2.1 mm",
+          "applications": "Proteínas intactas e peptídeos grandes"
+        },
+        {
+          "type": "HILIC",
+          "usp": "L60",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "Glicanos e metabólitos polares"
+        }
+      ],
+      "cases": [],
+      "challenges": [
+        {
+          "challenge": "Resolução de agregados",
+          "solution": "Ajuste o tamanho de poro e o comprimento da coluna ao tamanho da proteína e confirme as condições da fase móvel frente ao método."
+        },
+        {
+          "challenge": "Carryover entre injeções",
+          "solution": "Use frascos de baixa adsorção, tubos de caminho de fluxo inertes e uma etapa de lavagem dedicada."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "USP <621>",
+          "description": "Cromatografia — requisitos gerais"
+        },
+        {
+          "standard": "ICH Q2(R2)",
+          "description": "Validação de procedimentos analíticos"
+        }
+      ]
+    },
     "hub_badge": "Soluções por setor",
     "hub_title": "Aplicações de HPLC por setor",
     "hub_intro": "Consulte informações de aplicações, especificações registradas e entradas de catálogo relacionadas para fluxos analíticos comuns.",
@@ -1507,7 +1604,9 @@
       "technicalGuide": "Guia Técnico",
       "industryTrend": "Tendência da Indústria",
       "literatureReview": "Revisão da Literatura"
-    }
+    },
+    "crosslink_resources": "Procura uma biblioteca pesquisável de recursos técnicos publicados? Consulte Recursos.",
+    "crosslink_resources_cta": "Abrir Recursos"
   },
   "literature": {
     "summary": "Resumo",
@@ -1597,5 +1696,9 @@
     "browse_all": "Ver todos os {{name}} no catálogo",
     "related_reading": "Leituras relacionadas",
     "latest_reading": "Novidades do centro de aprendizagem"
+  },
+  "resources": {
+    "crosslink_learning": "Procura guias técnicos longos e notas de aplicação? Consulte o Centro de Aprendizagem.",
+    "crosslink_learning_cta": "Abrir o Centro de Aprendizagem"
   }
 }

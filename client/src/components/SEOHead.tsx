@@ -18,6 +18,10 @@ interface SEOHeadProps {
   type?: "website" | "article";
   publishedTime?: string;
   author?: string;
+  /** Language-neutral canonical path (e.g. English-only application notes). */
+  canonicalPath?: string;
+  /** Overrides the language reported in canonical and meta tags. */
+  contentLanguage?: string;
 }
 
 export function SEOHead({
@@ -29,7 +33,9 @@ export function SEOHead({
   url,
   type = "website",
   publishedTime,
-  author = "Rowell HPLC"
+  author = "Rowell HPLC",
+  canonicalPath,
+  contentLanguage
 }: SEOHeadProps) {
   // Reading the language through i18n also subscribes this component to
   // languageChanged, so a language switch rewrites the head instead of leaving
@@ -39,7 +45,7 @@ export function SEOHead({
 
   const resolvedTitle = localized?.title ?? title ?? DEFAULT_TITLE;
   const resolvedDescription = localized?.description ?? description ?? DEFAULT_DESCRIPTION;
-  const language = localized?.language ?? normalizeSeoLanguage(i18n.language);
+  const language = contentLanguage ?? (localized?.language ?? normalizeSeoLanguage(i18n.language));
   const ogLocale = localized?.ogLocale ?? "en_US";
 
   // Canonicals must use one HTTPS host, never inherit a fragment or a duplicate
@@ -47,7 +53,9 @@ export function SEOHead({
   // translation is a duplicate of the English page. When a page does not pass its
   // own path, the browser path is used rather than defaulting to the home page.
   const currentPath = url ?? (typeof window === "undefined" ? "/" : window.location.pathname);
-  const fullUrl = canonicalUrlForLanguage(currentPath, language);
+  const fullUrl = canonicalPath
+    ? canonicalUrlForLanguage(canonicalPath, "en")
+    : canonicalUrlForLanguage(currentPath, language);
   const fullTitle = (resolvedTitle.includes("Rowell HPLC") || resolvedTitle.includes("ROWELL")) ? resolvedTitle : `${resolvedTitle} | ROWELL`;
 
   return (

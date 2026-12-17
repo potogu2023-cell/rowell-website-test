@@ -101,50 +101,50 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
       en: {
         title: "HPLC & GC Columns and Chromatography Consumables | ROWELL",
         description:
-          "Explore ROWELL's catalog of HPLC columns, GC columns, and chromatography consumables from leading laboratory brands.",
+          "Search chromatography consumables by description, recorded specifications or USP L-class, and confirm the part number, dimensions and method suitability before ordering.",
         heading: "Chromatography Columns and Laboratory Consumables",
       },
       zh: {
         title: "HPLC 与 GC 色谱柱及色谱耗材 | ROWELL",
         description:
-          "浏览 ROWELL 收录的 HPLC 色谱柱、GC 色谱柱及来自实验室主流品牌的色谱耗材。",
+          "按描述、记录参数或 USP L 分类检索色谱耗材，并在订购前核对货号、尺寸与方法适用性。",
         heading: "色谱柱与实验室耗材",
       },
       ru: {
         title: "Колонки ВЭЖХ и ГХ, расходные материалы | ROWELL",
         description:
-          "Изучите каталог ROWELL: колонки ВЭЖХ, колонки ГХ и расходные материалы для хроматографии ведущих лабораторных брендов.",
+          "Ищите расходные материалы для хроматографии по описанию, записанным параметрам или классу USP L и уточняйте номер, размеры и применимость к методике перед заказом.",
         heading:
           "Хроматографические колонки и лабораторные расходные материалы",
       },
       ja: {
         title: "HPLC・GCカラムとクロマトグラフィー消耗品｜ROWELL",
         description:
-          "ROWELLが収録するHPLCカラム、GCカラム、主要ラボブランドのクロマトグラフィー消耗品のカタログをご覧ください。",
+          "説明、記録された仕様、USP L 分類からクロマトグラフィー消耗品を検索し、注文前に品番・寸法・メソッド適合性を確認してください。",
         heading: "クロマトグラフィーカラムとラボ消耗品",
       },
       es: {
         title: "Columnas HPLC y GC y consumibles de cromatografía | ROWELL",
         description:
-          "Explore el catálogo de ROWELL: columnas HPLC, columnas GC y consumibles de cromatografía de marcas líderes de laboratorio.",
+          "Busque consumibles de cromatografía por descripción, especificaciones registradas o clase USP L y confirme el número de parte, las dimensiones y la idoneidad del método antes de pedir.",
         heading: "Columnas de cromatografía y consumibles de laboratorio",
       },
       pt: {
         title: "Colunas HPLC e GC e consumíveis para cromatografia | ROWELL",
         description:
-          "Explore o catálogo da ROWELL: colunas HPLC, colunas GC e consumíveis para cromatografia de marcas líderes de laboratório.",
+          "Pesquise consumíveis de cromatografia por descrição, especificações registradas ou classe USP L e confirme o número de peça, as dimensões e a adequação ao método antes de encomendar.",
         heading: "Colunas de cromatografia e consumíveis de laboratório",
       },
       ar: {
         title: "أعمدة HPLC وGC ومستهلكات الكروماتوغرافيا | ROWELL",
         description:
-          "استكشف كتالوج ROWELL من أعمدة HPLC وأعمدة GC ومستهلكات الكروماتوغرافيا من علامات تجارية رائدة في المختبرات.",
+          "ابحث في مستهلكات الكروماتوغرافيا حسب الوصف أو المواصفات المسجلة أو فئة USP L، وتأكد من رقم القطعة والأبعاد وملاءمة الطريقة قبل الطلب.",
         heading: "أعمدة الكروماتوغرافيا ومستهلكات المختبرات",
       },
       ko: {
         title: "HPLC·GC 컬럼 및 크로마토그래피 소모품 | ROWELL",
         description:
-          "주요 실험실 브랜드의 HPLC 컬럼, GC 컬럼 및 크로마토그래피 소모품을 담은 ROWELL 카탈로그를 살펴보세요.",
+          "설명, 기록된 사양 또는 USP L 등급으로 크로마토그래피 소모품을 검색하고 주문 전에 품번, 치수, 방법 적합성을 확인하세요.",
         heading: "크로마토그래피 컬럼과 실험실 소모품",
       },
     },
@@ -206,52 +206,52 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
     type: "WebPage",
     copy: {
       en: {
-        title: "Original Packaging: Photographed Stock | ROWELL",
+        title: "Manufacturer-Sealed Packaging: As Received | ROWELL",
         description:
-          "Photographs of manufacturer-sealed chromatography consumables we handle, with brand, catalogue number and specification for each item. Submit an inquiry to confirm batch, availability and lead time.",
-        heading: "Original Packaging: Photographed Stock",
+          "How ROWELL records manufacturer-sealed chromatography consumables as received from the supply channel, with catalogue number and specification confirmed per inquiry.",
+        heading: "Manufacturer-Sealed Packaging: As Received",
       },
       zh: {
-        title: "原厂包装实拍：现货实拍 | ROWELL",
+        title: "制造商密封包装：收货状态 | ROWELL",
         description:
-          "我们经手的原厂密封色谱耗材实拍照片，每项标注品牌、料号与规格。批次、现货与交期请提交询盘由业务确认。",
-        heading: "原厂包装实拍",
+          "ROWELL 如何记录按供货渠道收货状态的制造商密封色谱耗材，料号与规格按每次询价确认。",
+        heading: "制造商密封包装：收货状态",
       },
       ja: {
-        title: "純正包装の実写：在庫の実写｜ROWELL",
+        title: "メーカー密封包装：受領時の状態｜ROWELL",
         description:
-          "当社が取り扱うメーカー純正の未開封クロマトグラフィー消耗品の実写です。各項目にブランド、カタログ番号、仕様を記載しています。ロット、在庫、納期はお問い合わせ時に確認します。",
-        heading: "純正包装の実写",
+          "供給経路から受領した状態のメーカー密封クロマトグラフィー消耗品を ROWELL がどのように記録するかを説明します。カタログ番号と仕様はお問い合わせごとに確認します。",
+        heading: "メーカー密封包装：受領時の状態",
       },
       ko: {
-        title: "정품 포장 실사: 재고 실사 | ROWELL",
+        title: "제조사 밀봉 포장: 입고 상태 | ROWELL",
         description:
-          "당사가 취급하는 제조사 밀봉 크로마토그래피 소모품 실사 사진이며, 각 항목에 브랜드·카탈로그 번호·사양을 표기했습니다. 로트, 재고, 납기는 문의 시 확인합니다.",
-        heading: "정품 포장 실사",
+          "공급 경로에서 입고된 제조사 밀봉 크로마토그래피 소모품을 ROWELL이 어떻게 기록하는지 설명합니다. 카탈로그 번호와 사양은 문의 시 확인합니다.",
+        heading: "제조사 밀봉 포장: 입고 상태",
       },
       ru: {
-        title: "Заводская упаковка: фотографии со склада | ROWELL",
+        title: "Упаковка производителя: в состоянии поставки | ROWELL",
         description:
-          "Фотографии заводской запечатанной упаковки расходных материалов для хроматографии, с брендом, каталожным номером и спецификацией. Партию, наличие и срок поставки подтверждаем по запросу.",
-        heading: "Заводская упаковка",
+          "Как ROWELL фиксирует герметичную упаковку производителя для расходных материалов, полученных по каналу поставки; каталожный номер и спецификация подтверждаются по запросу.",
+        heading: "Упаковка производителя: в состоянии поставки",
       },
       es: {
-        title: "Envase original: existencias fotografiadas | ROWELL",
+        title: "Envase sellado por el fabricante: tal como se recibe | ROWELL",
         description:
-          "Fotos de consumibles de cromatografía sellados por el fabricante, con marca, número de catálogo y especificación. Confirme lote, disponibilidad y plazo mediante consulta.",
-        heading: "Envase original",
+          "Cómo ROWELL registra los consumibles de cromatografía en envase sellado del fabricante tal como se reciben del canal de suministro, con número de catálogo y especificación confirmados en cada consulta.",
+        heading: "Envase sellado por el fabricante: tal como se recibe",
       },
       pt: {
-        title: "Embalagem original: estoque fotografado | ROWELL",
+        title: "Embalagem lacrada pelo fabricante: como recebida | ROWELL",
         description:
-          "Fotos de consumíveis de cromatografia lacrados pelo fabricante, com marca, número de catálogo e especificação. Confirme lote, disponibilidade e prazo por consulta.",
-        heading: "Embalagem original",
+          "Como a ROWELL registra os consumíveis de cromatografia em embalagem lacrada pelo fabricante, tal como recebidos do canal de suprimento, com número de catálogo e especificação confirmados a cada consulta.",
+        heading: "Embalagem lacrada pelo fabricante: como recebida",
       },
       ar: {
-        title: "العبوة الأصلية: صور من المخزون | ROWELL",
+        title: "عبوة المصنع المغلقة: كما وردت | ROWELL",
         description:
-          "صور لمستهلكات كروماتوغرافيا مغلقة من المصنع، مع العلامة والرقم الكتالوجي والمواصفات. تؤكد الدفعة والتوفر ومدة التسليم عبر الاستفسار.",
-        heading: "العبوة الأصلية",
+          "كيف تسجل ROWELL مستهلكات الكروماتوغرافيا في عبوة المصنع المغلقة كما وردت من قناة التوريد، مع تأكيد الرقم الكتالوجي والمواصفات عند كل استفسار.",
+        heading: "عبوة المصنع المغلقة: كما وردت",
       },
     },
   },

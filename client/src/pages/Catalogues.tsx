@@ -4,7 +4,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { SEOHead } from "@/components/SEOHead";
-import { CATALOGUE_DOWNLOADS, CATALOGUE_RELEASE } from "@/lib/catalogueDownloads";
+import { CATALOGUE_DOWNLOADS, CATALOGUE_GROUP_ORDER, CATALOGUE_RELEASE, catalogueGroupOf } from "@/lib/catalogueDownloads";
 import { cataloguesPageCopy } from "@shared/cataloguesPageCopy";
 
 export default function Catalogues() {
@@ -67,8 +67,21 @@ export default function Catalogues() {
           <p className="max-w-xl text-sm leading-6 text-muted-foreground">{copy.filesNote}</p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {CATALOGUE_DOWNLOADS.map((catalogue) => {
+        <div className="space-y-12">
+          {CATALOGUE_GROUP_ORDER.map((groupKey) => {
+            const groupDownloads = CATALOGUE_DOWNLOADS.filter((catalogue) => catalogueGroupOf(catalogue.id) === groupKey);
+            if (groupDownloads.length === 0) return null;
+            const groupCopy = copy.groups?.[groupKey];
+            return (
+              <section key={groupKey} aria-labelledby={`catalogue-group-${groupKey}`}>
+                <div className="mb-5">
+                  <h3 id={`catalogue-group-${groupKey}`} className="text-xl font-semibold tracking-tight text-slate-900">
+                    {groupCopy?.title ?? groupKey}
+                  </h3>
+                  {groupCopy?.note && <p className="mt-1 text-sm text-muted-foreground">{groupCopy.note}</p>}
+                </div>
+                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {groupDownloads.map((catalogue) => {
             // Titles and one-line descriptions are translated per catalogue id;
             // the recorded English string is the fallback for an unlisted id.
             const item = copy.items[catalogue.id] ?? {
@@ -98,6 +111,10 @@ export default function Catalogues() {
                   </a>
                 </CardFooter>
               </Card>
+            );
+          })}
+                </div>
+              </section>
             );
           })}
         </div>

@@ -14,22 +14,20 @@ import { AdvancedFilters, AdvancedFiltersState } from "@/components/AdvancedFilt
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
 import { categoryName } from '@shared/categoryNames';
-import { localiseProductName, productTypeList, productTypeName } from '@shared/productTypeNames';
-import { phaseTypeList } from '@shared/phaseTypeNames';
+import { localiseProductName, productTypeList } from '@shared/productTypeNames';
+import { phaseTypeList, phaseTypeName } from '@shared/phaseTypeNames';
+import { productFamilyLabel, resolveProductFamily } from '@shared/productFamilyMapping';
+import { USP_LANDING_CODES } from '@shared/uspLandingContent';
+import { uspStandardName } from '@shared/uspStandardNames';
 import { markdownPreview } from '@/lib/markdownText';
 import { hasSpecSummary, isEnglishLanguage, specSummaryLine } from '@shared/productDescription';
 import { CATEGORY_LANDING_PROFILES } from '@shared/categoryLandingContent';
 import { SEOHead } from "@/components/SEOHead";
 
-// The catalogue records "Other" for 2,353 of its 2,644 rows, while the
-// productType column still carries the real family on most of them. Rendering
-// "Other" would throw that away, so the card falls back to the type whenever
-// the category says nothing useful.
-function cardCategoryFor(product: { category?: string | null; productType?: string | null }): string {
-  const category = (product.category ?? "").trim();
-  if (category && category.toLowerCase() !== "other") return category;
-  return (product.productType ?? "").trim() || category;
-}
+// The catalogue records "Other" for most rows in `category`, while `productType`
+// still carries the real family. The display family and the matching category
+// landing slug come from shared/productFamilyMapping.ts (display-only: filters
+// keep submitting the recorded productType, unknown values fall back to it).
 
 // Keep client navigation synchronized with the server-rendered SEO collection pages.
 // Families flagged `promoted: false` have no active catalogue records; their pages
@@ -97,6 +95,7 @@ export default function Products() {
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFiltersState>({});
   const [selectedUSP, setSelectedUSP] = useState<string | null>(null);
+  const [showBrandRow, setShowBrandRow] = useState(false);
   const pageSize = 24;
 
 
@@ -290,6 +289,22 @@ export default function Products() {
     window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
   };
 
+  // USP filter reuses the existing `usp` query parameter and products.list
+  // input; only the URL and the selected state change, never the API.
+  const handleUspSelect = (code: string | null) => {
+    const next = code ? code.trim().toUpperCase() : null;
+    setSelectedUSP(next);
+    setCurrentPage(1);
+    const params = new URLSearchParams(window.location.search);
+    if (next) {
+      params.set('usp', next);
+    } else {
+      params.delete('usp');
+    }
+    params.set('page', '1');
+    window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+  };
+
   const handleClearFilters = () => {
     setAdvancedFilters({});
     setSelectedBrand(null);
@@ -355,10 +370,10 @@ export default function Products() {
         <div className="container">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary">{t('products.eyebrow')}</p>
-              <h1 className="text-4xl font-bold mb-4">{t('products.title')}</h1>
+              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary">{t('products.selection_eyebrow')}</p>
+              <h1 className="text-4xl font-bold mb-4">{t('products.selection_title')}</h1>
               <p className="text-lg text-muted-foreground">
-                {t('products.subtitle')}
+                {t('products.selection_subtitle')}
               </p>
             </div>
             <Link href="/catalogues" className="inline-flex shrink-0 items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:border-primary hover:text-primary">
@@ -417,7 +432,7 @@ export default function Products() {
                   value={searchTerm}
                   onChange={setSearchTerm}
                   onSearchCommit={handleSearchCommit}
-                  placeholder={t('products.search_placeholder')}
+                  placeholder={t('products.search_placeholder_v2')}
                 />
                 <Button
                   onClick={() => setShowAdvancedFilters(true)}
@@ -437,6 +452,31 @@ export default function Products() {
                 )}
               </div>
 
+
+              {/* USP classification filter: writes the existing ?usp= parameter */}
+              <div className="mb-4 flex flex-wrap items-center gap-3">
+                <label htmlFor="usp-filter" className="text-sm font-medium text-slate-800">
+                  {t('products.usp_filter_label')}
+                </label>
+                <select
+                  id="usp-filter"
+                  value={(selectedUSP || "").toUpperCase()}
+                  onChange={(e) => handleUspSelect(e.target.value || null)}
+                  className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-800 shadow-sm focus:border-primary focus:outline-none"
+                >
+                  <option value="">{t('products.usp_all')}</option>
+                  {USP_LANDING_CODES.map((code) => (
+                    <option key={code} value={code.toUpperCase()}>
+                      {`${code.toUpperCase()} — ${uspStandardName(code, i18n.language, code.toUpperCase())}`}
+                    </option>
+                  ))}
+                </select>
+                {selectedUSP && (
+                  <Link href="/usp-standards" className="text-sm font-medium text-primary underline">
+                    {selectedUSP.toUpperCase()}
+                  </Link>
+                )}
+              </div>
 
               {/* Active Filters Display */}
               {hasActiveFilters && (
@@ -502,34 +542,50 @@ export default function Products() {
                 </div>
               )}
 
-              {/* Brand Filter Buttons */}
-              <div className="flex flex-wrap gap-2">
-                {brands.map((brand) => (
-                  <Button
-                    key={brand}
-                    variant={selectedBrand === brand ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => {
-                      const nextBrand = selectedBrand === brand ? null : brand;
-                      setSelectedBrand(nextBrand);
-                      setSearchTerm("");
-                      setDebouncedSearchTerm("");
-                      setCurrentPage(1);
-                      const params = new URLSearchParams(window.location.search);
-                      if (nextBrand) {
-                        params.set('brand', nextBrand);
-                      } else {
-                        params.delete('brand');
-                      }
-                      params.delete('search');
-                      params.set('page', '1');
-                      window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
-                    }}
+              {/* Brand filter is optional and collapsed by default; an active
+                  ?brand= keeps the row visible so the selection can be cleared. */}
+              {brands.length > 0 && (
+                <div className="mb-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowBrandRow((value) => !value)}
+                    aria-expanded={showBrandRow || Boolean(selectedBrand)}
+                    className="text-sm font-medium text-slate-700 underline decoration-dotted underline-offset-4 hover:text-primary"
                   >
-                    {brand} ({brandStats?.[brand] || 0})
-                  </Button>
-                ))}
-              </div>
+                    {t('products.brand_filter_optional')}
+                    {selectedBrand ? ` · ${selectedBrand}` : ""}
+                  </button>
+                  {(showBrandRow || Boolean(selectedBrand)) && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {brands.map((brand) => (
+                        <Button
+                          key={brand}
+                          variant={selectedBrand === brand ? "default" : "outline"}
+                          size="sm"
+                          onClick={() => {
+                            const nextBrand = selectedBrand === brand ? null : brand;
+                            setSelectedBrand(nextBrand);
+                            setSearchTerm("");
+                            setDebouncedSearchTerm("");
+                            setCurrentPage(1);
+                            const params = new URLSearchParams(window.location.search);
+                            if (nextBrand) {
+                              params.set('brand', nextBrand);
+                            } else {
+                              params.delete('brand');
+                            }
+                            params.delete('search');
+                            params.set('page', '1');
+                            window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+                          }}
+                        >
+                          {brand} ({brandStats?.[brand] || 0})
+                        </Button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Results Count */}
@@ -554,7 +610,28 @@ export default function Products() {
               </Card>
             ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
-              {filteredProducts.map((product) => (
+              {filteredProducts.map((product) => {
+                const family = resolveProductFamily({
+                  productType: product.productType,
+                  phaseType: product.phaseType,
+                });
+                const familyLabel = productFamilyLabel(
+                  { productType: product.productType, phaseType: product.phaseType },
+                  i18n.language,
+                );
+                const phaseLabel = product.phaseType
+                  ? (phaseTypeName(product.phaseType, i18n.language) || product.phaseType)
+                  : "";
+                const dimensions = [product.columnLength, product.innerDiameter].filter(Boolean).join(" × ");
+                const phRange =
+                  product.phMin != null && product.phMax != null
+                    ? `${product.phMin}–${product.phMax}`
+                    : product.phMin != null
+                      ? `≥ ${product.phMin}`
+                      : product.phMax != null
+                        ? `≤ ${product.phMax}`
+                        : "";
+                return (
                 <Card 
                   key={product.id} 
                   className="hover:shadow-lg transition-shadow cursor-pointer"
@@ -564,7 +641,7 @@ export default function Products() {
                   <div className="aspect-square w-full overflow-hidden bg-gray-50">
                     <img 
                       src={product.imageUrl || "/images/hplc-column-placeholder.png"}
-                      alt={`${product.brand} ${product.name} ${product.partNumber} | ROWELL`}
+                      alt={`${product.name} ${product.partNumber} | ROWELL`}
                       className="w-full h-full object-contain p-4"
                       loading="lazy"
                       onError={(e) => {
@@ -572,28 +649,47 @@ export default function Products() {
                       }}
                     />
                   </div>
-                  <CardHeader>
-                    <div className="flex justify-between items-start mb-2">
+                  <CardHeader className="pb-3">
+                    {/* Decision order: part number / model first, then the name. */}
+                    <div className="flex justify-between items-start gap-3 mb-1">
+                      <div className="min-w-0">
+                        <CardTitle className="text-lg font-mono break-words">{product.productId}</CardTitle>
+                        <p className="text-sm text-muted-foreground break-all">{product.partNumber}</p>
+                      </div>
                       {/* The catalogue stores a status flag, not a label, so it is
                           translated here and falls back to the raw value for any
                           status this build does not know yet. */}
-                      <Badge variant="outline">
+                      <Badge variant="outline" className="shrink-0">
                         {t(`productStatus.${product.status}`, { defaultValue: product.status })}
                       </Badge>
-                      <Badge>{product.brand}</Badge>
                     </div>
-                    <CardTitle className="text-lg">{product.productId}</CardTitle>
-                    <p className="text-sm text-muted-foreground">{product.partNumber}</p>
+                    <h3 className="font-semibold mt-2 line-clamp-2">{localiseProductName(product.name, i18n.language)}</h3>
                   </CardHeader>
                   <CardContent>
-                    <h3 className="font-semibold mb-3 line-clamp-2">{localiseProductName(product.name, i18n.language)}</h3>
-                    
-                    {/* Show only product facts that are actually recorded for the SKU. */}
-                    <div className="space-y-2 mb-4 text-sm">
-                      <div className="flex justify-between gap-4">
-                        <span className="text-muted-foreground">{t('products.card_category')}:</span>
-                        <span className="font-medium text-right">{productTypeName(cardCategoryFor(product), i18n.language) || t('products.card_category_fallback')}</span>
-                      </div>
+                    {/* Display family (Other rows are mapped by productType/phaseType
+                        in shared/productFamilyMapping.ts); unknown types stay raw. */}
+                    <div className="mb-3 text-sm">
+                      <span className="text-muted-foreground">{t('products.family_label')}: </span>
+                      <span className="font-medium">{familyLabel || t('products.card_category_fallback')}</span>
+                      {family.matched && family.rawType && (
+                        <details
+                          className="mt-1 text-xs text-muted-foreground"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <summary className="cursor-pointer">{t('products.type_label')}</summary>
+                          <span>{family.rawType}</span>
+                        </details>
+                      )}
+                    </div>
+
+                    {/* Key selection parameters recorded for the SKU. */}
+                    <div className="space-y-1.5 mb-4 text-sm">
+                      {phaseLabel && (
+                        <div className="flex justify-between gap-4">
+                          <span className="text-muted-foreground">{t('products.phase_type')}:</span>
+                          <span className="font-medium text-right">{phaseLabel}</span>
+                        </div>
+                      )}
                       {product.particleSize && (
                         <div className="flex justify-between gap-4">
                           <span className="text-muted-foreground">{t('products.particle_size')}:</span>
@@ -606,12 +702,16 @@ export default function Products() {
                           <span className="font-medium text-right">{product.poreSize}</span>
                         </div>
                       )}
-                      {(product.columnLength || product.innerDiameter) && (
+                      {dimensions && (
                         <div className="flex justify-between gap-4">
                           <span className="text-muted-foreground">{t('products.dimensions')}:</span>
-                          <span className="font-medium text-right">
-                            {[product.columnLength, product.innerDiameter].filter(Boolean).join(' × ')}
-                          </span>
+                          <span className="font-medium text-right">{dimensions}</span>
+                        </div>
+                      )}
+                      {phRange && (
+                        <div className="flex justify-between gap-4">
+                          <span className="text-muted-foreground">{t('products.ph_range')}:</span>
+                          <span className="font-medium text-right">{phRange}</span>
                         </div>
                       )}
                     </div>
@@ -632,6 +732,11 @@ export default function Products() {
                           </p>
                         )}
 
+                    {/* Brand is a plain-text reference, not a visual badge. */}
+                    <p className="mb-4 text-xs text-muted-foreground">
+                      {t('products.brand_reference')}: {product.brand}
+                    </p>
+
                     <Button 
                       className="w-full bg-green-600 hover:bg-green-700"
                       onClick={(e) => {
@@ -644,7 +749,8 @@ export default function Products() {
                     </Button>
                   </CardContent>
                 </Card>
-              ))}
+                );
+              })}
             </div>
             )}
 

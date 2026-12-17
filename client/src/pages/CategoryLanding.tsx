@@ -7,6 +7,9 @@ import {
   resolveCategoryLanding,
 } from "@shared/categoryLandingContent";
 import { CategoryCatalogLinks } from "@/components/InternalLinkBlocks";
+import { categoryMountsChrome, resolveCategoryMounts } from "@shared/categoryMounts";
+import { uspStandardName } from "@shared/uspStandardNames";
+import { normalizeSeoLanguage } from "@shared/static-seo";
 
 export default function CategoryLanding() {
   const [, params] = useRoute("/categories/:slug");
@@ -28,6 +31,11 @@ export default function CategoryLanding() {
   }
 
   const catalogHref = profile.catalogHref ?? `/products?category=${encodeURIComponent(profile.catalogSlug)}`;
+  const mounts = params?.slug ? resolveCategoryMounts(params.slug) : { catalogues: [], notes: [], uspCodes: [], guides: [] };
+  const mountsChrome = categoryMountsChrome(i18n.language);
+  const language = normalizeSeoLanguage(i18n.language);
+  const hasMounts =
+    mounts.catalogues.length > 0 || mounts.notes.length > 0 || mounts.uspCodes.length > 0 || mounts.guides.length > 0;
   return (
     <div className="bg-white">
       <section className="border-b bg-gradient-to-b from-blue-50 to-white">
@@ -96,6 +104,79 @@ export default function CategoryLanding() {
         <section className="border-t bg-white">
           <div className="mx-auto max-w-6xl px-6 py-14 lg:py-16">
             <CategoryCatalogLinks slug={params.slug} profileName={profile.name} />
+          </div>
+        </section>
+      )}
+
+      {hasMounts && (
+        <section aria-labelledby="category-mounts-title" className="border-t bg-white">
+          <div className="mx-auto max-w-6xl px-6 py-14 lg:py-16">
+            <h2 id="category-mounts-title" className="text-2xl font-semibold text-slate-950">
+              {mountsChrome.sectionTitle}
+            </h2>
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              {mounts.catalogues.length > 0 && (
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">{mountsChrome.cataloguesTitle}</h3>
+                  <ul className="mt-4 space-y-3">
+                    {mounts.catalogues.map((catalogue) => (
+                      <li key={catalogue.id}>
+                        <Link href={`/catalogues#catalogue-${catalogue.id}`} className="font-medium text-primary hover:underline">
+                          {catalogue.title}
+                        </Link>
+                        <span className="ml-2 text-xs text-muted-foreground">{catalogue.sizeLabel}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {mounts.notes.length > 0 && (
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">{mountsChrome.notesTitle}</h3>
+                  <ul className="mt-4 space-y-3">
+                    {mounts.notes.map((note) => (
+                      <li key={note.id}>
+                        <Link href={`/applications/notes/${note.id}`} className="font-medium text-primary hover:underline">
+                          {note.title}
+                        </Link>
+                        <span className="ml-2 text-xs text-muted-foreground">{note.sizeLabel}</span>
+                        <a href={note.url} target="_blank" rel="noopener" className="ml-2 text-xs font-medium text-slate-700 underline">
+                          {mountsChrome.downloadPdf}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {mounts.uspCodes.length > 0 && (
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">{mountsChrome.uspTitle}</h3>
+                  <ul className="mt-4 space-y-2">
+                    {mounts.uspCodes.map((code) => (
+                      <li key={code}>
+                        <Link href={`/usp/${code.toLowerCase()}`} className="font-medium text-primary hover:underline">
+                          {code} · {uspStandardName(code, i18n.language, code)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {mounts.guides.length > 0 && (
+                <div>
+                  <h3 className="text-lg font-semibold text-slate-900">{mountsChrome.guidesTitle}</h3>
+                  <ul className="mt-4 space-y-2">
+                    {mounts.guides.map((guide) => (
+                      <li key={guide.id}>
+                        <Link href={guide.href} className="font-medium text-primary hover:underline">
+                          {guide.label[language] ?? guide.label.en}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
         </section>
       )}

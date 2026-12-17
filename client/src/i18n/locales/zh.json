@@ -22,7 +22,15 @@
     "tagline": "液相色谱方案",
     "open_menu": "打开菜单",
     "close_menu": "关闭菜单",
-    "home_link": "ROWELL 首页"
+    "home_link": "ROWELL 首页",
+    "products_selection": "产品与选型",
+    "applications_notes": "应用与单页",
+    "standards_learning": "标准与学习",
+    "catalogues_downloads": "目录与下载",
+    "about_cooperation": "关于与合作",
+    "c18_guide": "C18 SPE 选型指南",
+    "manufacturer_packaging": "制造商密封包装",
+    "singapore": "新加坡"
   },
   "home": {
     "ai_powered_badge": "色谱耗材目录",
@@ -150,7 +158,21 @@
     "card_category_fallback": "色谱耗材",
     "product_type_label": "产品类型",
     "results_line": "显示 {{shown}} / {{total}} 款产品",
-    "brand_filter": "品牌筛选"
+    "brand_filter": "品牌筛选",
+    "selection_eyebrow": "选型入口：描述 / 参数 / 标准 → 货号",
+    "selection_title": "按描述、参数或 USP 标准找货号",
+    "selection_subtitle": "用一句话搜索、按已记录参数缩小范围，或从 USP L 编号开始；最终落到可核对、可询价的货号。",
+    "search_placeholder_v2": "描述耗材：例如 C18 2.1 × 100 mm 1.7 µm、保护柱、或 L1",
+    "usp_filter_label": "USP 分类",
+    "usp_all": "全部 USP 分类",
+    "brand_filter_optional": "品牌筛选（可选）",
+    "brand_index_title": "品牌索引（可选）",
+    "family_label": "归族",
+    "brand_reference": "品牌参考",
+    "type_label": "记录类型",
+    "key_specs": "关键规格",
+    "phase_type": "固定相类型",
+    "ph_range": "pH 范围"
   },
   "productStatus": {
     "active": "在售",
@@ -344,7 +366,11 @@
     "legal_disclaimer_cn": "本网站及上海洛维美电子商务有限公司（ROWELL）并非任何品牌的授权经销商或官方代理商。产品页面仅用于信息展示与询价。所有品牌名称、产品名称和商标均为其各自所有者的财产。我们与原始制造商之间不存在任何隶属、认可或赞助关系。具体产品状态、规格与适配性请在询价时逐项确认。",
     "legal_disclaimer_en": "本网站及上海洛维美电子商务有限公司（ROWELL）并非本文所提及品牌的授权经销商或官方代理。产品页面仅用于信息展示与询价。所有品牌名称、产品名称及商标均为各自所有者的财产。我们与任何原始制造商无关，也未获其认可或赞助。具体产品状态、规格与适用性请在每次询价时逐项确认。",
     "download_catalogues": "下载产品目录",
-    "location_value": "中国上海"
+    "location_value": "中国上海",
+    "original_packaging": "制造商密封包装",
+    "singapore_supplier": "新加坡供应",
+    "col_selection": "选型与内容",
+    "col_company": "公司与合作"
   },
   "notFound": {
     "title": "页面未找到",
@@ -545,7 +571,16 @@
     "need_help_message": "联系我们技术支持团队获取产品推荐和技术协助。",
     "contact_us": "联系我们",
     "scroll_to_inquiry": "滚动至询价表单",
-    "manufacturer_description": "原厂技术说明（英文原文）"
+    "manufacturer_description": "原厂技术说明（英文原文）",
+    "spec_group_chemistry": "分离化学",
+    "spec_group_dimensions": "尺寸与规格",
+    "spec_group_limits": "限值与标识",
+    "boundary_notice": "以上仅为已记录的目录值。下单或方法转移前，请核对准确货号、尺寸、操作限值与方法适用性。ROWELL 不是生产商，也不是授权经销商。",
+    "related_standards_title": "相关 USP 分类",
+    "related_category_title": "相关品类指南",
+    "related_notes_title": "相关应用单页",
+    "related_guides_title": "相关指南",
+    "view_note": "查看单页"
   },
   "usp": {
     "title": "USP 标准参考",
@@ -1379,6 +1414,68 @@
         }
       ]
     },
+    "biopharmaceutical": {
+      "title": "生物制药分析",
+      "description": "生物制药分析使用 HPLC 与 UHPLC 分离蛋白质、多肽、单克隆抗体及相关杂质。反相、离子交换、体积排阻与 HILIC 分离按待测物和方法阶段选择，色谱柱记录规格在每次询价时确认。",
+      "analysisItems": [
+        {
+          "name": "肽图分析",
+          "description": "酶解多肽的反相分离，按多肽大小匹配固定相与孔径。"
+        },
+        {
+          "name": "单克隆抗体纯度",
+          "description": "体积排阻与疏水作用分离，用于聚集体与片段分析。"
+        },
+        {
+          "name": "电荷异质性",
+          "description": "盐梯度或 pH 梯度下的离子交换分离，用于酸性与碱性变体分析。"
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18（十八烷基硅烷）",
+          "usp": "L1",
+          "particleSize": "1.7-5 µm",
+          "dimensions": "150 x 4.6 mm, 100 x 2.1 mm",
+          "applications": "肽图、完整蛋白反相分离"
+        },
+        {
+          "type": "C4（丁基）",
+          "usp": "L26",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 50 x 2.1 mm",
+          "applications": "完整蛋白与大分子多肽"
+        },
+        {
+          "type": "HILIC",
+          "usp": "L60",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "聚糖与极性代谢物分离"
+        }
+      ],
+      "cases": [],
+      "challenges": [
+        {
+          "challenge": "聚集体分离",
+          "solution": "按蛋白大小匹配孔径与柱长，并对照方法确认流动相条件。"
+        },
+        {
+          "challenge": "进样间残留",
+          "solution": "使用低吸附样品瓶、惰性流路管路，并设置专用清洗步骤。"
+        }
+      ],
+      "standards": [
+        {
+          "standard": "USP <621>",
+          "description": "色谱法通则"
+        },
+        {
+          "standard": "ICH Q2(R2)",
+          "description": "分析方法验证"
+        }
+      ]
+    },
     "hub_badge": "行业方案",
     "hub_title": "按行业划分的液相色谱应用",
     "hub_intro": "浏览常见分析流程的应用信息、已记录的产品规格与相关目录条目。",
@@ -1507,7 +1604,9 @@
       "technicalGuide": "技术指南",
       "industryTrend": "行业趋势",
       "literatureReview": "文献综述"
-    }
+    },
+    "crosslink_resources": "想检索已发布的技术资料库？前往资源库浏览。",
+    "crosslink_resources_cta": "打开资源库"
   },
   "literature": {
     "summary": "摘要",
@@ -1597,5 +1696,9 @@
     "browse_all": "在目录中浏览全部{{name}}",
     "related_reading": "相关阅读",
     "latest_reading": "学习中心最新内容"
+  },
+  "resources": {
+    "crosslink_learning": "想阅读长篇技术指南与应用单页？前往学习中心浏览。",
+    "crosslink_learning_cta": "打开学习中心"
   }
 }

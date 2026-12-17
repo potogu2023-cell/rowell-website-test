@@ -25,6 +25,7 @@ export interface CataloguesPageCopy {
   releaseNote: string;
   useNoteBody: string;
   releasePublished: string;
+  groups: Record<string, { title: string; note: string }>;
   items: Record<string, { title: string; description: string }>;
 }
 
@@ -41,7 +42,7 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     ],
     library: "Download library",
     selectCatalogue: "Select a product-line catalogue",
-    filesNote: "All files are in English for ROWELL's international customer and distributor audience. Catalogue set: master v3.10 · line guides v3.3 · company profile and leave-behind v4.0.",
+    filesNote: "All files are in English for ROWELL's international customer and distributor audience. Catalogue set: master v3.11 · line guides v3.3 · company profile and leave-behind v4.0.",
     startHere: "Start here",
     pagesCount: "{{count}} pages",
     downloadPdf: "Download PDF",
@@ -49,6 +50,13 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     useNoteTitle: "Catalogue use and inquiry note",
     useNoteBody: "Catalogue rows are intended to support technical review and sourcing discussions. Please provide the exact part number, required dimensions, intended application, and destination market when submitting an inquiry so ROWELL can confirm the current record and supply route.",
     releasePublished: "December 2026",
+    groups: {
+      "master": { title: "Master catalogue", note: "Start with the portfolio overview, then move to the focused line guide." },
+      "hplc-columns": { title: "HPLC / UHPLC columns and guard columns", note: "Analytical columns (Line 08) and guard columns (Line 06)." },
+      "gc-inlet": { title: "GC columns, inlet and sample introduction", note: "GC capillary columns (Line 01), inlet and gas path (Line 02), sample introduction and thermal desorption (Line 03)." },
+      "sample-prep": { title: "Sample preparation, filtration, SPE, vials and flow path", note: "Filtration, vials and caps, 96-well preparation, syringes, flow path, pump components, solvent management and SPE." },
+      "company": { title: "Company profile and leave-behind", note: "How ROWELL works, the product map and scope boundaries." },
+    },
     items: {
       "00-master": { title: "ROWELL Master Product Catalogue", description: "Portfolio overview across HPLC/UHPLC, GC, and SPE consumables." },
       "01-gc-capillary": { title: "GC Capillary Columns & Retention Gaps", description: "Technical guide for GC capillary columns, retention gaps, and interface selection." },
@@ -81,7 +89,7 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     ],
     library: "下载库",
     selectCatalogue: "选择产品线目录",
-    filesNote: "所有文件均为英文，面向 ROWELL 的国际客户与经销商。目录套装：总目录 v3.10 · 分册 v3.3 · 公司简介与随行选型参考 v4.0。",
+    filesNote: "所有文件均为英文，面向 ROWELL 的国际客户与经销商。目录套装：总目录 v3.11 · 分册 v3.3 · 公司简介与随行选型参考 v4.0。",
     startHere: "从这里开始",
     pagesCount: "{{count}} 页",
     downloadPdf: "下载 PDF",
@@ -89,6 +97,13 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     useNoteTitle: "目录使用与询价说明",
     useNoteBody: "目录中的产品行用于支持技术评审与采购沟通。提交询价时请提供具体货号、所需尺寸、预期应用与目标市场，以便 ROWELL 核对当前记录与供货路径。",
     releasePublished: "2026 年 12 月",
+    groups: {
+      "master": { title: "总目录", note: "先用总览了解产品组合，再打开具体产品线指南。" },
+      "hplc-columns": { title: "HPLC / UHPLC 分析柱与保护柱", note: "分析柱（Line 08）与保护柱（Line 06）。" },
+      "gc-inlet": { title: "GC 色谱柱、进样口与样品引入", note: "GC 毛细管柱（Line 01）、进样口与气路（Line 02）、样品引入与热脱附（Line 03）。" },
+      "sample-prep": { title: "样品前处理、过滤、SPE、样品瓶与流路", note: "过滤、样品瓶与瓶盖隔垫、96 孔前处理、进样针、流路、泵组件、溶剂管理与 SPE。" },
+      "company": { title: "公司简介与随行选型参考", note: "ROWELL 如何合作、产品地图与范围边界。" },
+    },
     items: {
       "00-master": { title: "ROWELL 产品总目录", description: "覆盖 HPLC/UHPLC、GC 与 SPE 耗材的产品组合概览。" },
       "01-gc-capillary": { title: "GC 毛细管柱与保留间隙", description: "GC 毛细管柱、保留间隙与接口选型的技术指南。" },
@@ -121,7 +136,7 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     ],
     library: "ダウンロードライブラリ",
     selectCatalogue: "製品ライン別カタログを選択",
-    filesNote: "すべてのファイルは ROWELL の国際顧客および代理店向けに英語で作成されています。カタログセット：総合カタログ v3.10・製品ライン別ガイド v3.3・会社案内およびリーブビハインド v4.0。",
+    filesNote: "すべてのファイルは ROWELL の国際顧客および代理店向けに英語で作成されています。カタログセット：総合カタログ v3.11・製品ライン別ガイド v3.3・会社案内およびリーブビハインド v4.0。",
     startHere: "ここから開始",
     pagesCount: "{{count}} ページ",
     downloadPdf: "PDF をダウンロード",
@@ -129,6 +144,13 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     useNoteTitle: "カタログの利用と問い合わせについて",
     useNoteBody: "カタログの製品行は技術レビューと調達相談を支援するためのものです。問い合わせ時には、正確な品番、必要な寸法、想定用途、対象市場をお知らせください。ROWELL が現在の記録と供給経路を確認します。",
     releasePublished: "2026年12月",
+    groups: {
+      "master": { title: "総合カタログ", note: "まずポートフォリオ全体を把握し、次に製品ライン別ガイドへ進みます。" },
+      "hplc-columns": { title: "HPLC / UHPLC 分析カラムとガードカラム", note: "分析カラム（Line 08）とガードカラム（Line 06）。" },
+      "gc-inlet": { title: "GC カラム・注入口・試料導入", note: "GC キャピラリーカラム（Line 01）、注入口とガス流路（Line 02）、試料導入と熱脱着（Line 03）。" },
+      "sample-prep": { title: "試料前処理・ろ過・SPE・バイアル・流路", note: "ろ過、バイアルとキャップ、96 ウェル前処理、シリンジ、流路、ポンプ部品、溶媒管理、SPE。" },
+      "company": { title: "会社案内とリーブビハインド", note: "ROWELL の進め方、製品マップ、対象範囲の境界。" },
+    },
     items: {
       "00-master": { title: "ROWELL 総合製品カタログ", description: "HPLC/UHPLC、GC、SPE 消耗品を横断する製品ポートフォリオの概要。" },
       "01-gc-capillary": { title: "GC キャピラリーカラムとリテンションギャップ", description: "GC キャピラリーカラム、リテンションギャップ、インターフェース選定の技術ガイド。" },
@@ -161,7 +183,7 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     ],
     library: "다운로드 라이브러리",
     selectCatalogue: "제품 라인별 카탈로그 선택",
-    filesNote: "모든 파일은 ROWELL의 국제 고객 및 유통 파트너를 위해 영어로 제공됩니다. 카탈로그 세트: 종합 카탈로그 v3.10 · 제품 라인별 가이드 v3.3 · 회사 소개서 및 리브비하인드 v4.0.",
+    filesNote: "모든 파일은 ROWELL의 국제 고객 및 유통 파트너를 위해 영어로 제공됩니다. 카탈로그 세트: 종합 카탈로그 v3.11 · 제품 라인별 가이드 v3.3 · 회사 소개서 및 리브비하인드 v4.0.",
     startHere: "여기서 시작",
     pagesCount: "{{count}}페이지",
     downloadPdf: "PDF 다운로드",
@@ -169,6 +191,13 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     useNoteTitle: "카탈로그 사용 및 문의 안내",
     useNoteBody: "카탈로그의 제품 행은 기술 검토와 조달 논의를 지원하기 위한 것입니다. 문의 시 정확한 품번, 필요한 치수, 의도한 적용 분야, 대상 시장을 알려주시면 ROWELL이 현재 기록과 공급 경로를 확인합니다.",
     releasePublished: "2026년 12월",
+    groups: {
+      "master": { title: "종합 카탈로그", note: "먼저 포트폴리오 개요를 본 뒤 제품 라인별 가이드로 이동하세요." },
+      "hplc-columns": { title: "HPLC / UHPLC 분석 컬럼 및 가드 컬럼", note: "분석 컬럼(Line 08)과 가드 컬럼(Line 06)." },
+      "gc-inlet": { title: "GC 컬럼, 주입구 및 시료 도입", note: "GC 캐필러리 컬럼(Line 01), 주입구와 가스 경로(Line 02), 시료 도입 및 열탈착(Line 03)." },
+      "sample-prep": { title: "시료 전처리, 여과, SPE, 바이알 및 유로", note: "여과, 바이알과 캡, 96웰 전처리, 주사기, 유로, 펌프 부품, 용매 관리, SPE." },
+      "company": { title: "회사 소개서 및 리브비하인드", note: "ROWELL의 업무 방식, 제품 맵, 적용 범위 경계." },
+    },
     items: {
       "00-master": { title: "ROWELL 종합 제품 카탈로그", description: "HPLC/UHPLC, GC, SPE 소모품을 아우르는 제품 포트폴리오 개요." },
       "01-gc-capillary": { title: "GC 캐필러리 컬럼 및 리텐션 갭", description: "GC 캐필러리 컬럼, 리텐션 갭, 인터페이스 선택을 위한 기술 가이드." },
@@ -201,7 +230,7 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     ],
     library: "Библиотека загрузок",
     selectCatalogue: "Выберите каталог продуктовой линейки",
-    filesNote: "Все файлы на английском языке и предназначены для международных клиентов и дистрибьюторов ROWELL. Комплект каталогов: общий каталог v3.10 · руководства по линейкам v3.3 · профиль компании и памятка v4.0.",
+    filesNote: "Все файлы на английском языке и предназначены для международных клиентов и дистрибьюторов ROWELL. Комплект каталогов: общий каталог v3.11 · руководства по линейкам v3.3 · профиль компании и памятка v4.0.",
     startHere: "Начать здесь",
     pagesCount: "{{count}} стр.",
     downloadPdf: "Скачать PDF",
@@ -209,6 +238,13 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     useNoteTitle: "Использование каталога и запросы",
     useNoteBody: "Строки каталога предназначены для технической экспертизы и обсуждения закупок. При отправке запроса укажите точный номер детали, требуемые размеры, предполагаемое применение и целевой рынок, чтобы ROWELL мог подтвердить текущую запись и маршрут поставки.",
     releasePublished: "Декабрь 2026",
+    groups: {
+      "master": { title: "Общий каталог", note: "Начните с обзора ассортимента, затем перейдите к руководству по линейке." },
+      "hplc-columns": { title: "Аналитические и защитные колонки HPLC / UHPLC", note: "Аналитические колонки (Line 08) и защитные колонки (Line 06)." },
+      "gc-inlet": { title: "Колонки GC, инжектор и ввод пробы", note: "Капиллярные колонки GC (Line 01), инжектор и газовый тракт (Line 02), ввод пробы и термодесорбция (Line 03)." },
+      "sample-prep": { title: "Подготовка проб, фильтрация, SPE, виалы и тракт", note: "Фильтрация, виалы и крышки, подготовка в 96-луночном формате, шприцы, тракт, компоненты насосов, растворители и SPE." },
+      "company": { title: "Профиль компании и памятка", note: "Как работает ROWELL, карта продукции и границы применимости." },
+    },
     items: {
       "00-master": { title: "Общий каталог продукции ROWELL", description: "Обзор ассортимента расходных материалов HPLC/UHPLC, GC и SPE." },
       "01-gc-capillary": { title: "Капиллярные колонки GC и ретенционные зазоры", description: "Техническое руководство по капиллярным колонкам GC, ретенционным зазорам и выбору интерфейсов." },
@@ -241,7 +277,7 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     ],
     library: "Biblioteca de descargas",
     selectCatalogue: "Seleccione un catálogo de línea de producto",
-    filesNote: "Todos los archivos están en inglés para clientes internacionales y distribuidores de ROWELL. Conjunto de catálogos: maestro v3.10 · guías de línea v3.3 · perfil de la empresa y resumen de acompañamiento v4.0.",
+    filesNote: "Todos los archivos están en inglés para clientes internacionales y distribuidores de ROWELL. Conjunto de catálogos: maestro v3.11 · guías de línea v3.3 · perfil de la empresa y resumen de acompañamiento v4.0.",
     startHere: "Empezar aquí",
     pagesCount: "{{count}} páginas",
     downloadPdf: "Descargar PDF",
@@ -249,6 +285,13 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     useNoteTitle: "Uso del catálogo y consultas",
     useNoteBody: "Las filas del catálogo sirven para la revisión técnica y las conversaciones de abastecimiento. Al enviar una consulta, indique el número de pieza exacto, las dimensiones requeridas, la aplicación prevista y el mercado de destino para que ROWELL pueda confirmar el registro actual y la ruta de suministro.",
     releasePublished: "Diciembre de 2026",
+    groups: {
+      "master": { title: "Catálogo maestro", note: "Empiece con la visión general de la cartera y luego abra la guía de la línea." },
+      "hplc-columns": { title: "Columnas analíticas y de guarda HPLC / UHPLC", note: "Columnas analíticas (Line 08) y columnas de guarda (Line 06)." },
+      "gc-inlet": { title: "Columnas GC, inyector e introducción de muestra", note: "Columnas capilares GC (Line 01), inyector y vía de gas (Line 02), introducción de muestra y desorción térmica (Line 03)." },
+      "sample-prep": { title: "Preparación de muestra, filtración, SPE, viales y flujo", note: "Filtración, viales y tapones, preparación en 96 pocillos, jeringas, vía de flujo, componentes de bomba, disolventes y SPE." },
+      "company": { title: "Perfil de la empresa y resumen", note: "Cómo trabaja ROWELL, mapa de productos y límites de alcance." },
+    },
     items: {
       "00-master": { title: "Catálogo maestro de productos ROWELL", description: "Resumen de la cartera de consumibles HPLC/UHPLC, GC y SPE." },
       "01-gc-capillary": { title: "Columnas capilares GC y huecos de retención", description: "Guía técnica de columnas capilares GC, huecos de retención y selección de interfaz." },
@@ -281,7 +324,7 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     ],
     library: "Biblioteca de downloads",
     selectCatalogue: "Selecione um catálogo de linha de produto",
-    filesNote: "Todos os arquivos estão em inglês para clientes internacionais e distribuidores da ROWELL. Conjunto de catálogos: mestre v3.10 · guias de linha v3.3 · perfil da empresa e resumo de acompanhamento v4.0.",
+    filesNote: "Todos os arquivos estão em inglês para clientes internacionais e distribuidores da ROWELL. Conjunto de catálogos: mestre v3.11 · guias de linha v3.3 · perfil da empresa e resumo de acompanhamento v4.0.",
     startHere: "Começar aqui",
     pagesCount: "{{count}} páginas",
     downloadPdf: "Baixar PDF",
@@ -289,6 +332,13 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     useNoteTitle: "Uso do catálogo e consultas",
     useNoteBody: "As linhas do catálogo destinam-se à revisão técnica e a conversas de suprimento. Ao enviar uma consulta, informe o número de peça exato, as dimensões necessárias, a aplicação pretendida e o mercado de destino para que a ROWELL confirme o registro atual e a rota de fornecimento.",
     releasePublished: "Dezembro de 2026",
+    groups: {
+      "master": { title: "Catálogo mestre", note: "Comece pela visão geral do portfólio e depois abra o guia da linha." },
+      "hplc-columns": { title: "Colunas analíticas e de guarda HPLC / UHPLC", note: "Colunas analíticas (Line 08) e colunas de guarda (Line 06)." },
+      "gc-inlet": { title: "Colunas GC, injetor e introdução de amostra", note: "Colunas capilares GC (Line 01), injetor e caminho de gás (Line 02), introdução de amostra e dessorção térmica (Line 03)." },
+      "sample-prep": { title: "Preparação de amostra, filtração, SPE, frascos e fluxo", note: "Filtração, frascos e tampas, preparação em 96 poços, seringas, caminho de fluxo, componentes de bomba, solventes e SPE." },
+      "company": { title: "Perfil da empresa e resumo", note: "Como a ROWELL trabalha, mapa de produtos e limites de escopo." },
+    },
     items: {
       "00-master": { title: "Catálogo mestre de produtos ROWELL", description: "Visão geral do portfólio de consumíveis HPLC/UHPLC, GC e SPE." },
       "01-gc-capillary": { title: "Colunas capilares GC e vãos de retenção", description: "Guia técnico de colunas capilares GC, vãos de retenção e seleção de interface." },
@@ -321,7 +371,7 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     ],
     library: "مكتبة التنزيل",
     selectCatalogue: "اختر كتالوج خط منتج",
-    filesNote: "جميع الملفات باللغة الإنجليزية لجمهور ROWELL الدولي من العملاء والموزعين. مجموعة الكتالوجات: الرئيسي v3.10 · أدلة الخطوط v3.3 · ملف تعريف الشركة وملخص المرافقة v4.0.",
+    filesNote: "جميع الملفات باللغة الإنجليزية لجمهور ROWELL الدولي من العملاء والموزعين. مجموعة الكتالوجات: الرئيسي v3.11 · أدلة الخطوط v3.3 · ملف تعريف الشركة وملخص المرافقة v4.0.",
     startHere: "ابدأ من هنا",
     pagesCount: "{{count}} صفحة",
     downloadPdf: "تنزيل PDF",
@@ -329,6 +379,13 @@ export const CATALOGUES_PAGE_COPY: Partial<Record<SeoLanguage, CataloguesPageCop
     useNoteTitle: "استخدام الكتالوج وملاحظة الاستفسار",
     useNoteBody: "صُمّمت سجلات الكتالوج لدعم المراجعة الفنية ومناقشات التوريد. عند تقديم استفسار، يرجى تزويدنا برقم القطعة الدقيق والأبعاد المطلوبة والتطبيق المقصود والسوق المستهدفة حتى تتمكن ROWELL من تأكيد السجل الحالي ومسار التوريد.",
     releasePublished: "ديسمبر 2026",
+    groups: {
+      "master": { title: "الكتالوج الرئيسي", note: "ابدأ بالنظرة العامة على المحفظة ثم انتقل إلى دليل خط المنتج." },
+      "hplc-columns": { title: "أعمدة HPLC / UHPLC التحليلية وأعمدة الحماية", note: "الأعمدة التحليلية (Line 08) وأعمدة الحماية (Line 06)." },
+      "gc-inlet": { title: "أعمدة GC والمدخل وإدخال العينات", note: "أعمدة GC الشعرية (Line 01)، والمدخل ومسار الغاز (Line 02)، وإدخال العينات والامتزاز الحراري (Line 03)." },
+      "sample-prep": { title: "تحضير العينات والترشيح وSPE والقوارير ومسار التدفق", note: "الترشيح، والقوارير والأغطية، والتحضير في 96 بئرًا، والمحاقن، ومسار التدفق، ومكونات المضخات، والمذيبات، وSPE." },
+      "company": { title: "ملف تعريف الشركة وملخص المرافقة", note: "كيف تعمل ROWELL، وخريطة المنتجات، وحدود النطاق." },
+    },
     items: {
       "00-master": { title: "الكتالوج الرئيسي لمنتجات ROWELL", description: "نظرة عامة على محفظة مستهلكات HPLC/UHPLC وGC وSPE." },
       "01-gc-capillary": { title: "أعمدة GC الشعرية وفجوات الاحتجاز", description: "دليل فني لأعمدة GC الشعرية وفجوات الاحتجاز واختيار الواجهة." },

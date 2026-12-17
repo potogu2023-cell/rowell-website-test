@@ -3,6 +3,8 @@ import { getDb, getPool } from "./db";
 import { products, resources, articles } from "../drizzle/schema";
 import { and, eq, isNotNull } from "drizzle-orm";
 import { SPE_MATRIX_SERIES, slugifyMatrixSeries } from "../shared/speMatrixData";
+import { APPLICATION_INDUSTRY_SLUGS } from "../shared/applicationIndustries";
+import { publishedApplicationNotes } from "../shared/applicationNotes";
 
 export const BASE_URL = "https://www.rowellhplc.com";
 export const STANDARD_VOLUME_SIZE = 5000;
@@ -64,6 +66,11 @@ export const STATIC_PAGES: SitemapPage[] = [
   { path: "/usp/l43", priority: 0.8, changefreq: "weekly" },
   { path: "/usp/l60", priority: 0.8, changefreq: "weekly" },
   { path: "/applications", priority: 0.8, changefreq: "weekly" },
+  { path: "/applications/pharmaceutical", priority: 0.7, changefreq: "monthly" },
+  { path: "/applications/food-safety", priority: 0.7, changefreq: "monthly" },
+  { path: "/applications/environmental", priority: 0.7, changefreq: "monthly" },
+  { path: "/applications/biopharmaceutical", priority: 0.7, changefreq: "monthly" },
+  { path: "/standards", priority: 0.7, changefreq: "weekly" },
   { path: "/contact", priority: 0.8, changefreq: "weekly" },
 ];
 
@@ -71,6 +78,7 @@ const VOLUMES = [
   { path: "/sitemaps/columns.xml", kind: "columns" as const },
   { path: "/sitemaps/matrix.xml", kind: "matrix" as const },
   { path: "/sitemaps/resources.xml", kind: "resources" as const },
+  { path: "/sitemaps/applications.xml", kind: "applications" as const },
 ];
 
 function xmlEscape(value: string): string {
@@ -238,6 +246,26 @@ export async function generateResourcesSitemap(_req: Request, res: Response): Pr
     console.error("[Sitemap] resources volume failed:", error);
     res.status(500).send("Error generating resources sitemap");
   }
+}
+
+/**
+ * Industry application pages and published application notes. Industry pages
+ * carry the full 8-language cluster; notes are English-only and therefore get a
+ * plain single-language entry without fabricated hreflang alternates.
+ */
+export function generateApplicationsSitemap(_req: Request, res: Response): void {
+  const generatedAt = new Date().toISOString();
+  const entries = [
+    urlEntry(`${BASE_URL}/applications`, generatedAt, { alternates: true }),
+    ...APPLICATION_INDUSTRY_SLUGS.map((slug) =>
+      urlEntry(`${BASE_URL}/applications/${slug}`, generatedAt, { alternates: true }),
+    ),
+    ...publishedApplicationNotes().map((note) =>
+      urlEntry(`${BASE_URL}/applications/notes/${encodeURIComponent(note.id)}`, generatedAt),
+    ),
+  ];
+  sendXml(res, renderUrlset(entries, false, true));
+  console.log(`[Sitemap] applications volume generated entries=${entries.length}`);
 }
 
 export function generateMatrixSitemap(_req: Request, res: Response): void {

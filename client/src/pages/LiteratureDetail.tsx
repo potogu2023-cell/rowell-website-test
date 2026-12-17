@@ -86,7 +86,7 @@ export default function LiteratureDetail() {
       <div className="min-h-screen bg-background py-12">
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <h1 className="text-3xl font-bold mb-4">{t('common.not_found')}</h1>
-          <Link href="/learning-center">
+          <Link href="/learning">
             <Button variant="outline">
               <ArrowLeft className="mr-2 h-4 w-4" />
               {t('common.back_to_learning_center')}
@@ -102,7 +102,7 @@ export default function LiteratureDetail() {
       {/* Header */}
       <section className="bg-gradient-to-b from-blue-50 to-white py-12">
         <div className="container mx-auto px-4 max-w-4xl">
-          <Link href="/learning-center">
+          <Link href="/learning">
             <Button variant="ghost" className="mb-6">
               <ArrowLeft className="mr-2 h-4 w-4" />
               {t('common.back_to_learning_center')}

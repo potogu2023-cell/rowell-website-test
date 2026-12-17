@@ -1,18 +1,37 @@
-import { Link } from "wouter";
+import { FormEvent, useEffect, useState } from "react";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Globe, Star, Target, Zap } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { ArrowRight, BookOpen, Download, FileText, FlaskConical, Layers, Scale, Search, ShieldCheck } from "lucide-react";
 import { useTranslation } from 'react-i18next';
-import { useEffect } from 'react';
 import { SEOHead } from "@/components/SEOHead";
 import { WHATSAPP_CHAT_URL, WHATSAPP_QR_CODE_SRC } from "@/lib/whatsapp";
 import { uspStandardName } from "@shared/uspStandardNames";
-import { productTypeName } from "@shared/productTypeNames";
+import { homeCopy } from "@shared/homeCopy";
+import { applicationNotesChrome, publishedApplicationNotes } from "@shared/applicationNotes";
+import { cataloguesPageCopy } from "@shared/cataloguesPageCopy";
+import { CATALOGUE_DOWNLOADS, CATALOGUE_GROUP_ORDER, CATALOGUE_RELEASE, catalogueGroupOf } from "@/lib/catalogueDownloads";
+import { GUIDE_CATALOGUE } from "@shared/categoryMounts";
+import { resolveUSPLanding } from "@shared/uspLandingContent";
+import { trpc } from "@/lib/trpc";
+
+const HOME_USP_CODES = ["L1", "L7", "L11", "L43", "L60"];
 
 export default function Home() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
+  const [, setLocation] = useLocation();
+  const [query, setQuery] = useState("");
+  const language = i18n.language;
+  const copy = homeCopy(language);
+  const notesChrome = applicationNotesChrome(language);
+  const catalogueCopy = cataloguesPageCopy(language);
+  const publishedNotes = publishedApplicationNotes();
 
-  // Add Organization Schema for SEO
+  const { data: latestResources } = trpc.resources.list.useQuery({ page: 1, pageSize: 3 });
+  const latestItems = latestResources?.items?.slice(0, 3) ?? [];
+
+  // Organization Schema for SEO
   useEffect(() => {
     const schema = {
       "@context": "https://schema.org",
@@ -21,15 +40,12 @@ export default function Home() {
       "alternateName": "LWMHPLC",
       "url": "https://www.rowellhplc.com",
       "logo": "https://www.rowellhplc.com/logo.png",
-      "description": "Chromatography consumables catalog and product inquiry service for HPLC, GC, and SPE applications.",
+      "description": "Multi-brand chromatography consumables catalog and inquiry service for HPLC, GC, and SPE applications.",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
         "availableLanguage": ["en", "zh", "ja", "ko", "ru", "es", "pt", "ar"]
       }
-      // GEO: sameAs is intentionally omitted. The previously listed LinkedIn
-      // profile could not be verified; an unverified entity link is worse than
-      // none. Add it back only with a confirmed company-owned profile URL.
     };
 
     const script = document.createElement('script');
@@ -45,551 +61,364 @@ export default function Home() {
       }
     };
   }, []);
-  
-  const brands = [
-    {
-      name: "Waters",
-      prefix: "WTS-",
-      category: "HPLC Columns",
-      series: "ACQUITY Premier, XBridge, CORTECS series",
-      count: "50+",
-      color: "blue"
-    },
-    {
-      name: "Agilent",
-      prefix: "AGIL-",
-      category: "HPLC Columns",
-      series: "InfinityLab Poroshell, ZORBAX series",
-      count: "50+",
-      color: "green"
-    },
-    {
-      name: "Thermo Fisher",
-      prefix: "THER-",
-      category: "HPLC Columns",
-      series: "Hypersil GOLD, Accucore series",
-      count: "50+",
-      color: "orange"
-    },
-    {
-      name: "Phenomenex",
-      prefix: "PHEN-",
-      category: "HPLC Columns",
-      series: "Kinetex, Luna Omega, Gemini series",
-      count: "50+",
-      color: "purple"
-    },
-    {
-      name: "Shimadzu",
-      prefix: "SHIM-",
-      category: "HPLC Columns",
-      series: "Shim-pack Arata, Scepter, Velox series",
-      count: "50+",
-      color: "gray"
-    },
-    {
-      name: "YMC",
-      prefix: "YMC-",
-      category: "HPLC Columns",
-      series: "YMC-Triart, Pack Pro, Actus series",
-      count: "50+",
-      color: "gray"
-    },
-    {
-      name: "Daicel",
-      prefix: "DAIC-",
-      category: "Chiral Columns",
-      series: "CHIRALPAK, CHIRALCEL, CROWNPAK series",
-      count: "50+",
-      color: "gray"
-    },
-    {
-      name: "Tosoh",
-      prefix: "TOSO-",
-      category: "HPLC Columns",
-      series: "TSKgel ODS, Super-ODS, ODS-140HTP series",
-      count: "50+",
-      color: "gray"
-    },
-    {
-      name: "Avantor",
-      prefix: "AVAN-",
-      category: "HPLC Columns",
-      series: "ACE, NUCLEODUR, NUCLEOSHELL series",
-      count: "50+",
-      color: "gray"
-    },
-    {
-      name: "TSKgel",
-      prefix: "TSK-",
-      category: "HPLC Columns",
-      series: "Super-ODS, ODS-140HTP, HILIC series",
-      count: "40+",
-      color: "gray"
-    },
-    {
-      name: "Merck",
-      prefix: "MERC-",
-      category: "HPLC Columns",
-      series: "Chromolith, LiChroCART, Purospher series",
-      count: "35+",
-      color: "gray"
-    }
-  ];
 
-  const uspStandards = [
-    { code: "L1", name: "Octadecylsilane (C18)", description: t('home.usp_l1_desc') || "Most common reversed-phase packing", count: "200+" },
-    { code: "L7", name: "Octylsilane (C8)", description: t('home.usp_l7_desc') || "Intermediate hydrophobicity", count: "150+" },
-    { code: "L11", name: "Phenylsilane", description: t('home.usp_l11_desc') || "Aromatic selectivity", count: "100+" },
-    { code: "L60", name: "HILIC", description: t('home.usp_l60_desc') || "Polar compound separation", count: "50+" }
-  ];
+  const handleSearch = (event: FormEvent) => {
+    event.preventDefault();
+    const term = query.trim();
+    setLocation(term ? `/products?search=${encodeURIComponent(term)}` : "/products");
+  };
 
-  const testimonials = [
-    {
-      name: t('home.testimonial_1_name'),
-      role: t('home.testimonial_1_role'),
-      initials: "1",
-      text: t('home.testimonial_1_text')
-    },
-    {
-      name: t('home.testimonial_2_name'),
-      role: t('home.testimonial_2_role'),
-      initials: "2",
-      text: t('home.testimonial_2_text')
-    },
-    {
-      name: t('home.testimonial_3_name'),
-      role: t('home.testimonial_3_role'),
-      initials: "3",
-      text: t('home.testimonial_3_text')
-    }
-  ];
+  const masterCatalogue = CATALOGUE_DOWNLOADS.find((item) => item.id === "00-master") ?? CATALOGUE_DOWNLOADS[0];
+  const downloadGroups = CATALOGUE_GROUP_ORDER.filter((group) => group !== "master" && group !== "company");
 
   return (
     <div className="flex flex-col">
-      {/* SEO Meta Tags */}
       <SEOHead
         path="/"
-        keywords="HPLC columns, GC columns, chromatography consumables, Waters columns, Agilent columns, Phenomenex columns, SPE cartridges, laboratory consumables"
+        keywords="chromatography consumables, HPLC columns, GC columns, USP L classification, SPE cartridges, part number search"
         url="/"
         type="website"
       />
-      {/* Hero Section - AI-Powered */}
-      <section className="bg-gradient-to-b from-blue-50 via-purple-50 to-white py-20">
-        <div className="container text-center">
 
-          <h1 className="text-5xl font-bold mb-4">
-            {t('home.hero_title') || 'Smart Chromatography Solutions'}
-          </h1>
-          <p className="text-xl text-primary mb-6 font-semibold">
-            {t('home.hero_subtitle')}
-          </p>
-          <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
-            {t('home.hero_description')}
-          </p>
-          <div className="flex gap-4 justify-center flex-wrap">
-
-            <Button size="lg" asChild>
-              <Link href="/products">
-                <a>{t('home.browse_products') || 'Browse Products'}</a>
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/contact">
-                <a>{t('home.contact_us') || 'Contact Us'}</a>
-              </Link>
-            </Button>
-          </div>
-          <div className="mt-8 flex items-center justify-center gap-8 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-blue-600" />
-              <span>{t('home.response_time')}</span>
+      {/* 1. Hero: who we are / what we are not */}
+      <section className="bg-gradient-to-b from-blue-50 via-purple-50 to-white py-16 md:py-20">
+        <div className="container">
+          <div className="mx-auto max-w-4xl text-center">
+            <h1 className="mb-5 text-4xl font-bold leading-tight md:text-5xl">{copy.heroTitle}</h1>
+            <p className="mx-auto mb-4 max-w-3xl text-lg text-muted-foreground">{copy.heroWho}</p>
+            <p className="mx-auto mb-8 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-base font-medium text-amber-950">
+              {copy.heroNot}
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Button size="lg" asChild>
+                <Link href="/products">{copy.heroCtaPrimary}</Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link href="/catalogues">{copy.heroCtaSecondary}</Link>
+              </Button>
             </div>
-            <div className="flex items-center gap-2">
-              <Target className="w-4 h-4 text-green-600" />
-              <span>{t('home.accuracy_rate')}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Star className="w-4 h-4 text-yellow-600" />
-              <span>{t('home.labs_served')}</span>
-            </div>
+            <p className="mt-5 text-xs text-muted-foreground">{copy.heroNote}</p>
           </div>
         </div>
       </section>
 
-      <div className="bg-slate-900 text-white py-3">
+      {/* 2. Selection entry: description / parameter / standard → part number */}
+      <section className="border-y bg-white py-14">
         <div className="container">
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
-            <div className="flex items-center gap-2">
-              <Globe className="w-4 h-4 text-blue-400" />
-              <span className="font-medium">{t('home.marquee_1')}</span>
-            </div>
-            <div className="hidden md:block w-px h-4 bg-slate-600" />
-            <span>{t('home.marquee_2')}</span>
-            <div className="hidden md:block w-px h-4 bg-slate-600" />
-            <span>{t('home.marquee_3')}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Why Choose ROWELL - AI-Powered Advantages */}
-      <section className="py-16">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">{t('home.why_choose_title')}</h2>
-            <p className="text-muted-foreground">{t('home.why_choose_subtitle')}</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Advantage 1: Product information */}
-            <Card className="border-2 border-blue-100 hover:border-blue-300 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                  <Target className="w-6 h-6 text-blue-600" />
-                </div>
-                <CardTitle className="text-xl">{t('home.advantage_1_title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  {t('home.advantage_1_desc')}
-                </p>
-                <div className="space-y-2 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-blue-600" />
-                    <span className="font-medium">{t('home.advantage_1_feature_1')}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Target className="w-4 h-4 text-blue-600" />
-                    <span className="font-medium">{t('home.advantage_1_feature_2')}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Target className="w-4 h-4 text-blue-600" />
-                    <span className="font-medium">{t('home.advantage_1_feature_3')}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Advantage 2: Multi-Brand Solution */}
-            <Card className="border-2 border-green-100 hover:border-green-300 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                  <Globe className="w-6 h-6 text-green-600" />
-                </div>
-                <CardTitle className="text-xl">{t('home.advantage_2_title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  {t('home.advantage_2_desc')}
-                </p>
-                <div className="space-y-2 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 text-green-600" />
-                    <span className="font-medium">{t('home.advantage_2_feature_1')}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 text-green-600" />
-                    <span className="font-medium">{t('home.advantage_2_feature_2')}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Target className="w-4 h-4 text-green-600" />
-                    <span className="font-medium">{t('home.advantage_2_feature_3')}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Advantage 3: Clear product inquiry */}
-            <Card className="border-2 border-purple-100 hover:border-purple-300 transition-colors">
-              <CardHeader>
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                  <Target className="w-6 h-6 text-purple-600" />
-                </div>
-                <CardTitle className="text-xl">{t('home.advantage_3_title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  {t('home.advantage_3_desc')}
-                </p>
-                <div className="space-y-2 text-sm">
-                  <div className="flex items-center gap-2">
-                    <Globe className="w-4 h-4 text-purple-600" />
-                    <span className="font-medium">{t('home.advantage_3_feature_1')}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Target className="w-4 h-4 text-purple-600" />
-                    <span className="font-medium">{t('home.advantage_3_feature_2')}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Target className="w-4 h-4 text-purple-600" />
-                    <span className="font-medium">{t('home.advantage_3_feature_3')}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Product Portfolio */}
-      <section className="py-16 bg-muted/50">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">{t('home.product_portfolio')}</h2>
-            <p className="text-muted-foreground">{t('home.product_portfolio_subtitle')}</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {brands.map((brand) => (
-              <Card key={brand.name} className="hover:shadow-lg transition-shadow">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-center text-3xl font-bold">{copy.selectTitle}</h2>
+            <p className="mx-auto mt-4 max-w-3xl text-center text-muted-foreground">{copy.selectIntro}</p>
+            <form onSubmit={handleSearch} className="mx-auto mt-8 flex max-w-3xl flex-col gap-3 sm:flex-row" role="search">
+              <label htmlFor="home-selection-search" className="sr-only">{copy.searchButton}</label>
+              <input
+                id="home-selection-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={copy.searchPlaceholder}
+                className="flex h-12 w-full rounded-md border border-input bg-background px-4 text-base shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              />
+              <Button type="submit" size="lg" className="h-12 shrink-0">
+                <Search className="mr-2 h-4 w-4" aria-hidden="true" />
+                {copy.searchButton}
+              </Button>
+            </form>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <Card>
                 <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <CardTitle className="text-xl">{brand.name}</CardTitle>
-                      <CardDescription>{productTypeName(brand.category, i18n.language)}</CardDescription>
-                    </div>
-                    <span className={`brand-badge brand-badge-${brand.color}`}>
-                      {brand.prefix}
-                    </span>
-                  </div>
+                  <CardTitle className="flex items-center gap-2 text-lg">
+                    <Layers className="h-5 w-5 text-primary" aria-hidden="true" />
+                    {copy.paramTitle}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">{brand.series}</p>
-                  <div className="flex items-center justify-end">
-                    <Button variant="link" size="sm" asChild>
-                      <Link href={`/products?brand=${brand.name}`}>
-                        <a>{t('home.view_products')} →</a>
+                  <p className="text-sm text-muted-foreground">{copy.paramBody}</p>
+                  <Link href="/products" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                    {copy.paramLink} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-lg">
+                    <Scale className="h-5 w-5 text-primary" aria-hidden="true" />
+                    {copy.uspTitle}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{copy.uspBody}</p>
+                  <Link href="/usp-standards" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                    {copy.uspLink} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </CardContent>
+              </Card>
+            </div>
+            <p className="mt-6 text-center text-xs text-muted-foreground">{copy.scaleNote}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Evidence: three fact cards */}
+      <section className="py-14">
+        <div className="container">
+          <div className="mb-10 text-center">
+            <h2 className="text-3xl font-bold">{copy.evidenceTitle}</h2>
+            <p className="mt-3 text-muted-foreground">{copy.evidenceIntro}</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            <Card>
+              <CardHeader>
+                <ShieldCheck className="mb-2 h-7 w-7 text-primary" aria-hidden="true" />
+                <CardTitle className="text-lg">{copy.evidence1Title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-6 text-muted-foreground">{copy.evidence1Body}</p>
+                <Link href="/usp-standards" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                  {copy.uspLink} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <BookOpen className="mb-2 h-7 w-7 text-primary" aria-hidden="true" />
+                <CardTitle className="text-lg">{copy.evidence2Title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-6 text-muted-foreground">{copy.evidence2Body}</p>
+                <Link href="/catalogues" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                  {copy.catalogueAllLink} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <FlaskConical className="mb-2 h-7 w-7 text-primary" aria-hidden="true" />
+                <CardTitle className="text-lg">{copy.evidence3Title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-6 text-muted-foreground">{copy.evidence3Body}</p>
+                <Link href="/applications#application-notes" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                  {notesChrome.homeViewAll} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Application notes */}
+      {publishedNotes.length > 0 && (
+        <section className="bg-muted/50 py-14" aria-labelledby="home-application-notes">
+          <div className="container">
+            <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h2 id="home-application-notes" className="text-3xl font-bold">{notesChrome.homeTitle}</h2>
+                <p className="mt-2 max-w-2xl text-muted-foreground">{notesChrome.homeIntro}</p>
+              </div>
+              <Link href="/applications#application-notes" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                {notesChrome.homeViewAll} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2">
+              {publishedNotes.map((note) => (
+                <Card key={note.id} className="flex flex-col">
+                  <CardHeader>
+                    <CardTitle className="text-xl leading-7">
+                      <Link href={`/applications/notes/${note.id}`} className="hover:text-primary hover:underline">
+                        {note.title}
                       </Link>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <Button size="lg" asChild>
-              <Link href="/products">
-                <a>{t('home.browse_all')}</a>
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* About ROWELL */}
-      <section className="py-16">
-        <div className="container">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6 text-center">{t('home.about_title')}</h2>
-            <div className="prose prose-lg max-w-none mb-8">
-              <p className="text-muted-foreground text-center mb-6">
-                {t('home.about_description')}
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">{t('home.about_milestone_1_year')}</div>
-                <p className="text-muted-foreground">{t('home.about_milestone_1_title')}</p>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">{t('home.about_milestone_2_year')}</div>
-                <p className="text-muted-foreground">{t('home.about_milestone_2_title')}</p>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">{t('home.about_milestone_3_year')}</div>
-                <p className="text-muted-foreground">{t('home.about_milestone_3_title')}</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <span className="text-2xl">1</span>
-                    {t('home.about_value_1_title')}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {t('home.about_value_1_desc')}
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <span className="text-2xl">2</span>
-                    {t('home.about_value_2_title')}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {t('home.about_value_2_desc')}
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <span className="text-2xl">3</span>
-                    {t('home.about_value_3_title')}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    {t('home.about_value_3_desc')}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* USP Standards Reference */}
-      <section className="py-16 bg-muted/50">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">{t('home.usp_title')}</h2>
-            <p className="text-muted-foreground">{t('home.usp_subtitle')}</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {uspStandards.map((standard) => (
-              <Card key={standard.code} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <CardTitle className="text-2xl font-bold text-primary">{standard.code}</CardTitle>
-                  <CardDescription className="text-base">
-                    {uspStandardName(standard.code, i18n.language, standard.name)}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">{standard.description}</p>
-                  <p className="text-sm font-medium">{t('home.usp_browse_matching')}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/usp-standards">
-                <a>{t('home.view_all_standards')}</a>
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* What Our Customers Say */}
-      <section className="py-16">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">{t('home.testimonials_title')}</h2>
-            <p className="text-muted-foreground">{t('home.testimonials_subtitle')}</p>
-
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                      <span className="text-lg font-bold text-primary">{testimonial.initials}</span>
+                    </CardTitle>
+                    <CardDescription className="leading-6">{note.hook}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="mt-auto">
+                    <div className="mb-4 flex flex-wrap gap-2">
+                      {note.standards.slice(0, 3).map((standard) => (
+                        <Badge key={standard} variant="outline" className="text-xs font-normal">{standard}</Badge>
+                      ))}
                     </div>
-                    <div>
-                      <CardTitle className="text-base">{testimonial.name}</CardTitle>
-                      <CardDescription className="text-sm">{testimonial.role}</CardDescription>
+                    <div className="flex flex-wrap items-center gap-4 text-sm">
+                      <Link href={`/applications/notes/${note.id}`} className="font-medium text-primary hover:underline">
+                        {notesChrome.viewSummary}
+                      </Link>
+                      <a href={note.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted-foreground hover:text-primary hover:underline">
+                        <Download className="h-4 w-4" aria-hidden="true" /> {notesChrome.downloadPdf} · {note.sizeLabel}
+                      </a>
                     </div>
-                  </div>
-
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">{testimonial.text}</p>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="py-16 bg-primary text-primary-foreground">
+      {/* 5. Catalogue downloads */}
+      <section className="py-14">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="text-2xl font-bold mb-2">Part Number</div>
-              <p className="text-lg">Start with the product identifier when available</p>
+              <h2 className="text-3xl font-bold">{copy.catalogueTitle}</h2>
+              <p className="mt-2 max-w-2xl text-muted-foreground">{copy.catalogueIntro}</p>
             </div>
-            <div>
-              <div className="text-2xl font-bold mb-2">Specifications</div>
-              <p className="text-lg">Review recorded dimensions and phase information</p>
-            </div>
-            <div>
-              <div className="text-2xl font-bold mb-2">Inquiry Context</div>
-              <p className="text-lg">Confirm current product details for the intended use</p>
-            </div>
+            <Link href="/catalogues" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+              {copy.catalogueAllLink} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Contact Us */}
-      <section className="py-16">
-        <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">{t('home.contact_title')}</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">{t('home.contact_subtitle')}</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card>
+          {masterCatalogue && (
+            <Card className="mb-6 border-emerald-300 bg-emerald-50/50">
               <CardHeader>
-                <CardTitle>{t('home.contact_email_title')}</CardTitle>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge className="bg-emerald-600 text-white">{CATALOGUE_RELEASE.name}</Badge>
+                  <span className="text-xs text-muted-foreground">{catalogueCopy.releasePublished} · {catalogueCopy.pagesCount.replace("{{count}}", String(masterCatalogue.pages))}</span>
+                </div>
+                <CardTitle className="text-xl">{catalogueCopy.items[masterCatalogue.id]?.title ?? masterCatalogue.title}</CardTitle>
+                <CardDescription>{catalogueCopy.items[masterCatalogue.id]?.description ?? masterCatalogue.shortDescription}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">{t('home.contact_email_desc')}</p>
-                <a href="mailto:sofia@rowellhplc.com" className="text-sm font-medium text-primary hover:underline">
-                  sofia@rowellhplc.com
-                </a>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>{t('home.contact_phone_title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">{t('home.contact_phone_desc')}</p>
-                <p className="text-sm font-medium">+86 021 57852663</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>{t('home.contact_whatsapp_title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <p className="text-sm text-muted-foreground">{t('home.contact_whatsapp_desc')}</p>
-                  <img
-                    src={WHATSAPP_QR_CODE_SRC}
-                    alt="WhatsApp contact QR code"
-                    width={112}
-                    height={112}
-                    loading="lazy"
-                    className="h-28 w-28 rounded-md border border-slate-200 bg-white p-1"
-                  />
-                  <a
-                    href={WHATSAPP_CHAT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex text-sm font-medium text-primary hover:underline"
-                  >
-                    Open WhatsApp chat
+                <div className="flex flex-wrap items-center gap-4 text-sm">
+                  <a href={masterCatalogue.url} target="_blank" rel="noopener noreferrer" download className="inline-flex items-center gap-1 font-medium text-emerald-800 hover:underline">
+                    <Download className="h-4 w-4" aria-hidden="true" /> {catalogueCopy.downloadPdf} · {masterCatalogue.sizeLabel}
                   </a>
+                  <Link href={`/catalogues#catalogue-${masterCatalogue.id}`} className="text-muted-foreground hover:text-primary hover:underline">
+                    {catalogueCopy.selectCatalogue}
+                  </Link>
+                  <span className="text-xs text-muted-foreground">{copy.catalogueNote}</span>
                 </div>
               </CardContent>
             </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>{t('home.contact_address_title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">{t('home.contact_address_desc')}</p>
-                <p className="text-sm font-medium">{t('home.contact_address')}</p>
-              </CardContent>
-            </Card>
+          )}
+          <div className="grid gap-4 md:grid-cols-3">
+            {downloadGroups.map((groupKey) => {
+              const items = CATALOGUE_DOWNLOADS.filter((item) => catalogueGroupOf(item.id) === groupKey);
+              const groupCopy = catalogueCopy.groups?.[groupKey];
+              return (
+                <Card key={groupKey}>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-base">
+                      <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
+                      {groupCopy?.title ?? groupKey}
+                    </CardTitle>
+                    {groupCopy?.note && <CardDescription className="text-xs leading-5">{groupCopy.note}</CardDescription>}
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2 text-sm">
+                      {items.map((item) => (
+                        <li key={item.id}>
+                          <Link href={`/catalogues#catalogue-${item.id}`} className="text-primary hover:underline">
+                            {catalogueCopy.items[item.id]?.title ?? item.title}
+                          </Link>
+                          <span className="ml-1 text-xs text-muted-foreground">· {item.sizeLabel}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Standards and learning */}
+      <section className="bg-muted/50 py-14">
+        <div className="container">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div>
+              <h2 className="text-3xl font-bold">{copy.standardsTitle}</h2>
+              <p className="mt-3 text-muted-foreground">{copy.standardsIntro}</p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {HOME_USP_CODES.map((code) => {
+                  const profile = resolveUSPLanding(code, language);
+                  return (
+                    <Link
+                      key={code}
+                      href={`/usp/${code.toLowerCase()}`}
+                      className="rounded-lg border bg-white p-4 transition-shadow hover:shadow-md"
+                    >
+                      <span className="text-sm font-bold text-primary">{code}</span>
+                      <span className="mt-1 block text-sm font-medium text-slate-900">
+                        {uspStandardName(code, language, profile?.heading ?? code.toUpperCase())}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+              <Link href="/usp-standards" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                {copy.standardsAllLink} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold">{copy.learningTitle}</h2>
+              <p className="mt-3 text-muted-foreground">{copy.learningIntro}</p>
+              <div className="mt-6 space-y-3">
+                {latestItems.length > 0 ? (
+                  latestItems.map((item) => (
+                    <Link key={item.id} href={`/resources/${item.slug}`} className="block rounded-lg border bg-white p-4 transition-shadow hover:shadow-md">
+                      <span className="block text-sm font-medium text-slate-900">{item.title}</span>
+                    </Link>
+                  ))
+                ) : (
+                  <p className="rounded-lg border bg-white p-4 text-sm text-muted-foreground">{copy.learningEmpty}</p>
+                )}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-medium">
+                <Link href="/learning" className="text-primary hover:underline">{copy.learningCenterLink}</Link>
+                <Link href="/resources" className="text-primary hover:underline">{copy.resourcesLink}</Link>
+                <Link href={GUIDE_CATALOGUE["c18-spe-cartridge-selection"].href} className="text-primary hover:underline">
+                  {GUIDE_CATALOGUE["c18-spe-cartridge-selection"].label[(language.split("-")[0] as keyof typeof GUIDE_CATALOGUE["c18-spe-cartridge-selection"]["label"])] ?? GUIDE_CATALOGUE["c18-spe-cartridge-selection"].label.en}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Company / contact */}
+      <section className="py-14">
+        <div className="container">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-center text-3xl font-bold">{copy.companyTitle}</h2>
+            <p className="mx-auto mt-4 max-w-3xl text-center text-muted-foreground">{copy.companyIntro}</p>
+            <dl className="mt-8 grid gap-4 rounded-xl border bg-white p-6 md:grid-cols-2">
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.factLegalLabel}</dt>
+                <dd className="mt-1 text-sm font-medium text-slate-900">{copy.factLegalValue}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.factFoundedLabel}</dt>
+                <dd className="mt-1 text-sm font-medium text-slate-900">{copy.factFoundedValue}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.factModelLabel}</dt>
+                <dd className="mt-1 text-sm text-slate-700">{copy.factModelValue}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.factContactLabel}</dt>
+                <dd className="mt-1 text-sm text-slate-700">{copy.factContactValue}</dd>
+              </div>
+            </dl>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <Button asChild>
+                <Link href="/about">{copy.aboutLink}</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href="/contact">{copy.contactLink}</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <a href={WHATSAPP_CHAT_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </Button>
+            </div>
+            <div className="mt-6 flex flex-col items-center gap-2 text-center">
+              <img
+                src={WHATSAPP_QR_CODE_SRC}
+                alt="WhatsApp contact QR code"
+                width={96}
+                height={96}
+                loading="lazy"
+                className="h-24 w-24 rounded-md border border-slate-200 bg-white p-1"
+              />
+              <p className="text-xs text-muted-foreground">sofia@rowellhplc.com · +86 021 57852663 · Shanghai, China</p>
+            </div>
           </div>
         </div>
       </section>

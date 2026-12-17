@@ -22,7 +22,15 @@
     "tagline": "Soluciones HPLC",
     "open_menu": "Abrir menú",
     "close_menu": "Cerrar menú",
-    "home_link": "Inicio de ROWELL"
+    "home_link": "Inicio de ROWELL",
+    "products_selection": "Productos y selección",
+    "applications_notes": "Aplicaciones y notas",
+    "standards_learning": "Normas y aprendizaje",
+    "catalogues_downloads": "Catálogos y descargas",
+    "about_cooperation": "Acerca y cooperación",
+    "c18_guide": "Guía de selección C18 SPE",
+    "manufacturer_packaging": "Envase sellado por el fabricante",
+    "singapore": "Singapur"
   },
   "home": {
     "ai_powered_badge": "Catálogo de consumibles de cromatografía",
@@ -150,7 +158,21 @@
     "card_category_fallback": "Consumible de cromatografía",
     "product_type_label": "Tipo de producto",
     "results_line": "Mostrando {{shown}} de {{total}} productos",
-    "brand_filter": "Filtro de Marca"
+    "brand_filter": "Filtro de Marca",
+    "selection_eyebrow": "Entrada de selección: descripción / parámetro / norma → número de pieza",
+    "selection_title": "Encuentre un número de pieza por descripción, especificación o norma USP",
+    "selection_subtitle": "Busque con sus palabras, acote por parámetros registrados o empiece por un código USP L. El resultado es un número de pieza que puede revisar y consultar.",
+    "search_placeholder_v2": "Describa el consumible: p. ej. C18 2.1 × 100 mm 1.7 µm, cartucho de guarda o L1",
+    "usp_filter_label": "Clasificación USP",
+    "usp_all": "Todas las clases USP",
+    "brand_filter_optional": "Filtro por marca (opcional)",
+    "brand_index_title": "Índice de marcas (opcional)",
+    "family_label": "Familia",
+    "brand_reference": "Marca de referencia",
+    "type_label": "Tipo registrado",
+    "key_specs": "Especificaciones clave",
+    "phase_type": "Tipo de fase",
+    "ph_range": "Rango de pH"
   },
   "productStatus": {
     "active": "activo",
@@ -344,7 +366,11 @@
     "legal_disclaimer_cn": "本网站及上海洛维美电子商务有限公司（ROWELL）并非任何品牌的授权经销商或官方代理商。产品页面仅用于信息展示与询价。所有品牌名称、产品名称和商标均为其各自所有者的财产。我们与原始制造商之间不存在任何隶属、认可或赞助关系。具体产品状态、规格与适配性请在询价时逐项确认。",
     "legal_disclaimer_en": "Este sitio web y Shanghai Luweimei E-commerce Co., Ltd. (ROWELL) NO son distribuidores autorizados ni agentes oficiales de las marcas mencionadas. Las páginas de producto se proporcionan con fines informativos y de consulta. Todos los nombres de marcas, productos y marcas comerciales pertenecen a sus respectivos propietarios. No estamos afiliados, respaldados ni patrocinados por los fabricantes originales. Confirme el estado actual, las especificaciones y la idoneidad del producto para su uso previsto en cada consulta.",
     "download_catalogues": "Descargar catálogos",
-    "location_value": "Shanghái, China"
+    "location_value": "Shanghái, China",
+    "original_packaging": "Envase sellado por el fabricante",
+    "singapore_supplier": "Proveedor en Singapur",
+    "col_selection": "Selección y contenido",
+    "col_company": "Empresa y cooperación"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -545,7 +571,16 @@
     "need_help_message": "Póngase en contacto con nuestro equipo de soporte técnico para obtener recomendaciones de productos y asistencia técnica.",
     "contact_us": "Contáctenos",
     "scroll_to_inquiry": "Desplácese hasta el formulario de consulta",
-    "manufacturer_description": "Descripción del fabricante (en inglés)"
+    "manufacturer_description": "Descripción del fabricante (en inglés)",
+    "spec_group_chemistry": "Química de separación",
+    "spec_group_dimensions": "Dimensiones y formato",
+    "spec_group_limits": "Límites e identificadores",
+    "boundary_notice": "Solo valores registrados del catálogo. Confirme el número de pieza exacto, dimensiones, límites de uso e idoneidad del método antes de pedir o transferir un método. ROWELL no es fabricante ni distribuidor autorizado.",
+    "related_standards_title": "Clasificaciones USP relacionadas",
+    "related_category_title": "Guía de categoría relacionada",
+    "related_notes_title": "Notas de aplicación relacionadas",
+    "related_guides_title": "Guías relacionadas",
+    "view_note": "Ver nota"
   },
   "usp": {
     "title": "Referencia de estándares USP",
@@ -1379,6 +1414,68 @@
         }
       ]
     },
+    "biopharmaceutical": {
+      "title": "Análisis biofarmacéutico",
+      "description": "El análisis biofarmacéutico por HPLC y UHPLC abarca proteínas, péptidos, anticuerpos monoclonales e impurezas relacionadas. Las separaciones por fase reversa, intercambio iónico, exclusión por tamaño y HILIC se eligen según el analito y la etapa del método; las especificaciones registradas de la columna se confirman en cada consulta.",
+      "analysisItems": [
+        {
+          "name": "Mapeo de péptidos",
+          "description": "Separación por fase reversa de péptidos de digestión enzimática, con química de columna y tamaño de poro ajustados al tamaño del péptido."
+        },
+        {
+          "name": "Pureza de anticuerpos monoclonales",
+          "description": "Separaciones por exclusión por tamaño e interacción hidrofóbica para perfilar agregados y fragmentos."
+        },
+        {
+          "name": "Variantes de carga",
+          "description": "Separación por intercambio iónico de variantes ácidas y básicas en gradientes de sal o pH."
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18 (octadecilsilano)",
+          "usp": "L1",
+          "particleSize": "1.7-5 µm",
+          "dimensions": "150 x 4.6 mm, 100 x 2.1 mm",
+          "applications": "Mapeo de péptidos, fase reversa de proteínas"
+        },
+        {
+          "type": "C4 (butilo)",
+          "usp": "L26",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 50 x 2.1 mm",
+          "applications": "Proteínas intactas y péptidos grandes"
+        },
+        {
+          "type": "HILIC",
+          "usp": "L60",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "Glicanos y metabolitos polares"
+        }
+      ],
+      "cases": [],
+      "challenges": [
+        {
+          "challenge": "Resolución de agregados",
+          "solution": "Ajuste el tamaño de poro y la longitud de columna al tamaño de la proteína y confirme las condiciones de fase móvil frente al método."
+        },
+        {
+          "challenge": "Arrastre entre inyecciones",
+          "solution": "Use viales de baja adsorción, tubos de vía de flujo inertes y un paso de lavado dedicado."
+        }
+      ],
+      "standards": [
+        {
+          "standard": "USP <621>",
+          "description": "Cromatografía — requisitos generales"
+        },
+        {
+          "standard": "ICH Q2(R2)",
+          "description": "Validación de procedimientos analíticos"
+        }
+      ]
+    },
     "hub_badge": "Soluciones por sector",
     "hub_title": "Aplicaciones de HPLC por sector",
     "hub_intro": "Consulte información de aplicaciones, especificaciones registradas y entradas de catálogo relacionadas para flujos analíticos habituales.",
@@ -1507,7 +1604,9 @@
       "technicalGuide": "Guía Técnica",
       "industryTrend": "Tendencia de la industria",
       "literatureReview": "Revisión de literatura"
-    }
+    },
+    "crosslink_resources": "¿Busca una biblioteca searchable de recursos técnicos publicados? Consulte Recursos.",
+    "crosslink_resources_cta": "Abrir Recursos"
   },
   "literature": {
     "summary": "Resumen",
@@ -1597,5 +1696,9 @@
     "browse_all": "Ver todos los {{name}} en el catálogo",
     "related_reading": "Lecturas relacionadas",
     "latest_reading": "Novedades del centro de aprendizaje"
+  },
+  "resources": {
+    "crosslink_learning": "¿Busca guías técnicas extensas y notas de aplicación? Consulte el Centro de aprendizaje.",
+    "crosslink_learning_cta": "Abrir el Centro de aprendizaje"
   }
 }

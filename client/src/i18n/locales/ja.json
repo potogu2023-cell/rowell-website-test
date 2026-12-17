@@ -22,7 +22,15 @@
     "tagline": "HPLCソリューション",
     "open_menu": "メニューを開く",
     "close_menu": "メニューを閉じる",
-    "home_link": "ROWELL ホーム"
+    "home_link": "ROWELL ホーム",
+    "products_selection": "製品と選定",
+    "applications_notes": "アプリケーションとノート",
+    "standards_learning": "標準と学習",
+    "catalogues_downloads": "カタログとダウンロード",
+    "about_cooperation": "会社情報と連携",
+    "c18_guide": "C18 SPE 選定ガイド",
+    "manufacturer_packaging": "メーカー密封包装",
+    "singapore": "シンガポール"
   },
   "home": {
     "ai_powered_badge": "クロマトグラフィー消耗品カタログ",
@@ -150,7 +158,21 @@
     "card_category_fallback": "クロマトグラフィー消耗品",
     "product_type_label": "製品タイプ",
     "results_line": "{{total}} 製品中 {{shown}} 件を表示",
-    "brand_filter": "ブランドフィルター"
+    "brand_filter": "ブランドフィルター",
+    "selection_eyebrow": "選定入口：記述 / 仕様 / 標準 → 品番",
+    "selection_title": "記述・仕様・USP 標準から品番を探す",
+    "selection_subtitle": "自分の言葉で検索し、記録された仕様で絞り込み、USP L コードから始められます。たどり着くのは確認・問い合わせ可能な品番です。",
+    "search_placeholder_v2": "消耗品を記述：例 C18 2.1 × 100 mm 1.7 µm、ガードカートリッジ、L1",
+    "usp_filter_label": "USP 分類",
+    "usp_all": "すべての USP 分類",
+    "brand_filter_optional": "ブランド絞り込み（任意）",
+    "brand_index_title": "ブランド索引（任意）",
+    "family_label": "ファミリー",
+    "brand_reference": "ブランド参考",
+    "type_label": "記録タイプ",
+    "key_specs": "主な仕様",
+    "phase_type": "固定相タイプ",
+    "ph_range": "pH 範囲"
   },
   "productStatus": {
     "active": "販売中",
@@ -344,7 +366,11 @@
     "legal_disclaimer_cn": "本ウェブサイトおよびShanghai Luweimei E-commerce Co., Ltd.（ROWELL）は、記載されたブランドの正規販売代理店または公式代理店ではありません。製品ページは情報および問い合わせ目的で提供されます。すべてのブランド名、製品名、商標は各所有者に帰属します。当社は元の製造業者と提携、承認、または後援関係にありません。各問い合わせで、現在の製品状態、仕様、および意図する用途への適合性を確認してください。",
     "legal_disclaimer_en": "本ウェブサイトおよびShanghai Luweimei E-commerce Co., Ltd.（ROWELL）は、記載されたブランドの正規販売代理店または公式代理店ではありません。製品ページは情報および問い合わせ目的で提供されます。すべてのブランド名、製品名、商標は各所有者に帰属します。当社は元の製造業者と提携、承認、または後援関係にありません。各問い合わせで、現在の製品状態、仕様、および意図する用途への適合性を確認してください。",
     "download_catalogues": "カタログをダウンロード",
-    "location_value": "中国・上海"
+    "location_value": "中国・上海",
+    "original_packaging": "メーカー密封包装",
+    "singapore_supplier": "シンガポール",
+    "col_selection": "選定とコンテンツ",
+    "col_company": "会社情報と連携"
   },
   "notFound": {
     "title": "ページが見つかりません",
@@ -545,7 +571,16 @@
     "need_help_message": "製品の推奨事項や技術的なサポートについては、当社のテクニカルサポートチームにお問い合わせください。",
     "contact_us": "お問い合わせ",
     "scroll_to_inquiry": "お問い合わせフォームまでスクロール",
-    "manufacturer_description": "メーカー技術説明（英語原文）"
+    "manufacturer_description": "メーカー技術説明（英語原文）",
+    "spec_group_chemistry": "分離化学",
+    "spec_group_dimensions": "寸法・形態",
+    "spec_group_limits": "限界・識別子",
+    "boundary_notice": "記録されたカタログ値のみです。注文やメソッド移管の前に、正確な品番・寸法・使用限界・メソッド適合性を確認してください。ROWELL はメーカーでも正規代理店でもありません。",
+    "related_standards_title": "関連 USP 分類",
+    "related_category_title": "関連カテゴリガイド",
+    "related_notes_title": "関連アプリケーションノート",
+    "related_guides_title": "関連ガイド",
+    "view_note": "ノートを見る"
   },
   "usp": {
     "title": "USP基準参照",
@@ -1379,6 +1414,68 @@
         }
       ]
     },
+    "biopharmaceutical": {
+      "title": "バイオ医薬品分析",
+      "description": "HPLC および UHPLC を用いたバイオ医薬品分析は、タンパク質、ペプチド、モノクローナル抗体および関連不純物を対象とします。逆相、イオン交換、サイズ排除、HILIC 分離を分析対象とメソッド段階に合わせて選択し、カラムの記録仕様はお問い合わせごとに確認します。",
+      "analysisItems": [
+        {
+          "name": "ペプチドマッピング",
+          "description": "酵素消化ペプチドの逆相分離。ペプチドサイズに合わせて固定相と細孔径を選定します。"
+        },
+        {
+          "name": "モノクローナル抗体の純度",
+          "description": "サイズ排除および疎水相互作用分離による凝集体・フラグメントのプロファイリング。"
+        },
+        {
+          "name": "電荷バリアント",
+          "description": "塩または pH グラジエントによるイオン交換分離で、酸性・塩基性バリアントを分析します。"
+        }
+      ],
+      "columns": [
+        {
+          "type": "C18（オクタデシルシリル）",
+          "usp": "L1",
+          "particleSize": "1.7-5 µm",
+          "dimensions": "150 x 4.6 mm, 100 x 2.1 mm",
+          "applications": "ペプチドマッピング、タンパク質の逆相分離"
+        },
+        {
+          "type": "C4（ブチル）",
+          "usp": "L26",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm, 50 x 2.1 mm",
+          "applications": "未変性タンパク質および大型ペプチド"
+        },
+        {
+          "type": "HILIC",
+          "usp": "L60",
+          "particleSize": "3-5 µm",
+          "dimensions": "150 x 4.6 mm",
+          "applications": "糖鎖および極性代謝物の分離"
+        }
+      ],
+      "cases": [],
+      "challenges": [
+        {
+          "challenge": "凝集体の分離",
+          "solution": "タンパク質サイズに合わせて細孔径とカラム長を選び、移動相条件をメソッドに照らして確認します。"
+        },
+        {
+          "challenge": "注入間のキャリーオーバー",
+          "solution": "低吸着バイアル、不活性流路チューブ、専用の洗浄ステップを使用します。"
+        }
+      ],
+      "standards": [
+        {
+          "standard": "USP <621>",
+          "description": "クロマトグラフィー一般"
+        },
+        {
+          "standard": "ICH Q2(R2)",
+          "description": "分析法バリデーション"
+        }
+      ]
+    },
     "hub_badge": "業界ソリューション",
     "hub_title": "業界別HPLCアプリケーション",
     "hub_intro": "一般的な分析ワークフローに関するアプリケーション情報、記録済みの製品仕様、関連するカタログ項目をご覧いただけます。",
@@ -1507,7 +1604,9 @@
       "technicalGuide": "技術ガイド",
       "industryTrend": "業界トレンド",
       "literatureReview": "文献レビュー"
-    }
+    },
+    "crosslink_resources": "公開済みの技術資料を検索したいですか？リソースをご覧ください。",
+    "crosslink_resources_cta": "リソースを開く"
   },
   "literature": {
     "summary": "概要",
@@ -1597,5 +1696,9 @@
     "browse_all": "{{name}}をカタログで見る",
     "related_reading": "関連記事",
     "latest_reading": "ラーニングセンターの最新記事"
+  },
+  "resources": {
+    "crosslink_learning": "長編の技術ガイドやアプリケーションノートをお探しですか？学習センターをご覧ください。",
+    "crosslink_learning_cta": "学習センターを開く"
   }
 }

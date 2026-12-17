@@ -7,13 +7,13 @@ import { PACKAGING_PAGE_COPY, packagingShots } from "@shared/packagingPageCopy";
 import { normalizeSeoLanguage } from "@shared/static-seo";
 
 /**
- * Original Packing page: photographed, manufacturer-sealed cartons.
+ * Packaging page (kept at /original-packaging, secondary under About & Cooperation).
  *
- * The photos are evidence, the text is the substance. Batch numbers are masked in
- * the images, so brand / catalogue number / specification are always printed as
- * text instead: that is what a buyer searches for and what they quote back to us.
- * Nothing on this page may state price, stock quantity, lead time, certification
- * or authorised-distributor status — see the disclaimer in the copy module.
+ * Neutral wording only: manufacturer-sealed packaging as received from the
+ * supply channel, with batch/availability confirmed per inquiry. Brand-marked
+ * carton photographs are hidden under the zero-brand-visual rule. Nothing on
+ * this page may state price, stock quantity, lead time, certification or
+ * authorised-distributor status.
  */
 export default function OriginalPackaging() {
   const { i18n } = useTranslation();
@@ -27,7 +27,6 @@ export default function OriginalPackaging() {
         path="/original-packaging"
         url="/original-packaging"
         type="website"
-        image="https://www.rowellhplc.com/images/packaging/waters-xbridge-c18-186003943.webp"
       />
 
       <section className="border-b bg-slate-950 text-white">
@@ -85,35 +84,37 @@ export default function OriginalPackaging() {
         </p>
       </section>
 
-      <section className="container mx-auto px-4 pb-12 md:pb-16">
-        <h2 className="text-3xl font-bold tracking-tight">{copy.galleryTitle}</h2>
-        <div className="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {shots.map((shot) => (
-            <figure key={shot.slug} className="overflow-hidden rounded-xl border bg-card">
-              <img
-                src={`/images/packaging/${shot.slug}.webp`}
-                alt={shot.alt[language] ?? shot.alt.en}
-                width={shot.width}
-                height={shot.height}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full bg-slate-100 object-cover"
-              />
-              <figcaption className="space-y-3 p-5">
-                <p className="text-sm leading-6 text-muted-foreground">{shot.note[language] ?? shot.note.en}</p>
-                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-                  <dt className="font-medium text-muted-foreground">{copy.brandLabel}</dt>
-                  <dd className="font-semibold">{shot.brand}</dd>
-                  <dt className="font-medium text-muted-foreground">{copy.partLabel}</dt>
-                  <dd className="font-mono font-semibold">{shot.partNumber}</dd>
-                  <dt className="font-medium text-muted-foreground">{copy.specLabel}</dt>
-                  <dd>{shot.specification}</dd>
-                </dl>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      {shots.length > 0 && (
+        <section className="container mx-auto px-4 pb-12 md:pb-16">
+          <h2 className="text-3xl font-bold tracking-tight">{copy.galleryTitle}</h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+            {shots.map((shot) => (
+              <figure key={shot.slug} className="overflow-hidden rounded-xl border bg-card">
+                <img
+                  src={`/images/packaging/${shot.slug}.webp`}
+                  alt={shot.alt[language] ?? shot.alt.en}
+                  width={shot.width}
+                  height={shot.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full bg-slate-100 object-cover"
+                />
+                <figcaption className="space-y-3 p-5">
+                  <p className="text-sm leading-6 text-muted-foreground">{shot.note[language] ?? shot.note.en}</p>
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                    <dt className="font-medium text-muted-foreground">{copy.brandLabel}</dt>
+                    <dd className="font-semibold">{shot.brand}</dd>
+                    <dt className="font-medium text-muted-foreground">{copy.partLabel}</dt>
+                    <dd className="font-mono font-semibold">{shot.partNumber}</dd>
+                    <dt className="font-medium text-muted-foreground">{copy.specLabel}</dt>
+                    <dd>{shot.specification}</dd>
+                  </dl>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="border-t bg-slate-50">
         <div className="container mx-auto px-4 py-12 md:py-16">

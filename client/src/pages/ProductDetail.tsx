@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Download, ExternalLink, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from 'react-i18next';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import CustomerMessageForm from "@/components/CustomerMessageForm";
 import RelatedProducts from "@/components/RelatedProducts";
 import ProductInquiryButton from "@/components/ProductInquiryButton";
@@ -15,10 +15,12 @@ import { MarkdownContent } from "@/components/MarkdownContent";
 import { SEOHead } from "@/components/SEOHead";
 import { USP_LANDING_PROFILES } from "@shared/uspLandingContent";
 import { getMatrixSeriesForProduct, slugifyMatrixSeries } from "@shared/speMatrixData";
-import { getCatalogueForProduct } from "@/lib/catalogueDownloads";
+import { CATALOGUE_RELEASE, getCatalogueForProduct } from "@/lib/catalogueDownloads";
 import { localiseProductName } from "@shared/productTypeNames";
 import { phaseTypeName } from "@shared/phaseTypeNames";
 import { isEnglishLanguage } from "@shared/productDescription";
+import { productFamilyLabel, resolveProductFamily } from "@shared/productFamilyMapping";
+import { resolveCategoryMounts } from "@shared/categoryMounts";
 
 function withParticleUnit(value: string) {
   const normalized = value.trim();
@@ -161,6 +163,97 @@ export default function ProductDetail() {
     partNumber: product.partNumber,
   });
   const relatedCatalogue = getCatalogueForProduct(product);
+  const family = resolveProductFamily({
+    productType: product.productType,
+    phaseType: product.phaseType,
+  });
+  const familyLabel = productFamilyLabel(
+    { productType: product.productType, phaseType: product.phaseType },
+    i18n.language,
+  );
+  // Display-only mounts (catalogues, application notes, USP guides, guides)
+  // derived from the mapped category; empty when the record is not mapped.
+  const mounts = family.slug
+    ? resolveCategoryMounts(family.slug)
+    : { catalogues: [], notes: [], uspCodes: [], guides: [] };
+
+  // Grouped selection parameters. Only values actually recorded for the SKU
+  // are rendered; a group with no recorded values is omitted.
+  const chemistryRows: Array<{ label: string; value: ReactNode }> = [];
+  if (hasCatalogValue(product.phaseType)) {
+    chemistryRows.push({
+      label: t('productDetail.phase_type'),
+      value: phaseTypeName(product.phaseType, i18n.language),
+    });
+  }
+  if (hasCatalogValue(product.carbonLoad)) {
+    chemistryRows.push({ label: t('productDetail.carbon_load'), value: product.carbonLoad });
+  }
+  if (hasCatalogValue(displayUspCode)) {
+    chemistryRows.push({
+      label: t('productDetail.usp_classification'),
+      value: publishedUspCodes.length > 0
+        ? publishedUspCodes.map((code, index) => (
+            <span key={code}>
+              {index > 0 && ', '}
+              <Link href={`/usp/${code}`} className="text-primary hover:underline">{USP_LANDING_PROFILES[code].code}</Link>
+            </span>
+          ))
+        : displayUspCode,
+    });
+  }
+
+  const dimensionRows: Array<{ label: string; value: ReactNode }> = [];
+  if (hasCatalogValue(product.particleSize)) {
+    dimensionRows.push({ label: t('productDetail.particle_size'), value: withParticleUnit(product.particleSize) });
+  }
+  if (hasCatalogValue(displayPoreSize)) {
+    dimensionRows.push({ label: t('productDetail.pore_size'), value: withPoreUnit(displayPoreSize) });
+  }
+  if (hasCatalogValue(product.columnLength)) {
+    dimensionRows.push({
+      label: isCartridgeVolume
+        ? t('productDetail.cartridge_volume')
+        : isGcCapillary
+          ? t('productDetail.gc_capillary_length')
+          : isGcLiner
+            ? t('productDetail.liner_length')
+            : t('productDetail.column_length'),
+      value: product.columnLength,
+    });
+  }
+  if (hasCatalogValue(product.innerDiameter)) {
+    dimensionRows.push({ label: t('productDetail.inner_diameter'), value: product.innerDiameter });
+  }
+  if (hasCatalogValue(product.manufacturerPartNumber)) {
+    dimensionRows.push({ label: t('productDetail.manufacturer_part_number'), value: product.manufacturerPartNumber });
+  }
+
+  const limitRows: Array<{ label: string; value: ReactNode }> = [];
+  if (
+    (product.phMin !== null && product.phMin !== undefined && product.phMax !== null && product.phMax !== undefined) ||
+    hasCatalogValue(displayPhRange)
+  ) {
+    limitRows.push({
+      label: t('productDetail.ph_range'),
+      value:
+        product.phMin !== null && product.phMin !== undefined && product.phMax !== null && product.phMax !== undefined
+          ? `${product.phMin} - ${product.phMax}`
+          : displayPhRange,
+    });
+  }
+  if (hasCatalogValue(product.maxPressure)) {
+    limitRows.push({ label: t('productDetail.max_pressure'), value: product.maxPressure });
+  }
+  if (hasCatalogValue(product.maxTemperature)) {
+    limitRows.push({ label: t('productDetail.max_temperature'), value: product.maxTemperature });
+  }
+
+  const specGroups = [
+    { title: t('productDetail.spec_group_chemistry'), rows: chemistryRows },
+    { title: t('productDetail.spec_group_dimensions'), rows: dimensionRows },
+    { title: t('productDetail.spec_group_limits'), rows: limitRows },
+  ].filter((group) => group.rows.length > 0);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -181,6 +274,16 @@ export default function ProductDetail() {
             <li>
               <Link href="/products" className="hover:text-primary hover:underline">{t('nav.products', 'Products')}</Link>
             </li>
+            {family.slug && (
+              <>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href={`/categories/${family.slug}`} className="hover:text-primary hover:underline">
+                    {familyLabel}
+                  </Link>
+                </li>
+              </>
+            )}
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="max-w-[22rem] truncate text-foreground">
               {localiseProductName(product.name, i18n.language) || product.partNumber}
@@ -214,11 +317,15 @@ export default function ProductDetail() {
               <CardHeader>
                 <div className="flex justify-between items-start gap-4">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-muted-foreground">{t('productDetail.part_number_line')}: {product.partNumber}</p>
+                    {/* Part number / model first, then the recorded family and name. */}
+                    <p className="font-mono text-xl font-semibold tracking-tight text-slate-950 break-all">{product.partNumber}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {t('productDetail.catalog_id_line')}: {product.productId}
+                      {familyLabel ? ` · ${familyLabel}` : ""}
+                    </p>
                     <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">{localiseProductName(product.name, i18n.language) || product.productId}</h1>
-                    <p className="mt-2 text-sm text-muted-foreground">{t('productDetail.catalog_id_line')}: {product.productId}</p>
+                    <p className="mt-2 text-sm text-muted-foreground">{t('productDetail.brand')}: {product.brand}</p>
                   </div>
-                  <Badge className="shrink-0 text-base px-3 py-1.5">{product.brand}</Badge>
                 </div>
               </CardHeader>
               <CardContent>
@@ -238,7 +345,7 @@ export default function ProductDetail() {
                           <p className="mt-1 text-sm text-emerald-900">{t('productDetail.catalogue_meta', { pages: relatedCatalogue.pages, size: relatedCatalogue.sizeLabel })}</p>
                         </div>
                       </div>
-                      <span className="shrink-0 text-xs font-medium text-emerald-800">ROWELL v2.0</span>
+                      <span className="shrink-0 text-xs font-medium text-emerald-800">{CATALOGUE_RELEASE.name}</span>
                     </div>
                     <p className="mt-4 text-sm leading-6 text-emerald-900">{t('productDetail.catalogue_body')}</p>
                     <div className="mt-4 flex flex-col gap-2 sm:flex-row">
@@ -258,14 +365,25 @@ export default function ProductDetail() {
                     is shown as recorded only on the English page. Elsewhere the
                     specification table below carries the same information in
                     the reader's language. */}
-                {isEnglishLanguage(i18n.language) && (
+                {isEnglishLanguage(i18n.language) ? (
                   <div className="mb-6">
                     <h2 className="text-lg font-semibold mb-2">{t('productDetail.product_description')}</h2>
                     <p className="text-muted-foreground leading-relaxed">
                       {product.description || t('productDetail.no_description')}
                     </p>
                   </div>
-                )}
+                ) : product.description ? (
+                  <div className="mb-6">
+                    <details className="group rounded-md border border-slate-200 bg-slate-50">
+                      <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700">
+                        {t('productDetail.manufacturer_description')}
+                      </summary>
+                      <div className="border-t border-slate-200 bg-white px-4 py-3">
+                        <p className="text-muted-foreground leading-relaxed">{product.description}</p>
+                      </div>
+                    </details>
+                  </div>
+                ) : null}
 
                 {/* Detailed Description - English manufacturer prose on every
                     row. On a translated page it is kept verbatim but folded
@@ -289,86 +407,94 @@ export default function ProductDetail() {
                   </div>
                 )}
 
-                {/* Technical Specifications */}
+                {/* Technical Specifications, grouped by selection role */}
                 <div>
                   <h2 className="text-lg font-semibold mb-4">{t('productDetail.technical_specs')}</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {hasCatalogValue(product.manufacturerPartNumber) && (
-                      <div className="flex justify-between gap-4 p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.manufacturer_part_number')}:</span>
-                        <span className="text-right font-medium">{product.manufacturerPartNumber}</span>
-                      </div>
-                    )}
-                    {hasCatalogValue(product.particleSize) && (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.particle_size')}:</span>
-                        <span className="font-medium">{withParticleUnit(product.particleSize)}</span>
-                      </div>
-                    )}
-                    {hasCatalogValue(displayPoreSize) && (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.pore_size')}:</span>
-                        <span className="font-medium">{withPoreUnit(displayPoreSize)}</span>
-                      </div>
-                    )}
-                    {hasCatalogValue(product.carbonLoad) && (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.carbon_load')}:</span>
-                        <span className="font-medium">{product.carbonLoad}</span>
-                      </div>
-                    )}
-                    {hasCatalogValue(product.columnLength) && (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{isCartridgeVolume ? t('productDetail.cartridge_volume') : isGcCapillary ? t('productDetail.gc_capillary_length') : isGcLiner ? t('productDetail.liner_length') : t('productDetail.column_length')}:</span>
-                        <span className="font-medium">{product.columnLength}</span>
-                      </div>
-                    )}
-                    {hasCatalogValue(product.innerDiameter) && (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.inner_diameter')}:</span>
-                        <span className="font-medium">{product.innerDiameter}</span>
-                      </div>
-                    )}
-                    {hasCatalogValue(product.phaseType) && (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.phase_type')}:</span>
-                        <span className="font-medium">{phaseTypeName(product.phaseType, i18n.language)}</span>
-                      </div>
-                    )}
-                    {((product.phMin !== null && product.phMin !== undefined && product.phMax !== null && product.phMax !== undefined) || hasCatalogValue(displayPhRange)) ? (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.ph_range')}:</span>
-                        <span className="font-medium">
-                          {product.phMin !== null && product.phMin !== undefined && product.phMax !== null && product.phMax !== undefined ? `${product.phMin} - ${product.phMax}` : displayPhRange}
-                        </span>
-                      </div>
-                    ) : null}
-                    {hasCatalogValue(product.maxPressure) && (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.max_pressure')}:</span>
-                        <span className="font-medium">{product.maxPressure}</span>
-                      </div>
-                    )}
-                    {hasCatalogValue(product.maxTemperature) && (
-                      <div className="flex justify-between p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.max_temperature')}:</span>
-                        <span className="font-medium">{product.maxTemperature}</span>
-                      </div>
-                    )}
-                    {hasCatalogValue(displayUspCode) && (
-                      <div className="flex justify-between gap-4 p-3 bg-gray-50 rounded">
-                        <span className="text-muted-foreground">{t('productDetail.usp_classification')}:</span>
-                        <span className="text-right font-medium">
-                          {publishedUspCodes.length > 0 ? publishedUspCodes.map((code, index) => (
-                            <span key={code}>
-                              {index > 0 && ', '}
-                              <Link href={`/usp/${code}`} className="text-primary hover:underline">{USP_LANDING_PROFILES[code].code}</Link>
-                            </span>
-                          )) : displayUspCode}
-                        </span>
-                      </div>
-                    )}
+                  <div className="space-y-5">
+                    {specGroups.map((group) => (
+                      <section key={group.title}>
+                        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                          {group.title}
+                        </h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          {group.rows.map((row) => (
+                            <div key={row.label} className="flex justify-between gap-4 p-3 bg-gray-50 rounded">
+                              <span className="text-muted-foreground">{row.label}:</span>
+                              <span className="text-right font-medium">{row.value}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    ))}
                   </div>
+                  <p className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+                    {t('productDetail.boundary_notice')}
+                  </p>
+
+                  {/* Related standards / category / guides / application notes */}
+                  {(publishedUspCodes.length > 0 || family.slug || mounts.guides.length > 0 || mounts.notes.length > 0) && (
+                    <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                      {publishedUspCodes.length > 0 && (
+                        <div>
+                          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                            {t('productDetail.related_standards_title')}
+                          </h3>
+                          <ul className="space-y-1 text-sm">
+                            {publishedUspCodes.map((code) => (
+                              <li key={code}>
+                                <Link href={`/usp/${code}`} className="font-medium text-primary hover:underline">
+                                  {USP_LANDING_PROFILES[code].code} · {t('productDetail.usp_guide_link', { code: USP_LANDING_PROFILES[code].code })}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {family.slug && (
+                        <div>
+                          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                            {t('productDetail.related_category_title')}
+                          </h3>
+                          <Link href={`/categories/${family.slug}`} className="text-sm font-medium text-primary hover:underline">
+                            {familyLabel}
+                          </Link>
+                        </div>
+                      )}
+                      {mounts.guides.length > 0 && (
+                        <div>
+                          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                            {t('productDetail.related_guides_title')}
+                          </h3>
+                          <ul className="space-y-1 text-sm">
+                            {mounts.guides.map((guide) => (
+                              <li key={guide.id}>
+                                <Link href={guide.href} className="font-medium text-primary hover:underline">
+                                  {guide.label[(i18n.language?.slice(0, 2) ?? "en") as keyof typeof guide.label] ?? guide.label.en}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {mounts.notes.length > 0 && (
+                        <div>
+                          <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                            {t('productDetail.related_notes_title')}
+                          </h3>
+                          <ul className="space-y-1 text-sm">
+                            {mounts.notes.map((note) => (
+                              <li key={note.id}>
+                                <Link href={`/applications/notes/${note.id}`} className="font-medium text-primary hover:underline">
+                                  {note.title}
+                                </Link>
+                                <span className="ml-2 text-xs text-muted-foreground">{t('productDetail.view_note')}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
               </CardContent>

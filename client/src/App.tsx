@@ -42,6 +42,7 @@ const StandardsCategory = lazy(() => import("./pages/StandardsCategory"));
 const StandardsProductDetail = lazy(() => import("./pages/StandardsProductDetail"));
 const StandardsSearch = lazy(() => import("./pages/StandardsSearch"));
 const ApplicationsHub = lazy(() => import("./pages/ApplicationsHub"));
+const ApplicationNoteDetail = lazy(() => import("./pages/ApplicationNoteDetail"));
 const IndustryApplication = lazy(() => import("./pages/IndustryApplication"));
 const OriginalPackaging = lazy(() => import("./pages/OriginalPackaging"));
 const SingaporeSupplier = lazy(() => import("./pages/SingaporeSupplier"));
@@ -79,13 +80,13 @@ function Router() {
           <Route path={"/products/:id"} component={ProductDetail} />
           <Route path={"/categories/:slug"} component={CategoryLanding} />
           
-          {/* Learning Center routes (replacing Applications and Resources) */}
+          {/* Learning Center routes. /learning-center is a 301 alias handled on the server. */}
           <Route path={"/learning"} component={LearningCenter} />
-          <Route path={"/learning-center"} component={LearningCenter} />
           <Route path={"/learning/authors/:slug"} component={AuthorDetail} />
           <Route path={"/learning/literature/:slug"} component={LiteratureDetail} />
           <Route path={"/learning/:slug"} component={ArticleDetail} />
           <Route path={"/applications"} component={ApplicationsHub} />
+          <Route path={"/applications/notes/:id"} component={ApplicationNoteDetail} />
           <Route path={"/applications/:industry"} component={IndustryApplication} />
           <Route path={"/resources/:slug"} component={ResourceDetail} />
           <Route path={"/resources"} component={Resources} />

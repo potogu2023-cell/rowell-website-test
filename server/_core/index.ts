@@ -14,6 +14,7 @@ import {
   generateColumnsSitemap,
   generateMatrixSitemap,
   generateResourcesSitemap,
+  generateApplicationsSitemap,
   generateStandardsSitemap,
   generateSitemapIndex,
 } from "../sitemap";
@@ -92,6 +93,7 @@ app.use("/api/learning-center", learningCenterRestRouter);
   app.get("/sitemaps/columns.xml", generateColumnsSitemap);
   app.get("/sitemaps/matrix.xml", generateMatrixSitemap);
   app.get("/sitemaps/resources.xml", generateResourcesSitemap);
+  app.get("/sitemaps/applications.xml", generateApplicationsSitemap);
   app.get("/sitemaps/standards-:volume.xml", generateStandardsSitemap);
   // robots.txt for search engines
   app.get("/robots.txt", (req, res) => {
