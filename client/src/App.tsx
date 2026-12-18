@@ -58,6 +58,13 @@ function Router() {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
 
+  // First-party conversion tracking (best effort, never blocks the UI).
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    import("./lib/web-analytics").then((m) => { stop = m.initWebAnalytics(); }).catch(() => undefined);
+    return () => { try { stop?.(); } catch { /* noop */ } };
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen">
       <a

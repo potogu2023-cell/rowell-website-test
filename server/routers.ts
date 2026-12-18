@@ -40,6 +40,7 @@ import { seoDraftPublishRouter } from "./seo-draft-publish-router";
 import { seoAutopilotRouter } from "./seo-autopilot/router";
 import { internalLinksRouter } from "./internal-links-router";
 import { adminProductLookupRouter } from "./admin-product-lookup-router";
+import { webAnalyticsRouter } from "./web-analytics-api";
 // Removed unused imports: uploadProductImagesBatchRouter, fixCapsSeptaRouter
 
 const PUBLIC_INQUIRY_WINDOW_MS = 10 * 60 * 1000;
@@ -887,6 +888,8 @@ export const appRouter = router({
   internalLinks: internalLinksRouter,
   // Read-only exact product identity lookup for the authenticated administrator
   adminProductLookup: adminProductLookupRouter,
+  // First-party conversion analytics (events + form-source snapshots)
+  webAnalytics: webAnalyticsRouter,
   // Removed unused routers: uploadProductImagesBatch, fixCapsSepta
 });
 

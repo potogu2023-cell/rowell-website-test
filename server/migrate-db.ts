@@ -22,6 +22,49 @@ async function ensureAdminAccessLoginTokenTable(db: any) {
   `);
 }
 
+async function ensureWebAnalyticsTables(db: any) {
+  // First-party conversion events. No personal data, no third-party cookies.
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS web_events (
+      id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      event VARCHAR(64) NOT NULL,
+      landing_page VARCHAR(500) NULL,
+      utm_source VARCHAR(120) NULL,
+      utm_medium VARCHAR(120) NULL,
+      utm_campaign VARCHAR(200) NULL,
+      utm_content VARCHAR(200) NULL,
+      utm_term VARCHAR(200) NULL,
+      locale VARCHAR(20) NULL,
+      referrer VARCHAR(500) NULL,
+      path VARCHAR(500) NULL,
+      part_number VARCHAR(100) NULL,
+      occurred_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      KEY idx_web_events_event_time (event, occurred_at),
+      KEY idx_web_events_source (utm_source),
+      KEY idx_web_events_time (occurred_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `);
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS web_form_sources (
+      id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      message_id INT NOT NULL,
+      landing_page VARCHAR(500) NULL,
+      first_utm_source VARCHAR(120) NULL,
+      first_utm_medium VARCHAR(120) NULL,
+      first_utm_campaign VARCHAR(200) NULL,
+      first_utm_content VARCHAR(200) NULL,
+      first_utm_term VARCHAR(200) NULL,
+      last_cta VARCHAR(120) NULL,
+      locale VARCHAR(20) NULL,
+      referrer VARCHAR(500) NULL,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE KEY uq_web_form_sources_message (message_id),
+      KEY idx_web_form_sources_source (first_utm_source),
+      KEY idx_web_form_sources_time (created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  `);
+}
+
 async function ensureSeoMonitoringTables(db: any) {
   // Store only public URL-level technical health. No search traffic, credentials, or personal data.
   await db.execute(`
@@ -208,6 +251,7 @@ export async function migrateDatabase() {
       await ensureSeoMonitoringTables(db);
       await ensureSeoDraftPipelineTables(db);
       await ensureSeoAutopilotTables(db);
+      await ensureWebAnalyticsTables(db);
       console.log('[Migration] ✓ Ensured administrator access, notification, monitoring, SEO draft, and autopilot tables');
       return;
     }
@@ -261,6 +305,7 @@ export async function migrateDatabase() {
     await ensureSeoMonitoringTables(db);
     await ensureSeoDraftPipelineTables(db);
     await ensureSeoAutopilotTables(db);
+    await ensureWebAnalyticsTables(db);
     console.log('[Migration] ✓ Ensured administrator access, notification, monitoring, and SEO draft tables');
     console.log('[Migration] ✅ Database migration completed successfully!');
   } catch {
