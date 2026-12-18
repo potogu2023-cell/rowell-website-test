@@ -142,6 +142,21 @@ export default function EnhancedSearch({ value, onChange, onSearchCommit, placeh
         />
       </div>
 
+      {/* Example chips: turn a technical description or USP class into a search */}
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <span className="text-xs text-muted-foreground">Try:</span>
+        {["C18 2.1x100mm 1.7um", "USP L1"].map((example) => (
+          <button
+            key={example}
+            type="button"
+            onClick={() => commitSearch(example)}
+            className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground hover:border-primary hover:text-foreground"
+          >
+            {example}
+          </button>
+        ))}
+      </div>
+
       {/* Suggestions Dropdown */}
       {showSuggestions && (
         <Card id="catalog-search-suggestions" role="listbox" className="absolute top-full mt-2 w-full z-50 max-h-96 overflow-y-auto shadow-lg">

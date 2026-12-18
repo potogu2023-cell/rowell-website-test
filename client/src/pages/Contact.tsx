@@ -8,9 +8,13 @@ import { useTranslation } from 'react-i18next';
 import CustomerMessageForm from "@/components/CustomerMessageForm";
 import { SEOHead } from "@/components/SEOHead";
 import { WHATSAPP_CHAT_URL, WHATSAPP_QR_CODE_SRC } from "@/lib/whatsapp";
+import { useLocation } from "wouter";
 
 export default function Contact() {
   const { t } = useTranslation();
+  const [location] = useLocation();
+  // A part number carried from the method-selection page pre-fills the inquiry.
+  const partNumber = new URLSearchParams(location.split("?")[1] || "").get("part")?.trim() || undefined;
 
   return (
     <div className="min-h-screen bg-background">
@@ -117,6 +121,7 @@ export default function Contact() {
           <div>
             <CustomerMessageForm 
               type="inquiry"
+              productPartNumber={partNumber}
               title={t('contact.quick_inquiry_title')}
               description={t('contact.quick_inquiry_desc')}
             />

@@ -41,11 +41,22 @@ export interface StaticPageSeo {
 }
 
 export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
+  "/methods": {
+    type: "WebPage",
+    copy: {
+      en: {
+        title: "Select Chromatography Consumables by Method | ROWELL",
+        description:
+          "Map an EPA, EN or ANVISA method to recorded chromatography consumables: sample preparation, SPE, columns and detection. Confirm every part in an inquiry.",
+        heading: "Select consumables by method",
+      },
+    },
+  },
   "/": {
     type: "WebSite",
     copy: {
       en: {
-        title: "ROWELL | Chromatography Consumables Catalog",
+        title: "HPLC & GC Columns by Method and Spec | ROWELL",
         description:
           "Browse HPLC columns, GC columns, and chromatography consumables and submit product inquiries for analytical laboratory applications.",
         heading: "Chromatography Consumables for Analytical Laboratories",
@@ -528,7 +539,7 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
     type: "WebPage",
     copy: {
       en: {
-        title: "About ROWELL | Global Chromatography Consumables Supplier",
+        title: "About ROWELL | Independent Technical Chromatography Distributor",
         description:
           "Learn about ROWELL's commitment to reliable chromatography consumables, technical expertise, and global laboratory support.",
         heading: "About ROWELL",

@@ -60,6 +60,7 @@ export const STATIC_PAGES: SitemapPage[] = [
   { path: "/singapore", priority: 0.8, changefreq: "monthly" },
   { path: "/guides/c18-spe-cartridge-selection", priority: 0.8, changefreq: "monthly" },
   { path: "/usp-standards", priority: 0.8, changefreq: "weekly" },
+  { path: "/methods", priority: 0.9, changefreq: "weekly" },
   { path: "/usp/l1", priority: 0.8, changefreq: "weekly" },
   { path: "/usp/l7", priority: 0.8, changefreq: "weekly" },
   { path: "/usp/l11", priority: 0.8, changefreq: "weekly" },

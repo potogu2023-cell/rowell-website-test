@@ -46,6 +46,7 @@ const ApplicationNoteDetail = lazy(() => import("./pages/ApplicationNoteDetail")
 const IndustryApplication = lazy(() => import("./pages/IndustryApplication"));
 const OriginalPackaging = lazy(() => import("./pages/OriginalPackaging"));
 const SingaporeSupplier = lazy(() => import("./pages/SingaporeSupplier"));
+const MethodsSearch = lazy(() => import("./pages/MethodsSearch"));
 
 
 function Router() {
@@ -82,6 +83,7 @@ function Router() {
         <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
         <Switch>
           <Route path={"/"} component={Home} />
+          <Route path={"/methods"} component={MethodsSearch} />
           <Route path={"/products"} component={Products} />
           <Route path={"/products/matrix/:seriesSlug"} component={SpeMatrixSeries} />
           <Route path={"/products/:id"} component={ProductDetail} />

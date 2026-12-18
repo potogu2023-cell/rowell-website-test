@@ -41,6 +41,7 @@ import { seoAutopilotRouter } from "./seo-autopilot/router";
 import { internalLinksRouter } from "./internal-links-router";
 import { adminProductLookupRouter } from "./admin-product-lookup-router";
 import { webAnalyticsRouter } from "./web-analytics-api";
+import { methodsRouter } from "./methods-api";
 // Removed unused imports: uploadProductImagesBatchRouter, fixCapsSeptaRouter
 
 const PUBLIC_INQUIRY_WINDOW_MS = 10 * 60 * 1000;
@@ -890,6 +891,8 @@ export const appRouter = router({
   adminProductLookup: adminProductLookupRouter,
   // First-party conversion analytics (events + form-source snapshots)
   webAnalytics: webAnalyticsRouter,
+  // Published method -> step -> consumable selection chains (read-only)
+  methods: methodsRouter,
   // Removed unused routers: uploadProductImagesBatch, fixCapsSepta
 });
 

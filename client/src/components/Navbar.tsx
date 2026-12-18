@@ -29,6 +29,12 @@ const navItems: NavItem[] = [
     matchPrefixes: ["/products", "/categories"],
   },
   {
+    href: "/methods",
+    labelKey: "nav.methods_selection",
+    fallback: "Select by Method",
+    matchPrefixes: ["/methods"],
+  },
+  {
     href: "/applications",
     labelKey: "nav.applications_notes",
     fallback: "Applications & Notes",

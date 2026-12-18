@@ -59,6 +59,7 @@ import { isApplicationIndustrySlug } from "../../shared/applicationIndustries";
 import { APPLICATION_INDUSTRY_SEO } from "../../shared/applicationIndustrySeo";
 import { standardsPageSeo } from "../../shared/standardsPageSeo";
 import { categoryMountsChrome, resolveCategoryMounts, resolveUspMounts } from "../../shared/categoryMounts";
+import { staticPageRichBody } from "./static-rich-body";
 
 const SITE_URL = ROWELL_CANONICAL_ORIGIN;
 
@@ -2066,9 +2067,10 @@ function injectStaticPageSeoMetaTags(template: string, requestPath: string, lang
       ).join("") +
       `</dl><p>We are not authorized distributors or official agents of the brands listed. Product status, specifications and suitability are confirmed for each inquiry.</p></section>`
     : "";
+  const richBody = staticPageRichBody(canonicalPath, language);
   template = template.replace(
     /<div id="root"><\/div>/,
-    `<div id="root"><main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>${categoryHubLinks}${aboutFacts}</main></div>`
+    `<div id="root"><main><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p>${richBody}${categoryHubLinks}${aboutFacts}</main></div>`
   );
   return template;
 }
