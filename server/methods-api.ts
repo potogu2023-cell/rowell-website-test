@@ -102,7 +102,11 @@ export const methodsRouter = router({
           p.columnLength AS column_length, p.innerDiameter AS inner_diameter
         FROM method_products mp
         LEFT JOIN method_steps ms ON ms.step_id = mp.step_id
-        LEFT JOIN products p ON p.partNumber = mp.part_number
+        -- products holds a few duplicate partNumber rows (variant records); pick one
+        -- deterministic row per part number so each selection link stays a single row.
+        LEFT JOIN products p ON p.id = (
+          SELECT MIN(p2.id) FROM products p2 WHERE p2.partNumber = mp.part_number
+        )
         WHERE mp.method_id = ${input.methodId}
           AND mp.part_number NOT LIKE '%+pn+%'
           AND mp.step_id NOT LIKE '%+step+%'
