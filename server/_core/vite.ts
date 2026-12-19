@@ -50,6 +50,7 @@ import { prepareArticleMarkdown } from "../../shared/articleContent";
 import { getArticleInternalLinks, getCategoryInternalLinks } from "../internal-links";
 import { cachedLookup } from "./ssr-cache";
 import { isStaticSeoPath, normalizeSeoLanguage, staticSeoFor, type SeoLanguage } from "../../shared/static-seo";
+import { ABOUT_AT_A_GLANCE } from "../../shared/aboutAtAGlance";
 import {
   applicationNoteBodyHtml,
   applicationNotesChrome,
@@ -175,61 +176,12 @@ const ROWELL_AT_A_GLANCE: ReadonlyArray<readonly [string, string]> = [
   ["Contact", "sofia@rowellhplc.com / +86 21 5785 2663 / Shanghai, China"]
 ];
 
-// Localised About-facts block. Values that are proper nouns (legal entity,
-// contact, founded year, numbers) stay as recorded; labels and the closing
-// statement follow the served language.
-type AtAGlanceCopy = { title: string; labels: string[]; closing: string };
-const ROWELL_AT_A_GLANCE_L10N: Record<string, AtAGlanceCopy> = {
-  en: {
-    title: "ROWELL at a glance",
-    labels: ["Legal entity", "Founded", "Team experience", "Multi-brand catalog", "Technical resources", "Service model", "Contact"],
-    closing:
-      "We are not authorized distributors or official agents of the brands listed. Product status, specifications and suitability are confirmed for each inquiry.",
-  },
-  zh: {
-    title: "ROWELL 一览",
-    labels: ["法律主体", "成立年份", "团队经验", "多品牌目录", "技术资源", "服务模式", "联系方式"],
-    closing: "我们不是所列品牌的授权经销商或官方代理。产品状态、规格与适用性按每次询价确认。",
-  },
-  ja: {
-    title: "ROWELL 概要",
-    labels: ["法人", "設立", "チーム経験", "マルチブランドカタログ", "技術リソース", "サービスモデル", "連絡先"],
-    closing: "当社は記載ブランドの正規代理店・公式代理店ではありません。製品の状態、仕様、適合性は問い合わせごとに確認します。",
-  },
-  ko: {
-    title: "ROWELL 개요",
-    labels: ["법인", "설립", "팀 경력", "멀티브랜드 카탈로그", "기술 자료", "서비스 모델", "연락처"],
-    closing: "우리는 기재된 브랜드의 공인 대리점이나 공식 에이전트가 아닙니다. 제품 상태, 사양, 적합성은 문의 시 확인합니다.",
-  },
-  ru: {
-    title: "ROWELL вкратце",
-    labels: ["Юридическое лицо", "Основана", "Опыт команды", "Мультибрендовый каталог", "Технические материалы", "Модель работы", "Контакт"],
-    closing: "Мы не являемся авторизованными дистрибьюторами или официальными агентами перечисленных марок. Статус, характеристики и пригодность продуктов подтверждаются по каждому запросу.",
-  },
-  es: {
-    title: "ROWELL en breve",
-    labels: ["Entidad legal", "Fundación", "Experiencia del equipo", "Catálogo multimarca", "Recursos técnicos", "Modelo de servicio", "Contacto"],
-    closing: "No somos distribuidores autorizados ni agentes oficiales de las marcas indicadas. El estado, las especificaciones y la idoneidad de los productos se confirman en cada consulta.",
-  },
-  pt: {
-    title: "ROWELL em resumo",
-    labels: ["Entidade legal", "Fundação", "Experiência da equipe", "Catálogo multimarcas", "Recursos técnicos", "Modelo de serviço", "Contato"],
-    closing: "Não somos distribuidores autorizados nem agentes oficiais das marcas listadas. O estado, as especificações e a adequação dos produtos são confirmados a cada consulta.",
-  },
-  ar: {
-    title: "ROWELL في لمحة",
-    labels: ["الكيان القانوني", "سنة التأسيس", "خبرة الفريق", "كتالوج متعدد العلامات", "الموارد الفنية", "نموذج الخدمة", "التواصل"],
-    closing: "لسنا موزعين معتمدين أو وكلاء رسميين للعلامات المذكورة. تُؤكَّد حالة المنتج ومواصفاته وملاءمته عند كل استفسار.",
-  },
-};
-
 function aboutFactsHtml(language: string): string {
-  const copy = ROWELL_AT_A_GLANCE_L10N[language] ?? ROWELL_AT_A_GLANCE_L10N.en;
+  const l = normalizeSeoLanguage(language) as SeoLanguage;
+  const copy = ABOUT_AT_A_GLANCE[l] ?? ABOUT_AT_A_GLANCE.en;
   return (
     `<section aria-labelledby="rowell-at-a-glance"><h2 id="rowell-at-a-glance">${escapeHtml(copy.title)}</h2><dl>` +
-    ROWELL_AT_A_GLANCE.map(
-      ([, value], i) => `<dt>${escapeHtml(copy.labels[i] ?? "")}</dt><dd>${escapeHtml(value)}</dd>`
-    ).join("") +
+    copy.rows.map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join("") +
     `</dl><p>${escapeHtml(copy.closing)}</p></section>`
   );
 }

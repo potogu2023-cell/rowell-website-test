@@ -1,5 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from 'react-i18next';
+import { normalizeSeoLanguage } from '@shared/static-seo';
+import { ABOUT_AT_A_GLANCE } from '@shared/aboutAtAGlance';
 
 // GEO entity facts. Kept byte-identical to ROWELL_AT_A_GLANCE in
 // server/_core/vite.ts so the crawler-facing SSR block and the browser-facing
@@ -17,8 +19,9 @@ const ROWELL_AT_A_GLANCE: ReadonlyArray<readonly [string, string]> = [
 ];
 
 export default function About() {
-  const { t } = useTranslation();
-  
+  const { t, i18n } = useTranslation();
+  const atAGlance = ABOUT_AT_A_GLANCE[normalizeSeoLanguage(i18n.language)] ?? ABOUT_AT_A_GLANCE.en;
+
   return (
     <div className="min-h-screen bg-background">
       <div className="bg-gradient-to-b from-blue-50 to-white py-12">
@@ -101,9 +104,9 @@ export default function About() {
           </section>
 
           <section aria-labelledby="rowell-at-a-glance">
-            <h2 id="rowell-at-a-glance" className="text-3xl font-bold mb-6">ROWELL at a glance</h2>
+            <h2 id="rowell-at-a-glance" className="text-3xl font-bold mb-6">{atAGlance.title}</h2>
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-              {ROWELL_AT_A_GLANCE.map(([label, value]) => (
+              {atAGlance.rows.map(([label, value]) => (
                 <div key={label}>
                   <dt className="font-semibold">{label}</dt>
                   <dd className="text-muted-foreground">{value}</dd>
@@ -111,8 +114,7 @@ export default function About() {
               ))}
             </dl>
             <p className="text-sm text-muted-foreground mt-6">
-              We are not authorized distributors or official agents of the brands listed.
-              Product status, specifications and suitability are confirmed for each inquiry.
+              {atAGlance.closing}
             </p>
           </section>
         </div>
