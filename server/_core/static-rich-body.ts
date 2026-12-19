@@ -73,6 +73,13 @@ export function staticPageRichBody(canonicalPath: string, language: SeoLanguage)
   }
 
   if (canonicalPath === "/learning") {
+    // The no-JS fallback is what a crawler reads, so its prose must follow the
+    // served language. This block is fixed English (kept byte-for-byte for the
+    // English locale); the localised H1 and description already come from
+    // staticSeoFor(). Printing English prose under ?lng=xx reintroduces the
+    // English flash that SSR localisation exists to remove, so non-English
+    // locales get no rich body here -- same rule as the resources index fallback.
+    if (language !== "en") return "";
     return (
       `<section><h2>Technical learning center</h2>` +
       `<p>Published articles, resources and selection guides on HPLC, GC and SPE consumables: stationary-phase classes, dimensions, method context and workflow boundaries.</p>` +
