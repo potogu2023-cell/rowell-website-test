@@ -8,7 +8,7 @@ import {
   CATALOGUE_RELEASE,
   catalogueGroupOf,
 } from "../client/src/lib/catalogueDownloads";
-import { CATALOGUES_PAGE_COPY } from "./cataloguesPageCopy";
+import { CATALOGUES_PAGE_COPY, localizedCatalogueTitle } from "./cataloguesPageCopy";
 import {
   APPLICATION_NOTES,
   applicationNoteBodyHtml,
@@ -113,6 +113,21 @@ describe("catalogue downloads release v3.11", () => {
         expect(copy.groups?.[group]?.note, `${lang}.${group}.note`).toBeTruthy();
       }
     }
+  });
+
+  it("localises category-mount catalogue titles with audited copy, never inventing", () => {
+    // A translated id uses the audited dictionary title, not the English record.
+    expect(localizedCatalogueTitle("08-analytical-columns", "HPLC / UHPLC Analytical Columns", "zh"))
+      .toBe(CATALOGUES_PAGE_COPY.zh!.items["08-analytical-columns"].title);
+    expect(localizedCatalogueTitle("01-gc-capillary", "GC Capillary Columns & Retention Gaps", "ja"))
+      .toBe(CATALOGUES_PAGE_COPY.ja!.items["01-gc-capillary"].title);
+    // English and unknown languages keep the recorded title verbatim.
+    expect(localizedCatalogueTitle("08-analytical-columns", "HPLC / UHPLC Analytical Columns", "en"))
+      .toBe("HPLC / UHPLC Analytical Columns");
+    expect(localizedCatalogueTitle("08-analytical-columns", "HPLC / UHPLC Analytical Columns", "xx"))
+      .toBe("HPLC / UHPLC Analytical Columns");
+    // An id with no audited translation falls back instead of inventing one.
+    expect(localizedCatalogueTitle("not-a-real-id", "Fallback Title", "zh")).toBe("Fallback Title");
   });
 });
 

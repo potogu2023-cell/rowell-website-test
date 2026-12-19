@@ -412,3 +412,20 @@ export function cataloguesPageCopy(language?: string | null): CataloguesPageCopy
   const requested = (language ?? "").trim().toLowerCase().split("-")[0] as SeoLanguage;
   return CATALOGUES_PAGE_COPY[requested] ?? CATALOGUES_PAGE_COPY.en!;
 }
+
+/**
+ * Localised display title for a single catalogue id, used wherever a catalogue
+ * is linked outside the download page (e.g. category-page mounts). Falls back
+ * to the recorded English title when the language or the id has no audited
+ * translation, so no title is ever invented.
+ */
+export function localizedCatalogueTitle(
+  id: string,
+  fallback: string,
+  language?: string | null,
+): string {
+  const requested = (language ?? "").trim().toLowerCase().split("-")[0] as SeoLanguage;
+  if (requested === "en") return fallback;
+  const entry = CATALOGUES_PAGE_COPY[requested]?.items?.[id];
+  return entry?.title?.trim() || fallback;
+}

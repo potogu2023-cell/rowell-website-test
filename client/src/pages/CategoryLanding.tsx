@@ -8,6 +8,7 @@ import {
 } from "@shared/categoryLandingContent";
 import { CategoryCatalogLinks } from "@/components/InternalLinkBlocks";
 import { categoryMountsChrome, resolveCategoryMounts } from "@shared/categoryMounts";
+import { localizedCatalogueTitle } from "@shared/cataloguesPageCopy";
 import { uspStandardName } from "@shared/uspStandardNames";
 import { normalizeSeoLanguage } from "@shared/static-seo";
 
@@ -122,7 +123,7 @@ export default function CategoryLanding() {
                     {mounts.catalogues.map((catalogue) => (
                       <li key={catalogue.id}>
                         <Link href={`/catalogues#catalogue-${catalogue.id}`} className="font-medium text-primary hover:underline">
-                          {catalogue.title}
+                          {localizedCatalogueTitle(catalogue.id, catalogue.title, i18n.language)}
                         </Link>
                         <span className="ml-2 text-xs text-muted-foreground">{catalogue.sizeLabel}</span>
                       </li>

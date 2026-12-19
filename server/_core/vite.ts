@@ -60,6 +60,7 @@ import { isApplicationIndustrySlug } from "../../shared/applicationIndustries";
 import { APPLICATION_INDUSTRY_SEO } from "../../shared/applicationIndustrySeo";
 import { standardsPageSeo } from "../../shared/standardsPageSeo";
 import { categoryMountsChrome, resolveCategoryMounts, resolveUspMounts } from "../../shared/categoryMounts";
+import { localizedCatalogueTitle } from "../../shared/cataloguesPageCopy";
 import { staticPageRichBody } from "./static-rich-body";
 
 const SITE_URL = ROWELL_CANONICAL_ORIGIN;
@@ -1161,7 +1162,7 @@ async function injectCategoryLandingSeoMetaTags(
     categoryMounts.catalogues.length > 0
       ? `<section><h2>${escapeHtml(mountsChrome.cataloguesTitle)}</h2>${mountList(
           categoryMounts.catalogues.map(
-            (item) => `<li><a href="/catalogues#catalogue-${escapeHtml(item.id)}">${escapeHtml(item.title)}</a></li>`,
+            (item) => `<li><a href="/catalogues#catalogue-${escapeHtml(item.id)}">${escapeHtml(localizedCatalogueTitle(item.id, item.title, profile.language))}</a></li>`,
           ),
         )}</section>`
       : "",
