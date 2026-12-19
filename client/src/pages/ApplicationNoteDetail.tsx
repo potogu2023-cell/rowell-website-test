@@ -10,6 +10,10 @@ import {
   applicationNotesChrome,
   getPublishedApplicationNote,
 } from "@shared/applicationNotes";
+import {
+  noteSummaryFor,
+  NOTE_SUMMARY_LANGUAGES,
+} from "@shared/applicationNoteSummaries";
 
 export default function ApplicationNoteDetail() {
   const params = useParams<{ id: string }>();
@@ -99,6 +103,31 @@ export default function ApplicationNoteDetail() {
           </article>
 
           <aside className="space-y-6">
+            {(() => {
+              const summary = noteSummaryFor(note.id);
+              if (!summary) return null;
+              return (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-base">{chrome.summaryLanguagesTitle}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      {NOTE_SUMMARY_LANGUAGES.map((lang) => (
+                        <a
+                          key={lang}
+                          href={summary.byLanguage[lang]}
+                          className="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-medium text-primary underline"
+                        >
+                          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                          {lang.toUpperCase()}
+                        </a>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })()}
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">{chrome.detailDownloadTitle}</CardTitle>

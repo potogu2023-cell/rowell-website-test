@@ -117,8 +117,8 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Ler o guia de seleção de colunas C18", description: "Revise o guia técnico existente antes de comparar registros atuais do catálogo." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Comparar fases C18 e C8", description: "Use o guia C18 versus C8 quando o desenvolvimento exigir comparação documentada de seletividade." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "Ler o guia de seleção de colunas C18", description: "Revise o guia técnico existente antes de comparar registros atuais do catálogo." },
+      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "Comparar fases C18 e C8", description: "Use o guia C18 versus C8 quando o desenvolvimento exigir comparação documentada de seletividade." },
       { href: "/categories/guard-columns", label: "Revisar considerações de coluna de guarda", description: "Compare opções compatíveis de guarda junto com o fluxo da coluna analítica." },
     ],
     faq: [
@@ -238,8 +238,8 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Ler o guia de colunas capilares GC", description: "Use o guia existente para enquadrar comparações de fase e dimensões antes de revisar registros." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao avaliar problemas de desempenho do método ou da entrada." },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Ler o guia de colunas capilares GC", description: "Use o guia existente para enquadrar comparações de fase e dimensões antes de revisar registros." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao avaliar problemas de desempenho do método ou da entrada." },
     ],
     faq: [
       {
@@ -303,7 +303,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver o catálogo de colunas GC", description: "Registros capilares ficam na família GC principal; compare ali fase e dimensões." },
       { href: "/categories/packed-gc-columns", label: "Comparar colunas GC empacotadas", description: "Revise a alternativa quando for necessária maior capacidade ou separação de gases permanentes." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao investigar entrada ou formato de pico." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao investigar entrada ou formato de pico." },
     ],
     faq: [
       {
@@ -358,7 +358,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver o catálogo de colunas GC", description: "Registros empacotados estão na família GC principal; compare ali suporte e carga." },
       { href: "/categories/capillary-gc-columns", label: "Comparar colunas capilares GC", description: "Revise a alternativa de maior eficiência para misturas complexas e análise de traços." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao investigar linha de base, sangria ou retenção." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao investigar linha de base, sangria ou retenção." },
     ],
     faq: [
       {
@@ -413,7 +413,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver o catálogo de colunas GC", description: "Registros de guarda e intervalo estão na família GC principal." },
       { href: "/categories/capillary-gc-columns", label: "Revisar seleção de colunas capilares", description: "Compare as dimensões da coluna analítica que a guarda deve igualar." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar solução de problemas em GC", description: "Use o guia registrado quando formato de pico ou retenção sugerirem contaminação de entrada." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Revisar solução de problemas em GC", description: "Use o guia registrado quando formato de pico ou retenção sugerirem contaminação de entrada." },
     ],
     faq: [
       {
@@ -687,7 +687,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "Ver listagens de colunas C8", description: "Compare registros ativos por número de peça e atributos declarados." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Ler o guia de seleção C18", description: "Consulte as diferenças de seletividade entre C8 e C18." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "Ler o guia de seleção C18", description: "Consulte as diferenças de seletividade entre C8 e C18." },
       { href: "/categories/c18-columns", label: "Comparar colunas C18", description: "Avalie se a retenção C18 atende melhor ao método." },
     ],
     faq: [

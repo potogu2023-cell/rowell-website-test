@@ -409,12 +409,12 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     ],
     relatedLinks: [
       {
-        href: "/resources/hplc-column-length-inner-diameter-selection-guide",
+        href: "/resources/hplc-c18-column-selection-guide",
         label: "Read the C18 column selection guide",
         description: "Review the existing technical guide before comparing current catalog listings for a method evaluation.",
       },
       {
-        href: "/resources/hplc-column-length-inner-diameter-selection-guide",
+        href: "/resources/c18-vs-c8-hplc-column-selection-guide",
         label: "Compare C18 and C8 stationary phases",
         description: "Use the existing C18-versus-C8 guide when method development requires a documented selectivity comparison.",
       },
@@ -509,8 +509,8 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame stationary-phase and dimension comparisons before reviewing listings." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when evaluating method or inlet-related performance questions." },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame stationary-phase and dimension comparisons before reviewing listings." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when evaluating method or inlet-related performance questions." },
     ],
     faq: [
       { question: "What drives GC column selectivity?", answer: "Stationary-phase chemistry is a central driver of selectivity. Analyte properties, temperature programming, carrier-gas conditions, and sample introduction also affect the observed separation." },
@@ -559,8 +559,8 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Capillary records are currently listed under the parent GC family; compare phase and dimensions there." },
       { href: "/categories/packed-gc-columns", label: "Compare packed GC columns", description: "Review the alternative when higher sample capacity or a permanent-gas separation is required." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame phase and dimension comparisons before reviewing listings." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when inlet or peak-shape problems are being investigated." },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame phase and dimension comparisons before reviewing listings." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when inlet or peak-shape problems are being investigated." },
     ],
     faq: [
       { question: "What does film thickness change on a capillary column?", answer: "Film thickness affects retention, sample capacity and the highest usable temperature. Thicker films retain volatile analytes more strongly and can reduce bleed-limited upper temperature." },
@@ -603,7 +603,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Packed records are currently listed under the parent GC family; compare support and loading there." },
       { href: "/categories/capillary-gc-columns", label: "Compare capillary GC columns", description: "Review the higher-efficiency alternative for complex mixtures and trace analysis." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded resource when baseline, bleed or retention problems are being investigated." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded resource when baseline, bleed or retention problems are being investigated." },
     ],
     faq: [
       { question: "When is a packed GC column still used?", answer: "Packed columns are used where high sample capacity, permanent-gas analysis or an established legacy method calls for them. They trade efficiency for capacity compared with capillary columns." },
@@ -646,7 +646,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Guard and retention-gap records are currently held under the parent GC family." },
       { href: "/categories/capillary-gc-columns", label: "Review capillary column selection", description: "Compare the analytical column dimensions that the guard has to match." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded guide when peak shape or retention changes suggest inlet contamination." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded guide when peak shape or retention changes suggest inlet contamination." },
     ],
     faq: [
       { question: "What is a GC guard column for?", answer: "It protects the analytical column from non-volatile residue and, as a retention gap, gives the injected solvent a place to evaporate before the analytes reach the stationary phase." },

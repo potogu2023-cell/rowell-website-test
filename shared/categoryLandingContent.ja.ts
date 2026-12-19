@@ -103,12 +103,12 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       {
-        href: "/resources/hplc-column-length-inner-diameter-selection-guide",
+        href: "/resources/hplc-c18-column-selection-guide",
         label: "C18カラム選定ガイドを読む",
         description: "方法評価のために現在のカタログ掲載を比較する前に、既存の技術ガイドを確認します。",
       },
       {
-        href: "/resources/hplc-column-length-inner-diameter-selection-guide",
+        href: "/resources/c18-vs-c8-hplc-column-selection-guide",
         label: "C18とC8の固定相を比較",
         description: "方法開発で文書化された選択性の比較が必要なときに、既存のC18対C8ガイドを使用します。",
       },
@@ -205,8 +205,8 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCキャピラリーカラムガイドを読む", description: "掲載を確認する前に、固定相と寸法の比較を既存ガイドで整理します。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCのトラブルシューティングを確認", description: "方法や注入口に関わる性能問題を評価するときに、記録された資料を使用します。" },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "GCキャピラリーカラムガイドを読む", description: "掲載を確認する前に、固定相と寸法の比較を既存ガイドで整理します。" },
+      { href: "/resources/gc-troubleshooting-guide", label: "GCのトラブルシューティングを確認", description: "方法や注入口に関わる性能問題を評価するときに、記録された資料を使用します。" },
     ],
     faq: [
       { question: "GCカラムの選択性を決めるのは何ですか？", answer: "固定相の化学が選択性の中心的な要因です。分析物の性質、温度プログラム、キャリアガス条件、試料導入も観察される分離に影響します。" },
@@ -404,8 +404,8 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GCカラムのカタログを見る", description: "キャピラリーの記録は現在、親のGCファミリーに掲載されています。相と寸法はそこで比較してください。" },
       { href: "/categories/packed-gc-columns", label: "充填GCカラムと比較する", description: "より大きな試料容量や永久ガスの分離が必要な場合の選択肢を確認できます。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCキャピラリーカラムのガイドを読む", description: "掲載品を確認する前に、既存のガイドで相と寸法の比較の枠組みを整理できます。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCのトラブルシューティングを確認する", description: "注入口やピーク形状の問題を調べるときに、記録済みの資料を参照できます。" },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "GCキャピラリーカラムのガイドを読む", description: "掲載品を確認する前に、既存のガイドで相と寸法の比較の枠組みを整理できます。" },
+      { href: "/resources/gc-troubleshooting-guide", label: "GCのトラブルシューティングを確認する", description: "注入口やピーク形状の問題を調べるときに、記録済みの資料を参照できます。" },
     ],
     faq: [
       { question: "キャピラリーカラムで膜厚を変えると何が変わりますか？", answer: "膜厚は保持、試料容量、使用可能な最高温度に影響します。厚い膜は揮発性分析物をより強く保持し、ブリードで制限される上限温度を下げることがあります。" },
@@ -448,7 +448,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GCカラムのカタログを見る", description: "充填の記録は現在、親のGCファミリーに掲載されています。担体と含浸率はそこで比較してください。" },
       { href: "/categories/capillary-gc-columns", label: "キャピラリーGCカラムと比較する", description: "複雑な混合物や微量分析向けの、より高分離能な選択肢を確認できます。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCのトラブルシューティングを確認する", description: "ベースライン、ブリード、保持の問題を調べるときに、記録済みの資料を参照できます。" },
+      { href: "/resources/gc-troubleshooting-guide", label: "GCのトラブルシューティングを確認する", description: "ベースライン、ブリード、保持の問題を調べるときに、記録済みの資料を参照できます。" },
     ],
     faq: [
       { question: "充填GCカラムはどのような場合に今も使われますか？", answer: "大きな試料容量、永久ガス分析、または確立されたレガシーメソッドが求める場合に使われます。キャピラリーカラムと比べて分離能を容量と引き換えにします。" },
@@ -491,7 +491,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GCカラムのカタログを見る", description: "ガードとリテンションギャップの記録は現在、親のGCファミリーに掲載されています。" },
       { href: "/categories/capillary-gc-columns", label: "キャピラリーカラムの選定を確認する", description: "ガードが合わせるべき分析カラムの寸法を比較できます。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCのトラブルシューティングを確認する", description: "ピーク形状や保持の変化が注入口汚染を示す場合に、記録済みのガイドを参照できます。" },
+      { href: "/resources/gc-troubleshooting-guide", label: "GCのトラブルシューティングを確認する", description: "ピーク形状や保持の変化が注入口汚染を示す場合に、記録済みのガイドを参照できます。" },
     ],
     faq: [
       { question: "GCガードカラムは何のために使いますか？", answer: "不揮発性の残留物から分析カラムを守り、リテンションギャップとしては注入された溶媒が分析物の固定相到達前に気化する場所を提供します。" },

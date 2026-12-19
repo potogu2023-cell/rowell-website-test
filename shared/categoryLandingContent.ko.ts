@@ -115,8 +115,8 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "C18 컬럼 선택 가이드 읽기", description: "방법 평가를 위해 현재 카탈로그 목록을 비교하기 전에 기존 기술 가이드를 확인합니다." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "C18과 C8 고정상 비교", description: "방법 개발에 문서화된 선택성 비교가 필요할 때 기존 C18 대 C8 가이드를 사용합니다." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "C18 컬럼 선택 가이드 읽기", description: "방법 평가를 위해 현재 카탈로그 목록을 비교하기 전에 기존 기술 가이드를 확인합니다." },
+      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "C18과 C8 고정상 비교", description: "방법 개발에 문서화된 선택성 비교가 필요할 때 기존 C18 대 C8 가이드를 사용합니다." },
       { href: "/categories/guard-columns", label: "HPLC 가드 컬럼 고려 사항", description: "분석 컬럼 워크플로와 함께 호환되는 가드 컬럼 옵션을 비교합니다." },
     ],
     faq: [
@@ -236,8 +236,8 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 모세관 컬럼 가이드 읽기", description: "목록을 검토하기 전에 고정상과 치수 비교의 틀을 잡는 데 사용합니다." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 문제 해결 고려 사항", description: "방법이나 주입구 관련 성능 문제를 검토할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "GC 모세관 컬럼 가이드 읽기", description: "목록을 검토하기 전에 고정상과 치수 비교의 틀을 잡는 데 사용합니다." },
+      { href: "/resources/gc-troubleshooting-guide", label: "GC 문제 해결 고려 사항", description: "방법이나 주입구 관련 성능 문제를 검토할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -301,7 +301,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GC 컬럼 카탈로그 보기", description: "모세관 기록은 현재 상위 GC 패밀리에 있으며, 그곳에서 상과 치수를 비교합니다." },
       { href: "/categories/packed-gc-columns", label: "충전 GC 컬럼 비교", description: "시료 용량이 크거나 영구 기체 분리가 필요할 때의 대안을 검토합니다." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 문제 해결 고려 사항", description: "주입구나 피크 모양 문제를 검토할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/gc-troubleshooting-guide", label: "GC 문제 해결 고려 사항", description: "주입구나 피크 모양 문제를 검토할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -356,7 +356,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GC 컬럼 카탈로그 보기", description: "충전 기록은 현재 상위 GC 패밀리에 있으며, 그곳에서 담체와 함침률을 비교합니다." },
       { href: "/categories/capillary-gc-columns", label: "모세관 GC 컬럼 비교", description: "복잡한 혼합물과 미량 분석을 위한 고효율 대안을 검토합니다." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 문제 해결 고려 사항", description: "베이스라인, 블리드, 유지 문제를 검토할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/gc-troubleshooting-guide", label: "GC 문제 해결 고려 사항", description: "베이스라인, 블리드, 유지 문제를 검토할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -411,7 +411,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GC 컬럼 카탈로그 보기", description: "가드와 리텐션 갭 기록은 현재 상위 GC 패밀리에 있습니다." },
       { href: "/categories/capillary-gc-columns", label: "모세관 컬럼 선택 검토", description: "가드가 맞춰야 할 분석 컬럼 치수를 비교합니다." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 문제 해결 고려 사항", description: "피크 모양이나 유지 변화가 주입구 오염을 시사할 때 기록된 가이드를 사용합니다." },
+      { href: "/resources/gc-troubleshooting-guide", label: "GC 문제 해결 고려 사항", description: "피크 모양이나 유지 변화가 주입구 오염을 시사할 때 기록된 가이드를 사용합니다." },
     ],
     faq: [
       {
@@ -685,7 +685,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "C8 컬럼 목록 보기", description: "활성 카탈로그 기록을 정확한 품번과 기록된 사양으로 비교합니다." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "C18 선택 가이드 읽기", description: "C8과 C18의 선택성 차이를 검토할 때 참고합니다." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "C18 선택 가이드 읽기", description: "C8과 C18의 선택성 차이를 검토할 때 참고합니다." },
       { href: "/categories/c18-columns", label: "C18 역상 컬럼 비교", description: "C18의 유지가 방법에 더 적합한지 함께 비교합니다." },
     ],
     faq: [

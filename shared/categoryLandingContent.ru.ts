@@ -117,8 +117,8 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Прочитать руководство по выбору C18", description: "Изучите существующее техническое руководство перед сравнением текущих позиций каталога." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Сравнить фазы C18 и C8", description: "Используйте руководство C18 против C8, когда нужна документированная оценка селективности." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "Прочитать руководство по выбору C18", description: "Изучите существующее техническое руководство перед сравнением текущих позиций каталога." },
+      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "Сравнить фазы C18 и C8", description: "Используйте руководство C18 против C8, когда нужна документированная оценка селективности." },
       { href: "/categories/guard-columns", label: "Изучить защитные колонки", description: "Сравните совместимые варианты защиты вместе с рабочим процессом аналитической колонки." },
     ],
     faq: [
@@ -238,8 +238,8 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Прочитать руководство по капиллярным колонкам ГХ", description: "Используйте его для сравнения фаз и размеров до просмотра позиций каталога." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при оценке проблем метода или ввода." },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Прочитать руководство по капиллярным колонкам ГХ", description: "Используйте его для сравнения фаз и размеров до просмотра позиций каталога." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при оценке проблем метода или ввода." },
     ],
     faq: [
       {
@@ -303,7 +303,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Открыть каталог колонок ГХ", description: "Капиллярные позиции записаны в родительском семействе ГХ; сравнивайте фазу и размеры там." },
       { href: "/categories/packed-gc-columns", label: "Сравнить насадочные колонки ГХ", description: "Изучите альтернативу, когда нужна повышенная ёмкость или разделение постоянных газов." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при проблемах ввода или формы пика." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при проблемах ввода или формы пика." },
     ],
     faq: [
       {
@@ -358,7 +358,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Открыть каталог колонок ГХ", description: "Насадочные позиции записаны в родительском семействе ГХ; сравнивайте носитель и нагрузку там." },
       { href: "/categories/capillary-gc-columns", label: "Сравнить капиллярные колонки ГХ", description: "Изучите более эффективную альтернативу для сложных смесей и следового анализа." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при проблемах базовой линии, уноса или удерживания." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при проблемах базовой линии, уноса или удерживания." },
     ],
     faq: [
       {
@@ -413,7 +413,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Открыть каталог колонок ГХ", description: "Защитные позиции и участки удерживания записаны в родительском семействе ГХ." },
       { href: "/categories/capillary-gc-columns", label: "Изучить выбор капиллярных колонок", description: "Сравните размеры аналитической колонки, которым должна соответствовать защита." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте руководство, когда форма пика или удерживание указывают на загрязнение ввода." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте руководство, когда форма пика или удерживание указывают на загрязнение ввода." },
     ],
     faq: [
       {
@@ -687,7 +687,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "Смотреть позиции колонок C8", description: "Сравните активные записи по номеру и указанным характеристикам." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Прочитать руководство по выбору C18", description: "Изучите различия селективности C8 и C18." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "Прочитать руководство по выбору C18", description: "Изучите различия селективности C8 и C18." },
       { href: "/categories/c18-columns", label: "Сравнить колонки C18", description: "Оцените, лучше ли методу подходит удерживание C18." },
     ],
     faq: [

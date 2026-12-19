@@ -5,6 +5,7 @@ import { and, eq, isNotNull } from "drizzle-orm";
 import { SPE_MATRIX_SERIES, slugifyMatrixSeries } from "../shared/speMatrixData";
 import { APPLICATION_INDUSTRY_SLUGS } from "../shared/applicationIndustries";
 import { publishedApplicationNotes } from "../shared/applicationNotes";
+import { APPLICATION_NOTE_SUMMARIES, NOTE_SUMMARY_LANGUAGES, NoteSummaryPaths } from "../shared/applicationNoteSummaries";
 
 export const BASE_URL = "https://www.rowellhplc.com";
 export const STANDARD_VOLUME_SIZE = 5000;
@@ -121,6 +122,28 @@ function urlEntry(
     : "";
   const alternates = options.alternates ? alternateLinks(loc) : "";
   return `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <lastmod>${xmlEscape(lastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>${image}${alternates}\n  </url>\n`;
+}
+
+/**
+ * One sitemap <url> per language summary page. Each summary is a real static
+ * HTML file with its own 9-link hreflang cluster (8 languages + x-default),
+ * so it can be discovered and served without a ?lng= parameter. The English
+ * file is the canonical target of x-default.
+ */
+export function noteSummaryEntry(
+  summary: NoteSummaryPaths,
+  language: (typeof NOTE_SUMMARY_LANGUAGES)[number],
+  lastmod: string,
+): string {
+  const loc = `${BASE_URL}${summary.byLanguage[language]}`;
+  const alternates = NOTE_SUMMARY_LANGUAGES.map((lang) => {
+    const href = `${BASE_URL}${summary.byLanguage[lang]}`;
+    return `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${xmlEscape(href)}" />`;
+  });
+  alternates.push(
+    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(`${BASE_URL}${summary.en}`)}" />`,
+  );
+  return `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <lastmod>${xmlEscape(lastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>${alternates.join("")}\n  </url>\n`;
 }
 
 export function renderUrlset(
@@ -263,6 +286,12 @@ export function generateApplicationsSitemap(_req: Request, res: Response): void 
     ),
     ...publishedApplicationNotes().map((note) =>
       urlEntry(`${BASE_URL}/applications/notes/${encodeURIComponent(note.id)}`, generatedAt),
+    ),
+    // 8-language audited summary HTML files (4 notes x 8 languages). These are
+    // real, indexable pages with their own hreflang clusters; the SPA note
+    // detail route above stays English-only as its canonical.
+    ...APPLICATION_NOTE_SUMMARIES.flatMap((summary) =>
+      NOTE_SUMMARY_LANGUAGES.map((lang) => noteSummaryEntry(summary, lang, generatedAt)),
     ),
   ];
   sendXml(res, renderUrlset(entries, false, true));

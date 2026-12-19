@@ -117,8 +117,8 @@ export const ES_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Leer la guía de selección de columnas C18", description: "Revise la guía técnica existente antes de comparar los registros actuales del catálogo para evaluar un método." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Comparar fases C18 y C8", description: "Use la guía C18 frente a C8 cuando el desarrollo del método requiera una comparación documentada de selectividad." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "Leer la guía de selección de columnas C18", description: "Revise la guía técnica existente antes de comparar los registros actuales del catálogo para evaluar un método." },
+      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "Comparar fases C18 y C8", description: "Use la guía C18 frente a C8 cuando el desarrollo del método requiera una comparación documentada de selectividad." },
       { href: "/categories/guard-columns", label: "Revisar consideraciones de columnas de guarda", description: "Compare opciones compatibles de guarda junto con el flujo de trabajo de la columna analítica." },
     ],
     faq: [
@@ -238,8 +238,8 @@ export const ES_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Leer la guía de columnas capilares GC", description: "Use la guía existente para enmarcar la comparación de fases y dimensiones antes de revisar registros." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar la resolución de problemas en GC", description: "Use el recurso registrado al evaluar problemas de rendimiento del método o de la entrada." },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Leer la guía de columnas capilares GC", description: "Use la guía existente para enmarcar la comparación de fases y dimensiones antes de revisar registros." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Revisar la resolución de problemas en GC", description: "Use el recurso registrado al evaluar problemas de rendimiento del método o de la entrada." },
     ],
     faq: [
       {
@@ -303,7 +303,7 @@ export const ES_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver el catálogo de columnas GC", description: "Los registros capilares se listan en la familia GC principal; compare allí fase y dimensiones." },
       { href: "/categories/packed-gc-columns", label: "Comparar columnas GC empaquetadas", description: "Revise la alternativa cuando se necesita mayor capacidad de muestra o separación de gases permanentes." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar la resolución de problemas en GC", description: "Use el recurso registrado al investigar problemas de entrada o de forma de pico." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Revisar la resolución de problemas en GC", description: "Use el recurso registrado al investigar problemas de entrada o de forma de pico." },
     ],
     faq: [
       {
@@ -358,7 +358,7 @@ export const ES_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver el catálogo de columnas GC", description: "Los registros empaquetados se listan en la familia GC principal; compare allí soporte y carga." },
       { href: "/categories/capillary-gc-columns", label: "Comparar columnas capilares GC", description: "Revise la alternativa de mayor eficacia para mezclas complejas y análisis de trazas." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar la resolución de problemas en GC", description: "Use el recurso registrado al investigar línea base, sangrado o retención." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Revisar la resolución de problemas en GC", description: "Use el recurso registrado al investigar línea base, sangrado o retención." },
     ],
     faq: [
       {
@@ -413,7 +413,7 @@ export const ES_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver el catálogo de columnas GC", description: "Los registros de guarda y hueco de retención están en la familia GC principal." },
       { href: "/categories/capillary-gc-columns", label: "Revisar la selección de columnas capilares", description: "Compare las dimensiones de la columna analítica que la guarda debe igualar." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar la resolución de problemas en GC", description: "Use la guía registrada cuando la forma de pico o la retención sugieran contaminación de entrada." },
+      { href: "/resources/gc-troubleshooting-guide", label: "Revisar la resolución de problemas en GC", description: "Use la guía registrada cuando la forma de pico o la retención sugieran contaminación de entrada." },
     ],
     faq: [
       {
@@ -687,7 +687,7 @@ export const ES_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "Ver listados de columnas C8", description: "Compare registros activos por número de parte y atributos declarados." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Leer la guía de selección C18", description: "Consulte las diferencias de selectividad entre C8 y C18." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "Leer la guía de selección C18", description: "Consulte las diferencias de selectividad entre C8 y C18." },
       { href: "/categories/c18-columns", label: "Comparar columnas C18 en reversa", description: "Evalúe si la retención C18 se ajusta mejor al método." },
     ],
     faq: [

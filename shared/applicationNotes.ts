@@ -130,6 +130,7 @@ export interface ApplicationNotesChrome {
   backToNotes: string;
   detailStandardsTitle: string;
   detailSummaryTitle: string;
+  summaryLanguagesTitle: string;
   detailDownloadTitle: string;
   detailDownloadNote: string;
   detailEnglishNote: string;
@@ -155,6 +156,7 @@ export const APPLICATION_NOTES_CHROME: Record<SeoLanguage, ApplicationNotesChrom
     backToNotes: "Application notes",
     detailStandardsTitle: "Standards and clauses referenced",
     detailSummaryTitle: "Summary",
+    summaryLanguagesTitle: "Read the summary in other languages",
     detailDownloadTitle: "Full selection map (PDF)",
     detailDownloadNote: "Part numbers are selection references, not a quotation. Price, stock, lead time and MOQ are confirmed per inquiry.",
     detailEnglishNote: "The summary and PDF are published in English. The page interface follows your selected language.",
@@ -178,6 +180,7 @@ export const APPLICATION_NOTES_CHROME: Record<SeoLanguage, ApplicationNotesChrom
     backToNotes: "应用单页",
     detailStandardsTitle: "引用的标准与条款",
     detailSummaryTitle: "摘要",
+    summaryLanguagesTitle: "阅读其他语言摘要",
     detailDownloadTitle: "完整选型地图（PDF）",
     detailDownloadNote: "货号仅作选型参考，不构成报价。价格、库存、交期与起订量按每次询价确认。",
     detailEnglishNote: "摘要与 PDF 以英文发布；页面界面跟随你选择的语言。",
@@ -201,6 +204,7 @@ export const APPLICATION_NOTES_CHROME: Record<SeoLanguage, ApplicationNotesChrom
     backToNotes: "アプリケーションノート",
     detailStandardsTitle: "参照している標準と条項",
     detailSummaryTitle: "要約",
+    summaryLanguagesTitle: "他の言語の要約を読む",
     detailDownloadTitle: "選定マップ全文（PDF）",
     detailDownloadNote: "品番は選定参考であり、見積ではありません。価格、在庫、納期、MOQ はお問い合わせごとに確認します。",
     detailEnglishNote: "要約と PDF は英語で公開されています。ページのインターフェースは選択した言語に従います。",
@@ -224,6 +228,7 @@ export const APPLICATION_NOTES_CHROME: Record<SeoLanguage, ApplicationNotesChrom
     backToNotes: "애플리케이션 노트",
     detailStandardsTitle: "참조 표준 및 조항",
     detailSummaryTitle: "요약",
+    summaryLanguagesTitle: "다른 언어로 요약 읽기",
     detailDownloadTitle: "전체 선택 맵(PDF)",
     detailDownloadNote: "품번은 선택 참고 자료이며 견적이 아닙니다. 가격, 재고, 납기, MOQ는 문의 시 확인합니다.",
     detailEnglishNote: "요약과 PDF는 영어로 제공됩니다. 페이지 인터페이스는 선택한 언어를 따릅니다.",
@@ -247,6 +252,7 @@ export const APPLICATION_NOTES_CHROME: Record<SeoLanguage, ApplicationNotesChrom
     backToNotes: "Прикладные заметки",
     detailStandardsTitle: "Указанные стандарты и пункты",
     detailSummaryTitle: "Резюме",
+    summaryLanguagesTitle: "Резюме на других языках",
     detailDownloadTitle: "Полная карта подбора (PDF)",
     detailDownloadNote: "Номера деталей — справочные для подбора, а не коммерческое предложение. Цена, наличие, срок и MOQ подтверждаются по запросу.",
     detailEnglishNote: "Резюме и PDF опубликованы на английском языке. Интерфейс страницы следует выбранному языку.",
@@ -270,6 +276,7 @@ export const APPLICATION_NOTES_CHROME: Record<SeoLanguage, ApplicationNotesChrom
     backToNotes: "Notas de aplicación",
     detailStandardsTitle: "Normas y cláusulas citadas",
     detailSummaryTitle: "Resumen",
+    summaryLanguagesTitle: "Leer el resumen en otros idiomas",
     detailDownloadTitle: "Mapa de selección completo (PDF)",
     detailDownloadNote: "Los números de pieza son referencias de selección, no una cotización. Precio, existencias, plazo y MOQ se confirman por consulta.",
     detailEnglishNote: "El resumen y el PDF se publican en inglés. La interfaz de la página sigue el idioma seleccionado.",
@@ -293,6 +300,7 @@ export const APPLICATION_NOTES_CHROME: Record<SeoLanguage, ApplicationNotesChrom
     backToNotes: "Notas de aplicação",
     detailStandardsTitle: "Normas e cláusulas citadas",
     detailSummaryTitle: "Resumo",
+    summaryLanguagesTitle: "Ler o resumo em outros idiomas",
     detailDownloadTitle: "Mapa de seleção completo (PDF)",
     detailDownloadNote: "Os números de peça são referências de seleção, não uma cotação. Preço, estoque, prazo e MOQ são confirmados por consulta.",
     detailEnglishNote: "O resumo e o PDF são publicados em inglês. A interface da página segue o idioma selecionado.",
@@ -316,6 +324,7 @@ export const APPLICATION_NOTES_CHROME: Record<SeoLanguage, ApplicationNotesChrom
     backToNotes: "ملاحظات التطبيق",
     detailStandardsTitle: "المعايير والبنود المشار إليها",
     detailSummaryTitle: "الملخص",
+    summaryLanguagesTitle: "اقرأ الملخص بلغات أخرى",
     detailDownloadTitle: "خريطة الاختيار الكاملة (PDF)",
     detailDownloadNote: "أرقام القطع مراجع للاختيار وليست عرض سعر. يُؤكد السعر والمخزون ومدة التسليم والحد الأدنى للطلب عند كل استفسار.",
     detailEnglishNote: "الملخص وملف PDF منشوران بالإنجليزية، وتتبع واجهة الصفحة اللغة المختارة.",

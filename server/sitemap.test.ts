@@ -39,7 +39,8 @@ describe("Applications sitemap", () => {
     generateApplicationsSitemap({} as never, response as never);
 
     expect(contentType).toContain("application/xml");
-    expect((body.match(/<loc>/g) ?? []).length).toBe(9);
+    // 1 hub + 4 industries + 4 English note detail routes + 4 notes x 8 summary languages = 41
+    expect((body.match(/<loc>/g) ?? []).length).toBe(41);
     expect(body).toContain("https://www.rowellhplc.com/applications</loc>");
     expect(body).toContain("/applications/pharmaceutical</loc>");
     expect(body).toContain("/applications/food-safety</loc>");
@@ -54,5 +55,13 @@ describe("Applications sitemap", () => {
     // Notes are English-only: their entries must not advertise ?lng= variants.
     const noteEntry = body.split("<url>").find((entry) => entry.includes("/applications/notes/")) ?? "";
     expect(noteEntry).not.toContain("hreflang=");
+    // 8-language summary HTML pages are discoverable, each with a full 9-link cluster.
+    expect(body).toContain("https://www.rowellhplc.com/application-notes/rowell-application-pfas-drinking-water.zh.html</loc>");
+    expect(body).toContain("https://www.rowellhplc.com/application-notes/brazil-herbal-pesticides.html</loc>");
+    const zhSummary = body.split("<url>").find((entry) => entry.includes("rowell-application-pfas-drinking-water.zh.html")) ?? "";
+    for (const lang of ["en", "zh", "ja", "ko", "ru", "es", "pt", "ar", "x-default"]) {
+      expect(zhSummary).toContain(`hreflang="${lang}"`);
+    }
+    expect((zhSummary.match(/hreflang=/g) ?? []).length).toBe(9);
   });
 });

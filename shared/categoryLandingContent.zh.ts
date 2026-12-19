@@ -101,8 +101,8 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "阅读 C18 柱选型指南", description: "在比较当前目录记录之前，先看这份已有的技术指南。" },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "比较 C18 与 C8 固定相", description: "方法开发需要书面的选择性比较时，使用这份 C18 与 C8 对照指南。" },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "阅读 C18 柱选型指南", description: "在比较当前目录记录之前，先看这份已有的技术指南。" },
+      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "比较 C18 与 C8 固定相", description: "方法开发需要书面的选择性比较时，使用这份 C18 与 C8 对照指南。" },
       { href: "/categories/guard-columns", label: "查看保护柱方案", description: "在分析柱工作流之外，一并比较兼容的保护柱选项。" },
     ],
     faq: [
@@ -190,8 +190,8 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "阅读气相毛细管柱指南", description: "在查看产品记录前，先用这份指南理清固定相与尺寸的比较思路。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "查看气相故障排查要点", description: "评估与方法或进样口相关的性能问题时，使用这份排查资料。" },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "阅读气相毛细管柱指南", description: "在查看产品记录前，先用这份指南理清固定相与尺寸的比较思路。" },
+      { href: "/resources/gc-troubleshooting-guide", label: "查看气相故障排查要点", description: "评估与方法或进样口相关的性能问题时，使用这份排查资料。" },
     ],
     faq: [
       { question: "什么决定气相柱的选择性？", answer: "固定相化学相是核心因素。分析物性质、程序升温、载气条件与进样方式同样影响实际分离。" },
@@ -1077,8 +1077,8 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "浏览 GC 色谱柱目录", description: "毛细管记录目前列在 GC 父家族下；在那里比较相与尺寸。" },
       { href: "/categories/packed-gc-columns", label: "比较填充 GC 柱", description: "需要更高载样量或永久气体分离时，查看替代方案。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "阅读 GC 毛细管柱指南", description: "在查看产品前，用现有指南理清相与尺寸的比较。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "查看 GC 故障排查要点", description: "排查进样口或峰形问题时，使用已记录的资料。" },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "阅读 GC 毛细管柱指南", description: "在查看产品前，用现有指南理清相与尺寸的比较。" },
+      { href: "/resources/gc-troubleshooting-guide", label: "查看 GC 故障排查要点", description: "排查进样口或峰形问题时，使用已记录的资料。" },
     ],
     faq: [
       { question: "毛细管柱的膜厚改变什么？", answer: "膜厚影响保留、载样量与最高可用温度。较厚的膜对挥发性分析物保留更强，也可能降低受流失限制的上限温度。" },
@@ -1120,7 +1120,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "浏览 GC 色谱柱目录", description: "填充记录目前列在 GC 父家族下；在那里比较载体与涂渍量。" },
       { href: "/categories/capillary-gc-columns", label: "比较毛细管 GC 柱", description: "查看适用于复杂混合物与痕量分析的高柱效替代方案。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "查看 GC 故障排查要点", description: "排查基线、流失或保留问题时，使用已记录的资料。" },
+      { href: "/resources/gc-troubleshooting-guide", label: "查看 GC 故障排查要点", description: "排查基线、流失或保留问题时，使用已记录的资料。" },
     ],
     faq: [
       { question: "什么时候仍用填充 GC 柱？", answer: "当需要高载样量、永久气体分析或既有方法要求时使用。与毛细管柱相比，它以柱效换容量。" },
@@ -1162,7 +1162,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "浏览 GC 色谱柱目录", description: "保护柱与保留间隙记录目前放在 GC 父家族下。" },
       { href: "/categories/capillary-gc-columns", label: "查看毛细管柱选型", description: "比较保护段必须匹配的分析柱尺寸。" },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "查看 GC 故障排查要点", description: "峰形或保留变化提示进样口污染时，使用已记录的指南。" },
+      { href: "/resources/gc-troubleshooting-guide", label: "查看 GC 故障排查要点", description: "峰形或保留变化提示进样口污染时，使用已记录的指南。" },
     ],
     faq: [
       { question: "GC 保护柱有什么用？", answer: "它保护分析柱免受不挥发残留影响；作为保留间隙时，还为进样溶剂提供在分析物到达固定相前蒸发的空间。" },

@@ -115,8 +115,8 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "قراءة دليل اختيار أعمدة C18", description: "راجع الدليل الفني القائم قبل مقارنة سجلات الكتالوج الحالية لتقييم طريقة." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "مقارنة طوري C18 و C8", description: "استخدم دليل C18 مقابل C8 عندما يحتاج التطوير مقارنة انتقائية موثّقة." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "قراءة دليل اختيار أعمدة C18", description: "راجع الدليل الفني القائم قبل مقارنة سجلات الكتالوج الحالية لتقييم طريقة." },
+      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "مقارنة طوري C18 و C8", description: "استخدم دليل C18 مقابل C8 عندما يحتاج التطوير مقارنة انتقائية موثّقة." },
       { href: "/categories/guard-columns", label: "مراجعة اعتبارات عمود الحماية", description: "قارن خيارات حماية متوافقة إلى جانب سير عمل العمود التحليلي." },
     ],
     faq: [
@@ -236,8 +236,8 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "قراءة دليل أعمدة GC الشعرية", description: "استخدمه لتأطير مقارنة الأطوار والأبعاد قبل مراجعة السجلات." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند تقييم مشكلات الأداء أو المدخل." },
+      { href: "/resources/gc-capillary-column-environmental-analysis", label: "قراءة دليل أعمدة GC الشعرية", description: "استخدمه لتأطير مقارنة الأطوار والأبعاد قبل مراجعة السجلات." },
+      { href: "/resources/gc-troubleshooting-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند تقييم مشكلات الأداء أو المدخل." },
     ],
     faq: [
       {
@@ -301,7 +301,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "فتح كتالوج أعمدة GC", description: "السجلات الشعرية مسجّلة في عائلة GC الأم؛ قارن الطور والأبعاد هناك." },
       { href: "/categories/packed-gc-columns", label: "مقارنة أعمدة GC المحشوة", description: "راجع البديل عند الحاجة إلى سعة أعلى أو فصل الغازات الدائمة." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند فحص المدخل أو شكل القمة." },
+      { href: "/resources/gc-troubleshooting-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند فحص المدخل أو شكل القمة." },
     ],
     faq: [
       {
@@ -356,7 +356,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "فتح كتالوج أعمدة GC", description: "السجلات المحشوة مسجّلة في عائلة GC الأم؛ قارن الحامل والتحميل هناك." },
       { href: "/categories/capillary-gc-columns", label: "مقارنة أعمدة GC الشعرية", description: "راجع البديل الأعلى كفاءة للمخاليط المعقّدة وتحليل الآثار." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند فحص خط الأساس أو النزف أو الاحتباس." },
+      { href: "/resources/gc-troubleshooting-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند فحص خط الأساس أو النزف أو الاحتباس." },
     ],
     faq: [
       {
@@ -411,7 +411,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "فتح كتالوج أعمدة GC", description: "سجلات الحماية وفجوة الاحتباس في عائلة GC الأم." },
       { href: "/categories/capillary-gc-columns", label: "مراجعة اختيار الأعمدة الشعرية", description: "قارن أبعاد العمود التحليلي التي يجب أن تطابقها الحماية." },
-      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم الدليل المسجّل عندما يشير شكل القمة أو الاحتباس إلى تلوث المدخل." },
+      { href: "/resources/gc-troubleshooting-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم الدليل المسجّل عندما يشير شكل القمة أو الاحتباس إلى تلوث المدخل." },
     ],
     faq: [
       {
@@ -685,7 +685,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "عرض سجلات أعمدة C8", description: "قارن السجلات النشطة برقم القطعة والخصائص المسجّلة." },
-      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "قراءة دليل اختيار C18", description: "راجع فروق الانتقائية بين C8 و C18." },
+      { href: "/resources/hplc-c18-column-selection-guide", label: "قراءة دليل اختيار C18", description: "راجع فروق الانتقائية بين C8 و C18." },
       { href: "/categories/c18-columns", label: "مقارنة أعمدة C18", description: "قيّم ما إذا كان احتباس C18 أنسب للطريقة." },
     ],
     faq: [
