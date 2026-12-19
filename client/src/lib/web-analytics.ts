@@ -80,18 +80,24 @@ type TrackPayload = {
 function send(payload: TrackPayload) {
   try {
     const attr = readAttribution() || captureAttribution();
+    // tRPC v11 uses the superjson transformer; a direct (non-batched) procedure
+    // POST must wrap the input in { json: ... }. Sending a bare object makes the
+    // server see `undefined` and silently 400 (BAD_REQUEST), which the catch below
+    // swallowed — so no events were ever persisted. See web_events = 0 diagnosis.
     const body = JSON.stringify({
-      event: payload.event,
-      landingPage: attr.landingPage,
-      utmSource: attr.firstUtmSource,
-      utmMedium: attr.firstUtmMedium,
-      utmCampaign: attr.firstUtmCampaign,
-      utmContent: attr.firstUtmContent,
-      utmTerm: attr.firstUtmTerm,
-      locale: payload.locale || document.documentElement.lang || undefined,
-      referrer: attr.referrer,
-      path: payload.path || window.location.pathname,
-      partNumber: payload.partNumber,
+      json: {
+        event: payload.event,
+        landingPage: attr.landingPage,
+        utmSource: attr.firstUtmSource,
+        utmMedium: attr.firstUtmMedium,
+        utmCampaign: attr.firstUtmCampaign,
+        utmContent: attr.firstUtmContent,
+        utmTerm: attr.firstUtmTerm,
+        locale: payload.locale || document.documentElement.lang || undefined,
+        referrer: attr.referrer,
+        path: payload.path || window.location.pathname,
+        partNumber: payload.partNumber,
+      },
     });
     void fetch("/api/trpc/webAnalytics.track", {
       method: "POST",
