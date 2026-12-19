@@ -1316,7 +1316,10 @@ function injectApplicationNoteSeoMetaTags(template: string, requestPath: string,
   const note = noteId ? getPublishedApplicationNote(noteId) : null;
   if (!note) return template;
 
-  const chrome = applicationNotesChrome("en");
+  // Page furniture follows the requested language (mirrors the React detail
+  // page, which uses applicationNotesChrome(i18n.language)). The note body and
+  // its PDF stay in English by design; only the chrome is localised.
+  const chrome = applicationNotesChrome(language);
   const pagePath = `/applications/notes/${encodeURIComponent(note.id)}`;
   const fullUrl = `${SITE_URL}${pagePath}`;
   const pageTitle = `${note.title} | ROWELL`;
