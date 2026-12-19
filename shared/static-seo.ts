@@ -50,6 +50,48 @@ export const STATIC_PAGE_SEO: Record<string, StaticPageSeo> = {
           "Map an EPA, EN or ANVISA method to recorded chromatography consumables: sample preparation, SPE, columns and detection. Confirm every part in an inquiry.",
         heading: "Select consumables by method",
       },
+      zh: {
+        title: "按方法选择色谱耗材 | ROWELL",
+        description:
+          "把 EPA、EN 或 ANVISA 方法映射到已记录的色谱耗材：样品前处理、SPE、色谱柱与检测。每个货号均在询价中确认。",
+        heading: "按方法选择耗材",
+      },
+      ja: {
+        title: "メソッド別にクロマトグラフィー消耗品を選択 | ROWELL",
+        description:
+          "EPA、EN、ANVISAのメソッドを記録済みのクロマトグラフィー消耗品に対応付け：前処理、SPE、カラム、検出。各品番は問い合わせで確認します。",
+        heading: "メソッド別に消耗品を選択",
+      },
+      ko: {
+        title: "메서드별 크로마토그래피 소모품 선택 | ROWELL",
+        description:
+          "EPA, EN, ANVISA 메서드를 기록된 크로마토그래피 소모품에 매핑하세요: 시료 전처리, SPE, 컬럼, 검출. 모든 품번은 문의 시 확인합니다.",
+        heading: "메서드별 소모품 선택",
+      },
+      ru: {
+        title: "Подбор расходных материалов для хроматографии по методике | ROWELL",
+        description:
+          "Сопоставьте методику EPA, EN или ANVISA с учтёнными расходными материалами: пробоподготовка, ТФЭ, колонки и детектирование. Каждый артикул подтверждается в запросе.",
+        heading: "Подбор расходных материалов по методике",
+      },
+      es: {
+        title: "Seleccionar consumibles de cromatografía por método | ROWELL",
+        description:
+          "Asigne un método EPA, EN o ANVISA a consumibles de cromatografía registrados: preparación de muestra, SPE, columnas y detección. Cada referencia se confirma en la consulta.",
+        heading: "Seleccionar consumibles por método",
+      },
+      pt: {
+        title: "Selecionar consumíveis de cromatografia por método | ROWELL",
+        description:
+          "Mapeie um método EPA, EN ou ANVISA para consumíveis de cromatografia registrados: preparo de amostra, SPE, colunas e detecção. Cada referência é confirmada na consulta.",
+        heading: "Selecionar consumíveis por método",
+      },
+      ar: {
+        title: "اختيار مستهلكات الكروماتوغرافيا حسب الطريقة | ROWELL",
+        description:
+          "اربط طريقة EPA أو EN أو ANVISA بمستهلكات الكروماتوغرافيا المسجلة: تجهيز العينة، SPE، الأعمدة، والكشف. يُؤكَّد كل رقم قطعة عند الاستفسار.",
+        heading: "اختيار المستهلكات حسب الطريقة",
+      },
     },
   },
   "/": {
