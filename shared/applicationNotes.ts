@@ -67,6 +67,38 @@ export const APPLICATION_NOTES: ApplicationNote[] = [
     pages: 3,
     published: true,
   },
+  {
+    id: "pharmacopoeia-update-column-transfer",
+    title: "Pharmacopoeia Update — Column Transfer under USP <621> & ChP 0512",
+    hook: "USP <621> tailing factor 0.8–1.8 is effective since 1 Jun 2026; ChP 2025 General Chapter 0512 opens SPP-for-TPP substitution. A column-change checklist for system suitability re-verification.",
+    standards: [
+      "USP <621> (effective 2026-06-01)",
+      "ChP 2025 General Chapter 0512 (effective 2025-10-01)",
+    ],
+    lines: ["06", "08"],
+    fileName: "rowell-application-pharmacopoeia-update-column-transfer.pdf",
+    url: "/downloads/rowell-application-pharmacopoeia-update-column-transfer.pdf",
+    summaryPath: "/application-notes/pharmacopoeia-update-column-transfer.html",
+    sizeLabel: "220 KB · 1 page",
+    pages: 1,
+    published: true,
+  },
+  {
+    id: "biopharma-sec-mab-2027",
+    title: "Biopharma SEC — Ph. Eur. 2.5.43 Monoclonal Antibody SEC (2027 Readiness)",
+    hook: "Ph. Eur. 2.5.43 (size-exclusion chromatography of recombinant monoclonal antibodies) takes effect on 1 Jan 2027. A SEC column and system-suitability checklist for 2027 readiness.",
+    standards: [
+      "Ph. Eur. 13.1 General Chapter 2.5.43 (effective 2027-01-01)",
+      "Ph. Eur. Procedure A (HPLC) / Procedure B (UHPLC)",
+    ],
+    lines: ["06", "08"],
+    fileName: "rowell-application-biopharma-sec-mab-2027.pdf",
+    url: "/downloads/rowell-application-biopharma-sec-mab-2027.pdf",
+    summaryPath: "/application-notes/biopharma-sec-mab-2027.html",
+    sizeLabel: "135 KB · 1 page",
+    pages: 1,
+    published: true,
+  },
 ];
 
 export function publishedApplicationNotes(): ApplicationNote[] {

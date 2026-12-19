@@ -118,8 +118,8 @@ describe("catalogue downloads release v3.11", () => {
 
 describe("application notes", () => {
   it("publishes the two approved notes", () => {
-    expect(APPLICATION_NOTES.map((note) => note.id)).toEqual(["pfas-drinking-water", "brazil-herbal-pesticides"]);
-    expect(publishedApplicationNotes()).toHaveLength(2);
+    expect(APPLICATION_NOTES.map((note) => note.id)).toEqual(["pfas-drinking-water", "brazil-herbal-pesticides", "pharmacopoeia-update-column-transfer", "biopharma-sec-mab-2027"]);
+    expect(publishedApplicationNotes()).toHaveLength(4);
     for (const note of APPLICATION_NOTES) {
       expect(note.published).toBe(true);
       expect(note.url).toBe(`/downloads/${note.fileName}`);

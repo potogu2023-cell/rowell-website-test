@@ -39,7 +39,7 @@ describe("Applications sitemap", () => {
     generateApplicationsSitemap({} as never, response as never);
 
     expect(contentType).toContain("application/xml");
-    expect((body.match(/<loc>/g) ?? []).length).toBe(7);
+    expect((body.match(/<loc>/g) ?? []).length).toBe(9);
     expect(body).toContain("https://www.rowellhplc.com/applications</loc>");
     expect(body).toContain("/applications/pharmaceutical</loc>");
     expect(body).toContain("/applications/food-safety</loc>");
@@ -47,6 +47,8 @@ describe("Applications sitemap", () => {
     expect(body).toContain("/applications/biopharmaceutical</loc>");
     expect(body).toContain("/applications/notes/pfas-drinking-water</loc>");
     expect(body).toContain("/applications/notes/brazil-herbal-pesticides</loc>");
+    expect(body).toContain("/applications/notes/pharmacopoeia-update-column-transfer</loc>");
+    expect(body).toContain("/applications/notes/biopharma-sec-mab-2027</loc>");
     expect(body).not.toContain("/inquiry");
     expect(body).not.toContain("/learning-center");
     // Notes are English-only: their entries must not advertise ?lng= variants.
