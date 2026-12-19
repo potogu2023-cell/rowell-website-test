@@ -103,12 +103,12 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       {
-        href: "/resources/hplc-c18-column-selection-guide",
+        href: "/resources/hplc-column-length-inner-diameter-selection-guide",
         label: "C18カラム選定ガイドを読む",
         description: "方法評価のために現在のカタログ掲載を比較する前に、既存の技術ガイドを確認します。",
       },
       {
-        href: "/resources/c18-vs-c8-hplc-column-selection-guide",
+        href: "/resources/hplc-column-length-inner-diameter-selection-guide",
         label: "C18とC8の固定相を比較",
         description: "方法開発で文書化された選択性の比較が必要なときに、既存のC18対C8ガイドを使用します。",
       },
@@ -205,8 +205,8 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "GCキャピラリーカラムガイドを読む", description: "掲載を確認する前に、固定相と寸法の比較を既存ガイドで整理します。" },
-      { href: "/resources/gc-troubleshooting-guide", label: "GCのトラブルシューティングを確認", description: "方法や注入口に関わる性能問題を評価するときに、記録された資料を使用します。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCキャピラリーカラムガイドを読む", description: "掲載を確認する前に、固定相と寸法の比較を既存ガイドで整理します。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCのトラブルシューティングを確認", description: "方法や注入口に関わる性能問題を評価するときに、記録された資料を使用します。" },
     ],
     faq: [
       { question: "GCカラムの選択性を決めるのは何ですか？", answer: "固定相の化学が選択性の中心的な要因です。分析物の性質、温度プログラム、キャリアガス条件、試料導入も観察される分離に影響します。" },
@@ -334,7 +334,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/caps-septa", label: "適合するバイアルキャップとセプタムを比較", description: "バイアルの口部形状とオートサンプラーのワークフローに併せて閉栓形式を確認します。" },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "バイアル選定ガイドを読む", description: "品番を選ぶ前に、既存の技術資料で試料取扱いの要素を比較します。" },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "バイアル選定ガイドを読む", description: "品番を選ぶ前に、既存の技術資料で試料取扱いの要素を比較します。" },
     ],
     faq: [
       { question: "クロマトグラフィーバイアルの容量はどう選びますか？", answer: "試料量、必要な注入量、オートサンプラー形式から始めます。記載容量と寸法を、実際のワークフローと装置文書に照らして比較してください。" },
@@ -357,7 +357,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/vials", label: "適合するクロマトグラフィーバイアルを確認", description: "記載されたバイアル口部形状と閉栓形式にキャップとセプタムを合わせます。" },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "バイアルと閉栓のガイドを読む", description: "品番を依頼する前に、既存資料で試料容器の適合性を確認します。" },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "バイアルと閉栓のガイドを読む", description: "品番を依頼する前に、既存資料で試料容器の適合性を確認します。" },
     ],
     faq: [
       { question: "キャップとセプタムをバイアルにどう合わせますか？", answer: "まずバイアル口部形状、閉栓形式、記載寸法を合わせます。次にキャップとセプタムの構成を、オートサンプラーと試料取扱い要件に照らして確認してください。" },
@@ -404,8 +404,8 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GCカラムのカタログを見る", description: "キャピラリーの記録は現在、親のGCファミリーに掲載されています。相と寸法はそこで比較してください。" },
       { href: "/categories/packed-gc-columns", label: "充填GCカラムと比較する", description: "より大きな試料容量や永久ガスの分離が必要な場合の選択肢を確認できます。" },
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "GCキャピラリーカラムのガイドを読む", description: "掲載品を確認する前に、既存のガイドで相と寸法の比較の枠組みを整理できます。" },
-      { href: "/resources/gc-troubleshooting-guide", label: "GCのトラブルシューティングを確認する", description: "注入口やピーク形状の問題を調べるときに、記録済みの資料を参照できます。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCキャピラリーカラムのガイドを読む", description: "掲載品を確認する前に、既存のガイドで相と寸法の比較の枠組みを整理できます。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCのトラブルシューティングを確認する", description: "注入口やピーク形状の問題を調べるときに、記録済みの資料を参照できます。" },
     ],
     faq: [
       { question: "キャピラリーカラムで膜厚を変えると何が変わりますか？", answer: "膜厚は保持、試料容量、使用可能な最高温度に影響します。厚い膜は揮発性分析物をより強く保持し、ブリードで制限される上限温度を下げることがあります。" },
@@ -448,7 +448,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GCカラムのカタログを見る", description: "充填の記録は現在、親のGCファミリーに掲載されています。担体と含浸率はそこで比較してください。" },
       { href: "/categories/capillary-gc-columns", label: "キャピラリーGCカラムと比較する", description: "複雑な混合物や微量分析向けの、より高分離能な選択肢を確認できます。" },
-      { href: "/resources/gc-troubleshooting-guide", label: "GCのトラブルシューティングを確認する", description: "ベースライン、ブリード、保持の問題を調べるときに、記録済みの資料を参照できます。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCのトラブルシューティングを確認する", description: "ベースライン、ブリード、保持の問題を調べるときに、記録済みの資料を参照できます。" },
     ],
     faq: [
       { question: "充填GCカラムはどのような場合に今も使われますか？", answer: "大きな試料容量、永久ガス分析、または確立されたレガシーメソッドが求める場合に使われます。キャピラリーカラムと比べて分離能を容量と引き換えにします。" },
@@ -491,7 +491,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GCカラムのカタログを見る", description: "ガードとリテンションギャップの記録は現在、親のGCファミリーに掲載されています。" },
       { href: "/categories/capillary-gc-columns", label: "キャピラリーカラムの選定を確認する", description: "ガードが合わせるべき分析カラムの寸法を比較できます。" },
-      { href: "/resources/gc-troubleshooting-guide", label: "GCのトラブルシューティングを確認する", description: "ピーク形状や保持の変化が注入口汚染を示す場合に、記録済みのガイドを参照できます。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GCのトラブルシューティングを確認する", description: "ピーク形状や保持の変化が注入口汚染を示す場合に、記録済みのガイドを参照できます。" },
     ],
     faq: [
       { question: "GCガードカラムは何のために使いますか？", answer: "不揮発性の残留物から分析カラムを守り、リテンションギャップとしては注入された溶媒が分析物の固定相到達前に気化する場所を提供します。" },
@@ -761,7 +761,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/c18-columns", label: "逆相の代替と比較する", description: "メソッドが水系移動相と疎水性保持を許容できる場合は、C18 の化学を確認できます。" },
       { href: "/categories/hilic-hplc-columns", label: "極性分析物向けにHILICと比較する", description: "未修飾シリカへの吸着ではなく高有機移動相が必要な場合は、結合型極性相を検討できます。" },
       { href: "/categories/guard-columns", label: "ガードカラムの選択肢を確認する", description: "分析用シリカカラムを保護し、使用中のハードウェアにガード形式が合うか確認できます。" },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "試料調製とろ過の指針を確認する", description: "順相注入の前にワークフローを計画するとき、記録済みの試料調製資料を参照できます。" },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "試料調製とろ過の指針を確認する", description: "順相注入の前にワークフローを計画するとき、記録済みの試料調製資料を参照できます。" },
     ],
     faq: [
       { question: "USP L3 カラムとは何ですか？", answer: "USP L3 は多孔性シリカを指し、順相吸着クロマトグラフィーに用いる未結合の担体です。保持は結合アルキル鎖ではなく、シリカ表面と移動相の極性で決まります。" },
@@ -911,7 +911,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/hilic-hplc-columns", label: "極性分析物向けにHILICの代替と比較する", description: "糖類や極性分離に、より安定した高有機メソッドが必要な場合は、結合型HILIC相を確認できます。" },
       { href: "/categories/silica-columns", label: "順相用の未修飾シリカと比較する", description: "より強い吸着選択性が必要な場合は、未結合シリカを検討できます。" },
       { href: "/categories/spe-cartridges", label: "NH2 クリーンアップ形式を確認する", description: "アミン化学を分離ではなく試料クリーンアップに使う場合は、NH2 カートリッジを比較できます。" },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "試料調製とろ過の指針を確認する", description: "糖類注入の前に試料の取り扱いを計画するとき、記録済みの資料を参照できます。" },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "試料調製とろ過の指針を確認する", description: "糖類注入の前に試料の取り扱いを計画するとき、記録済みの資料を参照できます。" },
     ],
     faq: [
       { question: "USP L8 カラムとは何ですか？", answer: "USP L8 はアミノプロピル固定相を指します。移動相とpHに応じて、弱陰イオン交換と極性順相の保持を提供します。" },
@@ -1007,8 +1007,8 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/spe-vs-lle-sample-extraction-efficiency", label: "SPE と液液抽出を比較する", description: "掲載カートリッジを選ぶ前に、既存の比較ガイドで試料調製の選択肢を整理できます。" },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "試料ろ過の指針を確認する", description: "SPE クリーンアップを軸にワークフローを計画するとき、記録済みの試料調製資料を参照できます。" },
+      { href: "/resources/spe-sorbent-selection-guide-reversed-phase-ion-exchange-mixed-mode", label: "SPE と液液抽出を比較する", description: "掲載カートリッジを選ぶ前に、既存の比較ガイドで試料調製の選択肢を整理できます。" },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "試料ろ過の指針を確認する", description: "SPE クリーンアップを軸にワークフローを計画するとき、記録済みの試料調製資料を参照できます。" },
     ],
     faq: [
       { question: "SPE 吸着剤はどう選べばよいですか？", answer: "分析物の極性、イオン化挙動、マトリクス組成から始めます。逆相、順相、イオン交換、混合モードの選択肢を、意図する保持とクリーンアップの機構に照らして比較してください。" },
@@ -1190,7 +1190,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "試料調製とろ過の指針を確認する", description: "フィルターの選択を、より広い試料調製ワークフローの中に位置づけられます。" },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "試料調製とろ過の指針を確認する", description: "フィルターの選択を、より広い試料調製ワークフローの中に位置づけられます。" },
       { href: "/categories/spe-cartridges", label: "SPEクリーンアップの選択肢と比較する", description: "ろ過だけではマトリクス干渉を除けない場合、固相抽出を確認できます。" },
       { href: "/categories/vials", label: "バイアルと試料の取り扱いを確認する", description: "ろ液の容器と取扱消耗品を、使用中のろ過形式と比較できます。" },
       { href: "/categories/chromatography-syringes", label: "フィルターへの負荷用シリンジを比較する", description: "シリンジの容量と接続が、使用するフィルターハウジングに合うか確認できます。" },
@@ -1216,7 +1216,7 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "メーカーが再利用向けか単回使用向けかを表示しているか確認し、正確な包装形式を確かめる。",
     ],
     relatedLinks: [
-      { href: "/resources/chromatography-syringe-selection-volume-needle-termination", label: "クロマトグラフィー用シリンジのガイドを読む", description: "既存の資料で、容量、ニードル構成、意図するワークフローを比較できます。" },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "クロマトグラフィー用シリンジのガイドを読む", description: "既存の資料で、容量、ニードル構成、意図するワークフローを比較できます。" },
       { href: "/categories/vials", label: "関連する試料取扱消耗品を確認する", description: "シリンジを、記録されたバイアルと試料調製ワークフローの要件と比較できます。" },
     ],
     faq: [
@@ -1239,8 +1239,8 @@ export const JA_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "正確な品番で包装数量を確認し、記載がない限りフィッティング、フェラル、チューブが含まれると仮定しない。",
     ],
     relatedLinks: [
-      { href: "/resources/peek-tubing-fittings-hplc-selection-guide", label: "PEEKチューブとフィッティングのガイドを読む", description: "既存の資料で、材質、寸法、接続要件を比較できます。" },
-      { href: "/resources/hplc-system-maintenance-guide", label: "HPLCシステム保守の指針を確認する", description: "流路接続の変更を、より広い装置ワークフローの中で評価するときに保守資料を参照できます。" },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "PEEKチューブとフィッティングのガイドを読む", description: "既存の資料で、材質、寸法、接続要件を比較できます。" },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "HPLCシステム保守の指針を確認する", description: "流路接続の変更を、より広い装置ワークフローの中で評価するときに保守資料を参照できます。" },
     ],
     faq: [
       { question: "HPLCチューブを選ぶ前に何を確認すべきですか？", answer: "記載されたチューブの外径と内径、材質、長さ、耐圧、既存システムの接続要件を確認してください。" },

@@ -409,12 +409,12 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     ],
     relatedLinks: [
       {
-        href: "/resources/hplc-c18-column-selection-guide",
+        href: "/resources/hplc-column-length-inner-diameter-selection-guide",
         label: "Read the C18 column selection guide",
         description: "Review the existing technical guide before comparing current catalog listings for a method evaluation.",
       },
       {
-        href: "/resources/c18-vs-c8-hplc-column-selection-guide",
+        href: "/resources/hplc-column-length-inner-diameter-selection-guide",
         label: "Compare C18 and C8 stationary phases",
         description: "Use the existing C18-versus-C8 guide when method development requires a documented selectivity comparison.",
       },
@@ -509,8 +509,8 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame stationary-phase and dimension comparisons before reviewing listings." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when evaluating method or inlet-related performance questions." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame stationary-phase and dimension comparisons before reviewing listings." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when evaluating method or inlet-related performance questions." },
     ],
     faq: [
       { question: "What drives GC column selectivity?", answer: "Stationary-phase chemistry is a central driver of selectivity. Analyte properties, temperature programming, carrier-gas conditions, and sample introduction also affect the observed separation." },
@@ -559,8 +559,8 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Capillary records are currently listed under the parent GC family; compare phase and dimensions there." },
       { href: "/categories/packed-gc-columns", label: "Compare packed GC columns", description: "Review the alternative when higher sample capacity or a permanent-gas separation is required." },
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame phase and dimension comparisons before reviewing listings." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when inlet or peak-shape problems are being investigated." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Read the GC capillary-column guide", description: "Use the existing guide to frame phase and dimension comparisons before reviewing listings." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded troubleshooting resource when inlet or peak-shape problems are being investigated." },
     ],
     faq: [
       { question: "What does film thickness change on a capillary column?", answer: "Film thickness affects retention, sample capacity and the highest usable temperature. Thicker films retain volatile analytes more strongly and can reduce bleed-limited upper temperature." },
@@ -603,7 +603,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Packed records are currently listed under the parent GC family; compare support and loading there." },
       { href: "/categories/capillary-gc-columns", label: "Compare capillary GC columns", description: "Review the higher-efficiency alternative for complex mixtures and trace analysis." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded resource when baseline, bleed or retention problems are being investigated." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded resource when baseline, bleed or retention problems are being investigated." },
     ],
     faq: [
       { question: "When is a packed GC column still used?", answer: "Packed columns are used where high sample capacity, permanent-gas analysis or an established legacy method calls for them. They trade efficiency for capacity compared with capillary columns." },
@@ -646,7 +646,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Browse the GC column catalogue", description: "Guard and retention-gap records are currently held under the parent GC family." },
       { href: "/categories/capillary-gc-columns", label: "Review capillary column selection", description: "Compare the analytical column dimensions that the guard has to match." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded guide when peak shape or retention changes suggest inlet contamination." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Review GC troubleshooting considerations", description: "Use the recorded guide when peak shape or retention changes suggest inlet contamination." },
     ],
     faq: [
       { question: "What is a GC guard column for?", answer: "It protects the analytical column from non-volatile residue and, as a retention gap, gives the injected solvent a place to evaporate before the analytes reach the stationary phase." },
@@ -1029,7 +1029,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       { href: "/categories/c18-columns", label: "Compare a reversed-phase alternative", description: "Review C18 chemistry when the method can tolerate aqueous mobile phases and hydrophobic retention." },
       { href: "/categories/hilic-hplc-columns", label: "Compare HILIC for polar analytes", description: "Consider a bonded polar phase when the analytes need high-organic mobile phases rather than adsorption on bare silica." },
       { href: "/categories/guard-columns", label: "Review guard column options", description: "Protect the analytical silica column and confirm that the guard format matches the hardware in use." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Review sample preparation and filtration guidance", description: "Use the recorded sample-preparation resource when planning the workflow before a normal-phase injection." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Review sample preparation and filtration guidance", description: "Use the recorded sample-preparation resource when planning the workflow before a normal-phase injection." },
     ],
     faq: [
       { question: "What is a USP L3 column?", answer: "USP L3 designates porous silica, the unbonded support used for normal-phase adsorption chromatography. Retention depends on the silica surface and the mobile-phase polarity rather than on a bonded alkyl chain." },
@@ -1176,7 +1176,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       { href: "/categories/hilic-hplc-columns", label: "Compare a HILIC alternative for polar analytes", description: "Review bonded HILIC phases when a carbohydrate or polar separation needs a more stable high-organic method." },
       { href: "/categories/silica-columns", label: "Compare bare silica for normal-phase work", description: "Consider unbonded silica when stronger adsorption selectivity is required." },
       { href: "/categories/spe-cartridges", label: "Review NH2 cleanup formats", description: "Compare NH2 cartridges when the amine chemistry is intended for sample cleanup rather than separation." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Review sample preparation and filtration guidance", description: "Use the recorded resource when planning sample handling before a carbohydrate injection." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Review sample preparation and filtration guidance", description: "Use the recorded resource when planning sample handling before a carbohydrate injection." },
     ],
     faq: [
       { question: "What is a USP L8 column?", answer: "USP L8 designates an aminopropyl stationary phase. It provides weak anion-exchange and polar normal-phase retention depending on the mobile phase and pH." },
@@ -1269,8 +1269,8 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       },
     ],
     relatedLinks: [
-      { href: "/resources/spe-vs-lle-sample-extraction-efficiency", label: "Compare SPE and liquid-liquid extraction", description: "Use the existing comparison guide to frame sample-preparation options before selecting a listed cartridge." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Review sample filtration guidance", description: "Use the recorded sample-preparation resource when planning the workflow around an SPE cleanup step." },
+      { href: "/resources/spe-sorbent-selection-guide-reversed-phase-ion-exchange-mixed-mode", label: "Compare SPE and liquid-liquid extraction", description: "Use the existing comparison guide to frame sample-preparation options before selecting a listed cartridge." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Review sample filtration guidance", description: "Use the recorded sample-preparation resource when planning the workflow around an SPE cleanup step." },
     ],
     faq: [
       { question: "How do I choose an SPE sorbent?", answer: "Start with analyte polarity, ionization behavior, and matrix composition. Reversed-phase, normal-phase, ion-exchange, and mixed-mode options should be compared against the intended retention and cleanup mechanism." },
@@ -1451,7 +1451,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Review the sample preparation and filtration guidance", description: "Use the recorded resource to place the filter choice inside the wider sample-preparation workflow." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Review the sample preparation and filtration guidance", description: "Use the recorded resource to place the filter choice inside the wider sample-preparation workflow." },
       { href: "/categories/spe-cartridges", label: "Compare SPE cleanup options", description: "Review solid-phase extraction when filtration alone does not remove the matrix interference." },
       { href: "/categories/vials", label: "Review vial and sample handling", description: "Compare the filtrate container and handling consumables with the filtration format in use." },
       { href: "/categories/chromatography-syringes", label: "Compare syringes for filter loading", description: "Confirm that the syringe volume and connection match the filter housing being used." },
@@ -1478,7 +1478,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     ],
     relatedLinks: [
       { href: "/categories/caps-septa", label: "Compare compatible vial caps and septa", description: "Review closure formats alongside the vial neck finish and autosampler workflow." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "Read the vial selection guide", description: "Use the existing technical resource to compare sample-handling factors before selecting a part number." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "Read the vial selection guide", description: "Use the existing technical resource to compare sample-handling factors before selecting a part number." },
     ],
     faq: [
       { question: "How should I choose chromatography vial capacity?", answer: "Start with the sample volume, required injection volume and autosampler format. Compare the listed vial capacity and dimensions with the actual workflow and instrument documentation." },
@@ -1501,7 +1501,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
     ],
     relatedLinks: [
       { href: "/categories/vials", label: "Review compatible chromatography vials", description: "Match caps and septa with the listed vial neck finish and closure format." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "Read the vial and closure guide", description: "Use the existing resource to review sample-container compatibility before requesting a part number." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "Read the vial and closure guide", description: "Use the existing resource to review sample-container compatibility before requesting a part number." },
     ],
     faq: [
       { question: "How do I match a cap and septum to a vial?", answer: "Match the vial neck finish, closure style and listed dimensions first. Then confirm the cap-and-septum configuration against the autosampler and sample-handling requirements." },
@@ -1523,7 +1523,7 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       "Review whether the manufacturer lists the product for reusable or single-use handling and confirm the exact package format.",
     ],
     relatedLinks: [
-      { href: "/resources/chromatography-syringe-selection-volume-needle-termination", label: "Read the chromatography syringe guide", description: "Use the existing resource to compare volume, needle configuration and intended workflow." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "Read the chromatography syringe guide", description: "Use the existing resource to compare volume, needle configuration and intended workflow." },
       { href: "/categories/vials", label: "Review related sample-handling consumables", description: "Compare syringes with the recorded vial and sample-preparation workflow requirements." },
     ],
     faq: [
@@ -1546,8 +1546,8 @@ export const CATEGORY_LANDING_PROFILES: Record<string, CategoryLandingProfile> =
       "Use the exact part number to review package quantity and avoid assuming that fittings, ferrules or tubing are included unless listed.",
     ],
     relatedLinks: [
-      { href: "/resources/peek-tubing-fittings-hplc-selection-guide", label: "Read the PEEK tubing and fittings guide", description: "Use the existing resource to compare materials, dimensions and connection requirements." },
-      { href: "/resources/hplc-system-maintenance-guide", label: "Review HPLC system maintenance guidance", description: "Use the maintenance resource when evaluating a fluidic-connection change in the wider instrument workflow." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Read the PEEK tubing and fittings guide", description: "Use the existing resource to compare materials, dimensions and connection requirements." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "Review HPLC system maintenance guidance", description: "Use the maintenance resource when evaluating a fluidic-connection change in the wider instrument workflow." },
     ],
     faq: [
       { question: "What should be checked before selecting HPLC tubing?", answer: "Check listed tubing outer and inner diameter, material, length, pressure rating and the connection requirements of the existing system." },

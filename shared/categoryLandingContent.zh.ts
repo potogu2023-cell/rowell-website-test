@@ -101,8 +101,8 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-c18-column-selection-guide", label: "阅读 C18 柱选型指南", description: "在比较当前目录记录之前，先看这份已有的技术指南。" },
-      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "比较 C18 与 C8 固定相", description: "方法开发需要书面的选择性比较时，使用这份 C18 与 C8 对照指南。" },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "阅读 C18 柱选型指南", description: "在比较当前目录记录之前，先看这份已有的技术指南。" },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "比较 C18 与 C8 固定相", description: "方法开发需要书面的选择性比较时，使用这份 C18 与 C8 对照指南。" },
       { href: "/categories/guard-columns", label: "查看保护柱方案", description: "在分析柱工作流之外，一并比较兼容的保护柱选项。" },
     ],
     faq: [
@@ -190,8 +190,8 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "阅读气相毛细管柱指南", description: "在查看产品记录前，先用这份指南理清固定相与尺寸的比较思路。" },
-      { href: "/resources/gc-troubleshooting-guide", label: "查看气相故障排查要点", description: "评估与方法或进样口相关的性能问题时，使用这份排查资料。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "阅读气相毛细管柱指南", description: "在查看产品记录前，先用这份指南理清固定相与尺寸的比较思路。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "查看气相故障排查要点", description: "评估与方法或进样口相关的性能问题时，使用这份排查资料。" },
     ],
     faq: [
       { question: "什么决定气相柱的选择性？", answer: "固定相化学相是核心因素。分析物性质、程序升温、载气条件与进样方式同样影响实际分离。" },
@@ -515,8 +515,8 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/spe-vs-lle-sample-extraction-efficiency", label: "比较固相萃取与液液萃取", description: "选柱前先用这份对照指南理清样品前处理选项。" },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "查看样品过滤指南", description: "规划固相萃取净化前后的工作流时，使用这份样品前处理资料。" },
+      { href: "/resources/spe-sorbent-selection-guide-reversed-phase-ion-exchange-mixed-mode", label: "比较固相萃取与液液萃取", description: "选柱前先用这份对照指南理清样品前处理选项。" },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "查看样品过滤指南", description: "规划固相萃取净化前后的工作流时，使用这份样品前处理资料。" },
     ],
     faq: [
       { question: "固相萃取吸附剂怎么选？", answer: "从分析物极性、电离行为与基质组成出发。反相、正相、离子交换与混合模式选项，应同预期保留与净化机理对照。" },
@@ -566,7 +566,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/c18-columns", label: "比较反相替代方案", description: "当方法可以使用水相流动相和疏水保留时，查看 C18 化学相。" },
       { href: "/categories/hilic-hplc-columns", label: "为极性分析物比较 HILIC", description: "当分析物需要高有机流动相、而不是裸硅胶吸附时，考虑键合极性相。" },
       { href: "/categories/guard-columns", label: "查看保护柱选项", description: "保护硅胶分析柱，并确认保护柱形式与现有硬件匹配。" },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "查看样品前处理与过滤指南", description: "规划正相进样前的样品处理时，使用这份资料。" },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "查看样品前处理与过滤指南", description: "规划正相进样前的样品处理时，使用这份资料。" },
     ],
     faq: [
       { question: "USP L3 柱是什么？", answer: "USP L3 指多孔硅胶，即用于正相吸附色谱的未键合载体。保留取决于硅胶表面与流动相极性，而不是键合烷基链。" },
@@ -713,7 +713,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/hilic-hplc-columns", label: "为极性分析物比较 HILIC 方案", description: "糖类或极性分离需要更稳定的高有机方法时，查看键合 HILIC 相。" },
       { href: "/categories/silica-columns", label: "比较正相用裸硅胶", description: "需要更强吸附选择性时，考虑未键合硅胶。" },
       { href: "/categories/spe-cartridges", label: "查看 NH2 净化形式", description: "氨基化学用于样品净化而非分离时，比较 NH2 小柱。" },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "查看样品前处理与过滤指南", description: "规划糖类进样前的样品处理时，使用这份资料。" },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "查看样品前处理与过滤指南", description: "规划糖类进样前的样品处理时，使用这份资料。" },
     ],
     faq: [
       { question: "USP L8 柱是什么？", answer: "USP L8 指氨丙基固定相。随流动相与 pH 不同，它提供弱阴离子交换或极性正相保留。" },
@@ -808,7 +808,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "查看样品前处理与过滤指南", description: "把滤器选择放回完整的样品前处理流程中看。" },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "查看样品前处理与过滤指南", description: "把滤器选择放回完整的样品前处理流程中看。" },
       { href: "/categories/spe-cartridges", label: "比较固相萃取净化方案", description: "仅靠过滤无法去除基质干扰时，查看固相萃取。" },
       { href: "/categories/vials", label: "查看样品瓶与样品处理", description: "把滤液容器与操作耗材同所用过滤形式一起比较。" },
       { href: "/categories/chromatography-syringes", label: "比较上样用注射器", description: "确认注射器体积与连接方式匹配所用滤器外壳。" },
@@ -834,7 +834,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/caps-septa", label: "比较兼容的瓶盖与隔垫", description: "结合瓶口规格与自动进样器工作流查看封闭形式。" },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "阅读样品瓶选型指南", description: "选货号前，用这份资料比较样品处理相关因素。" },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "阅读样品瓶选型指南", description: "选货号前，用这份资料比较样品处理相关因素。" },
     ],
     faq: [
       { question: "样品瓶容量怎么选？", answer: "从样品体积、所需进样体积与自动进样器形式出发，把标注容量与尺寸同实际工作流和仪器文档对照。" },
@@ -856,7 +856,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/vials", label: "查看兼容的色谱样品瓶", description: "把瓶盖与隔垫同标注瓶口规格和封闭形式匹配。" },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "阅读样品瓶与封闭指南", description: "询价前，用这份资料复核样品容器兼容性。" },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "阅读样品瓶与封闭指南", description: "询价前，用这份资料复核样品容器兼容性。" },
     ],
     faq: [
       { question: "瓶盖与隔垫如何与瓶匹配？", answer: "先匹配瓶口规格、封闭方式与标注尺寸，再把盖垫组合同自动进样器与样品处理要求对照。" },
@@ -877,7 +877,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "确认厂商是否标注该产品可重复使用或一次性使用，并核对具体包装形式。",
     ],
     relatedLinks: [
-      { href: "/resources/chromatography-syringe-selection-volume-needle-termination", label: "阅读色谱进样针指南", description: "用这份资料比较容量、针型与预期工作流。" },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "阅读色谱进样针指南", description: "用这份资料比较容量、针型与预期工作流。" },
       { href: "/categories/vials", label: "查看相关样品处理耗材", description: "把进样针同样品瓶与前处理工作流要求一起比较。" },
     ],
     faq: [
@@ -899,8 +899,8 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "用具体货号核对包装数量，并确认接头、卡套或管路是否包含在内（除非已标注）。",
     ],
     relatedLinks: [
-      { href: "/resources/peek-tubing-fittings-hplc-selection-guide", label: "阅读 PEEK 管路与接头指南", description: "用这份资料比较材质、尺寸与连接要求。" },
-      { href: "/resources/hplc-system-maintenance-guide", label: "查看液相系统维护指南", description: "评估流路连接改动对整机工作流的影响时使用。" },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "阅读 PEEK 管路与接头指南", description: "用这份资料比较材质、尺寸与连接要求。" },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "查看液相系统维护指南", description: "评估流路连接改动对整机工作流的影响时使用。" },
     ],
     faq: [
       { question: "选液相管路前要核对什么？", answer: "核对标注的管路内外径、材质、长度、耐压，以及现有系统的连接要求。" },
@@ -1077,8 +1077,8 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "浏览 GC 色谱柱目录", description: "毛细管记录目前列在 GC 父家族下；在那里比较相与尺寸。" },
       { href: "/categories/packed-gc-columns", label: "比较填充 GC 柱", description: "需要更高载样量或永久气体分离时，查看替代方案。" },
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "阅读 GC 毛细管柱指南", description: "在查看产品前，用现有指南理清相与尺寸的比较。" },
-      { href: "/resources/gc-troubleshooting-guide", label: "查看 GC 故障排查要点", description: "排查进样口或峰形问题时，使用已记录的资料。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "阅读 GC 毛细管柱指南", description: "在查看产品前，用现有指南理清相与尺寸的比较。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "查看 GC 故障排查要点", description: "排查进样口或峰形问题时，使用已记录的资料。" },
     ],
     faq: [
       { question: "毛细管柱的膜厚改变什么？", answer: "膜厚影响保留、载样量与最高可用温度。较厚的膜对挥发性分析物保留更强，也可能降低受流失限制的上限温度。" },
@@ -1120,7 +1120,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "浏览 GC 色谱柱目录", description: "填充记录目前列在 GC 父家族下；在那里比较载体与涂渍量。" },
       { href: "/categories/capillary-gc-columns", label: "比较毛细管 GC 柱", description: "查看适用于复杂混合物与痕量分析的高柱效替代方案。" },
-      { href: "/resources/gc-troubleshooting-guide", label: "查看 GC 故障排查要点", description: "排查基线、流失或保留问题时，使用已记录的资料。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "查看 GC 故障排查要点", description: "排查基线、流失或保留问题时，使用已记录的资料。" },
     ],
     faq: [
       { question: "什么时候仍用填充 GC 柱？", answer: "当需要高载样量、永久气体分析或既有方法要求时使用。与毛细管柱相比，它以柱效换容量。" },
@@ -1162,7 +1162,7 @@ export const ZH_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "浏览 GC 色谱柱目录", description: "保护柱与保留间隙记录目前放在 GC 父家族下。" },
       { href: "/categories/capillary-gc-columns", label: "查看毛细管柱选型", description: "比较保护段必须匹配的分析柱尺寸。" },
-      { href: "/resources/gc-troubleshooting-guide", label: "查看 GC 故障排查要点", description: "峰形或保留变化提示进样口污染时，使用已记录的指南。" },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "查看 GC 故障排查要点", description: "峰形或保留变化提示进样口污染时，使用已记录的指南。" },
     ],
     faq: [
       { question: "GC 保护柱有什么用？", answer: "它保护分析柱免受不挥发残留影响；作为保留间隙时，还为进样溶剂提供在分析物到达固定相前蒸发的空间。" },

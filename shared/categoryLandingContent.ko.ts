@@ -115,8 +115,8 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-c18-column-selection-guide", label: "C18 컬럼 선택 가이드 읽기", description: "방법 평가를 위해 현재 카탈로그 목록을 비교하기 전에 기존 기술 가이드를 확인합니다." },
-      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "C18과 C8 고정상 비교", description: "방법 개발에 문서화된 선택성 비교가 필요할 때 기존 C18 대 C8 가이드를 사용합니다." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "C18 컬럼 선택 가이드 읽기", description: "방법 평가를 위해 현재 카탈로그 목록을 비교하기 전에 기존 기술 가이드를 확인합니다." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "C18과 C8 고정상 비교", description: "방법 개발에 문서화된 선택성 비교가 필요할 때 기존 C18 대 C8 가이드를 사용합니다." },
       { href: "/categories/guard-columns", label: "HPLC 가드 컬럼 고려 사항", description: "분석 컬럼 워크플로와 함께 호환되는 가드 컬럼 옵션을 비교합니다." },
     ],
     faq: [
@@ -236,8 +236,8 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "GC 모세관 컬럼 가이드 읽기", description: "목록을 검토하기 전에 고정상과 치수 비교의 틀을 잡는 데 사용합니다." },
-      { href: "/resources/gc-troubleshooting-guide", label: "GC 문제 해결 고려 사항", description: "방법이나 주입구 관련 성능 문제를 검토할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 모세관 컬럼 가이드 읽기", description: "목록을 검토하기 전에 고정상과 치수 비교의 틀을 잡는 데 사용합니다." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 문제 해결 고려 사항", description: "방법이나 주입구 관련 성능 문제를 검토할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -301,7 +301,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GC 컬럼 카탈로그 보기", description: "모세관 기록은 현재 상위 GC 패밀리에 있으며, 그곳에서 상과 치수를 비교합니다." },
       { href: "/categories/packed-gc-columns", label: "충전 GC 컬럼 비교", description: "시료 용량이 크거나 영구 기체 분리가 필요할 때의 대안을 검토합니다." },
-      { href: "/resources/gc-troubleshooting-guide", label: "GC 문제 해결 고려 사항", description: "주입구나 피크 모양 문제를 검토할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 문제 해결 고려 사항", description: "주입구나 피크 모양 문제를 검토할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -356,7 +356,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GC 컬럼 카탈로그 보기", description: "충전 기록은 현재 상위 GC 패밀리에 있으며, 그곳에서 담체와 함침률을 비교합니다." },
       { href: "/categories/capillary-gc-columns", label: "모세관 GC 컬럼 비교", description: "복잡한 혼합물과 미량 분석을 위한 고효율 대안을 검토합니다." },
-      { href: "/resources/gc-troubleshooting-guide", label: "GC 문제 해결 고려 사항", description: "베이스라인, 블리드, 유지 문제를 검토할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 문제 해결 고려 사항", description: "베이스라인, 블리드, 유지 문제를 검토할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -411,7 +411,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "GC 컬럼 카탈로그 보기", description: "가드와 리텐션 갭 기록은 현재 상위 GC 패밀리에 있습니다." },
       { href: "/categories/capillary-gc-columns", label: "모세관 컬럼 선택 검토", description: "가드가 맞춰야 할 분석 컬럼 치수를 비교합니다." },
-      { href: "/resources/gc-troubleshooting-guide", label: "GC 문제 해결 고려 사항", description: "피크 모양이나 유지 변화가 주입구 오염을 시사할 때 기록된 가이드를 사용합니다." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "GC 문제 해결 고려 사항", description: "피크 모양이나 유지 변화가 주입구 오염을 시사할 때 기록된 가이드를 사용합니다." },
     ],
     faq: [
       {
@@ -685,7 +685,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "C8 컬럼 목록 보기", description: "활성 카탈로그 기록을 정확한 품번과 기록된 사양으로 비교합니다." },
-      { href: "/resources/hplc-c18-column-selection-guide", label: "C18 선택 가이드 읽기", description: "C8과 C18의 선택성 차이를 검토할 때 참고합니다." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "C18 선택 가이드 읽기", description: "C8과 C18의 선택성 차이를 검토할 때 참고합니다." },
       { href: "/categories/c18-columns", label: "C18 역상 컬럼 비교", description: "C18의 유지가 방법에 더 적합한지 함께 비교합니다." },
     ],
     faq: [
@@ -914,7 +914,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/c18-columns", label: "역상 대안 비교", description: "방법이 수계 이동상과 소수성 유지를 허용할 때 C18 화학을 검토합니다." },
       { href: "/categories/hilic-hplc-columns", label: "극성 분석물용 HILIC 비교", description: "순수 실리카 흡착 대신 고유기 이동상이 필요할 때 결합 극성상을 고려합니다." },
       { href: "/categories/guard-columns", label: "가드 컬럼 옵션 검토", description: "분석 실리카 컬럼을 보호하고 사용 중인 하드웨어에 맞는 가드 형식을 확인합니다." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "시료 전처리와 여과 지침 검토", description: "정상상 주입 전 워크플로를 계획할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "시료 전처리와 여과 지침 검토", description: "정상상 주입 전 워크플로를 계획할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -1112,7 +1112,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/hilic-hplc-columns", label: "극성 분석물용 HILIC 대안 비교", description: "탄수화물이나 극성 분리에 더 안정한 고유기 방법이 필요할 때 결합 HILIC 상을 검토합니다." },
       { href: "/categories/silica-columns", label: "정상상용 순수 실리카 비교", description: "더 강한 흡착 선택성이 필요할 때 비결합 실리카를 고려합니다." },
       { href: "/categories/spe-cartridges", label: "NH2 정제 형식 검토", description: "아민 화학을 분리가 아니라 시료 정제에 쓸 때 NH2 카트리지를 비교합니다." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "시료 전처리와 여과 지침 검토", description: "탄수화물 주입 전 시료 처리를 계획할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "시료 전처리와 여과 지침 검토", description: "탄수화물 주입 전 시료 처리를 계획할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -1239,8 +1239,8 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/spe-vs-lle-sample-extraction-efficiency", label: "SPE와 액-액 추출 비교", description: "기록된 카트리지를 고르기 전에 시료 전처리 옵션의 틀을 잡는 데 사용합니다." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "시료 여과 지침 검토", description: "SPE 정제 단계를 중심으로 워크플로를 계획할 때 기록된 자료를 사용합니다." },
+      { href: "/resources/spe-sorbent-selection-guide-reversed-phase-ion-exchange-mixed-mode", label: "SPE와 액-액 추출 비교", description: "기록된 카트리지를 고르기 전에 시료 전처리 옵션의 틀을 잡는 데 사용합니다." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "시료 여과 지침 검토", description: "SPE 정제 단계를 중심으로 워크플로를 계획할 때 기록된 자료를 사용합니다." },
     ],
     faq: [
       {
@@ -1473,7 +1473,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "시료 전처리와 여과 지침 검토", description: "필터 선택을 더 넓은 시료 전처리 워크플로 안에 배치합니다." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "시료 전처리와 여과 지침 검토", description: "필터 선택을 더 넓은 시료 전처리 워크플로 안에 배치합니다." },
       { href: "/categories/spe-cartridges", label: "SPE 정제 옵션 비교", description: "여과만으로 매트릭스 간섭이 제거되지 않을 때 고체상 추출을 검토합니다." },
       { href: "/categories/vials", label: "바이알과 시료 취급 검토", description: "여과액 용기와 취급 소모품을 사용 중인 여과 형식과 비교합니다." },
       { href: "/categories/chromatography-syringes", label: "필터 장착용 주사기 비교", description: "주사기 부피와 연결이 사용하는 필터 하우징과 맞는지 확인합니다." },
@@ -1516,7 +1516,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/caps-septa", label: "호환 바이알 캡과 셉텀 비교", description: "바이알 넥 마감과 자동시료주입기 워크플로에 맞춰 마개 형식을 검토합니다." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "바이알 선택 가이드 읽기", description: "품번을 고르기 전에 시료 취급 요인을 비교하는 데 사용합니다." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "바이알 선택 가이드 읽기", description: "품번을 고르기 전에 시료 취급 요인을 비교하는 데 사용합니다." },
     ],
     faq: [
       {
@@ -1551,7 +1551,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/vials", label: "호환 크로마토그래피 바이알 검토", description: "기록된 바이알 넥 마감과 마개 형식에 캡과 셉텀을 맞춥니다." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "바이알과 마개 가이드 읽기", description: "품번을 요청하기 전에 시료 용기 적합성을 검토하는 데 사용합니다." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "바이알과 마개 가이드 읽기", description: "품번을 요청하기 전에 시료 용기 적합성을 검토하는 데 사용합니다." },
     ],
     faq: [
       {
@@ -1585,7 +1585,7 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "제조사가 재사용·단일 사용을 표기했는지 확인하고 정확한 포장 형식을 검토합니다.",
     ],
     relatedLinks: [
-      { href: "/resources/chromatography-syringe-selection-volume-needle-termination", label: "크로마토그래피 주사기 가이드 읽기", description: "용량, 바늘 구성, 의도한 워크플로를 비교하는 데 사용합니다." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "크로마토그래피 주사기 가이드 읽기", description: "용량, 바늘 구성, 의도한 워크플로를 비교하는 데 사용합니다." },
       { href: "/categories/vials", label: "관련 시료 취급 소모품 검토", description: "주사기를 기록된 바이알 및 시료 전처리 워크플로 요구와 비교합니다." },
     ],
     faq: [
@@ -1620,8 +1620,8 @@ export const KO_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "정확한 품번으로 포장 수량을 확인하고, 기록되지 않았다면 피팅·페럴·튜빙이 포함된다고 가정하지 마십시오.",
     ],
     relatedLinks: [
-      { href: "/resources/peek-tubing-fittings-hplc-selection-guide", label: "PEEK 튜빙과 피팅 가이드 읽기", description: "재질, 치수, 연결 요구를 비교하는 데 사용합니다." },
-      { href: "/resources/hplc-system-maintenance-guide", label: "HPLC 시스템 유지보수 지침 검토", description: "유로 연결 변경을 기기 유지보수 흐름 안에서 평가할 때 사용합니다." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "PEEK 튜빙과 피팅 가이드 읽기", description: "재질, 치수, 연결 요구를 비교하는 데 사용합니다." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "HPLC 시스템 유지보수 지침 검토", description: "유로 연결 변경을 기기 유지보수 흐름 안에서 평가할 때 사용합니다." },
     ],
     faq: [
       {

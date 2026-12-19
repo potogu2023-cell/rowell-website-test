@@ -117,8 +117,8 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-c18-column-selection-guide", label: "Прочитать руководство по выбору C18", description: "Изучите существующее техническое руководство перед сравнением текущих позиций каталога." },
-      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "Сравнить фазы C18 и C8", description: "Используйте руководство C18 против C8, когда нужна документированная оценка селективности." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Прочитать руководство по выбору C18", description: "Изучите существующее техническое руководство перед сравнением текущих позиций каталога." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Сравнить фазы C18 и C8", description: "Используйте руководство C18 против C8, когда нужна документированная оценка селективности." },
       { href: "/categories/guard-columns", label: "Изучить защитные колонки", description: "Сравните совместимые варианты защиты вместе с рабочим процессом аналитической колонки." },
     ],
     faq: [
@@ -238,8 +238,8 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Прочитать руководство по капиллярным колонкам ГХ", description: "Используйте его для сравнения фаз и размеров до просмотра позиций каталога." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при оценке проблем метода или ввода." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Прочитать руководство по капиллярным колонкам ГХ", description: "Используйте его для сравнения фаз и размеров до просмотра позиций каталога." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при оценке проблем метода или ввода." },
     ],
     faq: [
       {
@@ -303,7 +303,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Открыть каталог колонок ГХ", description: "Капиллярные позиции записаны в родительском семействе ГХ; сравнивайте фазу и размеры там." },
       { href: "/categories/packed-gc-columns", label: "Сравнить насадочные колонки ГХ", description: "Изучите альтернативу, когда нужна повышенная ёмкость или разделение постоянных газов." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при проблемах ввода или формы пика." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при проблемах ввода или формы пика." },
     ],
     faq: [
       {
@@ -358,7 +358,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Открыть каталог колонок ГХ", description: "Насадочные позиции записаны в родительском семействе ГХ; сравнивайте носитель и нагрузку там." },
       { href: "/categories/capillary-gc-columns", label: "Сравнить капиллярные колонки ГХ", description: "Изучите более эффективную альтернативу для сложных смесей и следового анализа." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при проблемах базовой линии, уноса или удерживания." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте записанный ресурс при проблемах базовой линии, уноса или удерживания." },
     ],
     faq: [
       {
@@ -413,7 +413,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Открыть каталог колонок ГХ", description: "Защитные позиции и участки удерживания записаны в родительском семействе ГХ." },
       { href: "/categories/capillary-gc-columns", label: "Изучить выбор капиллярных колонок", description: "Сравните размеры аналитической колонки, которым должна соответствовать защита." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте руководство, когда форма пика или удерживание указывают на загрязнение ввода." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Изучить поиск неисправностей в ГХ", description: "Используйте руководство, когда форма пика или удерживание указывают на загрязнение ввода." },
     ],
     faq: [
       {
@@ -687,7 +687,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "Смотреть позиции колонок C8", description: "Сравните активные записи по номеру и указанным характеристикам." },
-      { href: "/resources/hplc-c18-column-selection-guide", label: "Прочитать руководство по выбору C18", description: "Изучите различия селективности C8 и C18." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Прочитать руководство по выбору C18", description: "Изучите различия селективности C8 и C18." },
       { href: "/categories/c18-columns", label: "Сравнить колонки C18", description: "Оцените, лучше ли методу подходит удерживание C18." },
     ],
     faq: [
@@ -917,7 +917,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/c18-columns", label: "Сравнить обращённо-фазовую альтернативу", description: "Рассмотрите C18, если метод допускает водные подвижные фазы и гидрофобное удерживание." },
       { href: "/categories/hilic-hplc-columns", label: "Сравнить HILIC для полярных аналитов", description: "Рассмотрите привитую полярную фазу, если нужны подвижные фазы с высоким содержанием органики." },
       { href: "/categories/guard-columns", label: "Изучить варианты защиты", description: "Защитите аналитическую колонку и уточните, что формат защиты соответствует аппаратуре." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Изучить пробоподготовку и фильтрацию", description: "Используйте ресурс при планировании процесса до нормально-фазового ввода." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Изучить пробоподготовку и фильтрацию", description: "Используйте ресурс при планировании процесса до нормально-фазового ввода." },
     ],
     faq: [
       {
@@ -1115,7 +1115,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/hilic-hplc-columns", label: "Сравнить альтернативу HILIC", description: "Рассмотрите привитые HILIC-фазы, если нужен более стабильный процесс с высоким содержанием органики." },
       { href: "/categories/silica-columns", label: "Сравнить чистый силикагель", description: "Рассмотрите непривитый силикагель, если нужна более сильная адсорбционная селективность." },
       { href: "/categories/spe-cartridges", label: "Изучить форматы очистки NH2", description: "Сравните картриджи NH2, если химия предназначена для очистки пробы." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Изучить пробоподготовку и фильтрацию", description: "Используйте при планировании работы с пробами углеводов." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Изучить пробоподготовку и фильтрацию", description: "Используйте при планировании работы с пробами углеводов." },
     ],
     faq: [
       {
@@ -1242,8 +1242,8 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/spe-vs-lle-sample-extraction-efficiency", label: "Сравнить ТФЭ и жидкостную экстракцию", description: "Используйте руководство, чтобы определить варианты пробоподготовки до выбора картриджа." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Изучить фильтрацию проб", description: "Используйте ресурс при планировании процесса вокруг этапа ТФЭ." },
+      { href: "/resources/spe-sorbent-selection-guide-reversed-phase-ion-exchange-mixed-mode", label: "Сравнить ТФЭ и жидкостную экстракцию", description: "Используйте руководство, чтобы определить варианты пробоподготовки до выбора картриджа." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Изучить фильтрацию проб", description: "Используйте ресурс при планировании процесса вокруг этапа ТФЭ." },
     ],
     faq: [
       {
@@ -1476,7 +1476,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Изучить руководство по подготовке и фильтрации", description: "Поместите выбор фильтра в общий процесс пробоподготовки." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Изучить руководство по подготовке и фильтрации", description: "Поместите выбор фильтра в общий процесс пробоподготовки." },
       { href: "/categories/spe-cartridges", label: "Сравнить варианты очистки ТФЭ", description: "Рассмотрите твёрдофазную экстракцию, если фильтрации недостаточно." },
       { href: "/categories/vials", label: "Изучить флаконы и работу с пробами", description: "Сравните ёмкость фильтрата и расходные материалы с используемым форматом." },
       { href: "/categories/chromatography-syringes", label: "Сравнить шприцы для фильтра", description: "Убедитесь, что объём и соединение шприца соответствуют корпусу фильтра." },
@@ -1519,7 +1519,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/caps-septa", label: "Сравнить совместимые крышки и септы", description: "Изучите форматы закрытия вместе с горловиной и процессом автосамплера." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "Прочитать руководство по выбору флаконов", description: "Используйте ресурс для сравнения факторов работы с пробой до выбора номера." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "Прочитать руководство по выбору флаконов", description: "Используйте ресурс для сравнения факторов работы с пробой до выбора номера." },
     ],
     faq: [
       {
@@ -1554,7 +1554,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/vials", label: "Изучить совместимые флаконы", description: "Согласуйте крышки и септы с указанной горловиной и форматом закрытия." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "Прочитать руководство по флаконам и закрытиям", description: "Изучите совместимость ёмкости до запроса номера." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "Прочитать руководство по флаконам и закрытиям", description: "Изучите совместимость ёмкости до запроса номера." },
     ],
     faq: [
       {
@@ -1588,7 +1588,7 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "Уточните, указывает ли производитель многоразовое или однократное применение, и проверьте формат упаковки.",
     ],
     relatedLinks: [
-      { href: "/resources/chromatography-syringe-selection-volume-needle-termination", label: "Прочитать руководство по шприцам", description: "Сравните объём, конфигурацию иглы и предполагаемый процесс." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "Прочитать руководство по шприцам", description: "Сравните объём, конфигурацию иглы и предполагаемый процесс." },
       { href: "/categories/vials", label: "Изучить расходные материалы для проб", description: "Сравните шприцы с требованиями к флаконам и пробоподготовке." },
     ],
     faq: [
@@ -1623,8 +1623,8 @@ export const RU_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "По конкретному номеру проверьте количество в упаковке и не предполагайте наличие фитингов, ферул или трубки без указания.",
     ],
     relatedLinks: [
-      { href: "/resources/peek-tubing-fittings-hplc-selection-guide", label: "Прочитать руководство по PEEK-трубкам и фитингам", description: "Сравните материалы, размеры и требования к соединениям." },
-      { href: "/resources/hplc-system-maintenance-guide", label: "Изучить обслуживание системы ВЭЖХ", description: "Используйте при оценке изменения соединения в рамках обслуживания прибора." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Прочитать руководство по PEEK-трубкам и фитингам", description: "Сравните материалы, размеры и требования к соединениям." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "Изучить обслуживание системы ВЭЖХ", description: "Используйте при оценке изменения соединения в рамках обслуживания прибора." },
     ],
     faq: [
       {

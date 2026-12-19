@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { ArrowRight, ExternalLink, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,11 +8,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SEOHead } from "@/components/SEOHead";
 import { trpc } from "@/lib/trpc";
 import {
-  METHOD_COPY,
   METHOD_ORDER,
-  METHOD_INTRO,
   STEP_LABELS,
+  methodCopy,
+  methodIntro,
 } from "@shared/methodCopy";
+import { normalizeSeoLanguage } from "@shared/static-seo";
 
 type ChainPart = {
   step_id: string;
@@ -51,9 +53,12 @@ function requirementText(raw: string | null | undefined): string {
 }
 
 export default function MethodsSearch() {
+  const { i18n } = useTranslation();
+  const language = normalizeSeoLanguage(i18n.language);
+  const intro = methodIntro(language);
   const [activeId, setActiveId] = useState<string>("EPA-533");
   const { data: chain, isLoading } = trpc.methods.getChain.useQuery({ methodId: activeId });
-  const summary = METHOD_COPY[activeId];
+  const summary = methodCopy(activeId, language);
   const steps = (chain?.steps ?? []) as ChainPart[];
 
   const grouped = steps.reduce<Record<string, ChainPart[]>>((acc, row) => {
@@ -77,11 +82,11 @@ export default function MethodsSearch() {
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
             Technical selection
           </p>
-          <h1 className="text-3xl font-bold leading-tight md:text-4xl">{METHOD_INTRO.title}</h1>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{METHOD_INTRO.lead}</p>
+          <h1 className="text-3xl font-bold leading-tight md:text-4xl">{intro.title}</h1>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">{intro.lead}</p>
           <div className="mt-6 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
-            <p>{METHOD_INTRO.boundary}</p>
+            <p>{intro.boundary}</p>
           </div>
         </div>
       </div>
@@ -94,7 +99,7 @@ export default function MethodsSearch() {
             </p>
             <div className="flex flex-col gap-2">
               {METHOD_ORDER.map((id) => {
-                const m = METHOD_COPY[id];
+                const m = methodCopy(id, language);
                 const active = id === activeId;
                 return (
                   <button
@@ -127,7 +132,7 @@ export default function MethodsSearch() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">{summary.note}</p>
-                  <p className="mt-3 text-xs text-muted-foreground">{METHOD_INTRO.notCertified}</p>
+                  <p className="mt-3 text-xs text-muted-foreground">{intro.notCertified}</p>
                 </CardContent>
               </Card>
             )}
@@ -178,13 +183,13 @@ export default function MethodsSearch() {
                               {p.product_slug && (
                                 <Link href={`/products/${p.product_slug}`}>
                                   <Button size="sm" variant="outline">
-                                    {METHOD_INTRO.viewPart} <ExternalLink className="ml-1 h-3 w-3" />
+                                    {intro.viewPart} <ExternalLink className="ml-1 h-3 w-3" />
                                   </Button>
                                 </Link>
                               )}
                               <Link href={`/contact?part=${encodeURIComponent(p.part_number)}`}>
                                 <Button size="sm">
-                                  {METHOD_INTRO.enquire} <ArrowRight className="ml-1 h-3 w-3" />
+                                  {intro.enquire} <ArrowRight className="ml-1 h-3 w-3" />
                                 </Button>
                               </Link>
                             </div>

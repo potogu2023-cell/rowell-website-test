@@ -115,8 +115,8 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-c18-column-selection-guide", label: "قراءة دليل اختيار أعمدة C18", description: "راجع الدليل الفني القائم قبل مقارنة سجلات الكتالوج الحالية لتقييم طريقة." },
-      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "مقارنة طوري C18 و C8", description: "استخدم دليل C18 مقابل C8 عندما يحتاج التطوير مقارنة انتقائية موثّقة." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "قراءة دليل اختيار أعمدة C18", description: "راجع الدليل الفني القائم قبل مقارنة سجلات الكتالوج الحالية لتقييم طريقة." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "مقارنة طوري C18 و C8", description: "استخدم دليل C18 مقابل C8 عندما يحتاج التطوير مقارنة انتقائية موثّقة." },
       { href: "/categories/guard-columns", label: "مراجعة اعتبارات عمود الحماية", description: "قارن خيارات حماية متوافقة إلى جانب سير عمل العمود التحليلي." },
     ],
     faq: [
@@ -236,8 +236,8 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "قراءة دليل أعمدة GC الشعرية", description: "استخدمه لتأطير مقارنة الأطوار والأبعاد قبل مراجعة السجلات." },
-      { href: "/resources/gc-troubleshooting-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند تقييم مشكلات الأداء أو المدخل." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "قراءة دليل أعمدة GC الشعرية", description: "استخدمه لتأطير مقارنة الأطوار والأبعاد قبل مراجعة السجلات." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند تقييم مشكلات الأداء أو المدخل." },
     ],
     faq: [
       {
@@ -301,7 +301,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "فتح كتالوج أعمدة GC", description: "السجلات الشعرية مسجّلة في عائلة GC الأم؛ قارن الطور والأبعاد هناك." },
       { href: "/categories/packed-gc-columns", label: "مقارنة أعمدة GC المحشوة", description: "راجع البديل عند الحاجة إلى سعة أعلى أو فصل الغازات الدائمة." },
-      { href: "/resources/gc-troubleshooting-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند فحص المدخل أو شكل القمة." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند فحص المدخل أو شكل القمة." },
     ],
     faq: [
       {
@@ -356,7 +356,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "فتح كتالوج أعمدة GC", description: "السجلات المحشوة مسجّلة في عائلة GC الأم؛ قارن الحامل والتحميل هناك." },
       { href: "/categories/capillary-gc-columns", label: "مقارنة أعمدة GC الشعرية", description: "راجع البديل الأعلى كفاءة للمخاليط المعقّدة وتحليل الآثار." },
-      { href: "/resources/gc-troubleshooting-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند فحص خط الأساس أو النزف أو الاحتباس." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم المورد المسجّل عند فحص خط الأساس أو النزف أو الاحتباس." },
     ],
     faq: [
       {
@@ -411,7 +411,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "فتح كتالوج أعمدة GC", description: "سجلات الحماية وفجوة الاحتباس في عائلة GC الأم." },
       { href: "/categories/capillary-gc-columns", label: "مراجعة اختيار الأعمدة الشعرية", description: "قارن أبعاد العمود التحليلي التي يجب أن تطابقها الحماية." },
-      { href: "/resources/gc-troubleshooting-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم الدليل المسجّل عندما يشير شكل القمة أو الاحتباس إلى تلوث المدخل." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "مراجعة استكشاف أعطال GC", description: "استخدم الدليل المسجّل عندما يشير شكل القمة أو الاحتباس إلى تلوث المدخل." },
     ],
     faq: [
       {
@@ -685,7 +685,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "عرض سجلات أعمدة C8", description: "قارن السجلات النشطة برقم القطعة والخصائص المسجّلة." },
-      { href: "/resources/hplc-c18-column-selection-guide", label: "قراءة دليل اختيار C18", description: "راجع فروق الانتقائية بين C8 و C18." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "قراءة دليل اختيار C18", description: "راجع فروق الانتقائية بين C8 و C18." },
       { href: "/categories/c18-columns", label: "مقارنة أعمدة C18", description: "قيّم ما إذا كان احتباس C18 أنسب للطريقة." },
     ],
     faq: [
@@ -914,7 +914,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/c18-columns", label: "مقارنة بديل في الطور العكسي", description: "راجع كيمياء C18 عندما تتحمل الطريقة أطوارًا متحركة مائية واحتباسًا كارهًا للماء." },
       { href: "/categories/hilic-hplc-columns", label: "مقارنة HILIC للمركبات القطبية", description: "انظر في طور قطبي مربوط عندما تحتاج المركبات أطوارًا متحركة عالية العضوية بدلًا من الامتزاز على السيليكا العارية." },
       { href: "/categories/guard-columns", label: "مراجعة خيارات عمود الحماية", description: "احمِ عمود السيليكا التحليلي وتأكد من توافق شكل الحماية مع العتاد المستخدم." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "مراجعة إرشادات تحضير العيّنة والترشيح", description: "استخدم المورد المسجّل لتحضير العيّنة عند التخطيط لسير العمل قبل حقن في الطور الطبيعي." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "مراجعة إرشادات تحضير العيّنة والترشيح", description: "استخدم المورد المسجّل لتحضير العيّنة عند التخطيط لسير العمل قبل حقن في الطور الطبيعي." },
     ],
     faq: [
       { question: "ما هو عمود USP L3؟", answer: "يشير USP L3 إلى السيليكا المسامية، أي الحامل غير المربوط المستخدم في كروماتوغرافيا الامتزاز بالطور الطبيعي. يعتمد الاحتباس على سطح السيليكا وقطبية الطور المتحرك وليس على سلسلة ألكيلية مربوطة." },
@@ -1064,7 +1064,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/hilic-hplc-columns", label: "مقارنة بديل HILIC للمركبات القطبية", description: "راجع أطوار HILIC المربوطة عندما يحتاج فصل كربوهيدرات أو مركبات قطبية طريقة عالية العضوية أكثر ثباتًا." },
       { href: "/categories/silica-columns", label: "مقارنة السيليكا العارية لعمل الطور الطبيعي", description: "انظر في السيليكا غير المربوطة عندما تُحتاج انتقائية امتزاز أقوى." },
       { href: "/categories/spe-cartridges", label: "مراجعة أشكال تنظيف NH2", description: "قارن خراطيش NH2 عندما تُقصد بكيمياء الأمينو تنقية العيّنة وليس الفصل." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "مراجعة إرشادات تحضير العيّنة والترشيح", description: "استخدم المورد المسجّل عند التخطيط لمعالجة العيّنة قبل حقن الكربوهيدرات." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "مراجعة إرشادات تحضير العيّنة والترشيح", description: "استخدم المورد المسجّل عند التخطيط لمعالجة العيّنة قبل حقن الكربوهيدرات." },
     ],
     faq: [
       { question: "ما هو عمود USP L8؟", answer: "يشير USP L8 إلى طور ثابت من الأمينوبروبيل. يوفر تبادل أنيونات ضعيفًا واحتباسًا قطبيًا في الطور الطبيعي بحسب الطور المتحرك والأس الهيدروجيني." },
@@ -1159,8 +1159,8 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/spe-vs-lle-sample-extraction-efficiency", label: "مقارنة SPE والاستخلاص سائل-سائل", description: "استخدم دليل المقارنة القائم لتأطير خيارات تحضير العيّنة قبل اختيار خرطوشة مسجّلة." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "مراجعة إرشادات ترشيح العيّنة", description: "استخدم مورد تحضير العيّنة المسجّل عند التخطيط لسير العمل حول خطوة تنقية بـ SPE." },
+      { href: "/resources/spe-sorbent-selection-guide-reversed-phase-ion-exchange-mixed-mode", label: "مقارنة SPE والاستخلاص سائل-سائل", description: "استخدم دليل المقارنة القائم لتأطير خيارات تحضير العيّنة قبل اختيار خرطوشة مسجّلة." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "مراجعة إرشادات ترشيح العيّنة", description: "استخدم مورد تحضير العيّنة المسجّل عند التخطيط لسير العمل حول خطوة تنقية بـ SPE." },
     ],
     faq: [
       { question: "كيف أختار ماصّ SPE؟", answer: "ابدأ بقطبية المركبة وسلوك تأينها وتركيب المصفوفة. ويجب مقارنة خيارات الطور العكسي والطور الطبيعي وتبادل الأيونات والنمط المختلط مع آلية الاحتباس والتنقية المقصودة." },
@@ -1342,7 +1342,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "مراجعة إرشادات تحضير العيّنة والترشيح", description: "استخدم المورد المسجّل لوضع اختيار المرشح داخل سير تحضير العيّنة الأوسع." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "مراجعة إرشادات تحضير العيّنة والترشيح", description: "استخدم المورد المسجّل لوضع اختيار المرشح داخل سير تحضير العيّنة الأوسع." },
       { href: "/categories/spe-cartridges", label: "مقارنة خيارات التنقية بـ SPE", description: "راجع الاستخلاص الصلب-السائل عندما لا يزيل الترشيح وحده تداخل المصفوفة." },
       { href: "/categories/vials", label: "مراجعة القوارير والتعامل مع العيّنة", description: "قارن وعاء الرشاحة ومستهلكات التعامل مع شكل الترشيح المستخدم." },
       { href: "/categories/chromatography-syringes", label: "مقارنة المحاقن لتحميل المرشح", description: "تحقق من توافق حجم المحقنة والتوصيل مع غلاف المرشح المستخدم." },
@@ -1369,7 +1369,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/caps-septa", label: "مقارنة أغطية وحواجز القوارير المتوافقة", description: "راجع أشكال الإغلاق إلى جانب تشطيب عنق القارورة وسير عمل جهاز الحقن الآلي." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "قراءة دليل اختيار القوارير", description: "استخدم المورد التقني القائم لمقارنة عوامل التعامل مع العيّنة قبل اختيار رقم قطعة." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "قراءة دليل اختيار القوارير", description: "استخدم المورد التقني القائم لمقارنة عوامل التعامل مع العيّنة قبل اختيار رقم قطعة." },
     ],
     faq: [
       { question: "كيف أختار سعة قارورة الكروماتوغرافيا؟", answer: "ابدأ بحجم العيّنة وحجم الحقن المطلوب وشكل جهاز الحقن الآلي. قارن سعة القارورة وأبعادها المسجّلة مع سير العمل الفعلي ووثائق الجهاز." },
@@ -1392,7 +1392,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/vials", label: "مراجعة قوارير الكروماتوغرافيا المتوافقة", description: "وائم الأغطية والحواجز مع تشطيب عنق القارورة وشكل الإغلاق المسجّلين." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "قراءة دليل القوارير والإغلاق", description: "استخدم المورد القائم لمراجعة توافق وعاء العيّنة قبل طلب رقم قطعة." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "قراءة دليل القوارير والإغلاق", description: "استخدم المورد القائم لمراجعة توافق وعاء العيّنة قبل طلب رقم قطعة." },
     ],
     faq: [
       { question: "كيف أوائم الغطاء والحاجز مع القارورة؟", answer: "وائم تشطيب عنق القارورة ونمط الإغلاق والأبعاد المسجّلة أولًا. ثم تحقق من تكوين الغطاء والحاجز مقابل جهاز الحقن الآلي ومتطلبات التعامل مع العيّنة." },
@@ -1414,7 +1414,7 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "راجع ما إذا كانت الشركة تسجّل المنتج للاستخدام المتكرر أو لمرة واحدة، وتحقّق من شكل العبوة بالضبط.",
     ],
     relatedLinks: [
-      { href: "/resources/chromatography-syringe-selection-volume-needle-termination", label: "قراءة دليل محاقن الكروماتوغرافيا", description: "استخدم المورد القائم لمقارنة الحجم وتكوين الإبرة وسير العمل المقصود." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "قراءة دليل محاقن الكروماتوغرافيا", description: "استخدم المورد القائم لمقارنة الحجم وتكوين الإبرة وسير العمل المقصود." },
       { href: "/categories/vials", label: "مراجعة مستهلكات التعامل مع العيّنة المرتبطة", description: "قارن المحاقن مع متطلبات سير عمل القوارير وتحضير العيّنة المسجّلة." },
     ],
     faq: [
@@ -1437,8 +1437,8 @@ export const AR_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "استخدم رقم القطعة بالضبط لمراجعة كمية العبوة، وتجنّب افتراض تضمين الوصلات أو الحلقات أو الأنابيب ما لم تُذكر.",
     ],
     relatedLinks: [
-      { href: "/resources/peek-tubing-fittings-hplc-selection-guide", label: "قراءة دليل أنابيب ووصلات PEEK", description: "استخدم المورد القائم لمقارنة المواد والأبعاد ومتطلبات التوصيل." },
-      { href: "/resources/hplc-system-maintenance-guide", label: "مراجعة إرشادات صيانة نظام HPLC", description: "استخدم مورد الصيانة عند تقييم تغيير في التوصيل الهيدروليكي داخل سير عمل الجهاز الأوسع." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "قراءة دليل أنابيب ووصلات PEEK", description: "استخدم المورد القائم لمقارنة المواد والأبعاد ومتطلبات التوصيل." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "مراجعة إرشادات صيانة نظام HPLC", description: "استخدم مورد الصيانة عند تقييم تغيير في التوصيل الهيدروليكي داخل سير عمل الجهاز الأوسع." },
     ],
     faq: [
       { question: "ما الذي يجب فحصه قبل اختيار أنابيب HPLC؟", answer: "تحقق من القطر الخارجي والداخلي للأنبوب والمادة والطول ومقنن الضغط المسجّلة، ومن متطلبات التوصيل في النظام القائم." },

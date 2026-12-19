@@ -117,8 +117,8 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-c18-column-selection-guide", label: "Ler o guia de seleção de colunas C18", description: "Revise o guia técnico existente antes de comparar registros atuais do catálogo." },
-      { href: "/resources/c18-vs-c8-hplc-column-selection-guide", label: "Comparar fases C18 e C8", description: "Use o guia C18 versus C8 quando o desenvolvimento exigir comparação documentada de seletividade." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Ler o guia de seleção de colunas C18", description: "Revise o guia técnico existente antes de comparar registros atuais do catálogo." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Comparar fases C18 e C8", description: "Use o guia C18 versus C8 quando o desenvolvimento exigir comparação documentada de seletividade." },
       { href: "/categories/guard-columns", label: "Revisar considerações de coluna de guarda", description: "Compare opções compatíveis de guarda junto com o fluxo da coluna analítica." },
     ],
     faq: [
@@ -238,8 +238,8 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/gc-capillary-column-environmental-analysis", label: "Ler o guia de colunas capilares GC", description: "Use o guia existente para enquadrar comparações de fase e dimensões antes de revisar registros." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao avaliar problemas de desempenho do método ou da entrada." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Ler o guia de colunas capilares GC", description: "Use o guia existente para enquadrar comparações de fase e dimensões antes de revisar registros." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao avaliar problemas de desempenho do método ou da entrada." },
     ],
     faq: [
       {
@@ -303,7 +303,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver o catálogo de colunas GC", description: "Registros capilares ficam na família GC principal; compare ali fase e dimensões." },
       { href: "/categories/packed-gc-columns", label: "Comparar colunas GC empacotadas", description: "Revise a alternativa quando for necessária maior capacidade ou separação de gases permanentes." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao investigar entrada ou formato de pico." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao investigar entrada ou formato de pico." },
     ],
     faq: [
       {
@@ -358,7 +358,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver o catálogo de colunas GC", description: "Registros empacotados estão na família GC principal; compare ali suporte e carga." },
       { href: "/categories/capillary-gc-columns", label: "Comparar colunas capilares GC", description: "Revise a alternativa de maior eficiência para misturas complexas e análise de traços." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao investigar linha de base, sangria ou retenção." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar solução de problemas em GC", description: "Use o recurso registrado ao investigar linha de base, sangria ou retenção." },
     ],
     faq: [
       {
@@ -413,7 +413,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     relatedLinks: [
       { href: "/categories/gc-columns", label: "Ver o catálogo de colunas GC", description: "Registros de guarda e intervalo estão na família GC principal." },
       { href: "/categories/capillary-gc-columns", label: "Revisar seleção de colunas capilares", description: "Compare as dimensões da coluna analítica que a guarda deve igualar." },
-      { href: "/resources/gc-troubleshooting-guide", label: "Revisar solução de problemas em GC", description: "Use o guia registrado quando formato de pico ou retenção sugerirem contaminação de entrada." },
+      { href: "/resources/gc-inlet-liner-selection-split-vs-splitless-guide", label: "Revisar solução de problemas em GC", description: "Use o guia registrado quando formato de pico ou retenção sugerirem contaminação de entrada." },
     ],
     faq: [
       {
@@ -687,7 +687,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/products?search=C8", label: "Ver listagens de colunas C8", description: "Compare registros ativos por número de peça e atributos declarados." },
-      { href: "/resources/hplc-c18-column-selection-guide", label: "Ler o guia de seleção C18", description: "Consulte as diferenças de seletividade entre C8 e C18." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Ler o guia de seleção C18", description: "Consulte as diferenças de seletividade entre C8 e C18." },
       { href: "/categories/c18-columns", label: "Comparar colunas C18", description: "Avalie se a retenção C18 atende melhor ao método." },
     ],
     faq: [
@@ -916,7 +916,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/c18-columns", label: "Comparar alternativa em fase reversa", description: "Revise C18 quando o método tolerar fase móvel aquosa e retenção hidrofóbica." },
       { href: "/categories/hilic-hplc-columns", label: "Comparar HILIC para analitos polares", description: "Considere fase polar ligada quando forem necessárias fases móveis com alto teor orgânico." },
       { href: "/categories/guard-columns", label: "Revisar opções de guarda", description: "Proteja a coluna de sílica e confirme o formato de guarda." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Revisar preparação e filtração", description: "Use o recurso registrado ao planejar o fluxo antes de injeção em fase normal." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Revisar preparação e filtração", description: "Use o recurso registrado ao planejar o fluxo antes de injeção em fase normal." },
     ],
     faq: [
       {
@@ -1114,7 +1114,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       { href: "/categories/hilic-hplc-columns", label: "Comparar alternativa HILIC", description: "Revise fases HILIC ligadas quando for necessário método de alto teor orgânico mais estável." },
       { href: "/categories/silica-columns", label: "Comparar sílica nua para fase normal", description: "Considere sílica sem ligação quando for necessária maior seletividade por adsorção." },
       { href: "/categories/spe-cartridges", label: "Revisar formatos de limpeza NH2", description: "Compare cartuchos NH2 quando a química amina for para limpeza." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Revisar preparação e filtração", description: "Use ao planejar o manuseio antes de injetar carboidratos." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Revisar preparação e filtração", description: "Use ao planejar o manuseio antes de injetar carboidratos." },
     ],
     faq: [
       {
@@ -1241,8 +1241,8 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/spe-vs-lle-sample-extraction-efficiency", label: "Comparar SPE e extração líquido-líquido", description: "Use o guia existente para enquadrar opções de preparação antes de escolher o cartucho." },
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Revisar guia de filtração", description: "Use o recurso ao planejar o fluxo em torno de uma etapa de SPE." },
+      { href: "/resources/spe-sorbent-selection-guide-reversed-phase-ion-exchange-mixed-mode", label: "Comparar SPE e extração líquido-líquido", description: "Use o guia existente para enquadrar opções de preparação antes de escolher o cartucho." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Revisar guia de filtração", description: "Use o recurso ao planejar o fluxo em torno de uma etapa de SPE." },
     ],
     faq: [
       {
@@ -1475,7 +1475,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       },
     ],
     relatedLinks: [
-      { href: "/resources/hplc-sample-preparation-sop-filtration", label: "Revisar o guia de preparação e filtração", description: "Situe a escolha do filtro no fluxo completo de preparação." },
+      { href: "/resources/syringe-filter-membrane-selection-hplc-ptfe-nylon-rc", label: "Revisar o guia de preparação e filtração", description: "Situe a escolha do filtro no fluxo completo de preparação." },
       { href: "/categories/spe-cartridges", label: "Comparar opções de limpeza por SPE", description: "Revise extração em fase sólida quando a filtração sozinha não remove a interferência." },
       { href: "/categories/vials", label: "Revisar frascos e manuseio de amostra", description: "Compare o recipiente do filtrado e os consumíveis com o formato em uso." },
       { href: "/categories/chromatography-syringes", label: "Comparar seringas para carregar o filtro", description: "Confirme que volume e conexão da seringa coincidem com a carcaça." },
@@ -1518,7 +1518,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/caps-septa", label: "Comparar tampas e septos compatíveis", description: "Revise formatos de fechamento junto com o gargalo e o fluxo do amostrador." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "Ler o guia de seleção de frascos", description: "Use o recurso técnico para comparar fatores de manuseio antes de escolher um número de peça." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "Ler o guia de seleção de frascos", description: "Use o recurso técnico para comparar fatores de manuseio antes de escolher um número de peça." },
     ],
     faq: [
       {
@@ -1553,7 +1553,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
     ],
     relatedLinks: [
       { href: "/categories/vials", label: "Revisar frascos compatíveis", description: "Alinhe tampas e septos ao gargalo e formato de fechamento registrados." },
-      { href: "/resources/vial-selection-and-sample-integrity-in-chromatographic-analysis", label: "Ler o guia de frascos e fechamentos", description: "Revise a compatibilidade do recipiente antes de solicitar um número de peça." },
+      { href: "/resources/hplc-autosampler-vial-inserts-septa-selection-guide", label: "Ler o guia de frascos e fechamentos", description: "Revise a compatibilidade do recipiente antes de solicitar um número de peça." },
     ],
     faq: [
       {
@@ -1587,7 +1587,7 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "Revise se o fabricante indica uso reutilizável ou de uso único e confirme o formato de embalagem.",
     ],
     relatedLinks: [
-      { href: "/resources/chromatography-syringe-selection-volume-needle-termination", label: "Ler o guia de seringas", description: "Compare volume, configuração de agulha e fluxo previsto." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "Ler o guia de seringas", description: "Compare volume, configuração de agulha e fluxo previsto." },
       { href: "/categories/vials", label: "Revisar consumíveis de manuseio", description: "Compare as seringas com os requisitos registrados de frasco e preparação." },
     ],
     faq: [
@@ -1622,8 +1622,8 @@ export const PT_CATEGORY_LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "Use o número de peça exato para revisar a quantidade por embalagem e não suponha que inclui conexões, ferrules ou tubo.",
     ],
     relatedLinks: [
-      { href: "/resources/peek-tubing-fittings-hplc-selection-guide", label: "Ler o guia de tubos e conexões PEEK", description: "Compare materiais, dimensões e requisitos de conexão." },
-      { href: "/resources/hplc-system-maintenance-guide", label: "Revisar manutenção do sistema HPLC", description: "Use ao avaliar mudança de conexão dentro da manutenção do instrumento." },
+      { href: "/resources/hplc-column-length-inner-diameter-selection-guide", label: "Ler o guia de tubos e conexões PEEK", description: "Compare materiais, dimensões e requisitos de conexão." },
+      { href: "/resources/hplc-carryover-troubleshooting-needle-wash-vials-column-memory", label: "Revisar manutenção do sistema HPLC", description: "Use ao avaliar mudança de conexão dentro da manutenção do instrumento." },
     ],
     faq: [
       {
