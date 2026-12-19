@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { ArrowRight, BookOpen, Package } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { trpc } from "@/lib/trpc";
+import { useArticleCopyMap } from "@/hooks/useArticleCopy";
+import { resolveArticleCopy } from "@shared/articleI18n";
 
 function productPath(slug: string): string {
   return `/products/${encodeURIComponent(slug)}`;
@@ -77,7 +79,8 @@ export function ArticleCatalogLinks({ slug }: { slug: string }) {
  * Product and reading lists under a category landing page.
  */
 export function CategoryCatalogLinks({ slug, profileName }: { slug: string; profileName: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const copyMap = useArticleCopyMap(i18n.language);
   const { data } = trpc.internalLinks.category.useQuery({ slug }, { enabled: Boolean(slug) });
 
   if (!data || (data.products.length === 0 && data.articles.length === 0)) return null;
@@ -128,13 +131,16 @@ export function CategoryCatalogLinks({ slug, profileName }: { slug: string; prof
             </h2>
           </div>
           <ul className="mt-5 space-y-3">
-            {data.articles.map((article) => (
-              <li key={article.slug}>
-                <Link href={article.href} className="text-base font-medium text-slate-900 hover:text-primary hover:underline">
-                  {article.title}
-                </Link>
-              </li>
-            ))}
+            {data.articles.map((article) => {
+              const localised = resolveArticleCopy(copyMap, article.slug, i18n.language)?.title;
+              return (
+                <li key={article.slug}>
+                  <Link href={article.href} className="text-base font-medium text-slate-900 hover:text-primary hover:underline">
+                    {localised || article.title}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

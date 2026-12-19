@@ -578,8 +578,13 @@ async function renderCategoryRelatedSections(
         return `<li><a href="/products/${encodeURIComponent(item.slug)}">${escapeHtml(item.label)}</a>${meta} (part ${escapeHtml(item.partNumber)})</li>`;
       })
       .join("");
+    const copyMap = loadArticleCopyMap(language);
     const articleItems = links.articles
-      .map((item) => `<li><a href="${item.href}">${escapeHtml(item.title)}</a></li>`)
+      .map((item) => {
+        const slug = item.slug ?? item.href.replace(/^\/learning\//, "");
+        const localised = resolveArticleCopy(copyMap, slug, language)?.title;
+        return `<li><a href="${item.href}">${escapeHtml(localised || item.title)}</a></li>`;
+      })
       .join("");
     const catalogHref = links.catalogHref ? escapeHtml(links.catalogHref) : "/products";
     const readingHeading = links.articlesAreTopical ? chrome.relatedReading : chrome.latestFromLearning;
