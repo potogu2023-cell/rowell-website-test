@@ -104,8 +104,11 @@ export const methodsRouter = router({
         LEFT JOIN method_steps ms ON ms.step_id = mp.step_id
         -- products holds a few duplicate partNumber rows (variant records); pick one
         -- deterministic row per part number so each selection link stays a single row.
-        LEFT JOIN products p ON p.id = (
-          SELECT MIN(p2.id) FROM products p2 WHERE p2.partNumber = mp.part_number
+        -- Only an active product row may be shown on the method page; fall back to
+        -- any row only if no active row exists for that part number.
+        LEFT JOIN products p ON p.id = COALESCE(
+          (SELECT MIN(p2.id) FROM products p2 WHERE p2.partNumber = mp.part_number AND p2.status = 'active'),
+          (SELECT MIN(p2.id) FROM products p2 WHERE p2.partNumber = mp.part_number)
         )
         WHERE mp.method_id = ${input.methodId}
           AND mp.part_number NOT LIKE '%+pn+%'
