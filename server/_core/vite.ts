@@ -56,6 +56,7 @@ import {
   applicationNotesChrome,
   getPublishedApplicationNote,
 } from "../../shared/applicationNotes";
+import { noteSummaryFor, NOTE_SUMMARY_LANGUAGES } from "../../shared/applicationNoteSummaries";
 import { isApplicationIndustrySlug } from "../../shared/applicationIndustries";
 import { APPLICATION_INDUSTRY_SEO } from "../../shared/applicationIndustrySeo";
 import { standardsPageSeo } from "../../shared/standardsPageSeo";
@@ -1350,6 +1351,13 @@ function injectApplicationNoteSeoMetaTags(template: string, requestPath: string,
     },
   ];
   const standardsHtml = note.standards.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  const summary = noteSummaryFor(note.id);
+  const summaryLinksHtml = summary
+    ? `<p>${escapeHtml(chrome.summaryLanguagesTitle)}: ` +
+      NOTE_SUMMARY_LANGUAGES.map((lang) =>
+        `<a href="${escapeHtml(summary.byLanguage[lang])}">${lang.toUpperCase()}</a>`,
+      ).join(" · ") + `</p>`
+    : "";
   const metaTags = `
     <title>${escapeHtml(pageTitle)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
@@ -1373,6 +1381,7 @@ function injectApplicationNoteSeoMetaTags(template: string, requestPath: string,
       `<nav aria-label="Breadcrumb"><a href="/">ROWELL</a> / <a href="/applications">${escapeHtml(chrome.backToApplications)}</a> / ${escapeHtml(note.title)}</nav>` +
       `<article><p>${escapeHtml(chrome.hubTitle)}</p>${body}` +
       `<p><a href="${escapeHtml(note.url)}">${escapeHtml(chrome.downloadPdf)} (${escapeHtml(note.sizeLabel)})</a></p>` +
+      summaryLinksHtml +
       `<p>${escapeHtml(chrome.detailBoundary)}</p></article>` +
       `<section><h2>${escapeHtml(chrome.detailStandardsTitle)}</h2><ul>${standardsHtml}</ul></section>` +
       `</main></div>`
