@@ -1,5 +1,5 @@
 /**
- * ANPEL Standards 数据库查询模块
+ * Reference Standards 数据库查询模块
  * 独立于现有 products 表，不影响现有业务
  * 使用 pool.query() 执行参数化 SQL，LIMIT/OFFSET 直接内联
  */
@@ -47,7 +47,7 @@ function mapProduct(row: any): StandardsProduct {
     specification: row.specification || null,
     cas_number: row.cas_number || null,
     category_slug: row.category_slug || null,
-    brand: row.brand || 'ANPEL',
+    brand: row.brand || 'Reference Standard',
     price_cny: row.price_cny != null ? String(row.price_cny) : null,
     price_usd: row.price_usd != null ? String(row.price_usd) : null,
     slug: row.slug || null,
