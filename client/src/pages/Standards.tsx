@@ -81,7 +81,7 @@ export default function Standards() {
               <span className="text-sm text-muted-foreground">{t("standards.hero_stat_categories")}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-bold text-emerald-700">ANPEL</span>
+              <span className="text-2xl font-bold text-emerald-700">1</span>
               <span className="text-sm text-muted-foreground">{t("standards.hero_stat_brands")}</span>
             </div>
           </div>

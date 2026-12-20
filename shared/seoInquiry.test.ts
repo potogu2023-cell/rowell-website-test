@@ -8,7 +8,7 @@ describe("standard SEO metadata", () => {
       casNumber: "29122-68-7",
       specification: "99.0%",
     })).toEqual({
-      title: "Atenolol Reference Standard, CAS 29122-68-7 | ANPEL - ROWELL",
+      title: "Atenolol Reference Standard, CAS 29122-68-7 | ROWELL",
       description: "High purity Atenolol (CAS: 29122-68-7) analytical reference standard, specification 99.0%. Direct laboratory export by ROWELL. Request a quote.",
     });
   });
@@ -22,12 +22,12 @@ describe("standard SEO metadata", () => {
 describe("inquiry context", () => {
   it("prefills P/N, name, CAS and specification as editable message text", () => {
     expect(buildInquiryContext({
-      partNumber: "ANPEL-001",
+      partNumber: "REF-001",
       name: "Atenolol",
       casNumber: "29122-68-7",
       specification: "99.0%",
     })).toBe([
-      "Part number (P/N): ANPEL-001",
+      "Part number (P/N): REF-001",
       "Product name: Atenolol",
       "CAS number: 29122-68-7",
       "Specification: 99.0%",

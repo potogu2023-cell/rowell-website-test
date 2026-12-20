@@ -14,7 +14,7 @@ export function buildStandardMeta(input: StandardMetaInput) {
   const casNumber = clean(input.casNumber);
   const specification = clean(input.specification);
   return {
-    title: `${name} Reference Standard, CAS ${casNumber} | ANPEL - ROWELL`,
+    title: `${name} Reference Standard, CAS ${casNumber} | ROWELL`,
     description: `High purity ${name} (CAS: ${casNumber}) analytical reference standard, specification ${specification}. Direct laboratory export by ROWELL. Request a quote.`,
   };
 }
