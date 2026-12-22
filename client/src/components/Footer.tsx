@@ -49,6 +49,16 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61581316642626"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  {t('footer.follow_us_facebook', { defaultValue: 'Follow us on Facebook' })}
+                </a>
+              </li>
             </ul>
           </div>
 
