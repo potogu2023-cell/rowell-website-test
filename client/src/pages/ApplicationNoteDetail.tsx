@@ -1,6 +1,6 @@
 import { Link, useParams } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, Download, FileText, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, FileText, MessageSquare, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -74,19 +74,26 @@ export default function ApplicationNoteDetail() {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href={note.url} target="_blank" rel="noopener">
+            <Link href="/contact">
               <Button>
+                <MessageSquare className="mr-2 h-4 w-4" />
+                {chrome.detailInquiryCta}
+              </Button>
+            </Link>
+            <a href={note.url} target="_blank" rel="noopener">
+              <Button variant="outline">
                 <Download className="mr-2 h-4 w-4" />
                 {chrome.downloadPdf} · {note.sizeLabel}
               </Button>
             </a>
             <Link href="/applications#application-notes">
-              <Button variant="outline">
+              <Button variant="ghost">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 {chrome.backToNotes}
               </Button>
             </Link>
           </div>
+          <p className="mt-3 text-sm text-muted-foreground">{chrome.detailInquiryHint}</p>
         </div>
       </div>
 
@@ -144,6 +151,21 @@ export default function ApplicationNoteDetail() {
                   {note.fileName}
                 </a>
                 <p className="text-xs text-muted-foreground">{note.sizeLabel}</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">{chrome.detailInquiryCta}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <p className="text-muted-foreground">{chrome.detailInquiryHint}</p>
+                <Link href="/contact">
+                  <Button size="sm" className="w-full">
+                    <MessageSquare className="mr-2 h-4 w-4" />
+                    {chrome.detailInquiryCta}
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 

@@ -39,8 +39,8 @@ describe("Applications sitemap", () => {
     generateApplicationsSitemap({} as never, response as never);
 
     expect(contentType).toContain("application/xml");
-    // 1 hub + 4 industries + 4 English note detail routes + 4 notes x 8 summary languages = 41
-    expect((body.match(/<loc>/g) ?? []).length).toBe(41);
+    // 1 hub + 4 industries + 10 English note detail routes + 4 notes x 8 summary languages = 47
+    expect((body.match(/<loc>/g) ?? []).length).toBe(47);
     expect(body).toContain("https://www.rowellhplc.com/applications</loc>");
     expect(body).toContain("/applications/pharmaceutical</loc>");
     expect(body).toContain("/applications/food-safety</loc>");
