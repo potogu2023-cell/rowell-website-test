@@ -1527,7 +1527,7 @@
     "phone_label": "Phone",
     "phone_placeholder": "+1 234 567 8900",
     "message_label": "Message *",
-    "message_placeholder": "Tell us about your inquiry or question...",
+    "message_placeholder": "Anything else — quantity, delivery, or notes. Method details above help us pick the right P/N faster...",
     "send_button": "Send Message",
     "sending": "Sending...",
     "whatsapp_instruction": "Scan QR code or contact us via WhatsApp",
@@ -1543,8 +1543,8 @@
     "message_success": "Message sent successfully.",
     "message_error": "Failed to send message. Please try again.",
     "required_fields": "Please fill in all required fields",
-    "quick_inquiry_title": "Quick Inquiry",
-    "quick_inquiry_desc": "Send product or technical inquiry details for review."
+    "quick_inquiry_title": "Method-based Inquiry",
+    "quick_inquiry_desc": "Tell us what you're separating (analyte, matrix, instrument) — we return the part number, not just a catalogue."
   },
   "productInquiry": {
     "request_quote": "Request Quote",
@@ -1629,7 +1629,7 @@
     "catalog_link_desc": "18,000+ reference standards · Searchable · Instant access",
     "catalog_link_cta": "Open Catalog",
     "nav_label": "Reference Standards",
-    "page_title": "Reference Standards",
+    "page_title": "ANPEL Reference Standards",
     "page_subtitle": "A comprehensive library of 18,000+ certified reference standards for analytical chemistry, food safety, environmental monitoring, and pharmaceutical testing.",
     "search_placeholder": "Search by product name, CAS number, or catalog number...",
     "search_button": "Search",

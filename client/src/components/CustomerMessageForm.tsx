@@ -28,8 +28,8 @@ export default function CustomerMessageForm({
   productPartNumber,
   casNumber,
   specification,
-  title = "Leave a Message",
-  description = "Use this form to send your product or technical inquiry."
+  title = "Method-based inquiry",
+  description = "Tell us what you're separating — analyte, matrix, instrument. We return the part number."
 }: CustomerMessageFormProps) {
   const { t } = useTranslation();
   const formId = useId();
@@ -45,12 +45,30 @@ export default function CustomerMessageForm({
     company: "",
     phone: "",
     destinationCountry: "",
+    analyte: "",
+    matrix: "",
+    instrument: "",
+    currentColumn: "",
     message: inquiryContext,
   });
 
   useEffect(() => {
     setFormData((current) => ({ ...current, message: inquiryContext }));
   }, [inquiryContext]);
+
+  /** Method four elements (Quimaapii-style intake) merged into the message body. */
+  const buildMethodBlock = () => {
+    const parts: string[] = [];
+    const add = (label: string, value: string) => {
+      const v = value.trim();
+      if (v) parts.push(`${label}: ${v}`);
+    };
+    add("Analyte / separation target", formData.analyte);
+    add("Sample matrix", formData.matrix);
+    add("Instrument + detector", formData.instrument);
+    add("Current column or method no.", formData.currentColumn);
+    return parts.length ? `Method details:\n${parts.join("\n")}\n\n` : "";
+  };
 
   const createMessageMutation = trpc.messages.create.useMutation({
     onSuccess: () => {
@@ -62,6 +80,10 @@ export default function CustomerMessageForm({
         company: "",
         phone: "",
         destinationCountry: "",
+        analyte: "",
+        matrix: "",
+        instrument: "",
+        currentColumn: "",
         message: inquiryContext,
       });
     },
@@ -94,7 +116,7 @@ export default function CustomerMessageForm({
       productId: productId,
       productName: productName,
       productPartNumber,
-      message: `${formData.message}\n\nDestination country/region: ${formData.destinationCountry.trim()}`,
+      message: `${buildMethodBlock()}${formData.message}\n\nDestination country/region: ${formData.destinationCountry.trim()}`,
     });
   };
 
@@ -195,6 +217,59 @@ export default function CustomerMessageForm({
               onChange={(e) => setFormData({ ...formData, destinationCountry: e.target.value })}
               required
             />
+          </div>
+
+          {/* Method four elements — tell us what you're separating, we return the P/N. */}
+          <div className="rounded-lg border border-blue-100 bg-blue-50/60 p-4 space-y-3">
+            <p className="text-sm font-medium text-blue-900">
+              Method details (optional) — tell us what you're separating, we return the P/N.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <Label htmlFor={`${formId}-analyte`} className="text-xs">Analyte / separation target</Label>
+                <Input
+                  id={`${formId}-analyte`}
+                  type="text"
+                  maxLength={200}
+                  placeholder="e.g. PFAS, caffeine, parabens"
+                  value={formData.analyte}
+                  onChange={(e) => setFormData({ ...formData, analyte: e.target.value })}
+                />
+              </div>
+              <div>
+                <Label htmlFor={`${formId}-matrix`} className="text-xs">Sample matrix</Label>
+                <Input
+                  id={`${formId}-matrix`}
+                  type="text"
+                  maxLength={200}
+                  placeholder="e.g. serum, drinking water, food extract"
+                  value={formData.matrix}
+                  onChange={(e) => setFormData({ ...formData, matrix: e.target.value })}
+                />
+              </div>
+              <div>
+                <Label htmlFor={`${formId}-instrument`} className="text-xs">Instrument + detector</Label>
+                <Input
+                  id={`${formId}-instrument`}
+                  type="text"
+                  maxLength={200}
+                  placeholder="e.g. HPLC-DAD, UHPLC-MS/MS, GC-FID"
+                  value={formData.instrument}
+                  onChange={(e) => setFormData({ ...formData, instrument: e.target.value })}
+                />
+              </div>
+              <div>
+                <Label htmlFor={`${formId}-current-column`} className="text-xs">Current column or method no.</Label>
+                <Input
+                  id={`${formId}-current-column`}
+                  type="text"
+                  maxLength={200}
+                  placeholder="e.g. C18 2.1×100 mm 1.7 µm, or USP <621>"
+                  value={formData.currentColumn}
+                  onChange={(e) => setFormData({ ...formData, currentColumn: e.target.value })}
+                />
+              </div>
+            </div>
           </div>
 
           <div>
