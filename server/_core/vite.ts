@@ -30,6 +30,7 @@ import {
   type C18GuideCopy,
 } from "../../shared/c18GuideContent";
 import { canonicalUrlForPath, normalizeCanonicalPath, ROWELL_CANONICAL_ORIGIN } from "../../shared/canonical";
+import { STANDARDS_LEGACY_REDIRECTS } from "../../shared/standardsLegacyRedirects";
 import { buildStandardMeta } from "../../shared/seoInquiry";
 import { getSpeMatrixSeries } from "../../shared/speMatrixData";
 import { fillSeriesName, speMatrixChrome } from "../../shared/speMatrixChrome";
@@ -1726,11 +1727,24 @@ async function resolveDynamicRouteStatus(requestPath: string): Promise<DynamicRo
     if (standardsProductSlug) {
       const { getStandardsProductBySlug } = await import("../db-standards");
       const standard = await getStandardsProductBySlug(standardsProductSlug);
-      return standard ? "active" : "missing";
+      // The 2026-12-13 catalogue rebuild replaced the old SKU namespace, so a
+      // retired reference-standard URL is gone for good rather than merely
+      // missing: 410 lets Google drop it from the 404 report instead of
+      // recrawling a tombstone forever.
+      return standard ? "active" : "gone";
     }
 
     if (literatureSlug) {
       const decodedSlug = decodePathSegment(literatureSlug);
+      // Literature pages render from the `literature` table; an articles row
+      // with category `literature-reviews` is the listing mirror. Accept
+      // either record so a seeded literature row alone is enough to revive
+      // its /learning/literature/ URL.
+      const literatureRecords = await db.select({ id: literature.id })
+        .from(literature)
+        .where(eq(literature.slug, decodedSlug))
+        .limit(1);
+      if (literatureRecords.length > 0) return "active";
       const records = await db.select({ id: articles.id })
         .from(articles)
         .where(and(eq(articles.slug, decodedSlug), eq(articles.category, "literature-reviews")))
@@ -1875,6 +1889,25 @@ async function redirectLegacyStandardsProductUrl(req: any, res: any, next: () =>
     console.error("[SEO] Legacy standards product URL check failed:", error);
     return next();
   }
+}
+
+/**
+ * Retired pre-rebuild SKU URLs that carry search equity. Each one answers a
+ * permanent redirect: to the surviving new-namespace record when the same
+ * product exists, otherwise to the standards search page so the visit (and
+ * the link equity) stays inside the catalogue. Unlisted retired URLs fall
+ * through to the 410 path in resolveDynamicRouteStatus.
+ */
+function redirectRetiredStandardsProductUrl(req: any, res: any, next: () => void): void {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const match = req.originalUrl.match(/^\/standards\/product\/([^/?]+)(\?[^]*)?$/);
+  if (!match) return next();
+
+  const requestedKey = decodePathSegment(match[1]);
+  const target = STANDARDS_LEGACY_REDIRECTS[requestedKey]
+    ?? STANDARDS_LEGACY_REDIRECTS[requestedKey.toLowerCase()];
+  if (!target) return next();
+  return res.redirect(301, `${target}${match[2] || ""}`);
 }
 
 function renderNotFoundTemplate(template: string, requestPath: string, statusCode: 404 | 410): string {
@@ -2342,6 +2375,7 @@ export async function setupVite(app: Express, server: Server) {
   app.use(redirectMigratedResourceArticle);
   app.use(redirectLegacyProductUrl);
   app.use(redirectLegacyStandardsProductUrl);
+  app.use(redirectRetiredStandardsProductUrl);
 
   // Use Vite middleware but exclude sitemap.xml and robots.txt
   app.use((req, res, next) => {
@@ -2418,6 +2452,7 @@ export function serveStatic(app: Express) {
   app.use(redirectMigratedResourceArticle);
   app.use(redirectLegacyProductUrl);
   app.use(redirectLegacyStandardsProductUrl);
+  app.use(redirectRetiredStandardsProductUrl);
 
   // Administrative interfaces are functional application routes, not public search landing pages.
   // Prevent indexing and avoid reusing a stale administrative shell in shared caches.

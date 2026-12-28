@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { getDb, getPool } from "./db";
-import { products, resources, articles } from "../drizzle/schema";
+import { products, resources, articles, literature } from "../drizzle/schema";
 import { and, eq, isNotNull } from "drizzle-orm";
 import { SPE_MATRIX_SERIES, slugifyMatrixSeries } from "../shared/speMatrixData";
 import { APPLICATION_INDUSTRY_SLUGS } from "../shared/applicationIndustries";
@@ -252,20 +252,41 @@ export async function generateResourcesSitemap(_req: Request, res: Response): Pr
 
     // Learning Center articles serve at /learning/:slug but were absent from
     // every sitemap, so several hundred published guides were discoverable only
-    // through paginated lists and internal links.
+    // through paginated lists and internal links. Literature-reviews articles
+    // (and literature-table rows) live under /learning/literature/:slug — the
+    // same URL the Learning Center list links to — so they must not publish
+    // the /learning/:slug shape as a duplicate.
     const articleRows = await db
-      .select({ slug: articles.slug, publishedAt: articles.publishedDate, updatedAt: articles.updatedAt })
+      .select({
+        slug: articles.slug,
+        category: articles.category,
+        publishedAt: articles.publishedDate,
+        updatedAt: articles.updatedAt,
+      })
       .from(articles);
+    const literatureRows = await db
+      .select({ slug: literature.slug, publishedAt: literature.addedDate, updatedAt: literature.updatedAt })
+      .from(literature);
     const articleEntries = articleRows
       .filter((row) => !!row.slug && !RESERVED_LEARNING_SLUGS.has(row.slug))
       .map((row) => urlEntry(
-        `${BASE_URL}/learning/${encodeURIComponent(row.slug)}`,
+        row.category === "literature-reviews"
+          ? `${BASE_URL}/learning/literature/${encodeURIComponent(row.slug)}`
+          : `${BASE_URL}/learning/${encodeURIComponent(row.slug)}`,
+        isoDate(row.updatedAt ?? row.publishedAt, generatedAt),
+        { alternates: true },
+      ));
+    const seenLiterature = new Set(articleRows.filter((row) => row.category === "literature-reviews").map((row) => row.slug));
+    const literatureEntries = literatureRows
+      .filter((row) => !!row.slug && !seenLiterature.has(row.slug))
+      .map((row) => urlEntry(
+        `${BASE_URL}/learning/literature/${encodeURIComponent(row.slug)}`,
         isoDate(row.updatedAt ?? row.publishedAt, generatedAt),
         { alternates: true },
       ));
 
-    sendXml(res, renderUrlset([...entries, ...articleEntries], false, true));
-    console.log(`[Sitemap] resources volume generated resources=${entries.length} learning=${articleEntries.length}`);
+    sendXml(res, renderUrlset([...entries, ...articleEntries, ...literatureEntries], false, true));
+    console.log(`[Sitemap] resources volume generated resources=${entries.length} learning=${articleEntries.length} literature=${literatureEntries.length}`);
   } catch (error) {
     console.error("[Sitemap] resources volume failed:", error);
     res.status(500).send("Error generating resources sitemap");
