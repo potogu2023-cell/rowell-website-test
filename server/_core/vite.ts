@@ -1893,10 +1893,11 @@ async function redirectLegacyStandardsProductUrl(req: any, res: any, next: () =>
 
 /**
  * Retired pre-rebuild SKU URLs that carry search equity. Each one answers a
- * permanent redirect: to the surviving new-namespace record when the same
- * product exists, otherwise to the standards search page so the visit (and
- * the link equity) stays inside the catalogue. Unlisted retired URLs fall
- * through to the 410 path in resolveDynamicRouteStatus.
+ * permanent redirect to the surviving new-namespace record (the map holds
+ * same-product survivors only; the 2026-12-28 "no survivor -> search page"
+ * entries were removed on 2026-12-30 because every such search target
+ * returned zero results, making the redirect a soft-404). Unlisted retired
+ * URLs fall through to the 410 path in resolveDynamicRouteStatus.
  */
 function redirectRetiredStandardsProductUrl(req: any, res: any, next: () => void): void {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
