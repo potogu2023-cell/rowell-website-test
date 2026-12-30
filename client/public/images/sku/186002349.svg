@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="t d">
+  <title id="t">186002349 — short UPLC column schematic</title>
+  <desc id="d">Schematic illustration, not a photograph. Orthographic technical diagram of a short UPLC/UHPLC column, 2.1 x 30 mm.</desc>
+  <rect x="0" y="0" width="800" height="520" fill="#FFFFFF"/>
+  <text x="32" y="36" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F2937">186002349</text>
+  <text x="768" y="36" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">UPLC / UHPLC Column · short format · schematic</text>
+  <line x1="32" y1="48" x2="768" y2="48" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- short column: same fittings, shorter body -->
+  <rect x="318" y="140" width="84" height="36" rx="4" fill="#E5E7EB" stroke="#1F2937" stroke-width="2"/>
+  <rect x="332" y="176" width="56" height="18" rx="2" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.5"/>
+  <rect x="338" y="194" width="44" height="14" fill="#9CA3AF" stroke="#1F2937" stroke-width="1.5"/>
+  <g stroke="#FFFFFF" stroke-width="1">
+    <line x1="344" y1="194" x2="344" y2="208"/><line x1="352" y1="194" x2="352" y2="208"/>
+    <line x1="360" y1="194" x2="360" y2="208"/><line x1="368" y1="194" x2="368" y2="208"/>
+    <line x1="376" y1="194" x2="376" y2="208"/>
+  </g>
+
+  <rect x="318" y="208" width="84" height="110" fill="#F3F4F6" stroke="#1F2937" stroke-width="2"/>
+  <rect x="328" y="218" width="64" height="90" fill="#E5E7EB" stroke="none"/>
+  <g stroke="#9CA3AF" stroke-width="1">
+    <line x1="328" y1="232" x2="392" y2="232"/>
+    <line x1="328" y1="252" x2="392" y2="252"/>
+    <line x1="328" y1="272" x2="392" y2="272"/>
+    <line x1="328" y1="292" x2="392" y2="292"/>
+    <line x1="328" y1="304" x2="392" y2="304"/>
+  </g>
+  <line x1="328" y1="263" x2="392" y2="263" stroke="#0F766E" stroke-width="1.5"/>
+  <rect x="328" y="259" width="4" height="8" fill="#0F766E"/>
+  <rect x="388" y="259" width="4" height="8" fill="#0F766E"/>
+
+  <rect x="338" y="318" width="44" height="14" fill="#9CA3AF" stroke="#1F2937" stroke-width="1.5"/>
+  <g stroke="#FFFFFF" stroke-width="1">
+    <line x1="344" y1="318" x2="344" y2="332"/><line x1="352" y1="318" x2="352" y2="332"/>
+    <line x1="360" y1="318" x2="360" y2="332"/><line x1="368" y1="318" x2="368" y2="332"/>
+    <line x1="376" y1="318" x2="376" y2="332"/>
+  </g>
+  <rect x="332" y="332" width="56" height="18" rx="2" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.5"/>
+  <rect x="318" y="350" width="84" height="36" rx="4" fill="#E5E7EB" stroke="#1F2937" stroke-width="2"/>
+
+  <!-- length dim -->
+  <line x1="460" y1="140" x2="460" y2="386" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="452" y1="140" x2="468" y2="140" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="452" y1="386" x2="468" y2="386" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="476" y="268" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0F766E">30 mm</text>
+
+  <line x1="328" y1="263" x2="200" y2="263" stroke="#0F766E" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="192" y="259" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0F766E" text-anchor="end">2.1 mm ID</text>
+
+  <!-- callouts -->
+  <line x1="318" y1="158" x2="180" y2="158" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="318" cy="158" r="2.5" fill="#4B5563"/>
+  <text x="172" y="162" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">End fitting</text>
+
+  <line x1="338" y1="201" x2="180" y2="201" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="338" cy="201" r="2.5" fill="#4B5563"/>
+  <text x="172" y="205" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">Frit</text>
+
+  <line x1="360" y1="248" x2="560" y2="220" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="360" cy="248" r="2.5" fill="#4B5563"/>
+  <text x="568" y="224" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563">Column body</text>
+  <text x="568" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">short bed · delay / guard role</text>
+
+  <line x1="338" y1="325" x2="180" y2="325" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="338" cy="325" r="2.5" fill="#4B5563"/>
+  <text x="172" y="329" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">Frit</text>
+
+  <!-- scale cue vs 100 mm -->
+  <text x="640" y="360" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">same end-fitting family</text>
+  <text x="640" y="378" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">as 100 mm format</text>
+
+  <rect x="32" y="462" width="736" height="36" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="48" y="485" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#374151">C18 · 1.7 µm · 130 Å · 2.1 × 30 mm · USP L1</text>
+  <text x="752" y="485" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#6B7280" text-anchor="end">Schematic illustration, not a photograph</text>
+</svg>

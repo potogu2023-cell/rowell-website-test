@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="t d">
+  <title id="t">8010-0445 — autosampler syringe schematic</title>
+  <desc id="d">Schematic illustration, not a photograph. Orthographic technical diagram of a 10 uL LC autosampler syringe with fixed needle.</desc>
+  <rect x="0" y="0" width="800" height="520" fill="#FFFFFF"/>
+  <text x="32" y="36" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F2937">8010-0445</text>
+  <text x="768" y="36" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">Chromatography Syringe · schematic</text>
+  <line x1="32" y1="48" x2="768" y2="48" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- plunger head -->
+  <rect x="100" y="200" width="40" height="50" rx="3" fill="#D1D5DB" stroke="#1F2937" stroke-width="2"/>
+  <!-- plunger rod -->
+  <rect x="140" y="218" width="120" height="14" fill="#E5E7EB" stroke="#1F2937" stroke-width="1.5"/>
+  <!-- barrel -->
+  <rect x="260" y="185" width="220" height="80" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="2"/>
+  <!-- graduation marks -->
+  <g stroke="#4B5563" stroke-width="1">
+    <line x1="290" y1="195" x2="290" y2="215"/>
+    <line x1="320" y1="195" x2="320" y2="225"/>
+    <line x1="350" y1="195" x2="350" y2="215"/>
+    <line x1="380" y1="195" x2="380" y2="225"/>
+    <line x1="410" y1="195" x2="410" y2="215"/>
+    <line x1="440" y1="195" x2="440" y2="225"/>
+    <line x1="460" y1="195" x2="460" y2="215"/>
+  </g>
+  <!-- plunger tip inside barrel -->
+  <rect x="248" y="210" width="14" height="30" fill="#9CA3AF" stroke="#1F2937" stroke-width="1.5"/>
+  <!-- needle hub -->
+  <rect x="480" y="210" width="36" height="30" fill="#D1D5DB" stroke="#1F2937" stroke-width="2"/>
+  <!-- needle -->
+  <rect x="516" y="221" width="150" height="8" fill="#E5E7EB" stroke="#1F2937" stroke-width="1.5"/>
+  <!-- needle tip -->
+  <path d="M666 221 L690 225 L666 229 Z" fill="#9CA3AF" stroke="#1F2937" stroke-width="1.5"/>
+
+  <!-- volume dim -->
+  <line x1="260" y1="300" x2="480" y2="300" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="260" y1="292" x2="260" y2="308" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="480" y1="292" x2="480" y2="308" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="370" y="326" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0F766E" text-anchor="middle">barrel · 10 µL</text>
+
+  <!-- needle length dim -->
+  <line x1="516" y1="340" x2="690" y2="340" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="516" y1="332" x2="516" y2="348" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="690" y1="332" x2="690" y2="348" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="603" y="364" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0F766E" text-anchor="middle">fixed needle 22s / 51 mm</text>
+
+  <!-- callouts -->
+  <line x1="120" y1="200" x2="120" y2="130" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="120" cy="200" r="2.5" fill="#4B5563"/>
+  <text x="120" y="122" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">Plunger head</text>
+
+  <line x1="255" y1="225" x2="200" y2="160" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="255" cy="225" r="2.5" fill="#4B5563"/>
+  <text x="192" y="156" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">Plunger tip</text>
+
+  <line x1="370" y1="185" x2="370" y2="130" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="370" cy="185" r="2.5" fill="#4B5563"/>
+  <text x="370" y="122" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">Glass barrel</text>
+
+  <line x1="498" y1="240" x2="498" y2="400" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="498" cy="240" r="2.5" fill="#4B5563"/>
+  <text x="498" y="418" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">Needle hub</text>
+
+  <line x1="620" y1="229" x2="620" y2="150" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="620" cy="229" r="2.5" fill="#4B5563"/>
+  <text x="620" y="142" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">Needle (fixed)</text>
+
+  <!-- note -->
+  <rect x="80" y="390" width="360" height="48" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="96" y="412" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#374151">LC autosampler syringe format</text>
+  <text x="96" y="430" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">fixed-needle configuration</text>
+
+  <rect x="32" y="462" width="736" height="36" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="48" y="485" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#374151">10 µL · fixed needle 22s / 51 mm · PTFE plunger tip</text>
+  <text x="752" y="485" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#6B7280" text-anchor="end">Schematic illustration, not a photograph</text>
+</svg>

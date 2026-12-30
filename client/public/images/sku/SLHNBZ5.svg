@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="t d">
+  <title id="t">SLHNBZ5 — syringe filter schematic</title>
+  <desc id="d">Schematic illustration, not a photograph. Orthographic technical diagram of a 25 mm nylon membrane syringe filter, 0.45 um.</desc>
+  <rect x="0" y="0" width="800" height="520" fill="#FFFFFF"/>
+  <text x="32" y="36" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F2937">SLHNBZ5</text>
+  <text x="768" y="36" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">Syringe Filter · schematic</text>
+  <line x1="32" y1="48" x2="768" y2="48" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- inlet luer (left) -->
+  <path d="M120 230 L170 210 L170 280 L120 260 Z" fill="#E5E7EB" stroke="#1F2937" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="170" y="210" width="30" height="70" fill="#D1D5DB" stroke="#1F2937" stroke-width="2"/>
+
+  <!-- housing body -->
+  <rect x="200" y="180" width="280" height="130" rx="12" fill="#F3F4F6" stroke="#1F2937" stroke-width="2"/>
+  <!-- upper shell / lower shell seam -->
+  <line x1="200" y1="245" x2="480" y2="245" stroke="#1F2937" stroke-width="1.5"/>
+  <!-- membrane -->
+  <rect x="250" y="238" width="180" height="14" fill="#0F766E" stroke="#1F2937" stroke-width="1.5"/>
+  <!-- prefilter indication -->
+  <rect x="250" y="222" width="180" height="12" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/>
+
+  <!-- outlet luer -->
+  <rect x="480" y="210" width="30" height="70" fill="#D1D5DB" stroke="#1F2937" stroke-width="2"/>
+  <path d="M510 230 L560 210 L560 280 L510 260 Z" fill="#E5E7EB" stroke="#1F2937" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- flow arrows -->
+  <line x1="100" y1="245" x2="155" y2="245" stroke="#0F766E" stroke-width="1.5" marker-end="url(#a2)"/>
+  <line x1="520" y1="245" x2="600" y2="245" stroke="#0F766E" stroke-width="1.5" marker-end="url(#a2)"/>
+  <defs>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0F766E"/>
+    </marker>
+  </defs>
+  <text x="320" y="170" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#0F766E" text-anchor="middle">flow → membrane → flow</text>
+
+  <!-- diameter dim -->
+  <line x1="200" y1="360" x2="480" y2="360" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="200" y1="352" x2="200" y2="368" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="480" y1="352" x2="480" y2="368" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="340" y="384" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0F766E" text-anchor="middle">25 mm diameter</text>
+
+  <!-- callouts -->
+  <line x1="145" y1="225" x2="145" y2="120" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="145" cy="225" r="2.5" fill="#4B5563"/>
+  <text x="145" y="112" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">Luer inlet</text>
+
+  <line x1="340" y1="228" x2="340" y2="120" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="340" cy="228" r="2.5" fill="#4B5563"/>
+  <text x="340" y="112" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">Glass-fiber prefilter</text>
+
+  <line x1="400" y1="245" x2="620" y2="320" stroke="#0F766E" stroke-width="1"/>
+  <circle cx="400" cy="245" r="2.5" fill="#0F766E"/>
+  <text x="628" y="316" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0F766E">Nylon membrane</text>
+  <text x="628" y="334" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">0.45 µm · hydrophilic</text>
+
+  <line x1="535" y1="245" x2="620" y2="200" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="535" cy="245" r="2.5" fill="#4B5563"/>
+  <text x="628" y="204" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563">Luer outlet</text>
+
+  <line x1="250" y1="300" x2="180" y2="360" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="250" cy="300" r="2.5" fill="#4B5563"/>
+  <text x="172" y="372" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">Housing</text>
+
+  <rect x="32" y="462" width="736" height="36" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="48" y="485" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#374151">Nylon · 0.45 µm · 25 mm · non-sterile · GF prefilter</text>
+  <text x="752" y="485" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#6B7280" text-anchor="end">Schematic illustration, not a photograph</text>
+</svg>

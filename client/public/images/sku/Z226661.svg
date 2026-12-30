@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="t d">
+  <title id="t">Z226661 — PEEK tubing schematic</title>
+  <desc id="d">Schematic illustration, not a photograph. Orthographic cross-section of PEEK HPLC tubing, 1/16 in OD x 0.010 in ID.</desc>
+  <rect x="0" y="0" width="800" height="520" fill="#FFFFFF"/>
+  <text x="32" y="36" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1F2937">Z226661</text>
+  <text x="768" y="36" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="end">Fittings &amp; Tubing · schematic</text>
+  <line x1="32" y1="48" x2="768" y2="48" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- left: longitudinal section -->
+  <text x="120" y="88" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">Longitudinal section</text>
+  <!-- outer wall -->
+  <rect x="80" y="160" width="360" height="70" fill="#E5E7EB" stroke="#1F2937" stroke-width="2"/>
+  <!-- bore -->
+  <rect x="80" y="182" width="360" height="26" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.5"/>
+  <!-- wall hatch -->
+  <g stroke="#9CA3AF" stroke-width="1">
+    <line x1="90" y1="162" x2="90" y2="180"/><line x1="110" y1="162" x2="110" y2="180"/>
+    <line x1="130" y1="162" x2="130" y2="180"/><line x1="150" y1="162" x2="150" y2="180"/>
+    <line x1="170" y1="162" x2="170" y2="180"/><line x1="190" y1="162" x2="190" y2="180"/>
+    <line x1="210" y1="162" x2="210" y2="180"/><line x1="230" y1="162" x2="230" y2="180"/>
+    <line x1="250" y1="162" x2="250" y2="180"/><line x1="270" y1="162" x2="270" y2="180"/>
+    <line x1="290" y1="162" x2="290" y2="180"/><line x1="310" y1="162" x2="310" y2="180"/>
+    <line x1="330" y1="162" x2="330" y2="180"/><line x1="350" y1="162" x2="350" y2="180"/>
+    <line x1="370" y1="162" x2="370" y2="180"/><line x1="390" y1="162" x2="390" y2="180"/>
+    <line x1="410" y1="162" x2="410" y2="180"/><line x1="430" y1="162" x2="430" y2="180"/>
+    <line x1="90" y1="210" x2="90" y2="228"/><line x1="110" y1="210" x2="110" y2="228"/>
+    <line x1="130" y1="210" x2="130" y2="228"/><line x1="150" y1="210" x2="150" y2="228"/>
+    <line x1="170" y1="210" x2="170" y2="228"/><line x1="190" y1="210" x2="190" y2="228"/>
+    <line x1="210" y1="210" x2="210" y2="228"/><line x1="230" y1="210" x2="230" y2="228"/>
+    <line x1="250" y1="210" x2="250" y2="228"/><line x1="270" y1="210" x2="270" y2="228"/>
+    <line x1="290" y1="210" x2="290" y2="228"/><line x1="310" y1="210" x2="310" y2="228"/>
+    <line x1="330" y1="210" x2="330" y2="228"/><line x1="350" y1="210" x2="350" y2="228"/>
+    <line x1="370" y1="210" x2="370" y2="228"/><line x1="390" y1="210" x2="390" y2="228"/>
+    <line x1="410" y1="210" x2="410" y2="228"/><line x1="430" y1="210" x2="430" y2="228"/>
+  </g>
+  <!-- flow arrow -->
+  <line x1="120" y1="195" x2="380" y2="195" stroke="#0F766E" stroke-width="1.5" marker-end="url(#ar)"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0F766E"/>
+    </marker>
+  </defs>
+  <text x="250" y="188" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0F766E" text-anchor="middle">flow path (metal-free)</text>
+
+  <!-- right: cross-section -->
+  <text x="580" y="88" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">Cross-section</text>
+  <circle cx="620" cy="195" r="70" fill="#E5E7EB" stroke="#1F2937" stroke-width="2"/>
+  <circle cx="620" cy="195" r="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <!-- radial hatch between OD and ID -->
+  <g stroke="#9CA3AF" stroke-width="1">
+    <line x1="620" y1="125" x2="620" y2="181"/>
+    <line x1="620" y1="209" x2="620" y2="265"/>
+    <line x1="550" y1="195" x2="606" y2="195"/>
+    <line x1="634" y1="195" x2="690" y2="195"/>
+    <line x1="570" y1="145" x2="610" y2="185"/>
+    <line x1="630" y1="205" x2="670" y2="245"/>
+    <line x1="670" y1="145" x2="630" y2="185"/>
+    <line x1="610" y1="205" x2="570" y2="245"/>
+  </g>
+
+  <!-- OD dim -->
+  <line x1="550" y1="290" x2="690" y2="290" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="550" y1="282" x2="550" y2="298" stroke="#0F766E" stroke-width="1.5"/>
+  <line x1="690" y1="282" x2="690" y2="298" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="620" y="314" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0F766E" text-anchor="middle">1/16 in OD</text>
+
+  <!-- ID dim -->
+  <line x1="606" y1="195" x2="520" y2="150" stroke="#0F766E" stroke-width="1"/>
+  <text x="512" y="146" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#0F766E" text-anchor="end">0.010 in ID</text>
+
+  <!-- callouts -->
+  <line x1="260" y1="160" x2="260" y2="120" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="260" cy="160" r="2.5" fill="#4B5563"/>
+  <text x="260" y="112" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">PEEK wall</text>
+
+  <line x1="260" y1="230" x2="260" y2="260" stroke="#4B5563" stroke-width="1"/>
+  <circle cx="260" cy="230" r="2.5" fill="#4B5563"/>
+  <text x="260" y="278" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">Bore</text>
+
+  <!-- length note -->
+  <rect x="80" y="330" width="360" height="70" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="100" y="358" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#374151">Supplied length: 10 ft (3 m)</text>
+  <text x="100" y="380" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">Max pressure (spec): 6000 psi</text>
+
+  <rect x="32" y="462" width="736" height="36" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="48" y="485" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#374151">PEEK · 1/16 in OD · 0.010 in ID · 10 ft · 6000 psi</text>
+  <text x="752" y="485" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#6B7280" text-anchor="end">Schematic illustration, not a photograph</text>
+</svg>
